@@ -21,7 +21,7 @@ import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { sfx, vibrate } from '../platform/feedback'
 import { useApp } from './context'
-import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
+import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
 import { TutorButton } from './Tutor'
 
@@ -101,7 +101,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   const onResult = useCallback(
     async (r: Result) => {
       if (!exercise) return
-      const ms = Date.now() - shownAt.current
+      const ms = r.ms ?? Date.now() - shownAt.current
       setResult(r)
       if (r.correct) {
         stats.current.correct++
@@ -226,6 +226,8 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
       return <OrderExercise ex={ex} locked={locked} onResult={onResult} />
     case 'type':
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
+    case 'say':
+      return <SayExercise ex={ex} locked={locked} onResult={onResult} />
     case 'speak':
       return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onSkip} showWord={showWord} />
     default:

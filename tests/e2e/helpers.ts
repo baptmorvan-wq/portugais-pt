@@ -20,6 +20,11 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     await skipSpeak.click()
     return 'skip-speak'
   }
+  const reveal = page.getByRole('button', { name: 'Voir la réponse' })
+  if (await reveal.isVisible().catch(() => false)) {
+    await reveal.click({ timeout: 2000 }).catch(() => undefined)
+    return 'reveal'
+  }
   const correct = page.locator('[data-correct="true"]')
   if (await correct.count()) {
     const target = opts.wrong ? page.locator('.choices .choice:not([data-correct])').first() : correct.first()

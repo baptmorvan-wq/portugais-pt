@@ -48,6 +48,7 @@ export interface Dialogue {
 export type ExerciseType =
   | 'pt2fr' // voir le mot portugais, choisir le sens
   | 'fr2pt' // voir le français, choisir le mot portugais
+  | 'say' // voir le français, le dire de mémoire, puis vérifier soi-même
   | 'listen' // écouter, choisir le mot
   | 'cloze' // compléter la phrase
   | 'order' // remettre les mots dans l'ordre

@@ -22,6 +22,8 @@ export interface Result {
   speech?: SpeechResult
   /** Auto-évaluation (repli sans reconnaissance vocale). */
   selfAssessed?: boolean
+  /** Temps imposé pour la note FSRS (« Presque » = réponse lente). */
+  ms?: number
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -32,6 +34,7 @@ const TYPE_LABEL: Record<string, string> = {
   conj: 'Conjugaison',
   order: 'Construire la phrase',
   speak: 'À l’oral',
+  say: 'De mémoire',
   type: 'Écrire',
 }
 
@@ -609,4 +612,59 @@ export function itemContext(item: Item, where: string): string {
   ]
     .filter(Boolean)
     .join('\n')
+}
+
+// ---------------- Dis-le, puis vérifie ----------------
+
+export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
+  const say = useSpeak()
+  const [shown, setShown] = useState(false)
+  useEffect(() => setShown(false), [ex])
+  const reveal = () => {
+    setShown(true)
+    void say(ex.item.pt).catch(() => undefined)
+  }
+  return (
+    <>
+      <div className="ex-label">{TYPE_LABEL.say}</div>
+      <div className="ex-title">Dis-le en portugais, à voix haute :</div>
+      <div className="prompt-word">{ex.item.fr}</div>
+      {!shown ? (
+        <>
+          <p className="muted small">Essaie vraiment de le dire avant de regarder : c’est ce qui fait retenir.</p>
+          <button className="btn block" style={{ marginTop: 'auto' }} onClick={reveal}>
+            Voir la réponse
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="card" style={{ marginTop: 8 }}>
+            <div className="row" style={{ gap: 8 }}>
+              <span style={{ fontSize: 24, fontWeight: 800 }} lang="pt-PT">
+                {ex.item.pt}
+              </span>
+              <AudioPair text={ex.item.pt} />
+            </div>
+            {ex.item.alt?.length ? <div className="small muted">Aussi : {ex.item.alt.join(', ')}</div> : null}
+            <PtText text={ex.item.ex.pt} style={{ display: 'block', marginTop: 8, fontWeight: 600 }} />
+            <div className="small muted">{ex.item.ex.fr}</div>
+          </div>
+          <div className="ex-title" style={{ marginTop: 12 }}>
+            Tu l’avais ?
+          </div>
+          <div className="choices say-grade">
+            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true })}>
+              ✅ Je savais
+            </button>
+            <button className="choice" disabled={locked} onClick={() => onResult({ correct: true, given: 'presque', selfAssessed: true, ms: 15000 })}>
+              🤏 Presque
+            </button>
+            <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true })}>
+              ❌ Raté
+            </button>
+          </div>
+        </>
+      )}
+    </>
+  )
 }

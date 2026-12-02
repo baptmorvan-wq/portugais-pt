@@ -34,6 +34,7 @@ const PROMPTS: Record<ExerciseType, string> = {
   conj: 'Choisis la bonne forme',
   order: 'Remets les mots dans l’ordre',
   speak: 'Dis-le à voix haute',
+  say: 'Dis-le de mémoire, puis vérifie',
   type: 'Écris en portugais',
 }
 
@@ -66,14 +67,15 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
   if (si.isNew) {
     if (si.correct === 0) return 'pt2fr'
     if (si.correct === 1) return pick(opts([caps.audio && 'listen', 'fr2pt']), rng)
-    return pick(opts(['fr2pt', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+    return pick(opts(['fr2pt', 'say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
   }
 
-  if (stability < 4) return pick(opts(['pt2fr', 'fr2pt', caps.audio && 'listen', canCloze(item) && 'cloze']), rng)
+  // Révisions : le rappel actif « Dis-le, puis vérifie » est l'exercice principal.
+  if (stability < 4) return pick(opts(['say', 'say', 'pt2fr', 'fr2pt', caps.audio && 'listen', canCloze(item) && 'cloze']), rng)
   if (stability < 21) {
-    return pick(opts(['fr2pt', canCloze(item) && 'cloze', caps.audio && 'listen', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+    return pick(opts(['say', 'say', 'fr2pt', canCloze(item) && 'cloze', caps.audio && 'listen', canOrder(item) && 'order', caps.speech && 'speak']), rng)
   }
-  return pick(opts([canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak', caps.typing && 'type', 'fr2pt']), rng)
+  return pick(opts(['say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak', caps.typing && 'type', 'fr2pt']), rng)
 }
 
 const key = (s: string) => stripAccents(normalize(s))
@@ -186,6 +188,7 @@ export function buildExercise(
       return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
     }
     case 'speak':
+    case 'say':
     case 'type':
       return { ...base, answer: item.pt }
   }
