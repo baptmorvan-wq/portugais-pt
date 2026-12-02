@@ -21,8 +21,9 @@ import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { sfx, vibrate } from '../platform/feedback'
 import { useApp } from './context'
-import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
+import { ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
+import { Lottie, preloadAnim } from './Lottie'
 import { TutorButton } from './Tutor'
 
 interface Props {
@@ -39,14 +40,18 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
   const [result, setResult] = useState<Result | null>(null)
   const [pending, setPending] = useState<SessionState | null>(null)
-  const [burst, setBurst] = useState(0)
   const [forced, setForced] = useState<ExerciseType | null>(null)
   const [error, setError] = useState<string | null>(null)
   const startedAt = useRef(Date.now())
-  const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0 })
+  const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0, xp: 0, bestCombo: 0 })
+  // Habillage : points d'expérience et séries de bonnes réponses (affichage seulement).
+  const [combo, setCombo] = useState(0)
+  const [xp, setXp] = useState(0)
+  const [comboShow, setComboShow] = useState<{ n: number; key: number } | null>(null)
 
   useEffect(() => {
     getCards().then(setCards)
+    preloadAnim('star', 'fire', 'trophy', 'party')
   }, [])
 
   // Sauvegarde de la session à chaque étape : on peut quitter n'importe quand.
@@ -105,11 +110,22 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
       setResult(r)
       if (r.correct) {
         stats.current.correct++
-        if (settings.sound) sfx.correct()
+        const c = combo + 1
+        const pts = 10 + (c >= 3 ? 5 : 0)
+        setCombo(c)
+        setXp((x) => x + pts)
+        stats.current.xp += pts
+        stats.current.bestCombo = Math.max(stats.current.bestCombo, c)
+        const milestone = c === 3 || c === 5 || c % 10 === 0
+        if (milestone) setComboShow({ n: c, key: Date.now() })
+        if (settings.sound) {
+          if (milestone) sfx.combo()
+          else sfx.correct(c)
+        }
         if (settings.haptics) vibrate(30)
-        if (settings.animations) setBurst((b) => b + 1)
       } else {
         stats.current.wrong++
+        setCombo(0)
         if (settings.sound) sfx.wrong()
         if (settings.haptics) vibrate([60, 40, 60])
       }
@@ -127,7 +143,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
       }
       setPending(eff.state)
     },
-    [exercise, state, settings],
+    [exercise, state, settings, combo],
   )
 
   const next = useCallback(() => {
@@ -151,6 +167,13 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
     setState((s) => markIntroduced(s, id))
   }
 
+  // Les bulles « +XP » et « série » disparaissent d'elles-mêmes.
+  useEffect(() => {
+    if (!comboShow) return
+    const t = setTimeout(() => setComboShow(null), 1550)
+    return () => clearTimeout(t)
+  }, [comboShow])
+
   const exit = () => {
     stopAudio()
     onExit()
@@ -170,10 +193,10 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
         <button className="icon-btn" onClick={exit} aria-label="Quitter la session (ta progression est enregistrée)">
           <IconClose />
         </button>
-        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
+        <div className={`progress${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
           <div style={{ width: `${pct}%` }} />
         </div>
-        <span className="small muted" style={{ minWidth: 48, textAlign: 'right' }}>
+        <span className="small muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 700 }}>
           {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${state.items.length}`}
         </span>
         {exercise && !result && (
@@ -181,6 +204,9 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
             context={`${itemContext(exercise.item, `En plein exercice (${exercise.type}) : ne donne pas la réponse, seulement un indice si l’élève le demande`)}`}
           />
         )}
+        <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} points d’expérience`}>
+          <b>{xp}</b> XP
+        </span>
       </div>
       {error && <div className="notice err">{error}</div>}
       <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>
@@ -215,7 +241,12 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
         )}
       </div>
       {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} />}
-      {burst > 0 && result?.correct && <Burst key={burst} />}
+      {comboShow && (
+        <div key={comboShow.key} className="combo" role="status">
+          <Lottie name="fire" size={34} />
+          <span>{comboShow.n} d’affilée !</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -243,7 +274,7 @@ function DoneScreen({
   onStartLearn,
 }: {
   state: SessionState
-  stats: { correct: number; wrong: number; learned: number; reviewed: number }
+  stats: { correct: number; wrong: number; learned: number; reviewed: number; xp: number; bestCombo: number }
   minutes: number
   onExit: () => void
   onStartLearn: (target: number) => void
@@ -259,15 +290,32 @@ function DoneScreen({
   return (
     <div className="session">
       <div className="done-screen stage">
-        <div className="medal">{state.mode === 'review' ? '✓' : '★'}</div>
+        <div className="trophy">
+          <Lottie name={rate >= 80 ? 'trophy' : 'party'} size={150} />
+        </div>
         <h1 style={{ margin: 0 }}>{state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
-        <p className="muted">
+        <p className="muted" style={{ fontWeight: 600 }}>
           {state.mode === 'review'
             ? `${state.items.filter((i) => !i.isNew).length} mot(s) révisé(s)`
             : `${stats.learned} nouveau(x) mot(s) appris`}
-          {' · '}
-          {rate} % de bonnes réponses · {Math.max(1, Math.round(minutes))} min
+          {stats.bestCombo >= 3 ? ` · meilleure série : ${stats.bestCombo}` : ''}
         </p>
+        <div className="done-stats">
+          <div className="done-stat sun">
+            <div>XP</div>
+            <div>
+              <CountUp to={stats.xp} animate={settings.animations} />
+            </div>
+          </div>
+          <div className="done-stat mint">
+            <div>Précision</div>
+            <div>{rate} %</div>
+          </div>
+          <div className="done-stat blue">
+            <div>Temps</div>
+            <div>{Math.max(1, Math.round(minutes))} min</div>
+          </div>
+        </div>
         <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
           <b>{state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
           <p className="small muted" style={{ marginTop: 4 }}>
@@ -293,3 +341,21 @@ function DoneScreen({
     </div>
   )
 }
+
+function CountUp({ to, animate }: { to: number; animate: boolean }) {
+  const [v, setV] = useState(animate ? 0 : to)
+  useEffect(() => {
+    if (!animate || to === 0) return setV(to)
+    const start = performance.now()
+    let raf = 0
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / 900)
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [to, animate])
+  return <>{v}</>
+}
+

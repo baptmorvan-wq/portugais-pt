@@ -11,6 +11,7 @@ import { SentenceVerbs, verbOf } from './Verbs'
 import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
 import { HapticTap } from './Haptic'
+import { Lottie } from './Lottie'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -535,7 +536,10 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
     <div className={`sheet ${ok ? 'ok' : 'ko'}`} role="status" aria-live="assertive">
       <div className="sheet-inner">
         <div className="row spread">
-          <h3>{ok ? praise : 'Pas tout à fait'}</h3>
+          <h3>
+          {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <span className="sheet-icon ko" aria-hidden>✕</span>}
+          {ok ? praise : 'Pas tout à fait'}
+        </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
         {ok && result.quality === 'accents' && <div>Attention aux accents : <b lang="pt-PT">{ex.answer}</b></div>}

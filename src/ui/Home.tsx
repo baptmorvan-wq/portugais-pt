@@ -3,6 +3,7 @@ import { getCards, getStats, loadSession, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
+import { Lottie } from './Lottie'
 
 interface Props {
   onReview: () => void
@@ -28,42 +29,54 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
   const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
   const hour = new Date().getHours()
+  const todayDone = stats.today.learned + stats.today.reviewed
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
     <div className="page">
-      <div className="row spread" style={{ marginTop: 4 }}>
-        <div>
-          <div className="muted small" style={{ fontWeight: 700 }}>
-            {hello} !
+      <div className="home-top">
+        <div className="brand">
+          <div className="brand-mark" aria-hidden>
+            F
           </div>
-          <h1 style={{ margin: 0 }}>Fala</h1>
+          <div>
+            <div className="muted small" style={{ fontWeight: 800 }}>
+              {hello} !
+            </div>
+            <h1 style={{ margin: 0 }}>Fala</h1>
+          </div>
         </div>
-        <span className="streak" aria-label={`Série de ${stats.streak} jour(s)`}>
-          <IconFlame width={18} height={18} /> {stats.streak} j
+        <span className={`streak${stats.streak > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)`}>
+          {stats.streak > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
+          {stats.streak}
         </span>
       </div>
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
-        <div className="small" style={{ fontWeight: 700, opacity: 0.9 }}>
-          Mots et expressions appris
-        </div>
-        <div className="big-number">{stats.learned}</div>
-        <div className="small" style={{ opacity: 0.9 }}>
-          {stats.today.learned > 0 ? `+${stats.today.learned} aujourd’hui · ` : ''}
-          {stats.remaining} à découvrir
+        <div className="hero-grid">
+          <div>
+            <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
+              Mots et expressions appris
+            </div>
+            <div className="big-number">{stats.learned}</div>
+            <div className="small" style={{ opacity: 0.9, fontWeight: 600 }}>
+              {stats.today.learned > 0 ? `+${stats.today.learned} aujourd’hui · ` : ''}
+              {stats.remaining} à découvrir
+            </div>
+          </div>
+          <DailyRing done={todayDone} goal={DAILY_GOAL} />
         </div>
 
         {saved ? (
-          <button className="btn block" onClick={() => onResume(saved)}>
+          <button className="btn block cta" onClick={() => onResume(saved)}>
             Reprendre ma session
           </button>
         ) : reviewCount > 0 ? (
-          <button className="btn block" onClick={onReview}>
+          <button className="btn block cta" onClick={onReview}>
             Réviser {reviewCount} mot{reviewCount > 1 ? 's' : ''}
           </button>
         ) : (
-          <button className="btn block" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
+          <button className="btn block cta" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
             Apprendre de nouveaux mots
           </button>
         )}
@@ -71,14 +84,17 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
 
       <div className="stats">
         <div className="stat mint">
+          <i aria-hidden />
           <b>{stats.mastered}</b>
           <span>maîtrisés</span>
         </div>
         <div className="stat sun">
+          <i aria-hidden />
           <b>{stats.learning}</b>
           <span>en cours</span>
         </div>
         <div className="stat coral">
+          <i aria-hidden />
           <b>{stats.due}</b>
           <span>à réviser</span>
         </div>
@@ -131,15 +147,36 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
       </div>
 
       <h2>Parler</h2>
-      <button className="card row" style={{ width: '100%', textAlign: 'left' }} onClick={onTalk}>
-        <span style={{ fontSize: 32 }} aria-hidden>
+      <button className="talk-card" onClick={onTalk}>
+        <span className="emoji" aria-hidden>
           💬
         </span>
         <span>
-          <b>Conversations</b>
-          <div className="small muted">Écoute une réplique et choisis ou dis la bonne réponse.</div>
+          <b style={{ fontSize: 19 }}>Conversations</b>
+          <div className="small" style={{ opacity: 0.92, fontWeight: 600 }}>Écoute une réplique et choisis ou dis la bonne réponse.</div>
         </span>
       </button>
+    </div>
+  )
+}
+
+/** Objectif quotidien indicatif (mots appris ou révisés), purement visuel. */
+const DAILY_GOAL = 20
+
+function DailyRing({ done, goal }: { done: number; goal: number }) {
+  const r = 40
+  const c = 2 * Math.PI * r
+  const ratio = Math.min(1, done / goal)
+  return (
+    <div className={`ring${ratio >= 1 ? ' full' : ''}`} role="img" aria-label={`Aujourd’hui : ${done} mots travaillés sur un objectif de ${goal}`}>
+      <svg viewBox="0 0 92 92">
+        <circle className="track" cx="46" cy="46" r={r} fill="none" strokeWidth="9" />
+        <circle className="fill" cx="46" cy="46" r={r} fill="none" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} />
+      </svg>
+      <div className="ring-label">
+        <b>{ratio >= 1 ? '✓' : done}</b>
+        <span>{ratio >= 1 ? 'objectif' : `/ ${goal} auj.`}</span>
+      </div>
     </div>
   )
 }
