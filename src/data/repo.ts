@@ -77,6 +77,7 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
       firstCorrect: si.firstCorrect ?? true,
       errors: si.errors,
       ms: si.firstMs ?? 5000,
+      recall: ['fr2pt', 'type', 'speak', 'order', 'say'].includes(si.firstType ?? ''),
     })
     const next = applyGrade(rec, grade, now)
     await db.cards.put(next)
@@ -201,6 +202,10 @@ export async function loadSession(): Promise<SessionState | null> {
   if (!row) return null
   const s = row.value as SessionState
   if (s.target === -1) s.target = Infinity
+  // Une session de révision d'un autre jour est périmée : les mots à revoir ont changé.
+  // (Les mots nouveaux non terminés sont repris automatiquement par unfinishedIds.)
+  if (s.mode === 'review' && dayKey(new Date(s.createdAt)) !== dayKey(new Date())) return null
+  if (Date.now() - new Date(s.createdAt).getTime() > 3 * 86400000) return null
   return s
 }
 
@@ -244,7 +249,8 @@ export async function saveSettings(s: Settings): Promise<void> {
 export async function recordDialogue(id: string, score: number, now = new Date()): Promise<void> {
   const cur = await db.dialogues.get(id)
   await db.dialogues.put({ id, completedAt: now, score, best: Math.max(score, cur?.best ?? 0) })
-  await bumpDay(now, {})
+  // Une conversation compte pour la série du jour.
+  await bumpDay(now, { correct: 1 })
 }
 
 export async function getDialogueResults() {

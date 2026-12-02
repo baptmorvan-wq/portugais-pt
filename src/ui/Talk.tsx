@@ -172,7 +172,8 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
           <div key={i} className={`bubble ${l.who}`}>
             <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
               <PtText text={l.pt} style={{ flex: 1 }} />
-              {l.who === 'npc' && <AudioButton text={l.pt} />}
+              <AudioButton text={l.pt} />
+              <AudioButton text={l.pt} slow />
             </div>
             {showFr || revealed.has(i) ? (
               <div className="tr">{l.fr}</div>
@@ -184,11 +185,6 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
               >
                 Traduire
               </button>
-            )}
-            {l.who === 'npc' && i === lines.length - 1 && !finished && (
-              <div style={{ marginTop: 6 }}>
-                <AudioButton text={l.pt} slow label="Lentement" />
-              </div>
             )}
           </div>
         ))}
@@ -242,7 +238,21 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
             <p className="muted">
               {score} / {dialogue.turns.length} bonnes réponses
             </p>
-            <button className="btn block" onClick={onBack}>
+            <button
+              className="btn block"
+              style={{ marginBottom: 8 }}
+              onClick={() => {
+                setTurn(0)
+                setMine([])
+                setScore(0)
+                setPicked(null)
+                setRevealed(new Set())
+                setOptFr(false)
+              }}
+            >
+              Rejouer
+            </button>
+            <button className="btn ghost block" onClick={onBack}>
               Retour aux conversations
             </button>
           </div>

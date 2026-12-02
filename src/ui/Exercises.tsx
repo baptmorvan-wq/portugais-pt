@@ -39,6 +39,12 @@ const TYPE_LABEL: Record<string, string> = {
 
 export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: boolean; onNext: () => void }) {
   const say = useSpeak()
+  const nextBtn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    // Focus clavier sans faire défiler (petits écrans).
+    nextBtn.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [item.id])
   useEffect(() => {
     // Tentative de lecture automatique (peut être bloquée par iOS sans toucher).
     const t = setTimeout(() => void say(item.pt).catch(() => undefined), 250)
@@ -53,7 +59,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           <div className="row spread">
             <span className="badge soft">{item.level}</span>
             <span className="row" style={{ gap: 8 }}>
-              <span className="muted small">{item.themes[0]}</span>
+              <span className="muted small">{item.themes.find((t) => t !== 'ma liste') ?? ''}</span>
               <TutorButton context={itemContext(item, 'Nouveau mot (fiche de découverte)')} />
             </span>
           </div>
@@ -83,7 +89,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         {item.note && <div className="note">💡 {item.note}</div>}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-        <button className="btn block" onClick={onNext} autoFocus>
+        <button className="btn block" onClick={onNext} ref={nextBtn}>
           {reminder ? 'C’est noté' : 'J’ai compris'}
         </button>
       </div>

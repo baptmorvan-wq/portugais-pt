@@ -17,6 +17,8 @@ export interface SItem {
   done: boolean
   firstCorrect?: boolean
   firstMs?: number
+  /** Type du premier exercice (reconnaissance ou production). */
+  firstType?: string
   /** Une fiche de rappel doit précéder le prochain exercice. */
   remind: boolean
   lastEx?: string
@@ -186,6 +188,7 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
       lastEx: exType ?? i.lastEx,
       firstCorrect: first ? correct : i.firstCorrect,
       firstMs: first ? ms : i.firstMs,
+      firstType: first ? exType : i.firstType,
     }
     if (correct) {
       u.correct += 1

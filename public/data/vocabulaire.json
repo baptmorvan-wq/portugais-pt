@@ -2416,7 +2416,7 @@
     "verbes essentiels"
    ],
    "ex": {
-    "pt": "Passo por tua casa às sete.",
+    "pt": "Passo pela tua casa às sete.",
     "fr": "Je passe chez toi à sept heures."
    },
    "cloze": "Passo"
@@ -2757,10 +2757,7 @@
     "pt": "Escreve-me uma mensagem quando chegares.",
     "fr": "Écris-moi un message quand tu arrives."
    },
-   "cloze": "Escreve-me",
-   "alt": [
-    "mandar mensagem"
-   ]
+   "cloze": "Escreve-me"
   },
   {
    "id": "v.jogar",

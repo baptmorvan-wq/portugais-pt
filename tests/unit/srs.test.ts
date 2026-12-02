@@ -47,7 +47,8 @@ describe('FSRS adapté', () => {
     expect(gradeFromOutcome(true, { firstCorrect: true, errors: 0, ms: 3000 })).toBe(Rating.Good)
     expect(gradeFromOutcome(true, { firstCorrect: false, errors: 2, ms: 3000 })).toBe(Rating.Again)
     expect(gradeFromOutcome(false, { firstCorrect: false, errors: 1, ms: 3000 })).toBe(Rating.Again)
-    expect(gradeFromOutcome(false, { firstCorrect: true, errors: 0, ms: 1500 })).toBe(Rating.Easy)
+    expect(gradeFromOutcome(false, { firstCorrect: true, errors: 0, ms: 1500, recall: true })).toBe(Rating.Easy)
+    expect(gradeFromOutcome(false, { firstCorrect: true, errors: 0, ms: 1500 })).toBe(Rating.Good)
     expect(gradeFromOutcome(false, { firstCorrect: true, errors: 0, ms: 20000 })).toBe(Rating.Hard)
   })
 

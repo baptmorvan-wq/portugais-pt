@@ -103,7 +103,9 @@ export function distractors(
   const sameKind = shuffle(candidates.filter((p) => p.kind === item.kind), rng)
   const preferred = sameKind.filter((p) => preferIds.has(p.id))
   const others = shuffle(candidates.filter((p) => p.kind !== item.kind), rng)
-  for (const p of [...preferred, ...sameKind, ...others]) {
+  // Formes conjuguées : d'abord d'autres formes du même verbe, sinon « (dar) » trahit la réponse.
+  const sameVerb = item.kind === 'forme' && item.verb ? sameKind.filter((p) => p.verb === item.verb) : []
+  for (const p of [...sameVerb, ...preferred, ...sameKind, ...others]) {
     if (out.length >= n) break
     add(value(p))
   }
@@ -172,7 +174,13 @@ export function buildExercise(
       return { ...base, sentence, answer: gap, choices, accepted: [gap] }
     }
     case 'order': {
+      // Ni majuscule ni ponctuation : elles indiqueraient le début et la fin de la phrase.
       const words = tokenize(item.ex.pt)
+        .map((w, i) => {
+          const c = w.replace(/[.,!?;:«»"…¿¡]/g, '')
+          return i === 0 ? c.charAt(0).toLowerCase() + c.slice(1) : c
+        })
+        .filter(Boolean)
       let tiles = shuffle(words, rng)
       for (let k = 0; k < 5 && tiles.join(' ') === words.join(' '); k++) tiles = shuffle(words, rng)
       return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }

@@ -42,6 +42,8 @@ export interface Outcome {
   errors: number
   /** Temps de réponse de la première tentative (ms). */
   ms: number
+  /** Le mot a dû être produit (écrit, dit, construit) et pas seulement reconnu. */
+  recall?: boolean
 }
 
 /** Traduit le comportement pendant la session en note FSRS. */
@@ -53,7 +55,8 @@ export function gradeFromOutcome(isNew: boolean, o: Outcome): Grade {
   }
   if (!o.firstCorrect) return Rating.Again
   if (o.errors > 0 || o.ms > 12000) return Rating.Hard
-  if (o.ms < 2500) return Rating.Easy
+  // « Facile » seulement si le mot a été produit : un QCM rapide ne prouve pas qu'on sait le dire.
+  if (o.ms < 2500 && o.recall) return Rating.Easy
   return Rating.Good
 }
 
