@@ -1,0 +1,3422 @@
+{
+ "tenses": [
+  "Présent",
+  "Passé (pretérito perfeito)",
+  "Imparfait",
+  "Futur",
+  "Conditionnel"
+ ],
+ "persons": [
+  "eu",
+  "tu",
+  "ele / ela / você",
+  "nós",
+  "eles / elas / vocês"
+ ],
+ "verbs": {
+  "pôr": {
+   "inf": "pôr",
+   "label": "pôr",
+   "fr": "Mettre / poser (un objet)",
+   "kind": "irrégulier",
+   "group": "-er (ancien)",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "ponho",
+     "pões",
+     "põe",
+     "pomos",
+     "põem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "pus",
+     "puseste",
+     "pôs",
+     "pusemos",
+     "puseram"
+    ],
+    "Imparfait": [
+     "punha",
+     "punhas",
+     "punha",
+     "púnhamos",
+     "punham"
+    ],
+    "Futur": [
+     "porei",
+     "porás",
+     "porá",
+     "poremos",
+     "porão"
+    ],
+    "Conditionnel": [
+     "poria",
+     "porias",
+     "poria",
+     "poríamos",
+     "poriam"
+    ]
+   }
+  },
+  "fazer": {
+   "inf": "fazer",
+   "label": "fazer",
+   "fr": "Faire",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "faço",
+     "fazes",
+     "faz",
+     "fazemos",
+     "fazem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "fiz",
+     "fizeste",
+     "fez",
+     "fizemos",
+     "fizeram"
+    ],
+    "Imparfait": [
+     "fazia",
+     "fazias",
+     "fazia",
+     "fazíamos",
+     "faziam"
+    ],
+    "Futur": [
+     "farei",
+     "farás",
+     "fará",
+     "faremos",
+     "farão"
+    ],
+    "Conditionnel": [
+     "faria",
+     "farias",
+     "faria",
+     "faríamos",
+     "fariam"
+    ]
+   }
+  },
+  "querer": {
+   "inf": "querer",
+   "label": "querer",
+   "fr": "Vouloir",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "quero",
+     "queres",
+     "quer",
+     "queremos",
+     "querem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "quis",
+     "quiseste",
+     "quis",
+     "quisemos",
+     "quiseram"
+    ],
+    "Imparfait": [
+     "queria",
+     "querias",
+     "queria",
+     "queríamos",
+     "queriam"
+    ],
+    "Futur": [
+     "quererei",
+     "quererás",
+     "quererá",
+     "quereremos",
+     "quererão"
+    ],
+    "Conditionnel": [
+     "quereria",
+     "quererias",
+     "quereria",
+     "quereríamos",
+     "quereriam"
+    ]
+   }
+  },
+  "poder": {
+   "inf": "poder",
+   "label": "poder",
+   "fr": "Pouvoir",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "posso",
+     "podes",
+     "pode",
+     "podemos",
+     "podem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "pude",
+     "pudeste",
+     "pôde",
+     "pudemos",
+     "puderam"
+    ],
+    "Imparfait": [
+     "podia",
+     "podias",
+     "podia",
+     "podíamos",
+     "podiam"
+    ],
+    "Futur": [
+     "poderei",
+     "poderás",
+     "poderá",
+     "poderemos",
+     "poderão"
+    ],
+    "Conditionnel": [
+     "poderia",
+     "poderias",
+     "poderia",
+     "poderíamos",
+     "poderiam"
+    ]
+   }
+  },
+  "ter": {
+   "inf": "ter",
+   "label": "ter de",
+   "fr": "Devoir (obligation)",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "tenho",
+     "tens",
+     "tem",
+     "temos",
+     "têm"
+    ],
+    "Passé (pretérito perfeito)": [
+     "tive",
+     "tiveste",
+     "teve",
+     "tivemos",
+     "tiveram"
+    ],
+    "Imparfait": [
+     "tinha",
+     "tinhas",
+     "tinha",
+     "tínhamos",
+     "tinham"
+    ],
+    "Futur": [
+     "terei",
+     "terás",
+     "terá",
+     "teremos",
+     "terão"
+    ],
+    "Conditionnel": [
+     "teria",
+     "terias",
+     "teria",
+     "teríamos",
+     "teriam"
+    ]
+   }
+  },
+  "precisar": {
+   "inf": "precisar",
+   "label": "precisar de",
+   "fr": "Avoir besoin de",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "preciso",
+     "precisas",
+     "precisa",
+     "precisamos",
+     "precisam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "precisei",
+     "precisaste",
+     "precisou",
+     "precisámos",
+     "precisaram"
+    ],
+    "Imparfait": [
+     "precisava",
+     "precisavas",
+     "precisava",
+     "precisávamos",
+     "precisavam"
+    ],
+    "Futur": [
+     "precisarei",
+     "precisarás",
+     "precisará",
+     "precisaremos",
+     "precisarão"
+    ],
+    "Conditionnel": [
+     "precisaria",
+     "precisarias",
+     "precisaria",
+     "precisaríamos",
+     "precisariam"
+    ]
+   }
+  },
+  "tentar": {
+   "inf": "tentar",
+   "label": "tentar",
+   "fr": "Essayer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "tento",
+     "tentas",
+     "tenta",
+     "tentamos",
+     "tentam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "tentei",
+     "tentaste",
+     "tentou",
+     "tentámos",
+     "tentaram"
+    ],
+    "Imparfait": [
+     "tentava",
+     "tentavas",
+     "tentava",
+     "tentávamos",
+     "tentavam"
+    ],
+    "Futur": [
+     "tentarei",
+     "tentarás",
+     "tentará",
+     "tentaremos",
+     "tentarão"
+    ],
+    "Conditionnel": [
+     "tentaria",
+     "tentarias",
+     "tentaria",
+     "tentaríamos",
+     "tentariam"
+    ]
+   }
+  },
+  "conseguir": {
+   "inf": "conseguir",
+   "label": "conseguir",
+   "fr": "Réussir à / arriver à",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "consigo",
+     "consegues",
+     "consegue",
+     "conseguimos",
+     "conseguem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "consegui",
+     "conseguiste",
+     "conseguiu",
+     "conseguimos",
+     "conseguiram"
+    ],
+    "Imparfait": [
+     "conseguia",
+     "conseguias",
+     "conseguia",
+     "conseguíamos",
+     "conseguiam"
+    ],
+    "Futur": [
+     "conseguirei",
+     "conseguirás",
+     "conseguirá",
+     "conseguiremos",
+     "conseguirão"
+    ],
+    "Conditionnel": [
+     "conseguiria",
+     "conseguirias",
+     "conseguiria",
+     "conseguiríamos",
+     "conseguiriam"
+    ]
+   }
+  },
+  "achar": {
+   "inf": "achar",
+   "label": "achar que",
+   "fr": "Penser que / trouver que",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "acho",
+     "achas",
+     "acha",
+     "achamos",
+     "acham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "achei",
+     "achaste",
+     "achou",
+     "achámos",
+     "acharam"
+    ],
+    "Imparfait": [
+     "achava",
+     "achavas",
+     "achava",
+     "achávamos",
+     "achavam"
+    ],
+    "Futur": [
+     "acharei",
+     "acharás",
+     "achará",
+     "acharemos",
+     "acharão"
+    ],
+    "Conditionnel": [
+     "acharia",
+     "acharias",
+     "acharia",
+     "acharíamos",
+     "achariam"
+    ]
+   }
+  },
+  "esperar": {
+   "inf": "esperar",
+   "label": "esperar",
+   "fr": "Attendre",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "espero",
+     "esperas",
+     "espera",
+     "esperamos",
+     "esperam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "esperei",
+     "esperaste",
+     "esperou",
+     "esperámos",
+     "esperaram"
+    ],
+    "Imparfait": [
+     "esperava",
+     "esperavas",
+     "esperava",
+     "esperávamos",
+     "esperavam"
+    ],
+    "Futur": [
+     "esperarei",
+     "esperarás",
+     "esperará",
+     "esperaremos",
+     "esperarão"
+    ],
+    "Conditionnel": [
+     "esperaria",
+     "esperarias",
+     "esperaria",
+     "esperaríamos",
+     "esperariam"
+    ]
+   }
+  },
+  "trazer": {
+   "inf": "trazer",
+   "label": "trazer",
+   "fr": "Apporter (vers ici)",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "trago",
+     "trazes",
+     "traz",
+     "trazemos",
+     "trazem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "trouxe",
+     "trouxeste",
+     "trouxe",
+     "trouxemos",
+     "trouxeram"
+    ],
+    "Imparfait": [
+     "trazia",
+     "trazias",
+     "trazia",
+     "trazíamos",
+     "traziam"
+    ],
+    "Futur": [
+     "trarei",
+     "trarás",
+     "trará",
+     "traremos",
+     "trarão"
+    ],
+    "Conditionnel": [
+     "traria",
+     "trarias",
+     "traria",
+     "traríamos",
+     "trariam"
+    ]
+   }
+  },
+  "levar": {
+   "inf": "levar",
+   "label": "levar",
+   "fr": "Emporter / prendre avec soi",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "levo",
+     "levas",
+     "leva",
+     "levamos",
+     "levam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "levei",
+     "levaste",
+     "levou",
+     "levámos",
+     "levaram"
+    ],
+    "Imparfait": [
+     "levava",
+     "levavas",
+     "levava",
+     "levávamos",
+     "levavam"
+    ],
+    "Futur": [
+     "levarei",
+     "levarás",
+     "levará",
+     "levaremos",
+     "levarão"
+    ],
+    "Conditionnel": [
+     "levaria",
+     "levarias",
+     "levaria",
+     "levaríamos",
+     "levariam"
+    ]
+   }
+  },
+  "tirar": {
+   "inf": "tirar",
+   "label": "tirar",
+   "fr": "Enlever / retirer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "tiro",
+     "tiras",
+     "tira",
+     "tiramos",
+     "tiram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "tirei",
+     "tiraste",
+     "tirou",
+     "tirámos",
+     "tiraram"
+    ],
+    "Imparfait": [
+     "tirava",
+     "tiravas",
+     "tirava",
+     "tirávamos",
+     "tiravam"
+    ],
+    "Futur": [
+     "tirarei",
+     "tirarás",
+     "tirará",
+     "tiraremos",
+     "tirarão"
+    ],
+    "Conditionnel": [
+     "tiraria",
+     "tirarias",
+     "tiraria",
+     "tiraríamos",
+     "tirariam"
+    ]
+   }
+  },
+  "deixar": {
+   "inf": "deixar",
+   "label": "deixar",
+   "fr": "Laisser",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "deixo",
+     "deixas",
+     "deixa",
+     "deixamos",
+     "deixam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "deixei",
+     "deixaste",
+     "deixou",
+     "deixámos",
+     "deixaram"
+    ],
+    "Imparfait": [
+     "deixava",
+     "deixavas",
+     "deixava",
+     "deixávamos",
+     "deixavam"
+    ],
+    "Futur": [
+     "deixarei",
+     "deixarás",
+     "deixará",
+     "deixaremos",
+     "deixarão"
+    ],
+    "Conditionnel": [
+     "deixaria",
+     "deixarias",
+     "deixaria",
+     "deixaríamos",
+     "deixariam"
+    ]
+   }
+  },
+  "lembrar": {
+   "inf": "lembrar",
+   "label": "lembrar-se de",
+   "fr": "Se souvenir de",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": true,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "lembro",
+     "lembras",
+     "lembra",
+     "lembramos",
+     "lembram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "lembrei",
+     "lembraste",
+     "lembrou",
+     "lembrámos",
+     "lembraram"
+    ],
+    "Imparfait": [
+     "lembrava",
+     "lembravas",
+     "lembrava",
+     "lembrávamos",
+     "lembravam"
+    ],
+    "Futur": [
+     "lembrarei",
+     "lembrarás",
+     "lembrará",
+     "lembraremos",
+     "lembrarão"
+    ],
+    "Conditionnel": [
+     "lembraria",
+     "lembrarias",
+     "lembraria",
+     "lembraríamos",
+     "lembrariam"
+    ]
+   }
+  },
+  "esquecer": {
+   "inf": "esquecer",
+   "label": "esquecer",
+   "fr": "Oublier",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "esqueço",
+     "esqueces",
+     "esquece",
+     "esquecemos",
+     "esquecem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "esqueci",
+     "esqueceste",
+     "esqueceu",
+     "esquecemos",
+     "esqueceram"
+    ],
+    "Imparfait": [
+     "esquecia",
+     "esquecias",
+     "esquecia",
+     "esquecíamos",
+     "esqueciam"
+    ],
+    "Futur": [
+     "esquecerei",
+     "esquecerás",
+     "esquecerá",
+     "esqueceremos",
+     "esquecerão"
+    ],
+    "Conditionnel": [
+     "esqueceria",
+     "esquecerias",
+     "esqueceria",
+     "esqueceríamos",
+     "esqueceriam"
+    ]
+   }
+  },
+  "ser": {
+   "inf": "ser",
+   "label": "ser",
+   "fr": "Être (identité, caractère)",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "sou",
+     "és",
+     "é",
+     "somos",
+     "são"
+    ],
+    "Passé (pretérito perfeito)": [
+     "fui",
+     "foste",
+     "foi",
+     "fomos",
+     "foram"
+    ],
+    "Imparfait": [
+     "era",
+     "eras",
+     "era",
+     "éramos",
+     "eram"
+    ],
+    "Futur": [
+     "serei",
+     "serás",
+     "será",
+     "seremos",
+     "serão"
+    ],
+    "Conditionnel": [
+     "seria",
+     "serias",
+     "seria",
+     "seríamos",
+     "seriam"
+    ]
+   }
+  },
+  "estar": {
+   "inf": "estar",
+   "label": "estar",
+   "fr": "Être (état, situation)",
+   "kind": "irrégulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "estou",
+     "estás",
+     "está",
+     "estamos",
+     "estão"
+    ],
+    "Passé (pretérito perfeito)": [
+     "estive",
+     "estiveste",
+     "esteve",
+     "estivemos",
+     "estiveram"
+    ],
+    "Imparfait": [
+     "estava",
+     "estavas",
+     "estava",
+     "estávamos",
+     "estavam"
+    ],
+    "Futur": [
+     "estarei",
+     "estarás",
+     "estará",
+     "estaremos",
+     "estarão"
+    ],
+    "Conditionnel": [
+     "estaria",
+     "estarias",
+     "estaria",
+     "estaríamos",
+     "estariam"
+    ]
+   }
+  },
+  "ir": {
+   "inf": "ir",
+   "label": "ir",
+   "fr": "Aller",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "vou",
+     "vais",
+     "vai",
+     "vamos",
+     "vão"
+    ],
+    "Passé (pretérito perfeito)": [
+     "fui",
+     "foste",
+     "foi",
+     "fomos",
+     "foram"
+    ],
+    "Imparfait": [
+     "ia",
+     "ias",
+     "ia",
+     "íamos",
+     "iam"
+    ],
+    "Futur": [
+     "irei",
+     "irás",
+     "irá",
+     "iremos",
+     "irão"
+    ],
+    "Conditionnel": [
+     "iria",
+     "irias",
+     "iria",
+     "iríamos",
+     "iriam"
+    ]
+   }
+  },
+  "vir": {
+   "inf": "vir",
+   "label": "vir",
+   "fr": "Venir",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "venho",
+     "vens",
+     "vem",
+     "vimos",
+     "vêm"
+    ],
+    "Passé (pretérito perfeito)": [
+     "vim",
+     "vieste",
+     "veio",
+     "viemos",
+     "vieram"
+    ],
+    "Imparfait": [
+     "vinha",
+     "vinhas",
+     "vinha",
+     "vínhamos",
+     "vinham"
+    ],
+    "Futur": [
+     "virei",
+     "virás",
+     "virá",
+     "viremos",
+     "virão"
+    ],
+    "Conditionnel": [
+     "viria",
+     "virias",
+     "viria",
+     "viríamos",
+     "viriam"
+    ]
+   }
+  },
+  "saber": {
+   "inf": "saber",
+   "label": "saber",
+   "fr": "Savoir",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "sei",
+     "sabes",
+     "sabe",
+     "sabemos",
+     "sabem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "soube",
+     "soubeste",
+     "soube",
+     "soubemos",
+     "souberam"
+    ],
+    "Imparfait": [
+     "sabia",
+     "sabias",
+     "sabia",
+     "sabíamos",
+     "sabiam"
+    ],
+    "Futur": [
+     "saberei",
+     "saberás",
+     "saberá",
+     "saberemos",
+     "saberão"
+    ],
+    "Conditionnel": [
+     "saberia",
+     "saberias",
+     "saberia",
+     "saberíamos",
+     "saberiam"
+    ]
+   }
+  },
+  "dizer": {
+   "inf": "dizer",
+   "label": "dizer",
+   "fr": "Dire",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "digo",
+     "dizes",
+     "diz",
+     "dizemos",
+     "dizem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "disse",
+     "disseste",
+     "disse",
+     "dissemos",
+     "disseram"
+    ],
+    "Imparfait": [
+     "dizia",
+     "dizias",
+     "dizia",
+     "dizíamos",
+     "diziam"
+    ],
+    "Futur": [
+     "direi",
+     "dirás",
+     "dirá",
+     "diremos",
+     "dirão"
+    ],
+    "Conditionnel": [
+     "diria",
+     "dirias",
+     "diria",
+     "diríamos",
+     "diriam"
+    ]
+   }
+  },
+  "falar": {
+   "inf": "falar",
+   "label": "falar",
+   "fr": "Parler",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "falo",
+     "falas",
+     "fala",
+     "falamos",
+     "falam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "falei",
+     "falaste",
+     "falou",
+     "falámos",
+     "falaram"
+    ],
+    "Imparfait": [
+     "falava",
+     "falavas",
+     "falava",
+     "falávamos",
+     "falavam"
+    ],
+    "Futur": [
+     "falarei",
+     "falarás",
+     "falará",
+     "falaremos",
+     "falarão"
+    ],
+    "Conditionnel": [
+     "falaria",
+     "falarias",
+     "falaria",
+     "falaríamos",
+     "falariam"
+    ]
+   }
+  },
+  "gostar": {
+   "inf": "gostar",
+   "label": "gostar de",
+   "fr": "Aimer (bien)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "gosto",
+     "gostas",
+     "gosta",
+     "gostamos",
+     "gostam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "gostei",
+     "gostaste",
+     "gostou",
+     "gostámos",
+     "gostaram"
+    ],
+    "Imparfait": [
+     "gostava",
+     "gostavas",
+     "gostava",
+     "gostávamos",
+     "gostavam"
+    ],
+    "Futur": [
+     "gostarei",
+     "gostarás",
+     "gostará",
+     "gostaremos",
+     "gostarão"
+    ],
+    "Conditionnel": [
+     "gostaria",
+     "gostarias",
+     "gostaria",
+     "gostaríamos",
+     "gostariam"
+    ]
+   }
+  },
+  "perceber": {
+   "inf": "perceber",
+   "label": "perceber",
+   "fr": "Comprendre",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "percebo",
+     "percebes",
+     "percebe",
+     "percebemos",
+     "percebem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "percebi",
+     "percebeste",
+     "percebeu",
+     "percebemos",
+     "perceberam"
+    ],
+    "Imparfait": [
+     "percebia",
+     "percebias",
+     "percebia",
+     "percebíamos",
+     "percebiam"
+    ],
+    "Futur": [
+     "perceberei",
+     "perceberás",
+     "perceberá",
+     "perceberemos",
+     "perceberão"
+    ],
+    "Conditionnel": [
+     "perceberia",
+     "perceberias",
+     "perceberia",
+     "perceberíamos",
+     "perceberiam"
+    ]
+   }
+  },
+  "dar": {
+   "inf": "dar",
+   "label": "dar",
+   "fr": "Donner",
+   "kind": "irrégulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "dou",
+     "dás",
+     "dá",
+     "damos",
+     "dão"
+    ],
+    "Passé (pretérito perfeito)": [
+     "dei",
+     "deste",
+     "deu",
+     "demos",
+     "deram"
+    ],
+    "Imparfait": [
+     "dava",
+     "davas",
+     "dava",
+     "dávamos",
+     "davam"
+    ],
+    "Futur": [
+     "darei",
+     "darás",
+     "dará",
+     "daremos",
+     "darão"
+    ],
+    "Conditionnel": [
+     "daria",
+     "darias",
+     "daria",
+     "daríamos",
+     "dariam"
+    ]
+   }
+  },
+  "ver": {
+   "inf": "ver",
+   "label": "ver",
+   "fr": "Voir / regarder",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "vejo",
+     "vês",
+     "vê",
+     "vemos",
+     "veem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "vi",
+     "viste",
+     "viu",
+     "vimos",
+     "viram"
+    ],
+    "Imparfait": [
+     "via",
+     "vias",
+     "via",
+     "víamos",
+     "viam"
+    ],
+    "Futur": [
+     "verei",
+     "verás",
+     "verá",
+     "veremos",
+     "verão"
+    ],
+    "Conditionnel": [
+     "veria",
+     "verias",
+     "veria",
+     "veríamos",
+     "veriam"
+    ]
+   }
+  },
+  "ficar": {
+   "inf": "ficar",
+   "label": "ficar",
+   "fr": "Rester / se trouver / devenir",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "fico",
+     "ficas",
+     "fica",
+     "ficamos",
+     "ficam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "fiquei",
+     "ficaste",
+     "ficou",
+     "ficámos",
+     "ficaram"
+    ],
+    "Imparfait": [
+     "ficava",
+     "ficavas",
+     "ficava",
+     "ficávamos",
+     "ficavam"
+    ],
+    "Futur": [
+     "ficarei",
+     "ficarás",
+     "ficará",
+     "ficaremos",
+     "ficarão"
+    ],
+    "Conditionnel": [
+     "ficaria",
+     "ficarias",
+     "ficaria",
+     "ficaríamos",
+     "ficariam"
+    ]
+   }
+  },
+  "sair": {
+   "inf": "sair",
+   "label": "sair",
+   "fr": "Sortir / partir",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "saio",
+     "sais",
+     "sai",
+     "saímos",
+     "saem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "saí",
+     "saíste",
+     "saiu",
+     "saímos",
+     "saíram"
+    ],
+    "Imparfait": [
+     "saía",
+     "saías",
+     "saía",
+     "saíamos",
+     "saíam"
+    ],
+    "Futur": [
+     "sairei",
+     "sairás",
+     "sairá",
+     "sairemos",
+     "sairão"
+    ],
+    "Conditionnel": [
+     "sairia",
+     "sairias",
+     "sairia",
+     "sairíamos",
+     "sairiam"
+    ]
+   }
+  },
+  "chegar": {
+   "inf": "chegar",
+   "label": "chegar",
+   "fr": "Arriver",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "chego",
+     "chegas",
+     "chega",
+     "chegamos",
+     "chegam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "cheguei",
+     "chegaste",
+     "chegou",
+     "chegámos",
+     "chegaram"
+    ],
+    "Imparfait": [
+     "chegava",
+     "chegavas",
+     "chegava",
+     "chegávamos",
+     "chegavam"
+    ],
+    "Futur": [
+     "chegarei",
+     "chegarás",
+     "chegará",
+     "chegaremos",
+     "chegarão"
+    ],
+    "Conditionnel": [
+     "chegaria",
+     "chegarias",
+     "chegaria",
+     "chegaríamos",
+     "chegariam"
+    ]
+   }
+  },
+  "voltar": {
+   "inf": "voltar",
+   "label": "voltar",
+   "fr": "Revenir / rentrer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "volto",
+     "voltas",
+     "volta",
+     "voltamos",
+     "voltam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "voltei",
+     "voltaste",
+     "voltou",
+     "voltámos",
+     "voltaram"
+    ],
+    "Imparfait": [
+     "voltava",
+     "voltavas",
+     "voltava",
+     "voltávamos",
+     "voltavam"
+    ],
+    "Futur": [
+     "voltarei",
+     "voltarás",
+     "voltará",
+     "voltaremos",
+     "voltarão"
+    ],
+    "Conditionnel": [
+     "voltaria",
+     "voltarias",
+     "voltaria",
+     "voltaríamos",
+     "voltariam"
+    ]
+   }
+  },
+  "começar": {
+   "inf": "começar",
+   "label": "começar",
+   "fr": "Commencer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "começo",
+     "começas",
+     "começa",
+     "começamos",
+     "começam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "comecei",
+     "começaste",
+     "começou",
+     "começámos",
+     "começaram"
+    ],
+    "Imparfait": [
+     "começava",
+     "começavas",
+     "começava",
+     "começávamos",
+     "começavam"
+    ],
+    "Futur": [
+     "começarei",
+     "começarás",
+     "começará",
+     "começaremos",
+     "começarão"
+    ],
+    "Conditionnel": [
+     "começaria",
+     "começarias",
+     "começaria",
+     "começaríamos",
+     "começariam"
+    ]
+   }
+  },
+  "acabar": {
+   "inf": "acabar",
+   "label": "acabar",
+   "fr": "Finir / terminer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "acabo",
+     "acabas",
+     "acaba",
+     "acabamos",
+     "acabam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "acabei",
+     "acabaste",
+     "acabou",
+     "acabámos",
+     "acabaram"
+    ],
+    "Imparfait": [
+     "acabava",
+     "acabavas",
+     "acabava",
+     "acabávamos",
+     "acabavam"
+    ],
+    "Futur": [
+     "acabarei",
+     "acabarás",
+     "acabará",
+     "acabaremos",
+     "acabarão"
+    ],
+    "Conditionnel": [
+     "acabaria",
+     "acabarias",
+     "acabaria",
+     "acabaríamos",
+     "acabariam"
+    ]
+   }
+  },
+  "pensar": {
+   "inf": "pensar",
+   "label": "pensar",
+   "fr": "Penser / réfléchir",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "penso",
+     "pensas",
+     "pensa",
+     "pensamos",
+     "pensam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "pensei",
+     "pensaste",
+     "pensou",
+     "pensámos",
+     "pensaram"
+    ],
+    "Imparfait": [
+     "pensava",
+     "pensavas",
+     "pensava",
+     "pensávamos",
+     "pensavam"
+    ],
+    "Futur": [
+     "pensarei",
+     "pensarás",
+     "pensará",
+     "pensaremos",
+     "pensarão"
+    ],
+    "Conditionnel": [
+     "pensaria",
+     "pensarias",
+     "pensaria",
+     "pensaríamos",
+     "pensariam"
+    ]
+   }
+  },
+  "ouvir": {
+   "inf": "ouvir",
+   "label": "ouvir",
+   "fr": "Entendre / écouter",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "ouço",
+     "ouves",
+     "ouve",
+     "ouvimos",
+     "ouvem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "ouvi",
+     "ouviste",
+     "ouviu",
+     "ouvimos",
+     "ouviram"
+    ],
+    "Imparfait": [
+     "ouvia",
+     "ouvias",
+     "ouvia",
+     "ouvíamos",
+     "ouviam"
+    ],
+    "Futur": [
+     "ouvirei",
+     "ouvirás",
+     "ouvirá",
+     "ouviremos",
+     "ouvirão"
+    ],
+    "Conditionnel": [
+     "ouviria",
+     "ouvirias",
+     "ouviria",
+     "ouviríamos",
+     "ouviriam"
+    ]
+   }
+  },
+  "sentir": {
+   "inf": "sentir",
+   "label": "sentir-se",
+   "fr": "Se sentir",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": true,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "sinto",
+     "sentes",
+     "sente",
+     "sentimos",
+     "sentem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "senti",
+     "sentiste",
+     "sentiu",
+     "sentimos",
+     "sentiram"
+    ],
+    "Imparfait": [
+     "sentia",
+     "sentias",
+     "sentia",
+     "sentíamos",
+     "sentiam"
+    ],
+    "Futur": [
+     "sentirei",
+     "sentirás",
+     "sentirá",
+     "sentiremos",
+     "sentirão"
+    ],
+    "Conditionnel": [
+     "sentiria",
+     "sentirias",
+     "sentiria",
+     "sentiríamos",
+     "sentiriam"
+    ]
+   }
+  },
+  "encontrar": {
+   "inf": "encontrar",
+   "label": "encontrar",
+   "fr": "Trouver / retrouver",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "encontro",
+     "encontras",
+     "encontra",
+     "encontramos",
+     "encontram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "encontrei",
+     "encontraste",
+     "encontrou",
+     "encontrámos",
+     "encontraram"
+    ],
+    "Imparfait": [
+     "encontrava",
+     "encontravas",
+     "encontrava",
+     "encontrávamos",
+     "encontravam"
+    ],
+    "Futur": [
+     "encontrarei",
+     "encontrarás",
+     "encontrará",
+     "encontraremos",
+     "encontrarão"
+    ],
+    "Conditionnel": [
+     "encontraria",
+     "encontrarias",
+     "encontraria",
+     "encontraríamos",
+     "encontrariam"
+    ]
+   }
+  },
+  "pedir": {
+   "inf": "pedir",
+   "label": "pedir",
+   "fr": "Demander (qqch) / commander",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "peço",
+     "pedes",
+     "pede",
+     "pedimos",
+     "pedem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "pedi",
+     "pediste",
+     "pediu",
+     "pedimos",
+     "pediram"
+    ],
+    "Imparfait": [
+     "pedia",
+     "pedias",
+     "pedia",
+     "pedíamos",
+     "pediam"
+    ],
+    "Futur": [
+     "pedirei",
+     "pedirás",
+     "pedirá",
+     "pediremos",
+     "pedirão"
+    ],
+    "Conditionnel": [
+     "pediria",
+     "pedirias",
+     "pediria",
+     "pediríamos",
+     "pediriam"
+    ]
+   }
+  },
+  "perguntar": {
+   "inf": "perguntar",
+   "label": "perguntar",
+   "fr": "Demander (une question)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "pergunto",
+     "perguntas",
+     "pergunta",
+     "perguntamos",
+     "perguntam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "perguntei",
+     "perguntaste",
+     "perguntou",
+     "perguntámos",
+     "perguntaram"
+    ],
+    "Imparfait": [
+     "perguntava",
+     "perguntavas",
+     "perguntava",
+     "perguntávamos",
+     "perguntavam"
+    ],
+    "Futur": [
+     "perguntarei",
+     "perguntarás",
+     "perguntará",
+     "perguntaremos",
+     "perguntarão"
+    ],
+    "Conditionnel": [
+     "perguntaria",
+     "perguntarias",
+     "perguntaria",
+     "perguntaríamos",
+     "perguntariam"
+    ]
+   }
+  },
+  "pagar": {
+   "inf": "pagar",
+   "label": "pagar",
+   "fr": "Payer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "pago",
+     "pagas",
+     "paga",
+     "pagamos",
+     "pagam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "paguei",
+     "pagaste",
+     "pagou",
+     "pagámos",
+     "pagaram"
+    ],
+    "Imparfait": [
+     "pagava",
+     "pagavas",
+     "pagava",
+     "pagávamos",
+     "pagavam"
+    ],
+    "Futur": [
+     "pagarei",
+     "pagarás",
+     "pagará",
+     "pagaremos",
+     "pagarão"
+    ],
+    "Conditionnel": [
+     "pagaria",
+     "pagarias",
+     "pagaria",
+     "pagaríamos",
+     "pagariam"
+    ]
+   }
+  },
+  "comprar": {
+   "inf": "comprar",
+   "label": "comprar",
+   "fr": "Acheter",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "compro",
+     "compras",
+     "compra",
+     "compramos",
+     "compram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "comprei",
+     "compraste",
+     "comprou",
+     "comprámos",
+     "compraram"
+    ],
+    "Imparfait": [
+     "comprava",
+     "compravas",
+     "comprava",
+     "comprávamos",
+     "compravam"
+    ],
+    "Futur": [
+     "comprarei",
+     "comprarás",
+     "comprará",
+     "compraremos",
+     "comprarão"
+    ],
+    "Conditionnel": [
+     "compraria",
+     "comprarias",
+     "compraria",
+     "compraríamos",
+     "comprariam"
+    ]
+   }
+  },
+  "trabalhar": {
+   "inf": "trabalhar",
+   "label": "trabalhar",
+   "fr": "Travailler",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "trabalho",
+     "trabalhas",
+     "trabalha",
+     "trabalhamos",
+     "trabalham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "trabalhei",
+     "trabalhaste",
+     "trabalhou",
+     "trabalhámos",
+     "trabalharam"
+    ],
+    "Imparfait": [
+     "trabalhava",
+     "trabalhavas",
+     "trabalhava",
+     "trabalhávamos",
+     "trabalhavam"
+    ],
+    "Futur": [
+     "trabalharei",
+     "trabalharás",
+     "trabalhará",
+     "trabalharemos",
+     "trabalharão"
+    ],
+    "Conditionnel": [
+     "trabalharia",
+     "trabalharias",
+     "trabalharia",
+     "trabalharíamos",
+     "trabalhariam"
+    ]
+   }
+  },
+  "estudar": {
+   "inf": "estudar",
+   "label": "estudar",
+   "fr": "Étudier",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "estudo",
+     "estudas",
+     "estuda",
+     "estudamos",
+     "estudam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "estudei",
+     "estudaste",
+     "estudou",
+     "estudámos",
+     "estudaram"
+    ],
+    "Imparfait": [
+     "estudava",
+     "estudavas",
+     "estudava",
+     "estudávamos",
+     "estudavam"
+    ],
+    "Futur": [
+     "estudarei",
+     "estudarás",
+     "estudará",
+     "estudaremos",
+     "estudarão"
+    ],
+    "Conditionnel": [
+     "estudaria",
+     "estudarias",
+     "estudaria",
+     "estudaríamos",
+     "estudariam"
+    ]
+   }
+  },
+  "morar": {
+   "inf": "morar",
+   "label": "morar",
+   "fr": "Habiter",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "moro",
+     "moras",
+     "mora",
+     "moramos",
+     "moram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "morei",
+     "moraste",
+     "morou",
+     "morámos",
+     "moraram"
+    ],
+    "Imparfait": [
+     "morava",
+     "moravas",
+     "morava",
+     "morávamos",
+     "moravam"
+    ],
+    "Futur": [
+     "morarei",
+     "morarás",
+     "morará",
+     "moraremos",
+     "morarão"
+    ],
+    "Conditionnel": [
+     "moraria",
+     "morarias",
+     "moraria",
+     "moraríamos",
+     "morariam"
+    ]
+   }
+  },
+  "conhecer": {
+   "inf": "conhecer",
+   "label": "conhecer",
+   "fr": "Connaître / faire la connaissance",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "conheço",
+     "conheces",
+     "conhece",
+     "conhecemos",
+     "conhecem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "conheci",
+     "conheceste",
+     "conheceu",
+     "conhecemos",
+     "conheceram"
+    ],
+    "Imparfait": [
+     "conhecia",
+     "conhecias",
+     "conhecia",
+     "conhecíamos",
+     "conheciam"
+    ],
+    "Futur": [
+     "conhecerei",
+     "conhecerás",
+     "conhecerá",
+     "conheceremos",
+     "conhecerão"
+    ],
+    "Conditionnel": [
+     "conheceria",
+     "conhecerias",
+     "conheceria",
+     "conheceríamos",
+     "conheceriam"
+    ]
+   }
+  },
+  "parecer": {
+   "inf": "parecer",
+   "label": "parecer",
+   "fr": "Sembler / avoir l’air",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "pareço",
+     "pareces",
+     "parece",
+     "parecemos",
+     "parecem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "pareci",
+     "pareceste",
+     "pareceu",
+     "parecemos",
+     "pareceram"
+    ],
+    "Imparfait": [
+     "parecia",
+     "parecias",
+     "parecia",
+     "parecíamos",
+     "pareciam"
+    ],
+    "Futur": [
+     "parecerei",
+     "parecerás",
+     "parecerá",
+     "pareceremos",
+     "parecerão"
+    ],
+    "Conditionnel": [
+     "pareceria",
+     "parecerias",
+     "pareceria",
+     "pareceríamos",
+     "pareceriam"
+    ]
+   }
+  },
+  "ajudar": {
+   "inf": "ajudar",
+   "label": "ajudar",
+   "fr": "Aider",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "ajudo",
+     "ajudas",
+     "ajuda",
+     "ajudamos",
+     "ajudam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "ajudei",
+     "ajudaste",
+     "ajudou",
+     "ajudámos",
+     "ajudaram"
+    ],
+    "Imparfait": [
+     "ajudava",
+     "ajudavas",
+     "ajudava",
+     "ajudávamos",
+     "ajudavam"
+    ],
+    "Futur": [
+     "ajudarei",
+     "ajudarás",
+     "ajudará",
+     "ajudaremos",
+     "ajudarão"
+    ],
+    "Conditionnel": [
+     "ajudaria",
+     "ajudarias",
+     "ajudaria",
+     "ajudaríamos",
+     "ajudariam"
+    ]
+   }
+  },
+  "ligar": {
+   "inf": "ligar",
+   "label": "ligar",
+   "fr": "Appeler (téléphoner)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "ligo",
+     "ligas",
+     "liga",
+     "ligamos",
+     "ligam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "liguei",
+     "ligaste",
+     "ligou",
+     "ligámos",
+     "ligaram"
+    ],
+    "Imparfait": [
+     "ligava",
+     "ligavas",
+     "ligava",
+     "ligávamos",
+     "ligavam"
+    ],
+    "Futur": [
+     "ligarei",
+     "ligarás",
+     "ligará",
+     "ligaremos",
+     "ligarão"
+    ],
+    "Conditionnel": [
+     "ligaria",
+     "ligarias",
+     "ligaria",
+     "ligaríamos",
+     "ligariam"
+    ]
+   }
+  },
+  "apanhar": {
+   "inf": "apanhar",
+   "label": "apanhar",
+   "fr": "Prendre (bus, train) / attraper",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "apanho",
+     "apanhas",
+     "apanha",
+     "apanhamos",
+     "apanham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "apanhei",
+     "apanhaste",
+     "apanhou",
+     "apanhámos",
+     "apanharam"
+    ],
+    "Imparfait": [
+     "apanhava",
+     "apanhavas",
+     "apanhava",
+     "apanhávamos",
+     "apanhavam"
+    ],
+    "Futur": [
+     "apanharei",
+     "apanharás",
+     "apanhará",
+     "apanharemos",
+     "apanharão"
+    ],
+    "Conditionnel": [
+     "apanharia",
+     "apanharias",
+     "apanharia",
+     "apanharíamos",
+     "apanhariam"
+    ]
+   }
+  },
+  "passar": {
+   "inf": "passar",
+   "label": "passar",
+   "fr": "Passer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "passo",
+     "passas",
+     "passa",
+     "passamos",
+     "passam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "passei",
+     "passaste",
+     "passou",
+     "passámos",
+     "passaram"
+    ],
+    "Imparfait": [
+     "passava",
+     "passavas",
+     "passava",
+     "passávamos",
+     "passavam"
+    ],
+    "Futur": [
+     "passarei",
+     "passarás",
+     "passará",
+     "passaremos",
+     "passarão"
+    ],
+    "Conditionnel": [
+     "passaria",
+     "passarias",
+     "passaria",
+     "passaríamos",
+     "passariam"
+    ]
+   }
+  },
+  "perder": {
+   "inf": "perder",
+   "label": "perder",
+   "fr": "Perdre / rater",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "perco",
+     "perdes",
+     "perde",
+     "perdemos",
+     "perdem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "perdi",
+     "perdeste",
+     "perdeu",
+     "perdemos",
+     "perderam"
+    ],
+    "Imparfait": [
+     "perdia",
+     "perdias",
+     "perdia",
+     "perdíamos",
+     "perdiam"
+    ],
+    "Futur": [
+     "perderei",
+     "perderás",
+     "perderá",
+     "perderemos",
+     "perderão"
+    ],
+    "Conditionnel": [
+     "perderia",
+     "perderias",
+     "perderia",
+     "perderíamos",
+     "perderiam"
+    ]
+   }
+  },
+  "jantar": {
+   "inf": "jantar",
+   "label": "jantar",
+   "fr": "Dîner",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "janto",
+     "jantas",
+     "janta",
+     "jantamos",
+     "jantam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "jantei",
+     "jantaste",
+     "jantou",
+     "jantámos",
+     "jantaram"
+    ],
+    "Imparfait": [
+     "jantava",
+     "jantavas",
+     "jantava",
+     "jantávamos",
+     "jantavam"
+    ],
+    "Futur": [
+     "jantarei",
+     "jantarás",
+     "jantará",
+     "jantaremos",
+     "jantarão"
+    ],
+    "Conditionnel": [
+     "jantaria",
+     "jantarias",
+     "jantaria",
+     "jantaríamos",
+     "jantariam"
+    ]
+   }
+  },
+  "almoçar": {
+   "inf": "almoçar",
+   "label": "almoçar",
+   "fr": "Déjeuner",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "almoço",
+     "almoças",
+     "almoça",
+     "almoçamos",
+     "almoçam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "almocei",
+     "almoçaste",
+     "almoçou",
+     "almoçámos",
+     "almoçaram"
+    ],
+    "Imparfait": [
+     "almoçava",
+     "almoçavas",
+     "almoçava",
+     "almoçávamos",
+     "almoçavam"
+    ],
+    "Futur": [
+     "almoçarei",
+     "almoçarás",
+     "almoçará",
+     "almoçaremos",
+     "almoçarão"
+    ],
+    "Conditionnel": [
+     "almoçaria",
+     "almoçarias",
+     "almoçaria",
+     "almoçaríamos",
+     "almoçariam"
+    ]
+   }
+  },
+  "beber": {
+   "inf": "beber",
+   "label": "beber",
+   "fr": "Boire",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "bebo",
+     "bebes",
+     "bebe",
+     "bebemos",
+     "bebem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "bebi",
+     "bebeste",
+     "bebeu",
+     "bebemos",
+     "beberam"
+    ],
+    "Imparfait": [
+     "bebia",
+     "bebias",
+     "bebia",
+     "bebíamos",
+     "bebiam"
+    ],
+    "Futur": [
+     "beberei",
+     "beberás",
+     "beberá",
+     "beberemos",
+     "beberão"
+    ],
+    "Conditionnel": [
+     "beberia",
+     "beberias",
+     "beberia",
+     "beberíamos",
+     "beberiam"
+    ]
+   }
+  },
+  "comer": {
+   "inf": "comer",
+   "label": "comer",
+   "fr": "Manger",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "como",
+     "comes",
+     "come",
+     "comemos",
+     "comem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "comi",
+     "comeste",
+     "comeu",
+     "comemos",
+     "comeram"
+    ],
+    "Imparfait": [
+     "comia",
+     "comias",
+     "comia",
+     "comíamos",
+     "comiam"
+    ],
+    "Futur": [
+     "comerei",
+     "comerás",
+     "comerá",
+     "comeremos",
+     "comerão"
+    ],
+    "Conditionnel": [
+     "comeria",
+     "comerias",
+     "comeria",
+     "comeríamos",
+     "comeriam"
+    ]
+   }
+  },
+  "dormir": {
+   "inf": "dormir",
+   "label": "dormir",
+   "fr": "Dormir",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "durmo",
+     "dormes",
+     "dorme",
+     "dormimos",
+     "dormem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "dormi",
+     "dormiste",
+     "dormiu",
+     "dormimos",
+     "dormiram"
+    ],
+    "Imparfait": [
+     "dormia",
+     "dormias",
+     "dormia",
+     "dormíamos",
+     "dormiam"
+    ],
+    "Futur": [
+     "dormirei",
+     "dormirás",
+     "dormirá",
+     "dormiremos",
+     "dormirão"
+    ],
+    "Conditionnel": [
+     "dormiria",
+     "dormirias",
+     "dormiria",
+     "dormiríamos",
+     "dormiriam"
+    ]
+   }
+  },
+  "acordar": {
+   "inf": "acordar",
+   "label": "acordar",
+   "fr": "Se réveiller",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "acordo",
+     "acordas",
+     "acorda",
+     "acordamos",
+     "acordam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "acordei",
+     "acordaste",
+     "acordou",
+     "acordámos",
+     "acordaram"
+    ],
+    "Imparfait": [
+     "acordava",
+     "acordavas",
+     "acordava",
+     "acordávamos",
+     "acordavam"
+    ],
+    "Futur": [
+     "acordarei",
+     "acordarás",
+     "acordará",
+     "acordaremos",
+     "acordarão"
+    ],
+    "Conditionnel": [
+     "acordaria",
+     "acordarias",
+     "acordaria",
+     "acordaríamos",
+     "acordariam"
+    ]
+   }
+  },
+  "levantar": {
+   "inf": "levantar",
+   "label": "levantar-se",
+   "fr": "Se lever",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": true,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "levanto",
+     "levantas",
+     "levanta",
+     "levantamos",
+     "levantam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "levantei",
+     "levantaste",
+     "levantou",
+     "levantámos",
+     "levantaram"
+    ],
+    "Imparfait": [
+     "levantava",
+     "levantavas",
+     "levantava",
+     "levantávamos",
+     "levantavam"
+    ],
+    "Futur": [
+     "levantarei",
+     "levantarás",
+     "levantará",
+     "levantaremos",
+     "levantarão"
+    ],
+    "Conditionnel": [
+     "levantaria",
+     "levantarias",
+     "levantaria",
+     "levantaríamos",
+     "levantariam"
+    ]
+   }
+  },
+  "abrir": {
+   "inf": "abrir",
+   "label": "abrir",
+   "fr": "Ouvrir",
+   "kind": "régulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "abro",
+     "abres",
+     "abre",
+     "abrimos",
+     "abrem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "abri",
+     "abriste",
+     "abriu",
+     "abrimos",
+     "abriram"
+    ],
+    "Imparfait": [
+     "abria",
+     "abrias",
+     "abria",
+     "abríamos",
+     "abriam"
+    ],
+    "Futur": [
+     "abrirei",
+     "abrirás",
+     "abrirá",
+     "abriremos",
+     "abrirão"
+    ],
+    "Conditionnel": [
+     "abriria",
+     "abririas",
+     "abriria",
+     "abriríamos",
+     "abririam"
+    ]
+   }
+  },
+  "fechar": {
+   "inf": "fechar",
+   "label": "fechar",
+   "fr": "Fermer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "fecho",
+     "fechas",
+     "fecha",
+     "fechamos",
+     "fecham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "fechei",
+     "fechaste",
+     "fechou",
+     "fechámos",
+     "fecharam"
+    ],
+    "Imparfait": [
+     "fechava",
+     "fechavas",
+     "fechava",
+     "fechávamos",
+     "fechavam"
+    ],
+    "Futur": [
+     "fecharei",
+     "fecharás",
+     "fechará",
+     "fecharemos",
+     "fecharão"
+    ],
+    "Conditionnel": [
+     "fecharia",
+     "fecharias",
+     "fecharia",
+     "fecharíamos",
+     "fechariam"
+    ]
+   }
+  },
+  "conduzir": {
+   "inf": "conduzir",
+   "label": "conduzir",
+   "fr": "Conduire",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "conduzo",
+     "conduzes",
+     "conduz",
+     "conduzimos",
+     "conduzem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "conduzi",
+     "conduziste",
+     "conduziu",
+     "conduzimos",
+     "conduziram"
+    ],
+    "Imparfait": [
+     "conduzia",
+     "conduzias",
+     "conduzia",
+     "conduzíamos",
+     "conduziam"
+    ],
+    "Futur": [
+     "conduzirei",
+     "conduzirás",
+     "conduzirá",
+     "conduziremos",
+     "conduzirão"
+    ],
+    "Conditionnel": [
+     "conduziria",
+     "conduzirias",
+     "conduziria",
+     "conduziríamos",
+     "conduziriam"
+    ]
+   }
+  },
+  "arranjar": {
+   "inf": "arranjar",
+   "label": "arranjar",
+   "fr": "Trouver / obtenir / réparer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "arranjo",
+     "arranjas",
+     "arranja",
+     "arranjamos",
+     "arranjam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "arranjei",
+     "arranjaste",
+     "arranjou",
+     "arranjámos",
+     "arranjaram"
+    ],
+    "Imparfait": [
+     "arranjava",
+     "arranjavas",
+     "arranjava",
+     "arranjávamos",
+     "arranjavam"
+    ],
+    "Futur": [
+     "arranjarei",
+     "arranjarás",
+     "arranjará",
+     "arranjaremos",
+     "arranjarão"
+    ],
+    "Conditionnel": [
+     "arranjaria",
+     "arranjarias",
+     "arranjaria",
+     "arranjaríamos",
+     "arranjariam"
+    ]
+   }
+  },
+  "marcar": {
+   "inf": "marcar",
+   "label": "marcar",
+   "fr": "Réserver / fixer (un rendez-vous)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "marco",
+     "marcas",
+     "marca",
+     "marcamos",
+     "marcam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "marquei",
+     "marcaste",
+     "marcou",
+     "marcámos",
+     "marcaram"
+    ],
+    "Imparfait": [
+     "marcava",
+     "marcavas",
+     "marcava",
+     "marcávamos",
+     "marcavam"
+    ],
+    "Futur": [
+     "marcarei",
+     "marcarás",
+     "marcará",
+     "marcaremos",
+     "marcarão"
+    ],
+    "Conditionnel": [
+     "marcaria",
+     "marcarias",
+     "marcaria",
+     "marcaríamos",
+     "marcariam"
+    ]
+   }
+  },
+  "combinar": {
+   "inf": "combinar",
+   "label": "combinar",
+   "fr": "Convenir / prévoir ensemble",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "combino",
+     "combinas",
+     "combina",
+     "combinamos",
+     "combinam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "combinei",
+     "combinaste",
+     "combinou",
+     "combinámos",
+     "combinaram"
+    ],
+    "Imparfait": [
+     "combinava",
+     "combinavas",
+     "combinava",
+     "combinávamos",
+     "combinavam"
+    ],
+    "Futur": [
+     "combinarei",
+     "combinarás",
+     "combinará",
+     "combinaremos",
+     "combinarão"
+    ],
+    "Conditionnel": [
+     "combinaria",
+     "combinarias",
+     "combinaria",
+     "combinaríamos",
+     "combinariam"
+    ]
+   }
+  },
+  "aproveitar": {
+   "inf": "aproveitar",
+   "label": "aproveitar",
+   "fr": "Profiter",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "aproveito",
+     "aproveitas",
+     "aproveita",
+     "aproveitamos",
+     "aproveitam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "aproveitei",
+     "aproveitaste",
+     "aproveitou",
+     "aproveitámos",
+     "aproveitaram"
+    ],
+    "Imparfait": [
+     "aproveitava",
+     "aproveitavas",
+     "aproveitava",
+     "aproveitávamos",
+     "aproveitavam"
+    ],
+    "Futur": [
+     "aproveitarei",
+     "aproveitarás",
+     "aproveitará",
+     "aproveitaremos",
+     "aproveitarão"
+    ],
+    "Conditionnel": [
+     "aproveitaria",
+     "aproveitarias",
+     "aproveitaria",
+     "aproveitaríamos",
+     "aproveitariam"
+    ]
+   }
+  },
+  "mudar": {
+   "inf": "mudar",
+   "label": "mudar",
+   "fr": "Changer / déménager",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "mudo",
+     "mudas",
+     "muda",
+     "mudamos",
+     "mudam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "mudei",
+     "mudaste",
+     "mudou",
+     "mudámos",
+     "mudaram"
+    ],
+    "Imparfait": [
+     "mudava",
+     "mudavas",
+     "mudava",
+     "mudávamos",
+     "mudavam"
+    ],
+    "Futur": [
+     "mudarei",
+     "mudarás",
+     "mudará",
+     "mudaremos",
+     "mudarão"
+    ],
+    "Conditionnel": [
+     "mudaria",
+     "mudarias",
+     "mudaria",
+     "mudaríamos",
+     "mudariam"
+    ]
+   }
+  },
+  "preocupar": {
+   "inf": "preocupar",
+   "label": "preocupar-se",
+   "fr": "S’inquiéter",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": true,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "preocupo",
+     "preocupas",
+     "preocupa",
+     "preocupamos",
+     "preocupam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "preocupei",
+     "preocupaste",
+     "preocupou",
+     "preocupámos",
+     "preocuparam"
+    ],
+    "Imparfait": [
+     "preocupava",
+     "preocupavas",
+     "preocupava",
+     "preocupávamos",
+     "preocupavam"
+    ],
+    "Futur": [
+     "preocuparei",
+     "preocuparás",
+     "preocupará",
+     "preocuparemos",
+     "preocuparão"
+    ],
+    "Conditionnel": [
+     "preocuparia",
+     "preocuparias",
+     "preocuparia",
+     "preocuparíamos",
+     "preocupariam"
+    ]
+   }
+  },
+  "divertir": {
+   "inf": "divertir",
+   "label": "divertir-se",
+   "fr": "S’amuser",
+   "kind": "irrégulier",
+   "group": "-ir",
+   "refl": true,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "divirto",
+     "divertes",
+     "diverte",
+     "divertimos",
+     "divertem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "diverti",
+     "divertiste",
+     "divertiu",
+     "divertimos",
+     "divertiram"
+    ],
+    "Imparfait": [
+     "divertia",
+     "divertias",
+     "divertia",
+     "divertíamos",
+     "divertiam"
+    ],
+    "Futur": [
+     "divertirei",
+     "divertirás",
+     "divertirá",
+     "divertiremos",
+     "divertirão"
+    ],
+    "Conditionnel": [
+     "divertiria",
+     "divertirias",
+     "divertiria",
+     "divertiríamos",
+     "divertiriam"
+    ]
+   }
+  },
+  "ler": {
+   "inf": "ler",
+   "label": "ler",
+   "fr": "Lire",
+   "kind": "irrégulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "leio",
+     "lês",
+     "lê",
+     "lemos",
+     "leem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "li",
+     "leste",
+     "leu",
+     "lemos",
+     "leram"
+    ],
+    "Imparfait": [
+     "lia",
+     "lias",
+     "lia",
+     "líamos",
+     "liam"
+    ],
+    "Futur": [
+     "lerei",
+     "lerás",
+     "lerá",
+     "leremos",
+     "lerão"
+    ],
+    "Conditionnel": [
+     "leria",
+     "lerias",
+     "leria",
+     "leríamos",
+     "leriam"
+    ]
+   }
+  },
+  "escrever": {
+   "inf": "escrever",
+   "label": "escrever",
+   "fr": "Écrire",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "escrevo",
+     "escreves",
+     "escreve",
+     "escrevemos",
+     "escrevem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "escrevi",
+     "escreveste",
+     "escreveu",
+     "escrevemos",
+     "escreveram"
+    ],
+    "Imparfait": [
+     "escrevia",
+     "escrevias",
+     "escrevia",
+     "escrevíamos",
+     "escreviam"
+    ],
+    "Futur": [
+     "escreverei",
+     "escreverás",
+     "escreverá",
+     "escreveremos",
+     "escreverão"
+    ],
+    "Conditionnel": [
+     "escreveria",
+     "escreverias",
+     "escreveria",
+     "escreveríamos",
+     "escreveriam"
+    ]
+   }
+  },
+  "jogar": {
+   "inf": "jogar",
+   "label": "jogar",
+   "fr": "Jouer (sport, jeu)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "tenses": {
+    "Présent": [
+     "jogo",
+     "jogas",
+     "joga",
+     "jogamos",
+     "jogam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "joguei",
+     "jogaste",
+     "jogou",
+     "jogámos",
+     "jogaram"
+    ],
+    "Imparfait": [
+     "jogava",
+     "jogavas",
+     "jogava",
+     "jogávamos",
+     "jogavam"
+    ],
+    "Futur": [
+     "jogarei",
+     "jogarás",
+     "jogará",
+     "jogaremos",
+     "jogarão"
+    ],
+    "Conditionnel": [
+     "jogaria",
+     "jogarias",
+     "jogaria",
+     "jogaríamos",
+     "jogariam"
+    ]
+   }
+  },
+  "alugar": {
+   "inf": "alugar",
+   "label": "alugar",
+   "fr": "Louer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "alugo",
+     "alugas",
+     "aluga",
+     "alugamos",
+     "alugam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "aluguei",
+     "alugaste",
+     "alugou",
+     "alugámos",
+     "alugaram"
+    ],
+    "Imparfait": [
+     "alugava",
+     "alugavas",
+     "alugava",
+     "alugávamos",
+     "alugavam"
+    ],
+    "Futur": [
+     "alugarei",
+     "alugarás",
+     "alugará",
+     "alugaremos",
+     "alugarão"
+    ],
+    "Conditionnel": [
+     "alugaria",
+     "alugarias",
+     "alugaria",
+     "alugaríamos",
+     "alugariam"
+    ]
+   }
+  },
+  "ganhar": {
+   "inf": "ganhar",
+   "label": "ganhar",
+   "fr": "Gagner",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "ganho",
+     "ganhas",
+     "ganha",
+     "ganhamos",
+     "ganham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "ganhei",
+     "ganhaste",
+     "ganhou",
+     "ganhámos",
+     "ganharam"
+    ],
+    "Imparfait": [
+     "ganhava",
+     "ganhavas",
+     "ganhava",
+     "ganhávamos",
+     "ganhavam"
+    ],
+    "Futur": [
+     "ganharei",
+     "ganharás",
+     "ganhará",
+     "ganharemos",
+     "ganharão"
+    ],
+    "Conditionnel": [
+     "ganharia",
+     "ganharias",
+     "ganharia",
+     "ganharíamos",
+     "ganhariam"
+    ]
+   }
+  },
+  "alinhar": {
+   "inf": "alinhar",
+   "label": "alinhar",
+   "fr": "Être partant (familier)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "alinho",
+     "alinhas",
+     "alinha",
+     "alinhamos",
+     "alinham"
+    ],
+    "Passé (pretérito perfeito)": [
+     "alinhei",
+     "alinhaste",
+     "alinhou",
+     "alinhámos",
+     "alinharam"
+    ],
+    "Imparfait": [
+     "alinhava",
+     "alinhavas",
+     "alinhava",
+     "alinhávamos",
+     "alinhavam"
+    ],
+    "Futur": [
+     "alinharei",
+     "alinharás",
+     "alinhará",
+     "alinharemos",
+     "alinharão"
+    ],
+    "Conditionnel": [
+     "alinharia",
+     "alinharias",
+     "alinharia",
+     "alinharíamos",
+     "alinhariam"
+    ]
+   }
+  }
+ }
+}

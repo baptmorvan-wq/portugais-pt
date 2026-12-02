@@ -7,5 +7,6 @@
   "dialogues.json"
  ],
  "paradigms": "paradigmes.json",
- "glossary": "glossaire.json"
+ "glossary": "glossaire.json",
+ "verbs": "verbes.json"
 }

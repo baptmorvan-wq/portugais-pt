@@ -60,7 +60,14 @@ with open(os.path.join(os.path.dirname(__file__), 'glossaire.txt'), encoding='ut
             k, v = line.split('|', 1)
             gloss[k.strip().lower()] = v.strip()
 dump('glossaire.json', gloss)
-dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json'})
+from verbes import build as build_verbs, TENSES, PERSONS
+verbs = build_verbs([i for i in items if i['kind'] == 'verbe'])
+for v, forms_str in PARADIGMS.items():
+    allf = {f for fs in verbs[v]['tenses'].values() for f in fs}
+    missing = set(forms_str.split()) - allf
+    assert not missing, (v, missing)
+dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'verbs': verbs})
+dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
 
 # Liste de tous les textes à vocaliser (pour la génération audio).
 texts = set()

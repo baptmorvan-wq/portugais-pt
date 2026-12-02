@@ -3,9 +3,10 @@ import type { Exercise } from '../core/exercises'
 import type { Item } from '../core/types'
 import { compareSpeech, matchAnswer, normalize, type MatchQuality, type SpeechResult } from '../core/text'
 import { shuffle, mulberry32 } from '../core/rng'
-import { listenOnce, sttSupported, cancelListening } from '../platform/stt'
+import { listenOnce, sttSupported, cancelListening, stopListening } from '../platform/stt'
 import { recorderSupported, startRecording } from '../platform/recorder'
 import { PtText } from './PtText'
+import { SentenceVerbs, verbOf } from './Verbs'
 import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
 import { HapticTap } from './Haptic'
@@ -73,6 +74,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           <div style={{ marginTop: 10 }}>
             <AudioPair text={item.ex.pt} />
           </div>
+          <SentenceVerbs text={item.ex.pt} prefer={verbOf(item)} />
         </div>
         {item.note && <div className="note">💡 {item.note}</div>}
       </div>
@@ -311,7 +313,7 @@ export function SpeakExercise({
 
   const listen = async () => {
     setPhase('listening')
-    const out = await listenOnce(8000)
+    const out = await listenOnce(10000)
     if (out.kind === 'result') {
       const res = compareSpeech(out.transcripts, ex.accepted)
       setPhase('result')
@@ -319,7 +321,7 @@ export function SpeakExercise({
       return
     }
     setPhase('idle')
-    if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie en parlant juste après avoir touché le micro.')
+    if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie en parlant juste après avoir touché le micro, ou enregistre-toi ci-dessous.')
     else if (out.kind === 'timeout')
       setFallback('La reconnaissance vocale de l’iPhone n’a rien renvoyé (problème connu d’iOS). Utilise l’enregistrement ci-dessous.')
     else if (out.kind === 'denied')
@@ -367,14 +369,14 @@ export function SpeakExercise({
         <>
           <button
             className={`mic${phase === 'listening' ? ' on' : ''}`}
-            onClick={listen}
-            disabled={phase !== 'idle' || locked}
-            aria-label="Parler"
+            onClick={phase === 'listening' ? stopListening : listen}
+            disabled={(phase !== 'idle' && phase !== 'listening') || locked}
+            aria-label={phase === 'listening' ? 'J’ai fini de parler' : 'Parler'}
           >
-            <IconMic />
+            {phase === 'listening' ? '■' : <IconMic />}
           </button>
           <p className="muted small" style={{ textAlign: 'center' }}>
-            {phase === 'listening' ? 'Je t’écoute…' : 'Touche le micro puis parle'}
+            {phase === 'listening' ? 'Je t’écoute… touche ■ quand tu as fini' : 'Touche le micro puis parle'}
           </p>
         </>
       )}
@@ -549,6 +551,7 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
           <div>
             <PtText text={showPt} style={{ fontWeight: 700, display: 'block' }} />
             <div className="small">{showPt === ex.item.pt ? ex.item.fr : ex.item.ex.fr}</div>
+            {showPt !== ex.item.pt && <SentenceVerbs text={showPt} prefer={verbOf(ex.item)} />}
           </div>
         </div>
         <button ref={btn} className={`btn block ${ok ? 'mint' : 'coral'}`} onClick={onNext}>

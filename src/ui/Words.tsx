@@ -1,4 +1,5 @@
 import { PtText } from './PtText'
+import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
 import { getCards } from '../data/repo'
 import { MASTERY_LABEL, mastery, type CardRecord } from '../core/srs'
@@ -92,6 +93,7 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
                     {it.ex.fr}
                   </p>
                   <AudioPair text={it.ex.pt} />
+                  <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
                   {it.note && <p className="small notice info">{it.note}</p>}
                   <p className="small muted">

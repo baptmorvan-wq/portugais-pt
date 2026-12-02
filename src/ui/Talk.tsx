@@ -4,7 +4,7 @@ import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
 import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
-import { listenOnce, sttSupported } from '../platform/stt'
+import { listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { sfx, vibrate } from '../platform/feedback'
 import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
@@ -110,12 +110,14 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
 
   const speakAnswer = async () => {
     setListening(true)
-    const out = await listenOnce(8000)
+    const out = await listenOnce(10000)
     setListening(false)
     if (out.kind !== 'result') {
       setSpeechMsg(
-        out.kind === 'timeout' || out.kind === 'unsupported'
-          ? 'La reconnaissance vocale n’a rien renvoyé (limite connue d’iOS). Dis ta réponse à voix haute puis touche-la ci-dessous.'
+        out.kind === 'denied'
+          ? 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
+          : out.kind === 'timeout' || out.kind === 'unsupported'
+          ? 'La reconnaissance vocale n’a rien renvoyé. Dis ta réponse à voix haute puis touche-la ci-dessous.'
           : 'Je n’ai rien entendu. Réessaie ou touche ta réponse.',
       )
       return
@@ -214,8 +216,8 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
               )
             })}
             {picked === null && settings.speechExercises && sttSupported() && (
-              <button className="btn coral block" onClick={speakAnswer} disabled={listening}>
-                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute…' : 'Dire ma réponse'}
+              <button className="btn coral block" onClick={listening ? stopListening : speakAnswer}>
+                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute… touche quand tu as fini' : 'Dire ma réponse'}
               </button>
             )}
             {speechMsg && <div className="notice small">{speechMsg}</div>}

@@ -2,6 +2,7 @@
 // Ajouter un fichier et l'inscrire dans packs.json suffit : pas de recompilation.
 import type { Dialogue, Item } from '../core/types'
 import { setGlossary } from '../core/gloss'
+import { setVerbs, type VerbData } from '../core/verbs'
 
 export interface Catalog {
   items: Item[]
@@ -18,6 +19,7 @@ interface PacksIndex {
   dialogues: string[]
   paradigms: string
   glossary?: string
+  verbs?: string
 }
 
 const base = () => import.meta.env.BASE_URL + 'data/'
@@ -47,6 +49,7 @@ export async function loadCatalog(custom: Item[] = []): Promise<Catalog> {
   const dlg = await Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p)))
   const paradigms = await getJSON<Record<string, string[]>>(base() + idx.paradigms, {})
   if (idx.glossary) setGlossary(await getJSON<Record<string, string>>(base() + idx.glossary, {}))
+  if (idx.verbs) setVerbs(await getJSON<VerbData>(base() + idx.verbs, { tenses: [], persons: [], verbs: {} }))
   const audio = await getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', [])
   return buildCatalog(
     [...packs.flatMap((p) => p.items), ...custom],

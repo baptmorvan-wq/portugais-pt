@@ -1081,3 +1081,19 @@ select {
 .no-anim .gloss-pop { animation: none; }
 .tr-btn { margin-top: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; opacity: .8; cursor: pointer; }
 .tr-btn:active { transform: scale(.96); }
+
+/* Conjugaisons dépliables */
+.sentence-verbs { margin-top: 10px; display: grid; gap: 6px; text-align: left; }
+.verb-panel { border-radius: 12px; background: color-mix(in srgb, var(--blue, #1f5eff) 8%, transparent); padding: 8px 10px; font-size: 15px; }
+.verb-panel summary { cursor: pointer; list-style: none; }
+.verb-panel summary::before { content: '▸ '; }
+.verb-panel[open] summary::before { content: '▾ '; }
+.verb-panel summary::-webkit-details-marker { display: none; }
+.verb-meta { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.tense-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
+.tense { background: var(--surface); border-radius: 10px; padding: 6px 8px; }
+.tense-name { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; opacity: .7; margin-bottom: 2px; }
+.conj-row { font-size: 14px; padding: 1px 4px; border-radius: 6px; }
+.conj-row .pers { opacity: .6; }
+.conj-row.used { color: #e0342b; background: color-mix(in srgb, #e0342b 12%, transparent); }
+.conj-row.used b { color: #e0342b; }

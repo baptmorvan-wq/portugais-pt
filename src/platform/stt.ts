@@ -33,6 +33,18 @@ export type SttOutcome =
   | { kind: 'error'; message: string }
 
 let active: SR | null = null
+let finishNow: (() => void) | null = null
+
+type AudioSessionNav = { audioSession?: { type: string } }
+/** iOS : une session audio « playback » coupe le micro ; on passe en lecture + enregistrement. */
+function setAudioSession(type: string) {
+  try {
+    const nav = navigator as unknown as AudioSessionNav
+    if (nav.audioSession) nav.audioSession.type = type
+  } catch {
+    /* rien */
+  }
+}
 
 export function cancelListening() {
   try {
@@ -43,44 +55,76 @@ export function cancelListening() {
   active = null
 }
 
-/** Écoute une seule phrase, avec un délai maximum (8 s par défaut). */
-export function listenOnce(timeoutMs = 8000): Promise<SttOutcome> {
+/** L'utilisateur a fini de parler : on garde ce qui a déjà été reconnu. */
+export function stopListening() {
+  finishNow?.()
+}
+
+/**
+ * Écoute une phrase. Sur iPhone la dictée renvoie souvent des résultats
+ * intermédiaires puis se termine sans résultat « final » : on garde donc le
+ * dernier texte reconnu, on attend un peu après la fin, et on s'arrête au plus
+ * tard après `timeoutMs`.
+ */
+export function listenOnce(timeoutMs = 10000): Promise<SttOutcome> {
   const C = ctor()
   if (!C) return Promise.resolve({ kind: 'unsupported' })
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+  setAudioSession('play-and-record')
   return new Promise((resolve) => {
     let settled = false
+    let heard: string[] = []
     const finish = (o: SttOutcome) => {
       if (settled) return
       settled = true
       clearTimeout(timer)
       active = null
+      finishNow = null
+      setAudioSession('playback')
       resolve(o)
     }
+    const withHeard = (otherwise: SttOutcome): SttOutcome =>
+      heard.some((t) => t.trim()) ? { kind: 'result', transcripts: heard } : otherwise
     const rec = new C()
     active = rec
     rec.lang = 'pt-PT'
-    rec.interimResults = false
+    rec.interimResults = true
     rec.continuous = false
     rec.maxAlternatives = 5
     rec.onresult = (e) => {
+      // Concatène tous les segments ; garde les alternatives du dernier.
+      const n = e.results.length
+      let prefix = ''
+      for (let i = 0; i < n - 1; i++) prefix += (e.results[i][0]?.transcript ?? '') + ' '
+      const last = e.results[n - 1]
       const alts: string[] = []
-      const r = e.results[0]
-      if (r) for (let i = 0; i < r.length; i++) alts.push(r[i].transcript)
-      finish(alts.length ? { kind: 'result', transcripts: alts } : { kind: 'nothing' })
+      if (last) for (let i = 0; i < last.length; i++) alts.push((prefix + last[i].transcript).trim())
+      if (alts.length) heard = alts
+      const isFinal = (last as unknown as { isFinal?: boolean })?.isFinal
+      if (isFinal) finish(withHeard({ kind: 'nothing' }))
     }
     rec.onerror = (e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') finish({ kind: 'denied' })
-      else if (e.error === 'no-speech' || e.error === 'aborted') finish({ kind: 'nothing' })
-      else finish({ kind: 'error', message: e.error })
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') finish(withHeard({ kind: 'denied' }))
+      else if (e.error === 'no-speech' || e.error === 'aborted') finish(withHeard({ kind: 'nothing' }))
+      else finish(withHeard({ kind: 'error', message: e.error }))
     }
-    rec.onend = () => finish({ kind: 'nothing' })
-    const timer = setTimeout(() => {
+    // Petit délai : sur iOS le résultat arrive parfois juste après la fin.
+    rec.onend = () => setTimeout(() => finish(withHeard({ kind: 'nothing' })), 600)
+    finishNow = () => {
       try {
-        rec.abort()
+        rec.stop()
       } catch {
         /* rien */
       }
-      finish({ kind: 'timeout' })
+      setTimeout(() => finish(withHeard({ kind: 'nothing' })), 800)
+    }
+    const timer = setTimeout(() => {
+      try {
+        rec.stop()
+      } catch {
+        /* rien */
+      }
+      setTimeout(() => finish(withHeard({ kind: 'timeout' })), 800)
     }, timeoutMs)
     try {
       rec.start()
