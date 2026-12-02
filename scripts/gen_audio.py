@@ -8,7 +8,8 @@ Le nom de fichier est le hash FNV-1a du texte, identique à hashText() côté ap
 import asyncio, json, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'public', 'audio')
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OUT = ARGS[0] if ARGS else os.path.join(ROOT, 'public', 'audio')
 VOICE_MAIN = 'pt-PT-RaquelNeural'
 VOICE_ALT = 'pt-PT-DuarteNeural'
 # Budget de temps par publication : le reste sera généré à la publication suivante.
@@ -98,7 +99,11 @@ def piper_fill():
     name = 'pt_PT-tugão-medium'
     model = os.path.join(model_dir, name + '.onnx')
     if not os.path.exists(model):
-        subprocess.run([sys.executable, '-m', 'piper.download_voices', '--download-dir', model_dir, name], check=True)
+        from urllib.parse import quote
+        from urllib.request import urlretrieve
+        base = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_PT/' + quote('tugão') + '/medium/' + quote(name)
+        for ext in ('.onnx.json', '.onnx'):
+            urlretrieve(base + ext, os.path.join(model_dir, name + ext))
     from piper import PiperVoice
     voice = PiperVoice.load(model)
     done = json.load(open(os.path.join(OUT, 'piper.json'))) if os.path.exists(os.path.join(OUT, 'piper.json')) else []
@@ -122,8 +127,6 @@ def piper_fill():
 
 if __name__ == '__main__':
     if '--piper' in sys.argv:
-        sys.argv.remove('--piper')
-        OUT = sys.argv[1] if len(sys.argv) > 1 else OUT
         piper_fill()
     else:
         asyncio.run(main())
