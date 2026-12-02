@@ -5,12 +5,15 @@ pour tous les textes du catalogue. Ne génère que les fichiers manquants.
 Usage : python scripts/gen_audio.py [dossier_sortie]
 Le nom de fichier est le hash FNV-1a du texte, identique à hashText() côté app.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'public', 'audio')
 VOICE_MAIN = 'pt-PT-RaquelNeural'
 VOICE_ALT = 'pt-PT-DuarteNeural'
+# Budget de temps par publication : le reste sera généré à la publication suivante.
+BUDGET_S = int(os.environ.get('AUDIO_BUDGET_S', '420'))
+START = time.monotonic()
 
 
 def fnv1a(text: str) -> str:
@@ -24,14 +27,16 @@ def fnv1a(text: str) -> str:
 
 async def synth(text: str, voice: str, path: str) -> bool:
     import edge_tts
-    for attempt in range(3):
+    for attempt in range(2):
+        if time.monotonic() - START > BUDGET_S:
+            return False
         try:
             await edge_tts.Communicate(text, voice).save(path + '.tmp')
             if os.path.getsize(path + '.tmp') > 500:
                 os.replace(path + '.tmp', path)
                 return True
         except Exception as e:  # noqa: BLE001
-            print(f'  échec ({attempt + 1}/3) {text!r}: {e}', file=sys.stderr)
+            print(f'  échec ({attempt + 1}/2) {text!r}: {e}', file=sys.stderr)
             await asyncio.sleep(2 * (attempt + 1))
     if os.path.exists(path + '.tmp'):
         os.remove(path + '.tmp')
@@ -45,8 +50,17 @@ async def main():
     npc_lines = {t['npc']['pt'] for d in dlg['dialogues'] for t in d['turns']}
     todo = [t for t in texts if not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
     print(f'{len(texts)} textes, {len(todo)} à générer')
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(6)
     failures = 0
+
+    # Test rapide : si le service ne répond pas, on n'insiste pas.
+    if todo:
+        probe = todo[0]
+        if not await synth(probe, VOICE_MAIN, os.path.join(OUT, fnv1a(probe) + '.mp3')):
+            print('Service vocal indisponible : l’app utilisera la voix de l’appareil.')
+            todo = []
+        else:
+            todo = todo[1:]
 
     async def one(t):
         nonlocal failures

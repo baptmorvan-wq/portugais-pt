@@ -47,6 +47,7 @@ jobs:
 
       - name: Générer l'audio pt-PT manquant (voix neuronales gratuites)
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           pip install "edge-tts>=7.2.7"
           python scripts/gen_audio.py
