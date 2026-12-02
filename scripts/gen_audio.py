@@ -50,7 +50,7 @@ async def main():
     npc_lines = {t['npc']['pt'] for d in dlg['dialogues'] for t in d['turns']}
     todo = [t for t in texts if not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
     print(f'{len(texts)} textes, {len(todo)} à générer')
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(3)
     failures = 0
 
     # Test rapide : si le service ne répond pas, on n'insiste pas.
