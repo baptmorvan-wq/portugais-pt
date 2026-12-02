@@ -9,9 +9,15 @@ const SHORT: Record<string, string> = {
   'Conditionnel': 'conditionnel',
 }
 
-function describe(h: VerbHit): string {
+// Verbes souvent employés sans sujet à la 3e personne (« Está calor », « Fica perto »).
+const NO_IMP = new Set(['ser', 'estar', 'ter', 'ir', 'ficar', 'fazer', 'parecer', 'dar', 'poder', 'saber', 'vir', 'acabar', 'começar', 'chegar', 'custar'])
+
+function describe(h: VerbHit, text: string): string {
   const { persons } = verbData()
   if (!h.cells.length) return 'infinitif'
+  // « Põe o casaco… » : verbe en tête de phrase, sans sujet = impératif (tu).
+  if (!NO_IMP.has(h.verb.inf) && h.cells.some(([t, p]) => t === 'Présent' && p === 2) && text.trim().startsWith(h.form) && /^[A-ZÀ-Ý]/.test(h.form) && !/\?\s*$/.test(text))
+    return 'impératif (tu), même forme que le présent « ele »'
   const [t, p] = h.cells[0]
   return `${SHORT[t] ?? t}, ${persons[p]}`
 }
@@ -56,7 +62,7 @@ export function SentenceVerbs({ text, prefer }: { text: string; prefer?: string 
       {hits.map((h) => (
         <details key={h.verb.inf} className="verb-panel">
           <summary>
-            <b lang="pt-PT">{h.form}</b> → {h.verb.inf} ({h.verb.fr}) · <span className="muted">{describe(h)}</span>
+            <b lang="pt-PT">{h.form}</b> → {h.verb.inf} ({h.verb.fr}) · <span className="muted">{describe(h, text)}</span>
           </summary>
           <VerbTable hit={h} />
         </details>

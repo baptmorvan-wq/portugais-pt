@@ -1,4 +1,5 @@
 import { PtText } from './PtText'
+import { TutorButton } from './Tutor'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
@@ -159,6 +160,9 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
           <b>{dialogue.title}</b>
           <div className="small muted">{dialogue.situation}</div>
         </div>
+        <TutorButton
+          context={`Conversation « ${dialogue.title} » (${dialogue.situation}).\nRépliques jusqu’ici :\n${lines.map((l) => `${l.who === 'npc' ? 'Interlocuteur' : 'Élève'} : ${l.pt} (${l.fr})`).join('\n')}${!finished && t ? `\nRéponses proposées : ${t.options.map((o) => o.pt).join(' / ')} (ne dis pas laquelle est la bonne sauf si on te le demande)` : ''}`}
+        />
         <button className="chip" aria-pressed={showFr} onClick={() => setShowFr(!showFr)}>
           FR
         </button>

@@ -1097,3 +1097,20 @@ select {
 .conj-row .pers { opacity: .6; }
 .conj-row.used { color: #e0342b; background: color-mix(in srgb, #e0342b 12%, transparent); }
 .conj-row.used b { color: #e0342b; }
+
+/* Robot tuteur */
+.tutor-btn { display: inline-flex; align-items: center; gap: 4px; border: 0; border-radius: 999px; padding: 4px 10px; min-height: 32px; background: var(--violet-soft); color: var(--violet); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tutor-btn span[aria-hidden] { font-size: 18px; line-height: 1; }
+.tutor-btn:active { transform: scale(.94); }
+.tutor-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(23, 19, 42, .35); display: flex; align-items: flex-end; justify-content: center; }
+.tutor-sheet { width: 100%; max-width: 560px; max-height: 82dvh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border-radius: 22px 22px 0 0; padding: 14px 16px calc(14px + var(--safe-bottom)); box-shadow: var(--shadow); animation: sheet-up .22s ease-out; }
+.no-anim .tutor-sheet { animation: none; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tutor-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; min-height: 120px; }
+.tutor-msg { padding: 10px 12px; border-radius: 16px; max-width: 90%; font-size: 15px; line-height: 1.4; }
+.tutor-msg.user { align-self: flex-end; background: var(--blue); color: #fff; }
+.tutor-msg.model { align-self: flex-start; background: var(--surface-2); }
+.tutor-msg.typing { opacity: .7; font-style: italic; }
+.tutor-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tutor-input { display: flex; gap: 8px; }
+.tutor-input .text-input { flex: 1; min-width: 0; }

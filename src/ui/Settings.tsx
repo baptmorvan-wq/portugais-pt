@@ -1,3 +1,4 @@
+import { TutorKeySetting } from './Tutor'
 import { useEffect, useRef, useState } from 'react'
 import { exportCSV, exportJSON, importCustomCSV, importJSON } from '../data/backup'
 import { db, requestPersistence } from '../data/db'
@@ -147,6 +148,11 @@ export function SettingsScreen() {
           Reconnaissance vocale : {sttSupported() ? 'disponible (dictée de l’appareil)' : 'non disponible'} · Enregistrement :{' '}
           {recorderSupported() ? 'disponible' : 'non disponible'}. La reconnaissance vérifie les mots prononcés, pas l’accent.
         </div>
+      </div>
+
+      <h2>Robot tuteur</h2>
+      <div className="card stack">
+        <TutorKeySetting />
       </div>
 
       <h2>Mes données</h2>

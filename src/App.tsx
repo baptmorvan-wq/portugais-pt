@@ -9,6 +9,7 @@ import { sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
+import { TutorSheet } from './ui/Tutor'
 import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
@@ -138,6 +139,7 @@ export default function App() {
             </div>
           </div>
         )}
+        <TutorSheet />
       </div>
     </AppContext.Provider>
   )

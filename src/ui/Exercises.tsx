@@ -6,6 +6,7 @@ import { shuffle, mulberry32 } from '../core/rng'
 import { listenOnce, sttSupported, cancelListening, stopListening } from '../platform/stt'
 import { recorderSupported, startRecording } from '../platform/recorder'
 import { PtText } from './PtText'
+import { TutorButton } from './Tutor'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
@@ -51,7 +52,10 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         <div className="top">
           <div className="row spread">
             <span className="badge soft">{item.level}</span>
-            <span className="muted small">{item.themes[0]}</span>
+            <span className="row" style={{ gap: 8 }}>
+              <span className="muted small">{item.themes[0]}</span>
+              <TutorButton context={itemContext(item, 'Nouveau mot (fiche de découverte)')} />
+            </span>
           </div>
           <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>{item.fr}</div>
         </div>
@@ -521,7 +525,10 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
   return (
     <div className={`sheet ${ok ? 'ok' : 'ko'}`} role="status" aria-live="assertive">
       <div className="sheet-inner">
-        <h3>{ok ? praise : 'Pas tout à fait'}</h3>
+        <div className="row spread">
+          <h3>{ok ? praise : 'Pas tout à fait'}</h3>
+          <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
+        </div>
         {ok && result.quality === 'accents' && <div>Attention aux accents : <b lang="pt-PT">{ex.answer}</b></div>}
         {ok && result.quality === 'typo' && <div>Petite faute de frappe : <b lang="pt-PT">{ex.answer}</b></div>}
         {result.speech && (
@@ -582,4 +589,18 @@ export function Burst() {
       ))}
     </div>
   )
+}
+
+/** Description du mot affiché, envoyée au robot comme contexte. */
+export function itemContext(item: Item, where: string): string {
+  return [
+    `${where}.`,
+    `Mot : « ${item.pt} » = « ${item.fr} » (${item.kind}, niveau ${item.level}).`,
+    item.alt?.length ? `Synonymes acceptés : ${item.alt.join(', ')}.` : '',
+    item.tense ? `Temps : ${item.tense}.` : '',
+    `Exemple : « ${item.ex.pt} » = « ${item.ex.fr} ».`,
+    item.note ? `Note : ${item.note}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
 }

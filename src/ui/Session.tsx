@@ -21,8 +21,9 @@ import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { sfx, vibrate } from '../platform/feedback'
 import { useApp } from './context'
-import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, MatchExercise, OrderExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
+import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
+import { TutorButton } from './Tutor'
 
 interface Props {
   initial: SessionState
@@ -175,6 +176,11 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
         <span className="small muted" style={{ minWidth: 48, textAlign: 'right' }}>
           {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${state.items.length}`}
         </span>
+        {exercise && !result && (
+          <TutorButton
+            context={`${itemContext(exercise.item, `En plein exercice (${exercise.type}) : ne donne pas la réponse, seulement un indice si l’élève le demande`)}`}
+          />
+        )}
       </div>
       {error && <div className="notice err">{error}</div>}
       <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>
