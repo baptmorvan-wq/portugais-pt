@@ -778,3 +778,204 @@ rossio|(nom propre)
 rui|(nom propre)
 sintra|(nom propre)
 aniversário|anniversaire
+adeus|au revoir
+prazer|plaisir (muito prazer = enchanté)
+seis|six
+loja|magasin
+sobrinho|neveu
+comprei|j'ai acheté
+doze|douze
+quinze|quinze
+trinta|trente
+cem|cent
+metros|mètres
+mil|mille
+almoçamos|nous déjeunons
+meio-dia|midi
+terça-feira|mardi
+quarta-feira|mercredi
+quinta-feira|jeudi
+sexta-feira|vendredi
+saímos|nous sortons
+família|famille
+carnaval|carnaval
+fevereiro|février
+abril|avril
+chove|il pleut
+maio|mai
+santos|saints
+populares|populaires
+junho|juin
+julho|juillet
+agosto|août
+começam|commencent
+setembro|septembre
+outubro|octobre
+folhas|feuilles
+caem|tombent
+novembro|novembre
+dezembro|décembre
+bonito|beau
+mudo|je change (mudo de casa = je déménage)
+ano|an, année
+bebo|je bois
+vive|vit
+trabalha|travaille
+banco|banque / banc
+mãe|mère
+irmão|frère
+filho|fils
+filha|fille
+deles|d'eux, leur
+chama-se|s'appelle
+avô|grand-père
+avó|grand-mère
+marido|mari
+mulher|femme
+tio|oncle
+crianças|enfants
+bebé|bébé
+cozinha|cuisine / cuisine (il cuisine)
+vemos|nous regardons, voyons
+televisão|télévision
+sala|salon
+porta|porte
+partida|cassée
+cama|lit
+adormeci|je me suis endormi
+sofá|canapé
+terceiro|troisième
+andar|étage / marcher
+lavar|laver
+roupa|linge, vêtements
+lava|lave
+loiça|vaisselle
+comida|nourriture, cuisine
+portuguesa|portugaise
+ótima|excellente
+carne|viande
+prefiro|je préfère
+grelhado|grillé
+arroz|riz
+pato|canard
+preferido|préféré
+fruta|fruits
+sandes|sandwich
+queijo|fromage
+frango|poulet
+assado|rôti
+batatas|pommes de terre
+fritas|frites
+salada|salade
+legumes|légumes
+açúcar|sucre
+comem|mangent
+lanche|goûter
+mãos|mains
+parti|j'ai cassé
+perna|jambe
+braço|bras
+dores|douleurs
+nas|dans les
+costas|dos
+barriga|ventre
+dente|dent
+dentista|dentiste
+dor|douleur
+garganta|gorge
+verdes|verts
+cabelo|cheveux
+curto|court
+febre|fièvre
+cor|couleur
+vermelho|rouge
+céu|ciel
+azul|bleu
+camisola|pull
+verde|vert
+gato|chat
+preto|noir
+branco|blanc
+cinzento|gris
+castanho|marron, châtain
+cor-de-rosa|rose
+preferida|préférée
+compro|j'achète
+mercado|marché
+praça|place
+escola|école
+hospital|hôpital
+mar|mer
+fria|froide
+rio|fleuve
+tejo|Tage
+aldeia|village
+país|pays
+avião|avion
+bicicleta|vélo
+estas|ces
+calças|pantalon
+caras|chères
+usa|porte, utilise
+camisa|chemise
+vestido|robe
+grande|grand
+apartamento|appartement
+velho|vieux
+bonita|belle
+feio|moche
+mau|mauvais
+vazia|vide
+alto|grand (taille)
+fala|parle
+baixo|bas
+rápido|rapide
+internet|internet
+lenta|lente
+aberta|ouverte
+fechado|fermé
+limpo|propre
+pratos|assiettes, plats
+sujos|sales
+feliz|heureux
+importante|important
+pior|pire
+outro|autre
+sozinho|seul
+chamo-me|je m'appelle
+vendi|j'ai vendu
+passada|dernière
+limpar|nettoyer
+subir|monter
+desce|descends
+mostra-me|montre-moi
+fotografias|photos
+uso|j'utilise
+vestir|mettre (un vêtement)
+nadar|nager
+canta|chante
+dançar|danser
+viajar|voyager
+explicar|expliquer
+outra|autre
+aprender|apprendre
+ensinas-me|tu m'apprends
+respondeste|tu as répondu
+recebi|j'ai reçu
+aconteceu|s'est passé
+caiu|est tombé
+chão|sol, par terre
+manda-me|envoie-moi
+procuro|je cherche
+falo|je parle
+pouco|peu
+ninguém|personne
+juntos|ensemble
+quase|presque
+talvez|peut-être
+ali|là-bas
+dentro|dedans
+mala|sac, valise
+debaixo|sous
+lado|côté
+dormi|j'ai dormi

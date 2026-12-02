@@ -72,6 +72,10 @@ IRREG = {
     'sentir': dict(pres='sinto sentes sente sentimos sentem'),
     'divertir': dict(pres='divirto divertes diverte divertimos divertem'),
     'conduzir': dict(pres='conduzo conduzes conduz conduzimos conduzem'),
+    'subir': dict(pres='subo sobes sobe subimos sobem'),
+    'vestir': dict(pres='visto vestes veste vestimos vestem'),
+    'preferir': dict(pres='prefiro preferes prefere preferimos preferem'),
+    'cair': dict(pres='caio cais cai caímos caem', perf='caí caíste caiu caímos caíram', impf='caía caías caía caíamos caíam'),
     'esquecer': None, 'conhecer': None, 'parecer': None,  # réguliers avec ç
 }
 

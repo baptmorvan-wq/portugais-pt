@@ -3,6 +3,7 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from vocab_base import BASE
+from vocab_base2 import BASE2
 from conjugaisons import F, PARADIGMS, VERB_ITEM
 from dialogues import D
 
@@ -11,8 +12,9 @@ os.makedirs(OUT, exist_ok=True)
 
 items = []
 rank_of = {}
-for i, (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note) in enumerate(BASE):
-    r = (i + 1) * 10
+# Le pack de base s'intercale après les 20 premiers mots : un mot de base tous les deux mots.
+ALL = [(e, (i + 1) * 10) for i, e in enumerate(BASE)] + [(e, 205 + j * 20) for j, e in enumerate(BASE2)]
+for (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note), r in ALL:
     rank_of[id_] = r
     it = {'id': id_, 'fr': fr, 'pt': pt, 'kind': kind, 'rank': r, 'level': level, 'themes': themes,
           'ex': {'pt': ex_pt, 'fr': ex_fr}}

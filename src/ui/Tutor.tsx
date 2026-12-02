@@ -57,9 +57,10 @@ export function TutorSheet() {
     setBusy(true)
     setErr(null)
     try {
-      const a = await askTutor(key, st.context, next)
+      const a = await askTutor(key, st.context, next, (partial) => setMsgs([...next, { role: 'model', text: partial }]))
       setMsgs([...next, { role: 'model', text: a }])
     } catch (e) {
+      setMsgs(next)
       setErr(e instanceof Error ? e.message : String(e))
     } finally {
       setBusy(false)
@@ -117,7 +118,7 @@ export function TutorSheet() {
                   {m.role === 'model' ? <Rich text={m.text} /> : m.text}
                 </div>
               ))}
-              {busy && <div className="tutor-msg model typing">Robô réfléchit…</div>}
+              {busy && msgs[msgs.length - 1]?.role !== 'model' && <div className="tutor-msg model typing">Robô réfléchit…</div>}
               {err && <div className="notice small">{err}</div>}
               <div ref={end} />
             </div>

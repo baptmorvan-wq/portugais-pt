@@ -4301,6 +4301,3429 @@
     "fr": "L’examen était assez difficile."
    },
    "cloze": "bastante"
+  },
+  {
+   "id": "b.sim",
+   "fr": "Oui",
+   "pt": "sim",
+   "kind": "mot",
+   "rank": 205,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Sim, claro!",
+    "fr": "Oui, bien sûr !"
+   },
+   "cloze": "Sim"
+  },
+  {
+   "id": "b.nao",
+   "fr": "Non / ne… pas",
+   "pt": "não",
+   "kind": "mot",
+   "rank": 225,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Não, obrigado.",
+    "fr": "Non, merci."
+   },
+   "cloze": "Não",
+   "note": "« Não » se place devant le verbe : não sei (je ne sais pas)."
+  },
+  {
+   "id": "b.ola",
+   "fr": "Salut / bonjour",
+   "pt": "olá",
+   "kind": "expression",
+   "rank": 245,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Olá, tudo bem?",
+    "fr": "Salut, ça va ?"
+   },
+   "cloze": "Olá"
+  },
+  {
+   "id": "b.bomdia",
+   "fr": "Bonjour (le matin)",
+   "pt": "bom dia",
+   "kind": "expression",
+   "rank": 265,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Bom dia! Um café, se faz favor.",
+    "fr": "Bonjour ! Un café, s’il vous plaît."
+   },
+   "cloze": "Bom dia",
+   "note": "Jusqu’à midi environ. Ensuite : boa tarde ; le soir : boa noite."
+  },
+  {
+   "id": "b.boatarde",
+   "fr": "Bonjour (l’après-midi)",
+   "pt": "boa tarde",
+   "kind": "expression",
+   "rank": 285,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Boa tarde, posso ajudar?",
+    "fr": "Bonjour, je peux vous aider ?"
+   },
+   "cloze": "Boa tarde"
+  },
+  {
+   "id": "b.boanoite",
+   "fr": "Bonsoir / bonne nuit",
+   "pt": "boa noite",
+   "kind": "expression",
+   "rank": 305,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Boa noite, até amanhã!",
+    "fr": "Bonne nuit, à demain !"
+   },
+   "cloze": "Boa noite"
+  },
+  {
+   "id": "b.adeus",
+   "fr": "Au revoir",
+   "pt": "adeus",
+   "kind": "expression",
+   "rank": 325,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Adeus, boa viagem!",
+    "fr": "Au revoir, bon voyage !"
+   },
+   "cloze": "Adeus",
+   "alt": [
+    "tchau"
+   ],
+   "note": "Entre amis, on dit souvent « tchau » ou « até já »."
+  },
+  {
+   "id": "b.denada",
+   "fr": "De rien",
+   "pt": "de nada",
+   "kind": "expression",
+   "rank": 345,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Obrigado pela ajuda! — De nada.",
+    "fr": "Merci pour l’aide ! — De rien."
+   },
+   "cloze": "De nada"
+  },
+  {
+   "id": "b.desculpe",
+   "fr": "Excusez-moi (vous)",
+   "pt": "desculpe",
+   "kind": "expression",
+   "rank": 365,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Desculpe, onde fica a estação?",
+    "fr": "Excusez-moi, où se trouve la gare ?"
+   },
+   "cloze": "Desculpe",
+   "alt": [
+    "com licença"
+   ],
+   "note": "Desculpa (tu) / desculpe (vous). « Com licença » pour passer devant quelqu’un."
+  },
+  {
+   "id": "b.prazer",
+   "fr": "Enchanté(e)",
+   "pt": "muito prazer",
+   "kind": "expression",
+   "rank": 385,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Muito prazer, eu sou a Marta.",
+    "fr": "Enchantée, je suis Marta."
+   },
+   "cloze": "Muito prazer",
+   "alt": [
+    "prazer"
+   ]
+  },
+  {
+   "id": "b.um",
+   "fr": "Un / une (1)",
+   "pt": "um",
+   "kind": "mot",
+   "rank": 405,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Queria um café e uma água.",
+    "fr": "Je voudrais un café et une eau."
+   },
+   "cloze": "um",
+   "alt": [
+    "uma"
+   ],
+   "note": "Féminin : uma."
+  },
+  {
+   "id": "b.dois",
+   "fr": "Deux (2)",
+   "pt": "dois",
+   "kind": "mot",
+   "rank": 425,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Tenho dois irmãos.",
+    "fr": "J’ai deux frères et sœurs."
+   },
+   "cloze": "dois",
+   "alt": [
+    "duas"
+   ],
+   "note": "Féminin : duas (duas horas)."
+  },
+  {
+   "id": "b.tres",
+   "fr": "Trois (3)",
+   "pt": "três",
+   "kind": "mot",
+   "rank": 445,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "São três euros.",
+    "fr": "Ça fait trois euros."
+   },
+   "cloze": "três"
+  },
+  {
+   "id": "b.quatro",
+   "fr": "Quatre (4)",
+   "pt": "quatro",
+   "kind": "mot",
+   "rank": 465,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Uma mesa para quatro, se faz favor.",
+    "fr": "Une table pour quatre, s’il vous plaît."
+   },
+   "cloze": "quatro",
+   "note": "Ne pas confondre avec « quarto » (chambre, quatrième)."
+  },
+  {
+   "id": "b.cinco",
+   "fr": "Cinq (5)",
+   "pt": "cinco",
+   "kind": "mot",
+   "rank": 485,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "O comboio sai às cinco.",
+    "fr": "Le train part à cinq heures."
+   },
+   "cloze": "cinco"
+  },
+  {
+   "id": "b.seis",
+   "fr": "Six (6)",
+   "pt": "seis",
+   "kind": "mot",
+   "rank": 505,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Acordo às seis todos os dias.",
+    "fr": "Je me réveille à six heures tous les jours."
+   },
+   "cloze": "seis"
+  },
+  {
+   "id": "b.sete",
+   "fr": "Sept (7)",
+   "pt": "sete",
+   "kind": "mot",
+   "rank": 525,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "A semana tem sete dias.",
+    "fr": "La semaine a sept jours."
+   },
+   "cloze": "sete"
+  },
+  {
+   "id": "b.oito",
+   "fr": "Huit (8)",
+   "pt": "oito",
+   "kind": "mot",
+   "rank": 545,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "A loja abre às oito.",
+    "fr": "Le magasin ouvre à huit heures."
+   },
+   "cloze": "oito"
+  },
+  {
+   "id": "b.nove",
+   "fr": "Neuf (9)",
+   "pt": "nove",
+   "kind": "mot",
+   "rank": 565,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "O meu sobrinho tem nove anos.",
+    "fr": "Mon neveu a neuf ans."
+   },
+   "cloze": "nove"
+  },
+  {
+   "id": "b.dez",
+   "fr": "Dix (10)",
+   "pt": "dez",
+   "kind": "mot",
+   "rank": 585,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Espera dez minutos.",
+    "fr": "Attends dix minutes."
+   },
+   "cloze": "dez"
+  },
+  {
+   "id": "b.doze",
+   "fr": "Douze (12)",
+   "pt": "doze",
+   "kind": "mot",
+   "rank": 605,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Comprei doze ovos.",
+    "fr": "J’ai acheté douze œufs."
+   },
+   "cloze": "doze",
+   "note": "Onze (11), doze (12), treze (13), catorze (14), quinze (15)."
+  },
+  {
+   "id": "b.quinze",
+   "fr": "Quinze (15)",
+   "pt": "quinze",
+   "kind": "mot",
+   "rank": 625,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Chego daqui a quinze minutos.",
+    "fr": "J’arrive dans quinze minutes."
+   },
+   "cloze": "quinze"
+  },
+  {
+   "id": "b.vinte",
+   "fr": "Vingt (20)",
+   "pt": "vinte",
+   "kind": "mot",
+   "rank": 645,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Custa vinte euros.",
+    "fr": "Ça coûte vingt euros."
+   },
+   "cloze": "vinte",
+   "note": "Vinte e um (21), vinte e dois (22)…"
+  },
+  {
+   "id": "b.trinta",
+   "fr": "Trente (30)",
+   "pt": "trinta",
+   "kind": "mot",
+   "rank": 665,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "O mês tem trinta dias.",
+    "fr": "Le mois a trente jours."
+   },
+   "cloze": "trinta",
+   "note": "Quarenta (40), cinquenta (50), sessenta (60)."
+  },
+  {
+   "id": "b.cem",
+   "fr": "Cent (100)",
+   "pt": "cem",
+   "kind": "mot",
+   "rank": 685,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "Fica a cem metros daqui.",
+    "fr": "C’est à cent mètres d’ici."
+   },
+   "cloze": "cem",
+   "note": "Cem tout seul, mais cento e um (101). Duzentos (200)."
+  },
+  {
+   "id": "b.mil",
+   "fr": "Mille (1000)",
+   "pt": "mil",
+   "kind": "mot",
+   "rank": 705,
+   "level": "A2",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "O bilhete custa mil euros? Que caro!",
+    "fr": "Le billet coûte mille euros ? Que c’est cher !"
+   },
+   "cloze": "mil"
+  },
+  {
+   "id": "b.primeiro",
+   "fr": "Premier / première",
+   "pt": "primeiro",
+   "kind": "adjectif",
+   "rank": 725,
+   "level": "A1",
+   "themes": [
+    "nombres"
+   ],
+   "ex": {
+    "pt": "É a primeira vez que venho a Lisboa.",
+    "fr": "C’est la première fois que je viens à Lisbonne."
+   },
+   "cloze": "primeira",
+   "alt": [
+    "primeira"
+   ]
+  },
+  {
+   "id": "b.meiodia",
+   "fr": "Midi",
+   "pt": "o meio-dia",
+   "kind": "nom",
+   "rank": 745,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Almoçamos ao meio-dia.",
+    "fr": "Nous déjeunons à midi."
+   },
+   "cloze": "meio-dia",
+   "note": "Minuit : a meia-noite."
+  },
+  {
+   "id": "b.segunda",
+   "fr": "Lundi",
+   "pt": "a segunda-feira",
+   "kind": "nom",
+   "rank": 765,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Tenho aulas à segunda-feira.",
+    "fr": "J’ai cours le lundi."
+   },
+   "cloze": "segunda-feira",
+   "alt": [
+    "segunda"
+   ],
+   "note": "Les jours se comptent : segunda (2e), terça (3e)… On dit souvent juste « segunda »."
+  },
+  {
+   "id": "b.terca",
+   "fr": "Mardi",
+   "pt": "a terça-feira",
+   "kind": "nom",
+   "rank": 785,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Na terça-feira vou ao médico.",
+    "fr": "Mardi, je vais chez le médecin."
+   },
+   "cloze": "terça-feira",
+   "alt": [
+    "terça"
+   ]
+  },
+  {
+   "id": "b.quarta",
+   "fr": "Mercredi",
+   "pt": "a quarta-feira",
+   "kind": "nom",
+   "rank": 805,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "À quarta-feira jogo futebol.",
+    "fr": "Le mercredi, je joue au foot."
+   },
+   "cloze": "quarta-feira",
+   "alt": [
+    "quarta"
+   ]
+  },
+  {
+   "id": "b.quinta",
+   "fr": "Jeudi",
+   "pt": "a quinta-feira",
+   "kind": "nom",
+   "rank": 825,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Vemo-nos na quinta-feira.",
+    "fr": "On se voit jeudi."
+   },
+   "cloze": "quinta-feira",
+   "alt": [
+    "quinta"
+   ],
+   "note": "Une « quinta » est aussi une propriété à la campagne."
+  },
+  {
+   "id": "b.sexta",
+   "fr": "Vendredi",
+   "pt": "a sexta-feira",
+   "kind": "nom",
+   "rank": 845,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Sexta-feira à noite saímos.",
+    "fr": "Vendredi soir, on sort."
+   },
+   "cloze": "Sexta-feira",
+   "alt": [
+    "sexta"
+   ]
+  },
+  {
+   "id": "b.sabado",
+   "fr": "Samedi",
+   "pt": "o sábado",
+   "kind": "nom",
+   "rank": 865,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "No sábado vou à praia.",
+    "fr": "Samedi, je vais à la plage."
+   },
+   "cloze": "sábado"
+  },
+  {
+   "id": "b.domingo",
+   "fr": "Dimanche",
+   "pt": "o domingo",
+   "kind": "nom",
+   "rank": 885,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Ao domingo almoço com a família.",
+    "fr": "Le dimanche, je déjeune en famille."
+   },
+   "cloze": "domingo",
+   "note": "Ao domingo / aos domingos = le dimanche (habitude)."
+  },
+  {
+   "id": "b.janeiro",
+   "fr": "Janvier",
+   "pt": "janeiro",
+   "kind": "nom",
+   "rank": 905,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Em janeiro faz muito frio.",
+    "fr": "En janvier, il fait très froid."
+   },
+   "cloze": "janeiro",
+   "note": "Les mois s’écrivent sans majuscule au Portugal."
+  },
+  {
+   "id": "b.fevereiro",
+   "fr": "Février",
+   "pt": "fevereiro",
+   "kind": "nom",
+   "rank": 925,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "O Carnaval é em fevereiro.",
+    "fr": "Le carnaval est en février."
+   },
+   "cloze": "fevereiro"
+  },
+  {
+   "id": "b.marco",
+   "fr": "Mars",
+   "pt": "março",
+   "kind": "nom",
+   "rank": 945,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "O meu aniversário é em março.",
+    "fr": "Mon anniversaire est en mars."
+   },
+   "cloze": "março"
+  },
+  {
+   "id": "b.abril",
+   "fr": "Avril",
+   "pt": "abril",
+   "kind": "nom",
+   "rank": 965,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Em abril chove muito.",
+    "fr": "En avril, il pleut beaucoup."
+   },
+   "cloze": "abril"
+  },
+  {
+   "id": "b.maio",
+   "fr": "Mai",
+   "pt": "maio",
+   "kind": "nom",
+   "rank": 985,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Vou a Lisboa em maio.",
+    "fr": "Je vais à Lisbonne en mai."
+   },
+   "cloze": "maio"
+  },
+  {
+   "id": "b.junho",
+   "fr": "Juin",
+   "pt": "junho",
+   "kind": "nom",
+   "rank": 1005,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Os Santos Populares são em junho.",
+    "fr": "Les fêtes populaires sont en juin."
+   },
+   "cloze": "junho",
+   "note": "Santo António à Lisbonne, São João à Porto : sardines et fêtes de rue."
+  },
+  {
+   "id": "b.julho",
+   "fr": "Juillet",
+   "pt": "julho",
+   "kind": "nom",
+   "rank": 1025,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Em julho vamos de férias.",
+    "fr": "En juillet, nous partons en vacances."
+   },
+   "cloze": "julho"
+  },
+  {
+   "id": "b.agosto",
+   "fr": "Août",
+   "pt": "agosto",
+   "kind": "nom",
+   "rank": 1045,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Em agosto está muito calor.",
+    "fr": "En août, il fait très chaud."
+   },
+   "cloze": "agosto"
+  },
+  {
+   "id": "b.setembro",
+   "fr": "Septembre",
+   "pt": "setembro",
+   "kind": "nom",
+   "rank": 1065,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "As aulas começam em setembro.",
+    "fr": "Les cours commencent en septembre."
+   },
+   "cloze": "setembro"
+  },
+  {
+   "id": "b.outubro",
+   "fr": "Octobre",
+   "pt": "outubro",
+   "kind": "nom",
+   "rank": 1085,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Em outubro as folhas caem.",
+    "fr": "En octobre, les feuilles tombent."
+   },
+   "cloze": "outubro"
+  },
+  {
+   "id": "b.novembro",
+   "fr": "Novembre",
+   "pt": "novembro",
+   "kind": "nom",
+   "rank": 1105,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "Novembro é um mês triste.",
+    "fr": "Novembre est un mois triste."
+   },
+   "cloze": "Novembro"
+  },
+  {
+   "id": "b.dezembro",
+   "fr": "Décembre",
+   "pt": "dezembro",
+   "kind": "nom",
+   "rank": 1125,
+   "level": "A1",
+   "themes": [
+    "jours et mois"
+   ],
+   "ex": {
+    "pt": "O Natal é em dezembro.",
+    "fr": "Noël est en décembre."
+   },
+   "cloze": "dezembro"
+  },
+  {
+   "id": "b.dia",
+   "fr": "Jour",
+   "pt": "o dia",
+   "kind": "nom",
+   "rank": 1145,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Que dia tão bonito!",
+    "fr": "Quelle belle journée !"
+   },
+   "cloze": "dia"
+  },
+  {
+   "id": "b.mes",
+   "fr": "Mois",
+   "pt": "o mês",
+   "kind": "nom",
+   "rank": 1165,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Mudo de casa no próximo mês.",
+    "fr": "Je déménage le mois prochain."
+   },
+   "cloze": "mês"
+  },
+  {
+   "id": "b.ano",
+   "fr": "An / année",
+   "pt": "o ano",
+   "kind": "nom",
+   "rank": 1185,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Moro em Portugal há um ano.",
+    "fr": "J’habite au Portugal depuis un an."
+   },
+   "cloze": "ano",
+   "note": "« Há » + durée = depuis : há dois anos."
+  },
+  {
+   "id": "b.hora",
+   "fr": "Heure",
+   "pt": "a hora",
+   "kind": "nom",
+   "rank": 1205,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "A que horas abre o museu?",
+    "fr": "À quelle heure ouvre le musée ?"
+   },
+   "cloze": "horas"
+  },
+  {
+   "id": "b.manha",
+   "fr": "Matin",
+   "pt": "a manhã",
+   "kind": "nom",
+   "rank": 1225,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "De manhã bebo sempre um café.",
+    "fr": "Le matin, je bois toujours un café."
+   },
+   "cloze": "manhã",
+   "note": "De manhã, à tarde, à noite = le matin, l’après-midi, le soir."
+  },
+  {
+   "id": "b.noite",
+   "fr": "Soir / nuit",
+   "pt": "a noite",
+   "kind": "nom",
+   "rank": 1245,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Ontem à noite fui ao cinema.",
+    "fr": "Hier soir, je suis allé au cinéma."
+   },
+   "cloze": "noite"
+  },
+  {
+   "id": "b.familia",
+   "fr": "Famille",
+   "pt": "a família",
+   "kind": "nom",
+   "rank": 1265,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "A minha família vive no Porto.",
+    "fr": "Ma famille vit à Porto."
+   },
+   "cloze": "família"
+  },
+  {
+   "id": "b.pai",
+   "fr": "Père",
+   "pt": "o pai",
+   "kind": "nom",
+   "rank": 1285,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O meu pai trabalha num banco.",
+    "fr": "Mon père travaille dans une banque."
+   },
+   "cloze": "pai",
+   "note": "Os pais = les parents."
+  },
+  {
+   "id": "b.mae",
+   "fr": "Mère",
+   "pt": "a mãe",
+   "kind": "nom",
+   "rank": 1305,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "A minha mãe faz um bacalhau ótimo.",
+    "fr": "Ma mère fait une morue excellente."
+   },
+   "cloze": "mãe"
+  },
+  {
+   "id": "b.irmao",
+   "fr": "Frère",
+   "pt": "o irmão",
+   "kind": "nom",
+   "rank": 1325,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O meu irmão é mais novo do que eu.",
+    "fr": "Mon frère est plus jeune que moi."
+   },
+   "cloze": "irmão",
+   "note": "Os irmãos = les frères et sœurs."
+  },
+  {
+   "id": "b.irma",
+   "fr": "Sœur",
+   "pt": "a irmã",
+   "kind": "nom",
+   "rank": 1345,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "A minha irmã mora em Paris.",
+    "fr": "Ma sœur habite à Paris."
+   },
+   "cloze": "irmã"
+  },
+  {
+   "id": "b.filho",
+   "fr": "Fils",
+   "pt": "o filho",
+   "kind": "nom",
+   "rank": 1365,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "Eles têm um filho de três anos.",
+    "fr": "Ils ont un fils de trois ans."
+   },
+   "cloze": "filho",
+   "note": "Os filhos = les enfants (d’un couple)."
+  },
+  {
+   "id": "b.filha",
+   "fr": "Fille (enfant)",
+   "pt": "a filha",
+   "kind": "nom",
+   "rank": 1385,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "A filha deles chama-se Rita.",
+    "fr": "Leur fille s’appelle Rita."
+   },
+   "cloze": "filha",
+   "note": "Une fille (jeune femme) : uma rapariga."
+  },
+  {
+   "id": "b.avo",
+   "fr": "Grand-père",
+   "pt": "o avô",
+   "kind": "nom",
+   "rank": 1405,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O meu avô tem oitenta anos.",
+    "fr": "Mon grand-père a quatre-vingts ans."
+   },
+   "cloze": "avô",
+   "note": "Avô (o fermé) = grand-père ; avó (o ouvert) = grand-mère."
+  },
+  {
+   "id": "b.avoo",
+   "fr": "Grand-mère",
+   "pt": "a avó",
+   "kind": "nom",
+   "rank": 1425,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "Vou almoçar a casa da minha avó.",
+    "fr": "Je vais déjeuner chez ma grand-mère."
+   },
+   "cloze": "avó"
+  },
+  {
+   "id": "b.marido",
+   "fr": "Mari",
+   "pt": "o marido",
+   "kind": "nom",
+   "rank": 1445,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O marido dela é francês.",
+    "fr": "Son mari est français."
+   },
+   "cloze": "marido"
+  },
+  {
+   "id": "b.mulher",
+   "fr": "Femme / épouse",
+   "pt": "a mulher",
+   "kind": "nom",
+   "rank": 1465,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "A minha mulher é professora.",
+    "fr": "Ma femme est professeure."
+   },
+   "cloze": "mulher",
+   "alt": [
+    "esposa"
+   ]
+  },
+  {
+   "id": "b.tio",
+   "fr": "Oncle",
+   "pt": "o tio",
+   "kind": "nom",
+   "rank": 1485,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O meu tio tem uma casa no Algarve.",
+    "fr": "Mon oncle a une maison en Algarve."
+   },
+   "cloze": "tio",
+   "note": "Tante : a tia. Cousin : o primo."
+  },
+  {
+   "id": "b.crianca",
+   "fr": "Enfant",
+   "pt": "a criança",
+   "kind": "nom",
+   "rank": 1505,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "As crianças estão a brincar no jardim.",
+    "fr": "Les enfants jouent dans le jardin."
+   },
+   "cloze": "crianças",
+   "alt": [
+    "o miúdo"
+   ],
+   "note": "À l’oral : os miúdos."
+  },
+  {
+   "id": "b.bebe",
+   "fr": "Bébé",
+   "pt": "o bebé",
+   "kind": "nom",
+   "rank": 1525,
+   "level": "A1",
+   "themes": [
+    "famille"
+   ],
+   "ex": {
+    "pt": "O bebé está a dormir.",
+    "fr": "Le bébé dort."
+   },
+   "cloze": "bebé",
+   "note": "Au Brésil : bebê."
+  },
+  {
+   "id": "b.casa",
+   "fr": "Maison",
+   "pt": "a casa",
+   "kind": "nom",
+   "rank": 1545,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Vou para casa.",
+    "fr": "Je rentre à la maison."
+   },
+   "cloze": "casa",
+   "note": "« Em casa » = à la maison ; « ir para casa » = rentrer."
+  },
+  {
+   "id": "b.cozinha",
+   "fr": "Cuisine (pièce)",
+   "pt": "a cozinha",
+   "kind": "nom",
+   "rank": 1565,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "O pequeno-almoço está na cozinha.",
+    "fr": "Le petit-déjeuner est dans la cuisine."
+   },
+   "cloze": "cozinha"
+  },
+  {
+   "id": "b.sala",
+   "fr": "Salon / salle",
+   "pt": "a sala",
+   "kind": "nom",
+   "rank": 1585,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Vemos televisão na sala.",
+    "fr": "Nous regardons la télé dans le salon."
+   },
+   "cloze": "sala"
+  },
+  {
+   "id": "b.porta",
+   "fr": "Porte",
+   "pt": "a porta",
+   "kind": "nom",
+   "rank": 1605,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Fecha a porta, se faz favor.",
+    "fr": "Ferme la porte, s’il te plaît."
+   },
+   "cloze": "porta"
+  },
+  {
+   "id": "b.janela",
+   "fr": "Fenêtre",
+   "pt": "a janela",
+   "kind": "nom",
+   "rank": 1625,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Abre a janela, está calor.",
+    "fr": "Ouvre la fenêtre, il fait chaud."
+   },
+   "cloze": "janela"
+  },
+  {
+   "id": "b.mesa",
+   "fr": "Table",
+   "pt": "a mesa",
+   "kind": "nom",
+   "rank": 1645,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "O jantar está na mesa!",
+    "fr": "Le dîner est sur la table !"
+   },
+   "cloze": "mesa"
+  },
+  {
+   "id": "b.cadeira",
+   "fr": "Chaise",
+   "pt": "a cadeira",
+   "kind": "nom",
+   "rank": 1665,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Esta cadeira está partida.",
+    "fr": "Cette chaise est cassée."
+   },
+   "cloze": "cadeira"
+  },
+  {
+   "id": "b.cama",
+   "fr": "Lit",
+   "pt": "a cama",
+   "kind": "nom",
+   "rank": 1685,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Ainda estou na cama.",
+    "fr": "Je suis encore au lit."
+   },
+   "cloze": "cama"
+  },
+  {
+   "id": "b.sofa",
+   "fr": "Canapé",
+   "pt": "o sofá",
+   "kind": "nom",
+   "rank": 1705,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Adormeci no sofá.",
+    "fr": "Je me suis endormi sur le canapé."
+   },
+   "cloze": "sofá"
+  },
+  {
+   "id": "b.andar",
+   "fr": "Étage / appartement",
+   "pt": "o andar",
+   "kind": "nom",
+   "rank": 1725,
+   "level": "A2",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Moro no terceiro andar.",
+    "fr": "J’habite au troisième étage."
+   },
+   "cloze": "andar",
+   "note": "Um andar = aussi un appartement. Le verbe andar = marcher."
+  },
+  {
+   "id": "b.roupa",
+   "fr": "Vêtements / linge",
+   "pt": "a roupa",
+   "kind": "nom",
+   "rank": 1745,
+   "level": "A1",
+   "themes": [
+    "maison",
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Tenho de lavar a roupa.",
+    "fr": "Je dois laver le linge."
+   },
+   "cloze": "roupa"
+  },
+  {
+   "id": "b.loica",
+   "fr": "Vaisselle",
+   "pt": "a loiça",
+   "kind": "nom",
+   "rank": 1765,
+   "level": "A2",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Quem lava a loiça hoje?",
+    "fr": "Qui fait la vaisselle aujourd’hui ?"
+   },
+   "cloze": "loiça",
+   "alt": [
+    "louça"
+   ]
+  },
+  {
+   "id": "b.comida",
+   "fr": "Nourriture / cuisine",
+   "pt": "a comida",
+   "kind": "nom",
+   "rank": 1785,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "A comida portuguesa é ótima.",
+    "fr": "La cuisine portugaise est excellente."
+   },
+   "cloze": "comida"
+  },
+  {
+   "id": "b.carne",
+   "fr": "Viande",
+   "pt": "a carne",
+   "kind": "nom",
+   "rank": 1805,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Não como carne.",
+    "fr": "Je ne mange pas de viande."
+   },
+   "cloze": "carne"
+  },
+  {
+   "id": "b.peixe",
+   "fr": "Poisson",
+   "pt": "o peixe",
+   "kind": "nom",
+   "rank": 1825,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Prefiro peixe grelhado.",
+    "fr": "Je préfère le poisson grillé."
+   },
+   "cloze": "peixe"
+  },
+  {
+   "id": "b.arroz",
+   "fr": "Riz",
+   "pt": "o arroz",
+   "kind": "nom",
+   "rank": 1845,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Arroz de pato é o meu prato preferido.",
+    "fr": "Le riz au canard est mon plat préféré."
+   },
+   "cloze": "Arroz"
+  },
+  {
+   "id": "b.fruta",
+   "fr": "Fruits",
+   "pt": "a fruta",
+   "kind": "nom",
+   "rank": 1865,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Como fruta todos os dias.",
+    "fr": "Je mange des fruits tous les jours."
+   },
+   "cloze": "fruta"
+  },
+  {
+   "id": "b.queijo",
+   "fr": "Fromage",
+   "pt": "o queijo",
+   "kind": "nom",
+   "rank": 1885,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Uma sandes de queijo, se faz favor.",
+    "fr": "Un sandwich au fromage, s’il vous plaît."
+   },
+   "cloze": "queijo",
+   "note": "Sandes = sandwich au Portugal."
+  },
+  {
+   "id": "b.frango",
+   "fr": "Poulet",
+   "pt": "o frango",
+   "kind": "nom",
+   "rank": 1905,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Hoje há frango assado.",
+    "fr": "Aujourd’hui, il y a du poulet rôti."
+   },
+   "cloze": "frango"
+  },
+  {
+   "id": "b.batata",
+   "fr": "Pomme de terre",
+   "pt": "a batata",
+   "kind": "nom",
+   "rank": 1925,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Batatas fritas ou salada?",
+    "fr": "Des frites ou de la salade ?"
+   },
+   "cloze": "Batatas"
+  },
+  {
+   "id": "b.legumes",
+   "fr": "Légumes",
+   "pt": "os legumes",
+   "kind": "nom",
+   "rank": 1945,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Comi uma sopa de legumes.",
+    "fr": "J’ai mangé une soupe de légumes."
+   },
+   "cloze": "legumes"
+  },
+  {
+   "id": "b.acucar",
+   "fr": "Sucre",
+   "pt": "o açúcar",
+   "kind": "nom",
+   "rank": 1965,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Um café sem açúcar.",
+    "fr": "Un café sans sucre."
+   },
+   "cloze": "açúcar"
+  },
+  {
+   "id": "b.ovo",
+   "fr": "Œuf",
+   "pt": "o ovo",
+   "kind": "nom",
+   "rank": 1985,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Comi dois ovos ao pequeno-almoço.",
+    "fr": "J’ai mangé deux œufs au petit-déjeuner."
+   },
+   "cloze": "ovos"
+  },
+  {
+   "id": "b.lanche",
+   "fr": "Goûter / en-cas",
+   "pt": "o lanche",
+   "kind": "nom",
+   "rank": 2005,
+   "level": "A2",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Os miúdos comem o lanche às cinco.",
+    "fr": "Les enfants prennent le goûter à cinq heures."
+   },
+   "cloze": "lanche"
+  },
+  {
+   "id": "b.sandes",
+   "fr": "Sandwich",
+   "pt": "a sandes",
+   "kind": "nom",
+   "rank": 2025,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Comi uma sandes no comboio.",
+    "fr": "J’ai mangé un sandwich dans le train."
+   },
+   "cloze": "sandes",
+   "alt": [
+    "a sanduíche"
+   ],
+   "note": "Au Brésil : sanduíche."
+  },
+  {
+   "id": "b.mao",
+   "fr": "Main",
+   "pt": "a mão",
+   "kind": "nom",
+   "rank": 2045,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Lava as mãos antes de comer.",
+    "fr": "Lave-toi les mains avant de manger."
+   },
+   "cloze": "mãos"
+  },
+  {
+   "id": "b.perna",
+   "fr": "Jambe",
+   "pt": "a perna",
+   "kind": "nom",
+   "rank": 2065,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Parti a perna a jogar futebol.",
+    "fr": "Je me suis cassé la jambe en jouant au foot."
+   },
+   "cloze": "perna",
+   "note": "« A jogar » = en jouant (au Portugal, pas de gérondif en -ndo)."
+  },
+  {
+   "id": "b.braco",
+   "fr": "Bras",
+   "pt": "o braço",
+   "kind": "nom",
+   "rank": 2085,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Dói-me o braço.",
+    "fr": "J’ai mal au bras."
+   },
+   "cloze": "braço"
+  },
+  {
+   "id": "b.costas",
+   "fr": "Dos",
+   "pt": "as costas",
+   "kind": "nom",
+   "rank": 2105,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Tenho dores nas costas.",
+    "fr": "J’ai mal au dos."
+   },
+   "cloze": "costas",
+   "note": "Toujours au pluriel."
+  },
+  {
+   "id": "b.barriga",
+   "fr": "Ventre",
+   "pt": "a barriga",
+   "kind": "nom",
+   "rank": 2125,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Dói-me a barriga.",
+    "fr": "J’ai mal au ventre."
+   },
+   "cloze": "barriga"
+  },
+  {
+   "id": "b.dente",
+   "fr": "Dent",
+   "pt": "o dente",
+   "kind": "nom",
+   "rank": 2145,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Dói-me um dente, tenho de ir ao dentista.",
+    "fr": "J’ai mal à une dent, je dois aller chez le dentiste."
+   },
+   "cloze": "dente"
+  },
+  {
+   "id": "b.garganta",
+   "fr": "Gorge",
+   "pt": "a garganta",
+   "kind": "nom",
+   "rank": 2165,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Estou com dor de garganta.",
+    "fr": "J’ai mal à la gorge."
+   },
+   "cloze": "garganta"
+  },
+  {
+   "id": "b.olho",
+   "fr": "Œil",
+   "pt": "o olho",
+   "kind": "nom",
+   "rank": 2185,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Ela tem olhos verdes.",
+    "fr": "Elle a les yeux verts."
+   },
+   "cloze": "olhos"
+  },
+  {
+   "id": "b.cabelo",
+   "fr": "Cheveux",
+   "pt": "o cabelo",
+   "kind": "nom",
+   "rank": 2205,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "Ele tem o cabelo curto.",
+    "fr": "Il a les cheveux courts."
+   },
+   "cloze": "cabelo",
+   "note": "Au singulier en portugais."
+  },
+  {
+   "id": "b.febre",
+   "fr": "Fièvre",
+   "pt": "a febre",
+   "kind": "nom",
+   "rank": 2225,
+   "level": "A1",
+   "themes": [
+    "corps et santé"
+   ],
+   "ex": {
+    "pt": "O miúdo está com febre.",
+    "fr": "Le gamin a de la fièvre."
+   },
+   "cloze": "febre",
+   "note": "Estar com febre / com dor de… = avoir de la fièvre / mal à…"
+  },
+  {
+   "id": "b.cor",
+   "fr": "Couleur",
+   "pt": "a cor",
+   "kind": "nom",
+   "rank": 2245,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "De que cor é o teu carro?",
+    "fr": "De quelle couleur est ta voiture ?"
+   },
+   "cloze": "cor"
+  },
+  {
+   "id": "b.vermelho",
+   "fr": "Rouge",
+   "pt": "vermelho",
+   "kind": "adjectif",
+   "rank": 2265,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "O meu carro é vermelho.",
+    "fr": "Ma voiture est rouge."
+   },
+   "cloze": "vermelho",
+   "alt": [
+    "vermelha"
+   ],
+   "note": "Pour le vin rouge : vinho tinto."
+  },
+  {
+   "id": "b.azul",
+   "fr": "Bleu",
+   "pt": "azul",
+   "kind": "adjectif",
+   "rank": 2285,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "O céu está azul.",
+    "fr": "Le ciel est bleu."
+   },
+   "cloze": "azul"
+  },
+  {
+   "id": "b.verde",
+   "fr": "Vert",
+   "pt": "verde",
+   "kind": "adjectif",
+   "rank": 2305,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Prefiro a camisola verde.",
+    "fr": "Je préfère le pull vert."
+   },
+   "cloze": "verde"
+  },
+  {
+   "id": "b.preto",
+   "fr": "Noir",
+   "pt": "preto",
+   "kind": "adjectif",
+   "rank": 2325,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Tenho um gato preto.",
+    "fr": "J’ai un chat noir."
+   },
+   "cloze": "preto",
+   "alt": [
+    "preta"
+   ]
+  },
+  {
+   "id": "b.branco",
+   "fr": "Blanc",
+   "pt": "branco",
+   "kind": "adjectif",
+   "rank": 2345,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Um vinho branco, se faz favor.",
+    "fr": "Un vin blanc, s’il vous plaît."
+   },
+   "cloze": "branco",
+   "alt": [
+    "branca"
+   ]
+  },
+  {
+   "id": "b.cinzento",
+   "fr": "Gris",
+   "pt": "cinzento",
+   "kind": "adjectif",
+   "rank": 2365,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Hoje o céu está cinzento.",
+    "fr": "Aujourd’hui le ciel est gris."
+   },
+   "cloze": "cinzento",
+   "alt": [
+    "cinzenta"
+   ],
+   "note": "Au Brésil : cinza."
+  },
+  {
+   "id": "b.castanho",
+   "fr": "Marron / châtain",
+   "pt": "castanho",
+   "kind": "adjectif",
+   "rank": 2385,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Ela tem o cabelo castanho.",
+    "fr": "Elle a les cheveux châtains."
+   },
+   "cloze": "castanho",
+   "alt": [
+    "castanha"
+   ],
+   "note": "Au Brésil : marrom."
+  },
+  {
+   "id": "b.rosa",
+   "fr": "Rose",
+   "pt": "cor-de-rosa",
+   "kind": "adjectif",
+   "rank": 2405,
+   "level": "A1",
+   "themes": [
+    "couleurs"
+   ],
+   "ex": {
+    "pt": "Comprei uma camisola cor-de-rosa.",
+    "fr": "J’ai acheté un pull rose."
+   },
+   "cloze": "cor-de-rosa"
+  },
+  {
+   "id": "b.cidade",
+   "fr": "Ville",
+   "pt": "a cidade",
+   "kind": "nom",
+   "rank": 2425,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "O Porto é a minha cidade preferida.",
+    "fr": "Porto est ma ville préférée."
+   },
+   "cloze": "cidade"
+  },
+  {
+   "id": "b.rua",
+   "fr": "Rue",
+   "pt": "a rua",
+   "kind": "nom",
+   "rank": 2445,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Moro nesta rua.",
+    "fr": "J’habite dans cette rue."
+   },
+   "cloze": "rua"
+  },
+  {
+   "id": "b.banco",
+   "fr": "Banque / banc",
+   "pt": "o banco",
+   "kind": "nom",
+   "rank": 2465,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Preciso de ir ao banco.",
+    "fr": "Je dois aller à la banque."
+   },
+   "cloze": "banco"
+  },
+  {
+   "id": "b.loja",
+   "fr": "Magasin",
+   "pt": "a loja",
+   "kind": "nom",
+   "rank": 2485,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "A loja fecha às sete.",
+    "fr": "Le magasin ferme à sept heures."
+   },
+   "cloze": "loja"
+  },
+  {
+   "id": "b.mercado",
+   "fr": "Marché",
+   "pt": "o mercado",
+   "kind": "nom",
+   "rank": 2505,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Compro fruta no mercado.",
+    "fr": "J’achète des fruits au marché."
+   },
+   "cloze": "mercado"
+  },
+  {
+   "id": "b.praca",
+   "fr": "Place",
+   "pt": "a praça",
+   "kind": "nom",
+   "rank": 2525,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Encontramo-nos na praça.",
+    "fr": "On se retrouve sur la place."
+   },
+   "cloze": "praça"
+  },
+  {
+   "id": "b.escola",
+   "fr": "École",
+   "pt": "a escola",
+   "kind": "nom",
+   "rank": 2545,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Os miúdos estão na escola.",
+    "fr": "Les enfants sont à l’école."
+   },
+   "cloze": "escola"
+  },
+  {
+   "id": "b.hospital",
+   "fr": "Hôpital",
+   "pt": "o hospital",
+   "kind": "nom",
+   "rank": 2565,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Ele está no hospital.",
+    "fr": "Il est à l’hôpital."
+   },
+   "cloze": "hospital"
+  },
+  {
+   "id": "b.mar",
+   "fr": "Mer",
+   "pt": "o mar",
+   "kind": "nom",
+   "rank": 2585,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "A água do mar está fria.",
+    "fr": "L’eau de la mer est froide."
+   },
+   "cloze": "mar"
+  },
+  {
+   "id": "b.rio",
+   "fr": "Fleuve / rivière",
+   "pt": "o rio",
+   "kind": "nom",
+   "rank": 2605,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Lisboa fica no rio Tejo.",
+    "fr": "Lisbonne est au bord du Tage."
+   },
+   "cloze": "rio"
+  },
+  {
+   "id": "b.aldeia",
+   "fr": "Village",
+   "pt": "a aldeia",
+   "kind": "nom",
+   "rank": 2625,
+   "level": "A2",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Os meus avós vivem numa aldeia.",
+    "fr": "Mes grands-parents vivent dans un village."
+   },
+   "cloze": "aldeia"
+  },
+  {
+   "id": "b.pais",
+   "fr": "Pays",
+   "pt": "o país",
+   "kind": "nom",
+   "rank": 2645,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Portugal é um país pequeno.",
+    "fr": "Le Portugal est un petit pays."
+   },
+   "cloze": "país",
+   "note": "País (pays) ≠ pais (parents)."
+  },
+  {
+   "id": "b.aviao",
+   "fr": "Avion",
+   "pt": "o avião",
+   "kind": "nom",
+   "rank": 2665,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "O avião sai às seis da manhã.",
+    "fr": "L’avion part à six heures du matin."
+   },
+   "cloze": "avião"
+  },
+  {
+   "id": "b.bicicleta",
+   "fr": "Vélo",
+   "pt": "a bicicleta",
+   "kind": "nom",
+   "rank": 2685,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Vou para o trabalho de bicicleta.",
+    "fr": "Je vais au travail à vélo."
+   },
+   "cloze": "bicicleta"
+  },
+  {
+   "id": "b.carro",
+   "fr": "Voiture",
+   "pt": "o carro",
+   "kind": "nom",
+   "rank": 2705,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "Deixei o carro à porta.",
+    "fr": "J’ai laissé la voiture devant la porte."
+   },
+   "cloze": "carro"
+  },
+  {
+   "id": "b.camisola",
+   "fr": "Pull",
+   "pt": "a camisola",
+   "kind": "nom",
+   "rank": 2725,
+   "level": "A1",
+   "themes": [
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Leva uma camisola, à noite faz frio.",
+    "fr": "Prends un pull, le soir il fait froid."
+   },
+   "cloze": "camisola",
+   "note": "Au Brésil, « camisola » = chemise de nuit."
+  },
+  {
+   "id": "b.calcas",
+   "fr": "Pantalon",
+   "pt": "as calças",
+   "kind": "nom",
+   "rank": 2745,
+   "level": "A1",
+   "themes": [
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Estas calças são muito caras.",
+    "fr": "Ce pantalon est très cher."
+   },
+   "cloze": "calças",
+   "note": "Toujours au pluriel."
+  },
+  {
+   "id": "b.camisa",
+   "fr": "Chemise",
+   "pt": "a camisa",
+   "kind": "nom",
+   "rank": 2765,
+   "level": "A1",
+   "themes": [
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Ele usa sempre camisa.",
+    "fr": "Il porte toujours une chemise."
+   },
+   "cloze": "camisa"
+  },
+  {
+   "id": "b.vestido",
+   "fr": "Robe",
+   "pt": "o vestido",
+   "kind": "nom",
+   "rank": 2785,
+   "level": "A1",
+   "themes": [
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Que vestido tão bonito!",
+    "fr": "Quelle jolie robe !"
+   },
+   "cloze": "vestido"
+  },
+  {
+   "id": "b.grande",
+   "fr": "Grand",
+   "pt": "grande",
+   "kind": "adjectif",
+   "rank": 2805,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A casa deles é muito grande.",
+    "fr": "Leur maison est très grande."
+   },
+   "cloze": "grande",
+   "note": "Pour la taille d’une personne : alto."
+  },
+  {
+   "id": "b.pequeno",
+   "fr": "Petit",
+   "pt": "pequeno",
+   "kind": "adjectif",
+   "rank": 2825,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O apartamento é pequeno mas giro.",
+    "fr": "L’appartement est petit mais mignon."
+   },
+   "cloze": "pequeno",
+   "alt": [
+    "pequena"
+   ]
+  },
+  {
+   "id": "b.novo",
+   "fr": "Nouveau / neuf / jeune",
+   "pt": "novo",
+   "kind": "adjectif",
+   "rank": 2845,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Comprei um telemóvel novo.",
+    "fr": "J’ai acheté un nouveau portable."
+   },
+   "cloze": "novo",
+   "alt": [
+    "nova"
+   ],
+   "note": "Mais novo = plus jeune."
+  },
+  {
+   "id": "b.velho",
+   "fr": "Vieux",
+   "pt": "velho",
+   "kind": "adjectif",
+   "rank": 2865,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Este carro já é muito velho.",
+    "fr": "Cette voiture est déjà très vieille."
+   },
+   "cloze": "velho",
+   "alt": [
+    "velha"
+   ],
+   "note": "Pour une personne, plus poli : « mais velho » (plus âgé) ou idoso."
+  },
+  {
+   "id": "b.bonito",
+   "fr": "Beau / joli",
+   "pt": "bonito",
+   "kind": "adjectif",
+   "rank": 2885,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A tua casa é muito bonita.",
+    "fr": "Ta maison est très jolie."
+   },
+   "cloze": "bonita",
+   "alt": [
+    "bonita",
+    "lindo",
+    "linda"
+   ]
+  },
+  {
+   "id": "b.feio",
+   "fr": "Laid / moche",
+   "pt": "feio",
+   "kind": "adjectif",
+   "rank": 2905,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O tempo hoje está feio.",
+    "fr": "Le temps est moche aujourd’hui."
+   },
+   "cloze": "feio",
+   "alt": [
+    "feia"
+   ]
+  },
+  {
+   "id": "b.mau",
+   "fr": "Mauvais",
+   "pt": "mau",
+   "kind": "adjectif",
+   "rank": 2925,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O filme era mau.",
+    "fr": "Le film était mauvais."
+   },
+   "cloze": "mau",
+   "alt": [
+    "má"
+   ],
+   "note": "Féminin : má. « Mal » est l’adverbe : estou mal."
+  },
+  {
+   "id": "b.vazio",
+   "fr": "Vide",
+   "pt": "vazio",
+   "kind": "adjectif",
+   "rank": 2945,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A garrafa está vazia.",
+    "fr": "La bouteille est vide."
+   },
+   "cloze": "vazia",
+   "alt": [
+    "vazia"
+   ]
+  },
+  {
+   "id": "b.alto",
+   "fr": "Grand (taille) / haut",
+   "pt": "alto",
+   "kind": "adjectif",
+   "rank": 2965,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O meu irmão é muito alto.",
+    "fr": "Mon frère est très grand."
+   },
+   "cloze": "alto",
+   "alt": [
+    "alta"
+   ]
+  },
+  {
+   "id": "b.baixo",
+   "fr": "Petit (taille) / bas",
+   "pt": "baixo",
+   "kind": "adjectif",
+   "rank": 2985,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Fala mais baixo, o bebé está a dormir.",
+    "fr": "Parle plus bas, le bébé dort."
+   },
+   "cloze": "baixo",
+   "alt": [
+    "baixa"
+   ]
+  },
+  {
+   "id": "b.rapido",
+   "fr": "Rapide",
+   "pt": "rápido",
+   "kind": "adjectif",
+   "rank": 3005,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O comboio é mais rápido do que o autocarro.",
+    "fr": "Le train est plus rapide que le bus."
+   },
+   "cloze": "rápido",
+   "alt": [
+    "rápida"
+   ]
+  },
+  {
+   "id": "b.lento",
+   "fr": "Lent",
+   "pt": "lento",
+   "kind": "adjectif",
+   "rank": 3025,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A internet está muito lenta.",
+    "fr": "Internet est très lent."
+   },
+   "cloze": "lenta",
+   "alt": [
+    "lenta"
+   ]
+  },
+  {
+   "id": "b.aberto",
+   "fr": "Ouvert",
+   "pt": "aberto",
+   "kind": "adjectif",
+   "rank": 3045,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A farmácia está aberta até às dez.",
+    "fr": "La pharmacie est ouverte jusqu’à dix heures."
+   },
+   "cloze": "aberta",
+   "alt": [
+    "aberta"
+   ]
+  },
+  {
+   "id": "b.fechado",
+   "fr": "Fermé",
+   "pt": "fechado",
+   "kind": "adjectif",
+   "rank": 3065,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O museu está fechado à segunda-feira.",
+    "fr": "Le musée est fermé le lundi."
+   },
+   "cloze": "fechado",
+   "alt": [
+    "fechada"
+   ]
+  },
+  {
+   "id": "b.limpo",
+   "fr": "Propre",
+   "pt": "limpo",
+   "kind": "adjectif",
+   "rank": 3085,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O quarto está limpo.",
+    "fr": "La chambre est propre."
+   },
+   "cloze": "limpo",
+   "alt": [
+    "limpa"
+   ]
+  },
+  {
+   "id": "b.sujo",
+   "fr": "Sale",
+   "pt": "sujo",
+   "kind": "adjectif",
+   "rank": 3105,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Os pratos estão sujos.",
+    "fr": "Les assiettes sont sales."
+   },
+   "cloze": "sujos",
+   "alt": [
+    "suja"
+   ]
+  },
+  {
+   "id": "b.feliz",
+   "fr": "Heureux / heureuse",
+   "pt": "feliz",
+   "kind": "adjectif",
+   "rank": 3125,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Estou muito feliz por te ver.",
+    "fr": "Je suis très heureux de te voir."
+   },
+   "cloze": "feliz"
+  },
+  {
+   "id": "b.triste",
+   "fr": "Triste",
+   "pt": "triste",
+   "kind": "adjectif",
+   "rank": 3145,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Porque é que estás triste?",
+    "fr": "Pourquoi tu es triste ?"
+   },
+   "cloze": "triste"
+  },
+  {
+   "id": "b.importante",
+   "fr": "Important",
+   "pt": "importante",
+   "kind": "adjectif",
+   "rank": 3165,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "É muito importante para mim.",
+    "fr": "C’est très important pour moi."
+   },
+   "cloze": "importante"
+  },
+  {
+   "id": "b.pior",
+   "fr": "Pire",
+   "pt": "pior",
+   "kind": "adjectif",
+   "rank": 3185,
+   "level": "A2",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O trânsito hoje está pior.",
+    "fr": "La circulation est pire aujourd’hui."
+   },
+   "cloze": "pior"
+  },
+  {
+   "id": "b.outro",
+   "fr": "Autre",
+   "pt": "outro",
+   "kind": "adjectif",
+   "rank": 3205,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Queres outro café?",
+    "fr": "Tu veux un autre café ?"
+   },
+   "cloze": "outro",
+   "alt": [
+    "outra"
+   ]
+  },
+  {
+   "id": "b.mesmo",
+   "fr": "Même",
+   "pt": "mesmo",
+   "kind": "adjectif",
+   "rank": 3225,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Temos o mesmo carro!",
+    "fr": "On a la même voiture !"
+   },
+   "cloze": "mesmo",
+   "alt": [
+    "mesma"
+   ],
+   "note": "À l’oral, « mesmo » = aussi « vraiment » : é mesmo bom."
+  },
+  {
+   "id": "b.preferido",
+   "fr": "Préféré",
+   "pt": "preferido",
+   "kind": "adjectif",
+   "rank": 3245,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Qual é o teu prato preferido?",
+    "fr": "Quel est ton plat préféré ?"
+   },
+   "cloze": "preferido",
+   "alt": [
+    "preferida",
+    "favorito"
+   ]
+  },
+  {
+   "id": "b.sozinho",
+   "fr": "Seul",
+   "pt": "sozinho",
+   "kind": "adjectif",
+   "rank": 3265,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Moro sozinho.",
+    "fr": "J’habite seul."
+   },
+   "cloze": "sozinho",
+   "alt": [
+    "sozinha"
+   ]
+  },
+  {
+   "id": "b.andarv",
+   "fr": "Marcher / aller (à pied)",
+   "pt": "andar",
+   "kind": "verbe",
+   "rank": 3285,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Gosto de andar a pé.",
+    "fr": "J’aime marcher."
+   },
+   "cloze": "andar",
+   "note": "« Andar a » + infinitif = être en train de (sur la durée) : ando a estudar muito."
+  },
+  {
+   "id": "b.tomar",
+   "fr": "Prendre (boisson, bus, douche)",
+   "pt": "tomar",
+   "kind": "verbe",
+   "rank": 3305,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vamos tomar um café?",
+    "fr": "On va prendre un café ?"
+   },
+   "cloze": "tomar",
+   "note": "Tomar o pequeno-almoço, tomar banho, tomar o autocarro."
+  },
+  {
+   "id": "b.chamarse",
+   "fr": "S’appeler",
+   "pt": "chamar-se",
+   "kind": "verbe",
+   "rank": 3325,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Chamo-me Baptiste, e tu?",
+    "fr": "Je m’appelle Baptiste, et toi ?"
+   },
+   "cloze": "Chamo-me",
+   "note": "« Como te chamas? » = comment tu t’appelles ?"
+  },
+  {
+   "id": "b.vender",
+   "fr": "Vendre",
+   "pt": "vender",
+   "kind": "verbe",
+   "rank": 3345,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vendi o carro na semana passada.",
+    "fr": "J’ai vendu la voiture la semaine dernière."
+   },
+   "cloze": "Vendi"
+  },
+  {
+   "id": "b.lavar",
+   "fr": "Laver",
+   "pt": "lavar",
+   "kind": "verbe",
+   "rank": 3365,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Lava a loiça, se faz favor.",
+    "fr": "Fais la vaisselle, s’il te plaît."
+   },
+   "cloze": "Lava"
+  },
+  {
+   "id": "b.cozinhar",
+   "fr": "Cuisiner",
+   "pt": "cozinhar",
+   "kind": "verbe",
+   "rank": 3385,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O meu namorado cozinha muito bem.",
+    "fr": "Mon copain cuisine très bien."
+   },
+   "cloze": "cozinha"
+  },
+  {
+   "id": "b.limpar",
+   "fr": "Nettoyer",
+   "pt": "limpar",
+   "kind": "verbe",
+   "rank": 3405,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Hoje tenho de limpar a casa.",
+    "fr": "Aujourd’hui, je dois nettoyer la maison."
+   },
+   "cloze": "limpar"
+  },
+  {
+   "id": "b.entrar",
+   "fr": "Entrer",
+   "pt": "entrar",
+   "kind": "verbe",
+   "rank": 3425,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Pode entrar!",
+    "fr": "Vous pouvez entrer !"
+   },
+   "cloze": "entrar"
+  },
+  {
+   "id": "b.subir",
+   "fr": "Monter",
+   "pt": "subir",
+   "kind": "verbe",
+   "rank": 3445,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vamos subir a pé.",
+    "fr": "On monte à pied."
+   },
+   "cloze": "subir",
+   "note": "Irrégulier : eu subo, tu sobes, ele sobe."
+  },
+  {
+   "id": "b.descer",
+   "fr": "Descendre",
+   "pt": "descer",
+   "kind": "verbe",
+   "rank": 3465,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Desce, o jantar está pronto!",
+    "fr": "Descends, le dîner est prêt !"
+   },
+   "cloze": "Desce"
+  },
+  {
+   "id": "b.mostrar",
+   "fr": "Montrer",
+   "pt": "mostrar",
+   "kind": "verbe",
+   "rank": 3485,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Mostra-me as fotografias!",
+    "fr": "Montre-moi les photos !"
+   },
+   "cloze": "Mostra-me"
+  },
+  {
+   "id": "b.usar",
+   "fr": "Utiliser / porter",
+   "pt": "usar",
+   "kind": "verbe",
+   "rank": 3505,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Uso o telemóvel para tudo.",
+    "fr": "J’utilise mon portable pour tout."
+   },
+   "cloze": "Uso"
+  },
+  {
+   "id": "b.vestir",
+   "fr": "Mettre (un vêtement)",
+   "pt": "vestir",
+   "kind": "verbe",
+   "rank": 3525,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels",
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Vou vestir uma camisola, está frio.",
+    "fr": "Je vais mettre un pull, il fait froid."
+   },
+   "cloze": "vestir",
+   "alt": [
+    "pôr"
+   ],
+   "note": "Irrégulier : eu visto. Vestir-se = s’habiller."
+  },
+  {
+   "id": "b.nadar",
+   "fr": "Nager",
+   "pt": "nadar",
+   "kind": "verbe",
+   "rank": 3545,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Sabes nadar?",
+    "fr": "Tu sais nager ?"
+   },
+   "cloze": "nadar"
+  },
+  {
+   "id": "b.cantar",
+   "fr": "Chanter",
+   "pt": "cantar",
+   "kind": "verbe",
+   "rank": 3565,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Ela canta muito bem.",
+    "fr": "Elle chante très bien."
+   },
+   "cloze": "canta"
+  },
+  {
+   "id": "b.dancar",
+   "fr": "Danser",
+   "pt": "dançar",
+   "kind": "verbe",
+   "rank": 3585,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vamos dançar?",
+    "fr": "On danse ?"
+   },
+   "cloze": "dançar"
+  },
+  {
+   "id": "b.viajar",
+   "fr": "Voyager",
+   "pt": "viajar",
+   "kind": "verbe",
+   "rank": 3605,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Adoro viajar sozinho.",
+    "fr": "J’adore voyager seul."
+   },
+   "cloze": "viajar"
+  },
+  {
+   "id": "b.explicar",
+   "fr": "Expliquer",
+   "pt": "explicar",
+   "kind": "verbe",
+   "rank": 3625,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Podes explicar outra vez?",
+    "fr": "Tu peux expliquer encore une fois ?"
+   },
+   "cloze": "explicar"
+  },
+  {
+   "id": "b.aprender",
+   "fr": "Apprendre",
+   "pt": "aprender",
+   "kind": "verbe",
+   "rank": 3645,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Estou a aprender português.",
+    "fr": "J’apprends le portugais."
+   },
+   "cloze": "aprender",
+   "note": "« Estou a » + infinitif = je suis en train de."
+  },
+  {
+   "id": "b.ensinar",
+   "fr": "Enseigner / apprendre à quelqu’un",
+   "pt": "ensinar",
+   "kind": "verbe",
+   "rank": 3665,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Ensinas-me a fazer isto?",
+    "fr": "Tu m’apprends à faire ça ?"
+   },
+   "cloze": "Ensinas-me"
+  },
+  {
+   "id": "b.responder",
+   "fr": "Répondre",
+   "pt": "responder",
+   "kind": "verbe",
+   "rank": 3685,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Ainda não me respondeste.",
+    "fr": "Tu ne m’as pas encore répondu."
+   },
+   "cloze": "respondeste"
+  },
+  {
+   "id": "b.receber",
+   "fr": "Recevoir",
+   "pt": "receber",
+   "kind": "verbe",
+   "rank": 3705,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Recebi a tua mensagem.",
+    "fr": "J’ai reçu ton message."
+   },
+   "cloze": "Recebi"
+  },
+  {
+   "id": "b.acontecer",
+   "fr": "Arriver / se passer",
+   "pt": "acontecer",
+   "kind": "verbe",
+   "rank": 3725,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O que é que aconteceu?",
+    "fr": "Qu’est-ce qui s’est passé ?"
+   },
+   "cloze": "aconteceu"
+  },
+  {
+   "id": "b.cair",
+   "fr": "Tomber",
+   "pt": "cair",
+   "kind": "verbe",
+   "rank": 3745,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O telemóvel caiu ao chão.",
+    "fr": "Le portable est tombé par terre."
+   },
+   "cloze": "caiu",
+   "note": "Irrégulier : eu caio, ele cai ; passé : caí, caiu."
+  },
+  {
+   "id": "b.partir",
+   "fr": "Casser",
+   "pt": "partir",
+   "kind": "verbe",
+   "rank": 3765,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Parti o copo sem querer.",
+    "fr": "J’ai cassé le verre sans faire exprès."
+   },
+   "cloze": "Parti",
+   "alt": [
+    "estragar"
+   ],
+   "note": "Au Portugal, partir = surtout casser (partiu-se = ça s’est cassé). S’en aller : ir embora."
+  },
+  {
+   "id": "b.mandar",
+   "fr": "Envoyer",
+   "pt": "mandar",
+   "kind": "verbe",
+   "rank": 3785,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Manda-me uma mensagem.",
+    "fr": "Envoie-moi un message."
+   },
+   "cloze": "Manda-me",
+   "alt": [
+    "enviar"
+   ]
+  },
+  {
+   "id": "b.chover",
+   "fr": "Pleuvoir",
+   "pt": "chover",
+   "kind": "verbe",
+   "rank": 3805,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "temps"
+   ],
+   "ex": {
+    "pt": "Está a chover imenso.",
+    "fr": "Il pleut énormément."
+   },
+   "cloze": "chover"
+  },
+  {
+   "id": "b.preferir",
+   "fr": "Préférer",
+   "pt": "preferir",
+   "kind": "verbe",
+   "rank": 3825,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Prefiro ficar em casa.",
+    "fr": "Je préfère rester à la maison."
+   },
+   "cloze": "Prefiro",
+   "note": "Irrégulier : eu prefiro, tu preferes."
+  },
+  {
+   "id": "b.procurar",
+   "fr": "Chercher",
+   "pt": "procurar",
+   "kind": "verbe",
+   "rank": 3845,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Procuro um apartamento perto do centro.",
+    "fr": "Je cherche un appartement près du centre."
+   },
+   "cloze": "Procuro",
+   "note": "« Estar à procura de » = être à la recherche de."
+  },
+  {
+   "id": "b.pouco",
+   "fr": "Peu / un peu",
+   "pt": "pouco",
+   "kind": "mot",
+   "rank": 3865,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Falo um pouco de português.",
+    "fr": "Je parle un peu portugais."
+   },
+   "cloze": "pouco",
+   "alt": [
+    "um bocadinho"
+   ]
+  },
+  {
+   "id": "b.nada",
+   "fr": "Rien",
+   "pt": "nada",
+   "kind": "mot",
+   "rank": 3885,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Não percebi nada.",
+    "fr": "Je n’ai rien compris."
+   },
+   "cloze": "nada",
+   "note": "Avec « não » devant le verbe : não quero nada."
+  },
+  {
+   "id": "b.ninguem",
+   "fr": "Personne",
+   "pt": "ninguém",
+   "kind": "mot",
+   "rank": 3905,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Não está ninguém em casa.",
+    "fr": "Il n’y a personne à la maison."
+   },
+   "cloze": "ninguém"
+  },
+  {
+   "id": "b.alguem",
+   "fr": "Quelqu’un",
+   "pt": "alguém",
+   "kind": "mot",
+   "rank": 3925,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Está alguém aí?",
+    "fr": "Il y a quelqu’un ?"
+   },
+   "cloze": "alguém"
+  },
+  {
+   "id": "b.todos",
+   "fr": "Tous / tout le monde",
+   "pt": "todos",
+   "kind": "mot",
+   "rank": 3945,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Vou ao ginásio todos os dias.",
+    "fr": "Je vais à la salle de sport tous les jours."
+   },
+   "cloze": "todos",
+   "alt": [
+    "todas"
+   ]
+  },
+  {
+   "id": "b.juntos",
+   "fr": "Ensemble",
+   "pt": "juntos",
+   "kind": "mot",
+   "rank": 3965,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Vamos juntos?",
+    "fr": "On y va ensemble ?"
+   },
+   "cloze": "juntos",
+   "alt": [
+    "juntas"
+   ]
+  },
+  {
+   "id": "b.quase",
+   "fr": "Presque",
+   "pt": "quase",
+   "kind": "mot",
+   "rank": 3985,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Já estou quase a chegar.",
+    "fr": "J’arrive presque."
+   },
+   "cloze": "quase"
+  },
+  {
+   "id": "b.talvez",
+   "fr": "Peut-être",
+   "pt": "talvez",
+   "kind": "mot",
+   "rank": 4005,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Talvez amanhã.",
+    "fr": "Peut-être demain."
+   },
+   "cloze": "Talvez",
+   "alt": [
+    "se calhar"
+   ],
+   "note": "« Se calhar » est plus courant à l’oral."
+  },
+  {
+   "id": "b.ali",
+   "fr": "Là-bas",
+   "pt": "ali",
+   "kind": "mot",
+   "rank": 4025,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "O café é ali.",
+    "fr": "Le café est là-bas."
+   },
+   "cloze": "ali",
+   "alt": [
+    "lá"
+   ]
+  },
+  {
+   "id": "b.dentro",
+   "fr": "Dedans / à l’intérieur",
+   "pt": "dentro",
+   "kind": "mot",
+   "rank": 4045,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "As chaves estão dentro da mala.",
+    "fr": "Les clés sont dans le sac."
+   },
+   "cloze": "dentro"
+  },
+  {
+   "id": "b.debaixo",
+   "fr": "Sous / en dessous",
+   "pt": "debaixo",
+   "kind": "mot",
+   "rank": 4065,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "O gato está debaixo da mesa.",
+    "fr": "Le chat est sous la table."
+   },
+   "cloze": "debaixo"
+  },
+  {
+   "id": "b.aolado",
+   "fr": "À côté",
+   "pt": "ao lado",
+   "kind": "mot",
+   "rank": 4085,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "A farmácia fica ao lado do banco.",
+    "fr": "La pharmacie est à côté de la banque."
+   },
+   "cloze": "ao lado"
+  },
+  {
+   "id": "b.muito",
+   "fr": "Très / beaucoup",
+   "pt": "muito",
+   "kind": "mot",
+   "rank": 4105,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Gosto muito de Lisboa.",
+    "fr": "J’aime beaucoup Lisbonne."
+   },
+   "cloze": "muito",
+   "note": "Muito bom = très bon ; muitos amigos = beaucoup d’amis."
+  },
+  {
+   "id": "b.bem",
+   "fr": "Bien",
+   "pt": "bem",
+   "kind": "mot",
+   "rank": 4125,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Falas muito bem português!",
+    "fr": "Tu parles très bien portugais !"
+   },
+   "cloze": "bem"
+  },
+  {
+   "id": "b.mal",
+   "fr": "Mal",
+   "pt": "mal",
+   "kind": "mot",
+   "rank": 4145,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Dormi mal esta noite.",
+    "fr": "J’ai mal dormi cette nuit."
+   },
+   "cloze": "mal"
+  },
+  {
+   "id": "b.mais",
+   "fr": "Plus",
+   "pt": "mais",
+   "kind": "mot",
+   "rank": 4165,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Queres mais sopa?",
+    "fr": "Tu veux encore de la soupe ?"
+   },
+   "cloze": "mais"
+  },
+  {
+   "id": "b.com",
+   "fr": "Avec",
+   "pt": "com",
+   "kind": "mot",
+   "rank": 4185,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Vou jantar com os meus amigos.",
+    "fr": "Je vais dîner avec mes amis."
+   },
+   "cloze": "com",
+   "note": "Avec moi : comigo ; avec toi : contigo ; avec nous : connosco."
+  },
+  {
+   "id": "b.sem",
+   "fr": "Sans",
+   "pt": "sem",
+   "kind": "mot",
+   "rank": 4205,
+   "level": "A1",
+   "themes": [
+    "mots outils"
+   ],
+   "ex": {
+    "pt": "Um café sem açúcar, se faz favor.",
+    "fr": "Un café sans sucre, s’il vous plaît."
+   },
+   "cloze": "sem"
   }
  ]
 }
