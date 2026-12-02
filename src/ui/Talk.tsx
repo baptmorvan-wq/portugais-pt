@@ -56,7 +56,9 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
   const say = useSpeak()
   const [turn, setTurn] = useState(0)
   const [mine, setMine] = useState<Line[]>([])
-  const [showFr, setShowFr] = useState(true)
+  const [showFr, setShowFr] = useState(false)
+  const [revealed, setRevealed] = useState<Set<number>>(new Set())
+  const [optFr, setOptFr] = useState(false)
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [listening, setListening] = useState(false)
@@ -140,6 +142,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     setMine((l) => [...l, { who: 'me', pt: o.ok ? o.pt : good.pt, fr: o.ok ? o.fr : good.fr }])
     stopAudio()
     setPicked(null)
+    setOptFr(false)
     setSpeechMsg(null)
     setTurn((n) => n + 1)
   }
@@ -165,7 +168,17 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
               <PtText text={l.pt} style={{ flex: 1 }} />
               {l.who === 'npc' && <AudioButton text={l.pt} />}
             </div>
-            {(showFr || l.who === 'me' || (i === lines.length - 1 && picked !== null)) && <div className="tr">{l.fr}</div>}
+            {showFr || revealed.has(i) ? (
+              <div className="tr">{l.fr}</div>
+            ) : (
+              <button
+                type="button"
+                className="tr-btn"
+                onClick={() => setRevealed((r) => new Set(r).add(i))}
+              >
+                Traduire
+              </button>
+            )}
             {l.who === 'npc' && i === lines.length - 1 && !finished && (
               <div style={{ marginTop: 6 }}>
                 <AudioButton text={l.pt} slow label="Lentement" />
@@ -176,7 +189,14 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
 
         {!finished && t && (
           <div className="stack" style={{ marginTop: 12 }}>
-            <div className="ex-label">Ta réponse</div>
+            <div className="row spread">
+              <div className="ex-label">Ta réponse</div>
+              {picked === null && !showFr && (
+                <button type="button" className="tr-btn" onClick={() => setOptFr(!optFr)}>
+                  {optFr ? 'Masquer la traduction' : 'Traduire les réponses'}
+                </button>
+              )}
+            </div>
             {options.map((o, i) => {
               let cls = 'choice'
               if (picked !== null) {
@@ -187,7 +207,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
                 <HapticTap key={i} onTap={() => choose(i)} disabled={picked !== null}>
                 <button className={cls} onClick={() => choose(i)} disabled={picked !== null} style={{ width: '100%' }}>
                   <span lang="pt-PT">{o.pt}</span>
-                  <div className="small muted" style={{ fontWeight: 500 }}>{o.fr}</div>
+                  {(optFr || showFr || picked !== null) && <div className="small muted" style={{ fontWeight: 500 }}>{o.fr}</div>}
                   {picked !== null && o.why && (i === picked || o.ok) && <div className="small" style={{ fontWeight: 500, marginTop: 4 }}>{o.why}</div>}
                 </button>
                 </HapticTap>

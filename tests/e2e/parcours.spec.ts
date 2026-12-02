@@ -70,6 +70,8 @@ test('réglages conservés et export de sauvegarde', async ({ page }) => {
   const sound = page.getByRole('switch', { name: 'Sons' })
   await expect(sound).toHaveAttribute('aria-checked', 'true')
   await sound.click()
+  await expect(sound).toHaveAttribute('aria-checked', 'false')
+  await page.waitForTimeout(300)
   await page.reload()
   await page.getByRole('button', { name: 'Réglages', exact: true }).click()
   await expect(page.getByRole('switch', { name: 'Sons' })).toHaveAttribute('aria-checked', 'false')
