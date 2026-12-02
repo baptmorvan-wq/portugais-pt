@@ -91,6 +91,14 @@ export function SettingsScreen() {
           value={settings.haptics}
           onChange={(v) => set({ haptics: v })}
         />
+        {!vibrationSupported() && (
+          <Toggle
+            label="Tic haptique iPhone (expérimental)"
+            desc="Léger tic quand tu touches une réponse, le même pour une bonne ou une mauvaise. Astuce non officielle d’iOS 18+, qui peut ne pas marcher sur ton iPhone."
+            value={settings.iosHaptic}
+            onChange={(v) => set({ iosHaptic: v })}
+          />
+        )}
         <Toggle label="Animations" desc="Confettis, transitions, secousses" value={settings.animations} onChange={(v) => set({ animations: v })} />
         <Toggle label="Avancer automatiquement" desc="Passe à la suite après une bonne réponse" value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
         <Toggle label="Exercices à l’oral" desc="Prononcer des mots (micro)" value={settings.speechExercises} onChange={(v) => set({ speechExercises: v })} />

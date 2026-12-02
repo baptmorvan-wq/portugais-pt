@@ -14,6 +14,7 @@ VOICE_ALT = 'pt-PT-DuarteNeural'
 # Budget de temps par publication : le reste sera généré à la publication suivante.
 BUDGET_S = int(os.environ.get('AUDIO_BUDGET_S', '420'))
 START = time.monotonic()
+START_WALL = time.time()
 
 
 def fnv1a(text: str) -> str:
@@ -48,7 +49,11 @@ async def main():
     texts = json.load(open(os.path.join(ROOT, 'content', 'tts_texts.json'), encoding='utf-8'))
     dlg = json.load(open(os.path.join(ROOT, 'public', 'data', 'dialogues.json'), encoding='utf-8'))
     npc_lines = {t['npc']['pt'] for d in dlg['dialogues'] for t in d['turns']}
-    todo = [t for t in texts if not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
+    piper_path = os.path.join(OUT, 'piper.json')
+    piper = set(json.load(open(piper_path))) if os.path.exists(piper_path) else set()
+    todo = [t for t in texts if fnv1a(t) in piper or not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
+    # Les mots isolés d'abord (les plus écoutés), puis les phrases.
+    todo.sort(key=lambda t: (len(t.split()) > 3, t))
     print(f'{len(texts)} textes, {len(todo)} à générer')
     sem = asyncio.Semaphore(3)
     failures = 0
@@ -70,6 +75,8 @@ async def main():
                 failures += 1
 
     await asyncio.gather(*(one(t) for t in todo))
+    still_piper = {h for h in piper if os.path.getmtime(os.path.join(OUT, h + '.mp3')) < START_WALL} if piper else set()
+    json.dump(sorted(still_piper), open(piper_path, 'w'))
     have = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3'))
     wanted = {fnv1a(t) for t in texts}
     index = [h for h in have if h in wanted]
@@ -77,5 +84,46 @@ async def main():
     print(f'{len(index)} fichiers audio disponibles, {failures} échecs')
 
 
+def piper_fill():
+    """Complète les fichiers manquants avec Piper (voix pt-PT « tugão », libre, hors ligne).
+    Ces fichiers sont notés dans piper.json pour être remplacés par la voix neuronale plus tard."""
+    import subprocess, wave
+    texts = json.load(open(os.path.join(ROOT, 'content', 'tts_texts.json'), encoding='utf-8'))
+    missing = [t for t in texts if not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
+    if not missing:
+        return
+    print(f'Piper : {len(missing)} fichiers à compléter')
+    model_dir = os.path.join(ROOT, '.piper')
+    os.makedirs(model_dir, exist_ok=True)
+    name = 'pt_PT-tugão-medium'
+    model = os.path.join(model_dir, name + '.onnx')
+    if not os.path.exists(model):
+        subprocess.run([sys.executable, '-m', 'piper.download_voices', '--download-dir', model_dir, name], check=True)
+    from piper import PiperVoice
+    voice = PiperVoice.load(model)
+    done = json.load(open(os.path.join(OUT, 'piper.json'))) if os.path.exists(os.path.join(OUT, 'piper.json')) else []
+    for t in missing:
+        h = fnv1a(t)
+        wav = os.path.join(model_dir, h + '.wav')
+        with wave.open(wav, 'wb') as w:
+            if hasattr(voice, 'synthesize_wav'):
+                voice.synthesize_wav(t, w)
+            else:
+                voice.synthesize(t, w)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-b:a', '48k', os.path.join(OUT, h + '.mp3')], check=True)
+        os.remove(wav)
+        done.append(h)
+    json.dump(sorted(set(done)), open(os.path.join(OUT, 'piper.json'), 'w'))
+    wanted = {fnv1a(t) for t in texts}
+    index = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] in wanted)
+    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'))
+    print(f'{len(index)} fichiers audio disponibles après Piper')
+
+
 if __name__ == '__main__':
-    asyncio.run(main())
+    if '--piper' in sys.argv:
+        sys.argv.remove('--piper')
+        OUT = sys.argv[1] if len(sys.argv) > 1 else OUT
+        piper_fill()
+    else:
+        asyncio.run(main())

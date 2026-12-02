@@ -209,6 +209,8 @@ export async function loadSession(): Promise<SessionState | null> {
 export interface Settings {
   sound: boolean
   haptics: boolean
+  /** Tic haptique expérimental sur iPhone (interrupteur système). */
+  iosHaptic: boolean
   animations: boolean
   speechExercises: boolean
   typingExercises: boolean
@@ -220,6 +222,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   haptics: true,
+  iosHaptic: true,
   animations: true,
   speechExercises: true,
   typingExercises: true,

@@ -1,3 +1,4 @@
+import { PtText } from './PtText'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
@@ -9,6 +10,7 @@ import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
 import { IconBack, IconMic } from './icons'
+import { HapticTap } from './Haptic'
 
 export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
   const { catalog } = useApp()
@@ -54,7 +56,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
   const say = useSpeak()
   const [turn, setTurn] = useState(0)
   const [mine, setMine] = useState<Line[]>([])
-  const [showFr, setShowFr] = useState(false)
+  const [showFr, setShowFr] = useState(true)
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [listening, setListening] = useState(false)
@@ -160,9 +162,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
         {lines.map((l, i) => (
           <div key={i} className={`bubble ${l.who}`}>
             <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
-              <span lang="pt-PT" style={{ flex: 1 }}>
-                {l.pt}
-              </span>
+              <PtText text={l.pt} style={{ flex: 1 }} />
               {l.who === 'npc' && <AudioButton text={l.pt} />}
             </div>
             {(showFr || l.who === 'me' || (i === lines.length - 1 && picked !== null)) && <div className="tr">{l.fr}</div>}
@@ -184,11 +184,13 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
                 else if (i === picked) cls += ' wrong shake'
               }
               return (
-                <button key={i} className={cls} onClick={() => choose(i)} disabled={picked !== null} style={{ width: '100%' }}>
+                <HapticTap key={i} onTap={() => choose(i)} disabled={picked !== null}>
+                <button className={cls} onClick={() => choose(i)} disabled={picked !== null} style={{ width: '100%' }}>
                   <span lang="pt-PT">{o.pt}</span>
-                  {picked !== null && <div className="small muted" style={{ fontWeight: 500 }}>{o.fr}</div>}
+                  <div className="small muted" style={{ fontWeight: 500 }}>{o.fr}</div>
                   {picked !== null && o.why && (i === picked || o.ok) && <div className="small" style={{ fontWeight: 500, marginTop: 4 }}>{o.why}</div>}
                 </button>
+                </HapticTap>
               )
             })}
             {picked === null && settings.speechExercises && sttSupported() && (

@@ -52,6 +52,13 @@ jobs:
           pip install "edge-tts>=7.2.7"
           python scripts/gen_audio.py
 
+      - name: Compléter l'audio manquant avec Piper (voix pt-PT libre)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install piper-tts
+          python scripts/gen_audio.py --piper
+
       - name: Construire l'app
         run: npm run build
         env:

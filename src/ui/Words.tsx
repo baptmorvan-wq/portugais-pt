@@ -1,3 +1,4 @@
+import { PtText } from './PtText'
 import { useEffect, useMemo, useState } from 'react'
 import { getCards } from '../data/repo'
 import { MASTERY_LABEL, mastery, type CardRecord } from '../core/srs'
@@ -84,8 +85,8 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
                     <AudioButton text={it.pt} />
                     <AudioButton text={it.pt} slow />
                   </div>
-                  <p style={{ marginBottom: 2, fontWeight: 700 }} lang="pt-PT">
-                    {it.ex.pt}
+                  <p style={{ marginBottom: 2, fontWeight: 700 }}>
+                    <PtText text={it.ex.pt} />
                   </p>
                   <p className="muted" style={{ marginTop: 0 }}>
                     {it.ex.fr}

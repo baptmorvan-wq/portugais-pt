@@ -1,6 +1,7 @@
 // Chargement du catalogue : fichiers JSON dans /data, listés par packs.json.
 // Ajouter un fichier et l'inscrire dans packs.json suffit : pas de recompilation.
 import type { Dialogue, Item } from '../core/types'
+import { setGlossary } from '../core/gloss'
 
 export interface Catalog {
   items: Item[]
@@ -16,6 +17,7 @@ interface PacksIndex {
   packs: string[]
   dialogues: string[]
   paradigms: string
+  glossary?: string
 }
 
 const base = () => import.meta.env.BASE_URL + 'data/'
@@ -44,6 +46,7 @@ export async function loadCatalog(custom: Item[] = []): Promise<Catalog> {
   const packs = await Promise.all(idx.packs.map((p) => getJSON<{ items: Item[] }>(base() + p)))
   const dlg = await Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p)))
   const paradigms = await getJSON<Record<string, string[]>>(base() + idx.paradigms, {})
+  if (idx.glossary) setGlossary(await getJSON<Record<string, string>>(base() + idx.glossary, {}))
   const audio = await getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', [])
   return buildCatalog(
     [...packs.flatMap((p) => p.items), ...custom],

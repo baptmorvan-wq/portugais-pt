@@ -1057,3 +1057,25 @@ select {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Retour haptique iOS (expérimental) : interrupteur invisible posé sur le bouton */
+.haptic-wrap {
+  position: relative;
+}
+
+.haptic-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0.011;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* Mots touchables (traduction mot à mot) */
+.gw { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, currentColor 45%, transparent); -webkit-tap-highlight-color: transparent; }
+.gw.on { background: color-mix(in srgb, var(--sun, #ffc83d) 45%, transparent); border-radius: 4px; }
+.gloss-pop { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--sun, #ffc83d) 25%, transparent); width: fit-content; animation: pop .18s ease-out; }
+.no-anim .gloss-pop { animation: none; }

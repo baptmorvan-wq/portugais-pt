@@ -5,8 +5,10 @@ import { compareSpeech, matchAnswer, normalize, type MatchQuality, type SpeechRe
 import { shuffle, mulberry32 } from '../core/rng'
 import { listenOnce, sttSupported, cancelListening } from '../platform/stt'
 import { recorderSupported, startRecording } from '../platform/recorder'
+import { PtText } from './PtText'
 import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
+import { HapticTap } from './Haptic'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -63,9 +65,8 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           </div>
         </div>
         <div className="example">
-          <div style={{ fontSize: 19, fontWeight: 700 }} lang="pt-PT">
-            {item.ex.pt}
-          </div>
+          <PtText text={item.ex.pt} style={{ fontSize: 19, fontWeight: 700, display: 'block' }} />
+          <div className="small muted" style={{ marginTop: 2 }}>Touche un mot pour sa traduction.</div>
           <div className="muted" style={{ marginTop: 4 }}>
             {item.ex.fr}
           </div>
@@ -147,9 +148,11 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
             else if (c === picked) cls += ' wrong shake'
           }
           return (
-            <button key={c} className={cls} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' ? 'fr' : 'pt-PT'} data-correct={TEST && c === ex.answer ? 'true' : undefined}>
-              {c}
-            </button>
+            <HapticTap key={c} onTap={() => choose(c)} disabled={!!picked || locked}>
+              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' ? 'fr' : 'pt-PT'} data-correct={TEST && c === ex.answer ? 'true' : undefined}>
+                {c}
+              </button>
+            </HapticTap>
           )
         })}
       </div>
@@ -480,16 +483,20 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
       <div className="match-grid">
         <div className="stack">
           {left.map((i) => (
-            <button key={i.id} className={cls(i.id, 'l')} onClick={() => !wrong && setSelL(i.id)} lang="pt-PT" style={{ width: '100%' }}>
-              {i.pt}
-            </button>
+            <HapticTap key={i.id} onTap={() => !wrong && setSelL(i.id)} disabled={gone.has(i.id)}>
+              <button className={cls(i.id, 'l')} onClick={() => !wrong && setSelL(i.id)} lang="pt-PT" style={{ width: '100%' }}>
+                {i.pt}
+              </button>
+            </HapticTap>
           ))}
         </div>
         <div className="stack">
           {right.map((i) => (
-            <button key={i.id} className={cls(i.id, 'r')} onClick={() => !wrong && setSelR(i.id)} style={{ width: '100%' }}>
-              {i.fr}
-            </button>
+            <HapticTap key={i.id} onTap={() => !wrong && setSelR(i.id)} disabled={gone.has(i.id)}>
+              <button className={cls(i.id, 'r')} onClick={() => !wrong && setSelR(i.id)} style={{ width: '100%' }}>
+                {i.fr}
+              </button>
+            </HapticTap>
           ))}
         </div>
       </div>
@@ -540,9 +547,7 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
         <div className="row" style={{ marginTop: 8, gap: 8, alignItems: 'center' }}>
           <AudioButton text={showPt} />
           <div>
-            <div style={{ fontWeight: 700 }} lang="pt-PT">
-              {showPt}
-            </div>
+            <PtText text={showPt} style={{ fontWeight: 700, display: 'block' }} />
             <div className="small">{showPt === ex.item.pt ? ex.item.fr : ex.item.ex.fr}</div>
           </div>
         </div>

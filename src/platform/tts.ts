@@ -50,7 +50,8 @@ export function stop() {
     current.pause()
     current = null
   }
-  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+  // iOS : appeler cancel() juste avant speak() peut faire taire la phrase suivante.
+  if (typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel()
 }
 
 export interface SpeakOptions {
@@ -94,6 +95,8 @@ function speakDevice(text: string, rate: number, voiceURI?: string): Promise<voi
     u.rate = rate < 1 ? Math.max(0.5, rate) : 1
     u.onend = () => resolve()
     u.onerror = () => resolve()
+    // iOS met parfois la synthèse en pause : on la relance.
+    if (speechSynthesis.paused) speechSynthesis.resume()
     speechSynthesis.speak(u)
     // Sécurité : certains iPhone ne déclenchent jamais onend.
     setTimeout(resolve, 1500 + text.length * 120)

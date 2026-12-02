@@ -52,7 +52,15 @@ dump('vocabulaire.json', {'items': items})
 dump('conjugaisons.json', {'items': forms})
 dump('paradigmes.json', paradigms)
 dump('dialogues.json', {'dialogues': dialogues})
-dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json'})
+gloss = {}
+with open(os.path.join(os.path.dirname(__file__), 'glossaire.txt'), encoding='utf-8') as f:
+    for line in f:
+        line = line.strip()
+        if line and not line.startswith('#'):
+            k, v = line.split('|', 1)
+            gloss[k.strip().lower()] = v.strip()
+dump('glossaire.json', gloss)
+dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json'})
 
 # Liste de tous les textes à vocaliser (pour la génération audio).
 texts = set()

@@ -29,3 +29,4 @@ test-results
 playwright-report
 content/__pycache__
 __pycache__/
+.piper/
