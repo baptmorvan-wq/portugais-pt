@@ -1,0 +1,1120 @@
+{
+ "dialogues": [
+  {
+   "id": "d.amigo",
+   "title": "Un café avec un ami",
+   "situation": "Tu croises Tiago, un ami portugais.",
+   "level": "A1",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Olá! Então, tudo bem?",
+      "fr": "Salut ! Alors, ça va ?"
+     },
+     "options": [
+      {
+       "pt": "Tudo, e contigo?",
+       "fr": "Oui, et toi ?",
+       "ok": true
+      },
+      {
+       "pt": "Tenho vinte anos.",
+       "fr": "J’ai vingt ans.",
+       "ok": false,
+       "why": "Ça ne répond pas à la question."
+      },
+      {
+       "pt": "Até amanhã!",
+       "fr": "À demain !",
+       "ok": false,
+       "why": "Tu viens d’arriver !"
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Tudo ótimo. Queres tomar alguma coisa?",
+      "fr": "Super. Tu veux prendre quelque chose ?"
+     },
+     "options": [
+      {
+       "pt": "Sim, um galão, se faz favor.",
+       "fr": "Oui, un galão, s’il te plaît.",
+       "ok": true
+      },
+      {
+       "pt": "Sou de França.",
+       "fr": "Je viens de France.",
+       "ok": false
+      },
+      {
+       "pt": "Está a chover.",
+       "fr": "Il pleut.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "O que é que fizeste no fim de semana?",
+      "fr": "Qu’est-ce que tu as fait ce week-end ?"
+     },
+     "options": [
+      {
+       "pt": "Fui à praia com uns amigos.",
+       "fr": "Je suis allé à la plage avec des amis.",
+       "ok": true
+      },
+      {
+       "pt": "Vou à praia amanhã.",
+       "fr": "Je vais à la plage demain.",
+       "ok": false,
+       "why": "C’est le futur ; on te demande le passé."
+      },
+      {
+       "pt": "Faço anos em março.",
+       "fr": "Mon anniversaire est en mars.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Que fixe! Estava bom tempo?",
+      "fr": "Trop cool ! Il faisait beau ?"
+     },
+     "options": [
+      {
+       "pt": "Estava ótimo, muito sol.",
+       "fr": "Il faisait super beau, plein de soleil.",
+       "ok": true
+      },
+      {
+       "pt": "Sou muito bom.",
+       "fr": "Je suis très bon.",
+       "ok": false
+      },
+      {
+       "pt": "Não tenho tempo.",
+       "fr": "Je n’ai pas le temps.",
+       "ok": false,
+       "why": "« Tempo » veut dire temps (météo) ici."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Bem, tenho de ir. Até logo!",
+      "fr": "Bon, je dois y aller. À plus !"
+     },
+     "options": [
+      {
+       "pt": "Até logo, bom trabalho!",
+       "fr": "À plus, bon travail !",
+       "ok": true
+      },
+      {
+       "pt": "Bom dia!",
+       "fr": "Bonjour !",
+       "ok": false,
+       "why": "On dit « bom dia » pour saluer, pas pour partir."
+      },
+      {
+       "pt": "Tenho fome.",
+       "fr": "J’ai faim.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 1
+  },
+  {
+   "id": "d.cafe",
+   "title": "Commander au café",
+   "situation": "Tu commandes au comptoir d’une pastelaria.",
+   "level": "A1",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Bom dia! O que vai ser?",
+      "fr": "Bonjour ! Qu’est-ce que ce sera ?"
+     },
+     "options": [
+      {
+       "pt": "Uma bica e um pastel de nata, se faz favor.",
+       "fr": "Un expresso et un pastel de nata, s’il vous plaît.",
+       "ok": true
+      },
+      {
+       "pt": "Estou bem, obrigado.",
+       "fr": "Je vais bien, merci.",
+       "ok": false,
+       "why": "On ne te demande pas comment tu vas."
+      },
+      {
+       "pt": "Sou o Baptiste.",
+       "fr": "Je suis Baptiste.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Mais alguma coisa?",
+      "fr": "Autre chose ?"
+     },
+     "options": [
+      {
+       "pt": "Não, é só isso, obrigado.",
+       "fr": "Non, ce sera tout, merci.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, tenho.",
+       "fr": "Oui, j’en ai.",
+       "ok": false
+      },
+      {
+       "pt": "Não sei onde fica.",
+       "fr": "Je ne sais pas où c’est.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "É para comer aqui ou para levar?",
+      "fr": "C’est sur place ou à emporter ?"
+     },
+     "options": [
+      {
+       "pt": "Para levar, se faz favor.",
+       "fr": "À emporter, s’il vous plaît.",
+       "ok": true
+      },
+      {
+       "pt": "Para trazer.",
+       "fr": "Pour apporter.",
+       "ok": false,
+       "why": "Trazer = apporter vers ici. À emporter = para levar."
+      },
+      {
+       "pt": "Para comer amanhã.",
+       "fr": "Pour manger demain.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "São dois euros e dez.",
+      "fr": "Ça fait deux euros dix."
+     },
+     "options": [
+      {
+       "pt": "Posso pagar com cartão?",
+       "fr": "Je peux payer par carte ?",
+       "ok": true
+      },
+      {
+       "pt": "Quanto custa?",
+       "fr": "Combien ça coûte ?",
+       "ok": false,
+       "why": "Il vient de te donner le prix."
+      },
+      {
+       "pt": "São duas horas.",
+       "fr": "Il est deux heures.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Pode, claro. Aqui tem o talão.",
+      "fr": "Bien sûr. Voici votre ticket."
+     },
+     "options": [
+      {
+       "pt": "Obrigado, bom dia!",
+       "fr": "Merci, bonne journée !",
+       "ok": true
+      },
+      {
+       "pt": "De nada.",
+       "fr": "De rien.",
+       "ok": false,
+       "why": "« De nada » répond à un merci."
+      },
+      {
+       "pt": "Desculpe.",
+       "fr": "Pardon.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 2
+  },
+  {
+   "id": "d.restaurante",
+   "title": "Au restaurant",
+   "situation": "Tu dînes avec une amie dans une tasca à Lisbonne.",
+   "level": "A2",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Boa noite. Têm reserva?",
+      "fr": "Bonsoir. Vous avez réservé ?"
+     },
+     "options": [
+      {
+       "pt": "Sim, uma mesa para dois em nome de Martin.",
+       "fr": "Oui, une table pour deux au nom de Martin.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, somos franceses.",
+       "fr": "Oui, nous sommes français.",
+       "ok": false
+      },
+      {
+       "pt": "Não, já jantámos.",
+       "fr": "Non, on a déjà dîné.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Muito bem, acompanhem-me. Aqui têm a ementa.",
+      "fr": "Très bien, suivez-moi. Voici la carte."
+     },
+     "options": [
+      {
+       "pt": "Obrigado. O que é que recomenda?",
+       "fr": "Merci. Qu’est-ce que vous recommandez ?",
+       "ok": true
+      },
+      {
+       "pt": "Queria a conta, se faz favor.",
+       "fr": "Je voudrais l’addition, s’il vous plaît.",
+       "ok": false,
+       "why": "Vous venez d’arriver !"
+      },
+      {
+       "pt": "Já acabámos.",
+       "fr": "On a déjà fini.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "O bacalhau à Brás está muito bom hoje.",
+      "fr": "Le bacalhau à Brás est très bon aujourd’hui."
+     },
+     "options": [
+      {
+       "pt": "Então vou pedir esse.",
+       "fr": "Alors je vais prendre ça.",
+       "ok": true
+      },
+      {
+       "pt": "Estava ótimo, obrigado.",
+       "fr": "C’était délicieux, merci.",
+       "ok": false,
+       "why": "Tu n’as pas encore goûté."
+      },
+      {
+       "pt": "Não percebo a ementa.",
+       "fr": "Je ne comprends pas la carte.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "E para beber?",
+      "fr": "Et comme boisson ?"
+     },
+     "options": [
+      {
+       "pt": "Um jarro de vinho tinto da casa.",
+       "fr": "Une carafe de vin rouge maison.",
+       "ok": true
+      },
+      {
+       "pt": "Para levar.",
+       "fr": "À emporter.",
+       "ok": false
+      },
+      {
+       "pt": "Bebi ontem.",
+       "fr": "J’ai bu hier.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Desejam sobremesa ou café?",
+      "fr": "Vous désirez un dessert ou un café ?"
+     },
+     "options": [
+      {
+       "pt": "Só dois cafés e a conta, se faz favor.",
+       "fr": "Juste deux cafés et l’addition, s’il vous plaît.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, desejo.",
+       "fr": "Oui, je désire.",
+       "ok": false,
+       "why": "Il faut préciser quoi."
+      },
+      {
+       "pt": "Tenho saudades.",
+       "fr": "J’ai la nostalgie.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 3
+  },
+  {
+   "id": "d.mercado",
+   "title": "Faire les courses au marché",
+   "situation": "Tu achètes des fruits et légumes au marché.",
+   "level": "A2",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Bom dia, menino! O que vai ser hoje?",
+      "fr": "Bonjour, jeune homme ! Qu’est-ce que ce sera aujourd’hui ?"
+     },
+     "options": [
+      {
+       "pt": "Queria um quilo de tomates, se faz favor.",
+       "fr": "Je voudrais un kilo de tomates, s’il vous plaît.",
+       "ok": true
+      },
+      {
+       "pt": "Hoje é sábado.",
+       "fr": "Aujourd’hui c’est samedi.",
+       "ok": false
+      },
+      {
+       "pt": "Vou bem, obrigado.",
+       "fr": "Je vais bien, merci.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Aqui tem. Mais alguma coisa?",
+      "fr": "Voilà. Autre chose ?"
+     },
+     "options": [
+      {
+       "pt": "Sim, meia dúzia de ovos também.",
+       "fr": "Oui, une demi-douzaine d’œufs aussi.",
+       "ok": true
+      },
+      {
+       "pt": "Não faz mal.",
+       "fr": "Ce n’est pas grave.",
+       "ok": false
+      },
+      {
+       "pt": "Aqui tenho.",
+       "fr": "Ici j’ai.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Precisa de saco?",
+      "fr": "Vous avez besoin d’un sac ?"
+     },
+     "options": [
+      {
+       "pt": "Não, obrigado, trouxe o meu.",
+       "fr": "Non merci, j’ai apporté le mien.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, tenho fome.",
+       "fr": "Oui, j’ai faim.",
+       "ok": false
+      },
+      {
+       "pt": "Preciso de ajuda.",
+       "fr": "J’ai besoin d’aide.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Então são quatro euros e oitenta.",
+      "fr": "Alors ça fait quatre euros quatre-vingts."
+     },
+     "options": [
+      {
+       "pt": "Aqui tem cinco. Pode ficar com o troco.",
+       "fr": "Voilà cinq euros. Gardez la monnaie.",
+       "ok": true
+      },
+      {
+       "pt": "É muito barato, não quero.",
+       "fr": "C’est très bon marché, je n’en veux pas.",
+       "ok": false
+      },
+      {
+       "pt": "Quanto é?",
+       "fr": "C’est combien ?",
+       "ok": false,
+       "why": "Elle vient de te dire le prix."
+      }
+     ]
+    }
+   ],
+   "order": 4
+  },
+  {
+   "id": "d.direcoes",
+   "title": "Demander son chemin",
+   "situation": "Tu cherches le métro dans un quartier que tu ne connais pas.",
+   "level": "A2",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Bom dia. Precisa de ajuda?",
+      "fr": "Bonjour. Vous avez besoin d’aide ?"
+     },
+     "options": [
+      {
+       "pt": "Sim, sabe onde fica a estação de metro?",
+       "fr": "Oui, vous savez où se trouve la station de métro ?",
+       "ok": true
+      },
+      {
+       "pt": "Sim, preciso de dormir.",
+       "fr": "Oui, j’ai besoin de dormir.",
+       "ok": false
+      },
+      {
+       "pt": "Não, obrigado, estou perdido.",
+       "fr": "Non merci, je suis perdu.",
+       "ok": false,
+       "why": "Contradictoire : tu es perdu mais tu refuses l’aide."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Fica pertinho. Vai sempre em frente e depois vira à direita.",
+      "fr": "C’est tout près. Allez tout droit puis tournez à droite."
+     },
+     "options": [
+      {
+       "pt": "Sempre em frente e depois à direita, certo?",
+       "fr": "Tout droit puis à droite, c’est ça ?",
+       "ok": true
+      },
+      {
+       "pt": "Vou de carro amanhã.",
+       "fr": "J’y vais en voiture demain.",
+       "ok": false
+      },
+      {
+       "pt": "À esquerda? Obrigado.",
+       "fr": "À gauche ? Merci.",
+       "ok": false,
+       "why": "Il a dit à droite (direita)."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Isso mesmo. São uns cinco minutos a pé.",
+      "fr": "C’est ça. C’est à cinq minutes à pied environ."
+     },
+     "options": [
+      {
+       "pt": "Muito obrigado, é muito simpático.",
+       "fr": "Merci beaucoup, c’est très gentil.",
+       "ok": true
+      },
+      {
+       "pt": "Tenho cinco anos.",
+       "fr": "J’ai cinq ans.",
+       "ok": false
+      },
+      {
+       "pt": "Fica longe, então.",
+       "fr": "C’est loin, alors.",
+       "ok": false,
+       "why": "Cinq minutes, c’est tout près."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "De nada. Boa viagem!",
+      "fr": "De rien. Bon voyage !"
+     },
+     "options": [
+      {
+       "pt": "Obrigado, igualmente!",
+       "fr": "Merci, vous aussi !",
+       "ok": true
+      },
+      {
+       "pt": "De nada.",
+       "fr": "De rien.",
+       "ok": false,
+       "why": "C’est lui qui a dit « de nada »."
+      },
+      {
+       "pt": "Boa noite!",
+       "fr": "Bonsoir !",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 5
+  },
+  {
+   "id": "d.estudos",
+   "title": "Parler de ses études",
+   "situation": "Une étudiante portugaise te pose des questions à une soirée.",
+   "level": "A2",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Então, o que é que estudas?",
+      "fr": "Alors, tu étudies quoi ?"
+     },
+     "options": [
+      {
+       "pt": "Estudo economia na universidade.",
+       "fr": "J’étudie l’économie à l’université.",
+       "ok": true
+      },
+      {
+       "pt": "Estudei ontem à noite.",
+       "fr": "J’ai étudié hier soir.",
+       "ok": false
+      },
+      {
+       "pt": "Estou na faculdade agora.",
+       "fr": "Je suis à la fac maintenant.",
+       "ok": false,
+       "why": "Ça ne dit pas ce que tu étudies."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Ah, que giro! E estás a gostar?",
+      "fr": "Ah, sympa ! Et ça te plaît ?"
+     },
+     "options": [
+      {
+       "pt": "Estou, mas é bastante difícil.",
+       "fr": "Oui, mais c’est assez difficile.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, sou giro.",
+       "fr": "Oui, je suis mignon.",
+       "ok": false
+      },
+      {
+       "pt": "Não gosto de peixe.",
+       "fr": "Je n’aime pas le poisson.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Tens muitos exames este semestre?",
+      "fr": "Tu as beaucoup d’examens ce semestre ?"
+     },
+     "options": [
+      {
+       "pt": "Tenho três em janeiro, estou um bocado nervoso.",
+       "fr": "J’en ai trois en janvier, je suis un peu stressé.",
+       "ok": true
+      },
+      {
+       "pt": "Tive muitos amigos.",
+       "fr": "J’ai eu beaucoup d’amis.",
+       "ok": false
+      },
+      {
+       "pt": "Os exames são em Paris.",
+       "fr": "Les examens sont à Paris.",
+       "ok": false,
+       "why": "Ça ne répond pas vraiment à la question."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Vais ver que corre tudo bem!",
+      "fr": "Tu vas voir, tout va bien se passer !"
+     },
+     "options": [
+      {
+       "pt": "Obrigado, espero que sim!",
+       "fr": "Merci, j’espère bien !",
+       "ok": true
+      },
+      {
+       "pt": "Corro todos os dias.",
+       "fr": "Je cours tous les jours.",
+       "ok": false,
+       "why": "« Correr bem » = bien se passer, pas courir."
+      },
+      {
+       "pt": "Não vejo nada.",
+       "fr": "Je ne vois rien.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 6
+  },
+  {
+   "id": "d.ontem",
+   "title": "Raconter sa soirée d’hier",
+   "situation": "Ton collègue te demande ce que tu as fait hier soir.",
+   "level": "A2",
+   "turns": [
+    {
+     "npc": {
+      "pt": "O que é que fizeste ontem à noite?",
+      "fr": "Qu’est-ce que tu as fait hier soir ?"
+     },
+     "options": [
+      {
+       "pt": "Fui jantar com uns colegas e depois fomos a um bar.",
+       "fr": "Je suis allé dîner avec des collègues, puis on est allés dans un bar.",
+       "ok": true
+      },
+      {
+       "pt": "Vou jantar com uns colegas.",
+       "fr": "Je vais dîner avec des collègues.",
+       "ok": false,
+       "why": "C’est le futur ; il demande le passé."
+      },
+      {
+       "pt": "Faço o jantar todos os dias.",
+       "fr": "Je fais le dîner tous les jours.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "E correu bem?",
+      "fr": "Et ça s’est bien passé ?"
+     },
+     "options": [
+      {
+       "pt": "Correu muito bem, divertimo-nos imenso.",
+       "fr": "Très bien, on s’est super bien amusés.",
+       "ok": true
+      },
+      {
+       "pt": "Sim, estou bem.",
+       "fr": "Oui, je vais bien.",
+       "ok": false
+      },
+      {
+       "pt": "Corri cinco quilómetros.",
+       "fr": "J’ai couru cinq kilomètres.",
+       "ok": false,
+       "why": "« Correr bem » = bien se passer."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "A que horas chegaste a casa?",
+      "fr": "Tu es rentré à quelle heure ?"
+     },
+     "options": [
+      {
+       "pt": "Cheguei por volta das duas.",
+       "fr": "Je suis rentré vers deux heures.",
+       "ok": true
+      },
+      {
+       "pt": "Chego às duas.",
+       "fr": "J’arrive à deux heures.",
+       "ok": false,
+       "why": "Il faut le passé : cheguei."
+      },
+      {
+       "pt": "A casa fica longe.",
+       "fr": "La maison est loin.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Então hoje deves estar cansado!",
+      "fr": "Alors aujourd’hui tu dois être fatigué !"
+     },
+     "options": [
+      {
+       "pt": "Pois estou, mal consigo abrir os olhos.",
+       "fr": "Eh oui, j’arrive à peine à ouvrir les yeux.",
+       "ok": true
+      },
+      {
+       "pt": "Estou zangado contigo.",
+       "fr": "Je suis fâché contre toi.",
+       "ok": false
+      },
+      {
+       "pt": "Não, estive em casa.",
+       "fr": "Non, j’étais à la maison.",
+       "ok": false,
+       "why": "Tu viens de dire que tu es sorti."
+      }
+     ]
+    }
+   ],
+   "order": 7
+  },
+  {
+   "id": "d.amanha",
+   "title": "Organiser une sortie",
+   "situation": "Une amie te propose d’aller à la plage demain.",
+   "level": "B1",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Tens planos para amanhã?",
+      "fr": "Tu as des projets pour demain ?"
+     },
+     "options": [
+      {
+       "pt": "Vou visitar um museu de manhã, mas à tarde estou livre.",
+       "fr": "Je vais visiter un musée le matin, mais l’après-midi je suis libre.",
+       "ok": true
+      },
+      {
+       "pt": "Visitei um museu.",
+       "fr": "J’ai visité un musée.",
+       "ok": false,
+       "why": "C’est le passé."
+      },
+      {
+       "pt": "Tenho um plano da cidade.",
+       "fr": "J’ai un plan de la ville.",
+       "ok": false,
+       "why": "« Planos » ici = projets."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Apetece-te ir à praia comigo à tarde?",
+      "fr": "Ça te dit d’aller à la plage avec moi l’après-midi ?"
+     },
+     "options": [
+      {
+       "pt": "Boa ideia! A que horas combinamos?",
+       "fr": "Bonne idée ! On se dit à quelle heure ?",
+       "ok": true
+      },
+      {
+       "pt": "Fui à praia ontem, obrigado.",
+       "fr": "Je suis allé à la plage hier, merci.",
+       "ok": false
+      },
+      {
+       "pt": "Não me apetece nada, adoro a praia!",
+       "fr": "Ça ne me dit rien du tout, j’adore la plage !",
+       "ok": false,
+       "why": "Contradictoire."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Que tal às três? Posso ir buscar-te a casa.",
+      "fr": "Que dirais-tu de trois heures ? Je peux passer te prendre."
+     },
+     "options": [
+      {
+       "pt": "Perfeito, assim dás-me boleia!",
+       "fr": "Parfait, comme ça tu m’emmènes !",
+       "ok": true
+      },
+      {
+       "pt": "Vou buscar-te às três.",
+       "fr": "Je viens te chercher à trois heures.",
+       "ok": false,
+       "why": "C’est elle qui propose de venir te chercher."
+      },
+      {
+       "pt": "Às três fui.",
+       "fr": "À trois heures je suis allé.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Combinado. Não te esqueças do protetor solar!",
+      "fr": "Entendu. N’oublie pas la crème solaire !"
+     },
+     "options": [
+      {
+       "pt": "Não me esqueço, até amanhã!",
+       "fr": "Je n’oublierai pas, à demain !",
+       "ok": true
+      },
+      {
+       "pt": "Esqueci-me ontem.",
+       "fr": "J’ai oublié hier.",
+       "ok": false
+      },
+      {
+       "pt": "Lembro-me de ti.",
+       "fr": "Je me souviens de toi.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 8
+  },
+  {
+   "id": "d.opiniao",
+   "title": "Donner son avis",
+   "situation": "En sortant du cinéma, une amie te demande ton avis.",
+   "level": "B1",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Então, o que é que achaste do filme?",
+      "fr": "Alors, tu as pensé quoi du film ?"
+     },
+     "options": [
+      {
+       "pt": "Achei-o um bocado longo, mas gostei do final.",
+       "fr": "Je l’ai trouvé un peu long, mais j’ai aimé la fin.",
+       "ok": true
+      },
+      {
+       "pt": "Achei as minhas chaves.",
+       "fr": "J’ai trouvé mes clés.",
+       "ok": false,
+       "why": "« Achar » ici = penser, trouver (avis)."
+      },
+      {
+       "pt": "Acho que vou ver amanhã.",
+       "fr": "Je pense que je vais le voir demain.",
+       "ok": false,
+       "why": "Vous venez de le voir."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "A sério? Eu achei uma seca do princípio ao fim.",
+      "fr": "Sérieux ? Moi j’ai trouvé ça barbant du début à la fin."
+     },
+     "options": [
+      {
+       "pt": "Percebo, mas na minha opinião a história era interessante.",
+       "fr": "Je comprends, mais à mon avis l’histoire était intéressante.",
+       "ok": true
+      },
+      {
+       "pt": "Seca? Mas está a chover!",
+       "fr": "Sec ? Mais il pleut !",
+       "ok": false,
+       "why": "« Uma seca » = quelque chose d’ennuyeux."
+      },
+      {
+       "pt": "Também adorei!",
+       "fr": "Moi aussi j’ai adoré !",
+       "ok": false,
+       "why": "Elle n’a pas aimé."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Pois, se calhar tens razão. E os atores?",
+      "fr": "Bon, tu as peut-être raison. Et les acteurs ?"
+     },
+     "options": [
+      {
+       "pt": "Eram ótimos, sobretudo a protagonista.",
+       "fr": "Ils étaient super, surtout l’actrice principale.",
+       "ok": true
+      },
+      {
+       "pt": "Vão ser ótimos.",
+       "fr": "Ils vont être super.",
+       "ok": false
+      },
+      {
+       "pt": "Tenho sempre razão.",
+       "fr": "J’ai toujours raison.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Para a próxima escolhes tu o filme!",
+      "fr": "La prochaine fois, c’est toi qui choisis le film !"
+     },
+     "options": [
+      {
+       "pt": "Combinado, mas depois não te queixes!",
+       "fr": "Marché conclu, mais ne te plains pas après !",
+       "ok": true
+      },
+      {
+       "pt": "Escolhi ontem.",
+       "fr": "J’ai choisi hier.",
+       "ok": false
+      },
+      {
+       "pt": "Não, obrigado, estou cheio.",
+       "fr": "Non merci, je n’ai plus faim.",
+       "ok": false
+      }
+     ]
+    }
+   ],
+   "order": 9
+  },
+  {
+   "id": "d.espontaneo",
+   "title": "Comprendre une réponse spontanée",
+   "situation": "Un ami arrive en retard et parle vite, avec des expressions familières.",
+   "level": "B1",
+   "turns": [
+    {
+     "npc": {
+      "pt": "Epá, desculpa o atraso, o trânsito estava uma loucura!",
+      "fr": "Oh là, désolé pour le retard, la circulation était infernale !"
+     },
+     "options": [
+      {
+       "pt": "Não faz mal, também acabei de chegar.",
+       "fr": "Pas grave, je viens d’arriver moi aussi.",
+       "ok": true
+      },
+      {
+       "pt": "Estou atrasado.",
+       "fr": "Je suis en retard.",
+       "ok": false
+      },
+      {
+       "pt": "Gosto muito de loucura.",
+       "fr": "J’aime beaucoup la folie.",
+       "ok": false,
+       "why": "« Uma loucura » = de la folie, ici infernale."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Ainda bem. Olha, já pediste alguma coisa?",
+      "fr": "Tant mieux. Dis, tu as déjà commandé quelque chose ?"
+     },
+     "options": [
+      {
+       "pt": "Ainda não, estava à tua espera.",
+       "fr": "Pas encore, je t’attendais.",
+       "ok": true
+      },
+      {
+       "pt": "Já pedi ajuda à polícia.",
+       "fr": "J’ai déjà demandé de l’aide à la police.",
+       "ok": false
+      },
+      {
+       "pt": "Peço sempre o mesmo.",
+       "fr": "Je commande toujours la même chose.",
+       "ok": false,
+       "why": "Ça ne répond pas à la question."
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Então vamos a isso. Apetece-me imenso uma francesinha.",
+      "fr": "Alors allons-y. J’ai trop envie d’une francesinha."
+     },
+     "options": [
+      {
+       "pt": "Boa! Eu vou pelo mesmo.",
+       "fr": "Bonne idée ! Je prends pareil.",
+       "ok": true
+      },
+      {
+       "pt": "Não sou francês.",
+       "fr": "Je ne suis pas français.",
+       "ok": false,
+       "why": "La francesinha est un sandwich de Porto."
+      },
+      {
+       "pt": "Tenho saudades tuas.",
+       "fr": "Tu me manques.",
+       "ok": false
+      }
+     ]
+    },
+    {
+     "npc": {
+      "pt": "Ah, e no sábado há um jantar lá em casa. Alinhas?",
+      "fr": "Ah, et samedi il y a un dîner à la maison. T’es partant ?"
+     },
+     "options": [
+      {
+       "pt": "Alinho, claro! Levo alguma coisa?",
+       "fr": "Partant, bien sûr ! J’apporte quelque chose ?",
+       "ok": true
+      },
+      {
+       "pt": "Não, já jantei.",
+       "fr": "Non, j’ai déjà dîné.",
+       "ok": false,
+       "why": "Le dîner est samedi, pas maintenant."
+      },
+      {
+       "pt": "Alinho a mesa.",
+       "fr": "J’aligne la table.",
+       "ok": false,
+       "why": "« Alinhar » = être partant (familier)."
+      }
+     ]
+    }
+   ],
+   "order": 10
+  }
+ ]
+}

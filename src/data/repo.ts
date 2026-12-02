@@ -1,0 +1,256 @@
+// Accès aux données d'apprentissage : toute la logique de persistance est ici.
+import { db, type DayStat } from './db'
+import type { Catalog } from './catalog'
+import type { Item, Kind, Level } from '../core/types'
+import {
+  applyGrade,
+  gradeFromOutcome,
+  isDue,
+  mastery,
+  newCardRecord,
+  reviewPriority,
+  type CardRecord,
+} from '../core/srs'
+import type { SessionState, SItem } from '../core/session'
+
+export function dayKey(d: Date): string {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+async function bumpDay(now: Date, patch: Partial<Omit<DayStat, 'day'>>) {
+  const day = dayKey(now)
+  await db.transaction('rw', db.days, async () => {
+    const cur = (await db.days.get(day)) ?? { day, learned: 0, reviewed: 0, correct: 0, wrong: 0 }
+    await db.days.put({
+      day,
+      learned: cur.learned + (patch.learned ?? 0),
+      reviewed: cur.reviewed + (patch.reviewed ?? 0),
+      correct: cur.correct + (patch.correct ?? 0),
+      wrong: cur.wrong + (patch.wrong ?? 0),
+    })
+  })
+}
+
+export async function getCards(): Promise<Map<string, CardRecord>> {
+  const all = await db.cards.toArray()
+  return new Map(all.map((c) => [c.id, c]))
+}
+
+/** Le mot a été présenté sur une fiche découverte. */
+export async function recordIntro(id: string, now = new Date()): Promise<void> {
+  const existing = await db.cards.get(id)
+  if (!existing) await db.cards.put(newCardRecord(id, now))
+}
+
+/** Enregistre chaque réponse immédiatement (on peut quitter à tout moment). */
+export async function recordAnswer(
+  itemId: string,
+  exercise: string,
+  correct: boolean,
+  ms: number,
+  given?: string,
+  now = new Date(),
+): Promise<void> {
+  await db.transaction('rw', db.cards, db.logs, db.days, async () => {
+    await db.logs.add({ itemId, at: now, exercise, correct, ms, given })
+    const rec = (await db.cards.get(itemId)) ?? newCardRecord(itemId, now)
+    await db.cards.put({
+      ...rec,
+      correct: rec.correct + (correct ? 1 : 0),
+      wrong: rec.wrong + (correct ? 0 : 1),
+      lastCorrect: correct,
+      lastSeen: now,
+    })
+    await bumpDay(now, correct ? { correct: 1 } : { wrong: 1 })
+  })
+}
+
+/** Le mot est validé pour la session : mise à jour de son planning FSRS. */
+export async function recordFinished(si: SItem, now = new Date()): Promise<CardRecord> {
+  return db.transaction('rw', db.cards, db.days, async () => {
+    const rec = (await db.cards.get(si.id)) ?? newCardRecord(si.id, now)
+    const wasLearned = !!rec.learnedAt
+    const grade = gradeFromOutcome(!wasLearned, {
+      firstCorrect: si.firstCorrect ?? true,
+      errors: si.errors,
+      ms: si.firstMs ?? 5000,
+    })
+    const next = applyGrade(rec, grade, now)
+    await db.cards.put(next)
+    await bumpDay(now, wasLearned ? { reviewed: 1 } : { learned: 1 })
+    return next
+  })
+}
+
+/** Mots à réviser, les plus problématiques d'abord. */
+export function dueIds(cards: Map<string, CardRecord>, catalog: Catalog, now = new Date()): string[] {
+  return [...cards.values()]
+    .filter((c) => catalog.byId.has(c.id) && isDue(c, now))
+    .sort((a, b) => reviewPriority(b, now) - reviewPriority(a, now))
+    .map((c) => c.id)
+}
+
+/** Mots découverts lors d'une session interrompue, jamais validés. */
+export function unfinishedIds(cards: Map<string, CardRecord>, catalog: Catalog): string[] {
+  return [...cards.values()].filter((c) => !c.learnedAt && catalog.byId.has(c.id)).map((c) => c.id)
+}
+
+export interface NewWordFilter {
+  theme?: string
+  level?: Level
+  kind?: Kind
+}
+
+/** Prochains mots à apprendre, par priorité (fréquence), en respectant les prérequis. */
+export function nextNewIds(cards: Map<string, CardRecord>, catalog: Catalog, n: number, filter: NewWordFilter = {}, exclude: Set<string> = new Set()): string[] {
+  const out: string[] = []
+  const planned = new Set<string>()
+  const known = (id: string) => cards.has(id) || planned.has(id) || exclude.has(id)
+  for (const it of catalog.items) {
+    if (out.length >= n) break
+    if (known(it.id)) continue
+    if (filter.theme && !it.themes.includes(filter.theme)) continue
+    if (filter.level && it.level !== filter.level) continue
+    if (filter.kind && it.kind !== filter.kind) continue
+    if ((it.requires ?? []).some((r) => catalog.byId.has(r) && !known(r))) continue
+    out.push(it.id)
+    planned.add(it.id)
+  }
+  return out
+}
+
+export interface Stats {
+  learned: number
+  mastered: number
+  learning: number
+  due: number
+  remaining: number
+  streak: number
+  today: DayStat
+  recent: DayStat[]
+  /** Mots appris cumulés sur les 30 derniers jours (courbe). */
+  growth: { day: string; total: number }[]
+  byMastery: Record<string, number>
+}
+
+export async function getStats(catalog: Catalog, now = new Date()): Promise<Stats> {
+  const cards = await getCards()
+  const days = await db.days.toArray()
+  const dayMap = new Map(days.map((d) => [d.day, d]))
+  const valid = [...cards.values()].filter((c) => catalog.byId.has(c.id))
+  const learnedCards = valid.filter((c) => c.learnedAt)
+  const byMastery: Record<string, number> = { court: 0, long: 0, maitrise: 0 }
+  for (const c of learnedCards) byMastery[mastery(c)] = (byMastery[mastery(c)] ?? 0) + 1
+
+  const empty = (day: string): DayStat => ({ day, learned: 0, reviewed: 0, correct: 0, wrong: 0 })
+  const recent: DayStat[] = []
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(d.getDate() - i)
+    const k = dayKey(d)
+    recent.push(dayMap.get(k) ?? empty(k))
+  }
+
+  let streak = 0
+  const active = (k: string) => {
+    const d = dayMap.get(k)
+    return !!d && d.correct + d.wrong > 0
+  }
+  const cursor = new Date(now)
+  if (!active(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1)
+  while (active(dayKey(cursor))) {
+    streak++
+    cursor.setDate(cursor.getDate() - 1)
+  }
+
+  const growth: { day: string; total: number }[] = []
+  const learnedDates = learnedCards.map((c) => dayKey(new Date(c.learnedAt!))).sort()
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(d.getDate() - i)
+    const k = dayKey(d)
+    growth.push({ day: k, total: learnedDates.filter((x) => x <= k).length })
+  }
+
+  return {
+    learned: learnedCards.length,
+    mastered: byMastery.maitrise,
+    learning: learnedCards.length - byMastery.maitrise,
+    due: learnedCards.filter((c) => isDue(c, now)).length,
+    remaining: catalog.items.length - valid.length,
+    streak,
+    today: dayMap.get(dayKey(now)) ?? empty(dayKey(now)),
+    recent,
+    growth,
+    byMastery,
+  }
+}
+
+// ---------- Session en cours (reprise après fermeture) ----------
+
+export async function saveSession(s: SessionState | null): Promise<void> {
+  if (!s) await db.meta.delete('session')
+  else await db.meta.put({ key: 'session', value: { ...s, target: Number.isFinite(s.target) ? s.target : -1 } })
+}
+
+export async function loadSession(): Promise<SessionState | null> {
+  const row = await db.meta.get('session')
+  if (!row) return null
+  const s = row.value as SessionState
+  if (s.target === -1) s.target = Infinity
+  return s
+}
+
+// ---------- Paramètres ----------
+
+export interface Settings {
+  sound: boolean
+  haptics: boolean
+  animations: boolean
+  speechExercises: boolean
+  typingExercises: boolean
+  autoAdvance: boolean
+  slowRate: number
+  voiceURI?: string
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  sound: true,
+  haptics: true,
+  animations: true,
+  speechExercises: true,
+  typingExercises: true,
+  autoAdvance: true,
+  slowRate: 0.7,
+}
+
+export async function getSettings(): Promise<Settings> {
+  const row = await db.settings.get('settings')
+  return { ...DEFAULT_SETTINGS, ...((row?.value as Partial<Settings>) ?? {}) }
+}
+
+export async function saveSettings(s: Settings): Promise<void> {
+  await db.settings.put({ key: 'settings', value: s })
+}
+
+// ---------- Conversations ----------
+
+export async function recordDialogue(id: string, score: number, now = new Date()): Promise<void> {
+  const cur = await db.dialogues.get(id)
+  await db.dialogues.put({ id, completedAt: now, score, best: Math.max(score, cur?.best ?? 0) })
+  await bumpDay(now, {})
+}
+
+export async function getDialogueResults() {
+  const rows = await db.dialogues.toArray()
+  return new Map(rows.map((r) => [r.id, r]))
+}
+
+// ---------- Mots personnels ----------
+
+export async function getCustomItems(): Promise<Item[]> {
+  return db.custom.toArray()
+}

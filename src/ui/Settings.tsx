@@ -1,0 +1,206 @@
+import { useEffect, useRef, useState } from 'react'
+import { exportCSV, exportJSON, importCustomCSV, importJSON } from '../data/backup'
+import { db, requestPersistence } from '../data/db'
+import type { Settings as S } from '../data/repo'
+import { audioStatus, ptVoices, speak } from '../platform/tts'
+import { sttSupported } from '../platform/stt'
+import { recorderSupported } from '../platform/recorder'
+import { vibrationSupported } from '../platform/feedback'
+import { useApp } from './context'
+
+async function saveFile(name: string, content: string, type: string) {
+  const file = new File([content], name, { type })
+  const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean }
+  if (nav.canShare?.({ files: [file] })) {
+    try {
+      await nav.share({ files: [file], title: name })
+      return
+    } catch {
+      /* annulé : on tente le téléchargement */
+    }
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(file)
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+
+function Toggle({ label, desc, value, onChange }: { label: string; desc?: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="setting">
+      <div>
+        <div style={{ fontWeight: 700 }}>{label}</div>
+        {desc && <div className="small muted">{desc}</div>}
+      </div>
+      <button className="toggle" role="switch" aria-checked={value} aria-label={label} onClick={() => onChange(!value)} />
+    </div>
+  )
+}
+
+export function SettingsScreen() {
+  const { settings, updateSettings, catalog, reloadCatalog } = useApp()
+  const [msg, setMsg] = useState<{ text: string; err?: boolean } | null>(null)
+  const [persisted, setPersisted] = useState<boolean | null>(null)
+  const [voices, setVoices] = useState(ptVoices())
+  const jsonInput = useRef<HTMLInputElement>(null)
+  const csvInput = useRef<HTMLInputElement>(null)
+  const status = audioStatus()
+  const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone)
+
+  useEffect(() => {
+    requestPersistence().then(setPersisted)
+    const t = setTimeout(() => setVoices(ptVoices()), 600)
+    return () => clearTimeout(t)
+  }, [])
+
+  const set = (patch: Partial<S>) => updateSettings(patch)
+  const today = new Date().toISOString().slice(0, 10)
+
+  const onImportJSON = async (f: File) => {
+    try {
+      if (!confirm('Remplacer toute ta progression actuelle par celle du fichier ?')) return
+      const r = await importJSON(await f.text())
+      await reloadCatalog()
+      setMsg({ text: `Sauvegarde restaurée : ${r.cards} mot(s), ${r.custom} mot(s) personnel(s).` })
+    } catch (e) {
+      setMsg({ text: (e as Error).message, err: true })
+    }
+  }
+  const onImportCSV = async (f: File) => {
+    try {
+      const n = await importCustomCSV(await f.text(), catalog)
+      await reloadCatalog()
+      setMsg({ text: `${n} mot(s) ajouté(s) à « mes mots ». Ils arriveront dans tes sessions d’apprentissage.` })
+    } catch (e) {
+      setMsg({ text: (e as Error).message, err: true })
+    }
+  }
+
+  return (
+    <div className="page">
+      <h1>Réglages</h1>
+      {msg && <div className={`notice ${msg.err ? 'err' : 'info'}`} role="status">{msg.text}</div>}
+
+      <h2>Expérience</h2>
+      <div className="list-card">
+        <Toggle label="Sons" desc="Petits sons de réussite et d’erreur" value={settings.sound} onChange={(v) => set({ sound: v })} />
+        <Toggle
+          label="Vibrations"
+          desc={vibrationSupported() ? 'Courte vibration à chaque réponse' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
+          value={settings.haptics}
+          onChange={(v) => set({ haptics: v })}
+        />
+        <Toggle label="Animations" desc="Confettis, transitions, secousses" value={settings.animations} onChange={(v) => set({ animations: v })} />
+        <Toggle label="Avancer automatiquement" desc="Passe à la suite après une bonne réponse" value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
+        <Toggle label="Exercices à l’oral" desc="Prononcer des mots (micro)" value={settings.speechExercises} onChange={(v) => set({ speechExercises: v })} />
+        <Toggle label="Exercices au clavier" desc="Rares, seulement pour les mots bien connus" value={settings.typingExercises} onChange={(v) => set({ typingExercises: v })} />
+      </div>
+
+      <h2>Audio</h2>
+      <div className="card stack">
+        <div className="small">
+          {status.files > 0 ? (
+            <>✅ {status.files} enregistrements en voix neuronale portugaise (Portugal).</>
+          ) : (
+            <>Pas encore d’enregistrements pré-générés : l’app utilise la voix de ton téléphone.</>
+          )}
+          <br />
+          {voices.length ? (
+            <>Voix pt-PT de l’appareil (secours) : {voices.map((v) => v.name).join(', ')}.</>
+          ) : (
+            <>Aucune voix pt-PT trouvée sur l’appareil. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Portugais (Portugal).</>
+          )}
+        </div>
+        {voices.length > 1 && (
+          <select className="search" value={settings.voiceURI ?? ''} onChange={(e) => set({ voiceURI: e.target.value || undefined })} aria-label="Voix de secours">
+            <option value="">Voix par défaut</option>
+            {voices.map((v) => (
+              <option key={v.voiceURI} value={v.voiceURI}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        )}
+        <div>
+          <div style={{ fontWeight: 700 }}>Vitesse ralentie</div>
+          <div className="chips" style={{ marginTop: 6 }}>
+            {[0.6, 0.7, 0.8].map((r) => (
+              <button key={r} className="chip" aria-pressed={settings.slowRate === r} onClick={() => set({ slowRate: r })}>
+                ×{r}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button className="btn ghost small" onClick={() => speak('Olá! Tudo bem? Vamos aprender português.', { voiceURI: settings.voiceURI })}>
+          Tester la voix
+        </button>
+        <div className="small muted">
+          Reconnaissance vocale : {sttSupported() ? 'disponible (dictée de l’appareil)' : 'non disponible'} · Enregistrement :{' '}
+          {recorderSupported() ? 'disponible' : 'non disponible'}. La reconnaissance vérifie les mots prononcés, pas l’accent.
+        </div>
+      </div>
+
+      <h2>Mes données</h2>
+      <div className="card stack">
+        <div className="small">
+          Ta progression est enregistrée sur ce téléphone (base IndexedDB).{' '}
+          {persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
+          {!standalone && ' Attention : Safari et l’app installée ont chacun leurs données.'}
+        </div>
+        <button className="btn ghost small" onClick={async () => saveFile(`fala-sauvegarde-${today}.json`, await exportJSON(), 'application/json')}>
+          Exporter une sauvegarde complète (JSON)
+        </button>
+        <button className="btn ghost small" onClick={async () => saveFile(`fala-vocabulaire-${today}.csv`, await exportCSV(catalog), 'text/csv')}>
+          Exporter mon vocabulaire (CSV)
+        </button>
+        <button className="btn ghost small" onClick={() => jsonInput.current?.click()}>
+          Restaurer une sauvegarde (JSON)
+        </button>
+        <button className="btn ghost small" onClick={() => csvInput.current?.click()}>
+          Ajouter mes propres mots (CSV)
+        </button>
+        <div className="small muted">
+          CSV : colonnes <code>francais;portugais;exemple_pt;exemple_fr;themes;niveau</code> (seules les deux premières sont obligatoires). Astuce :
+          enregistre tes sauvegardes dans iCloud Drive pour les retrouver sur un autre appareil.
+        </div>
+        <input ref={jsonInput} type="file" accept=".json,application/json" hidden onChange={(e) => e.target.files?.[0] && onImportJSON(e.target.files[0])} />
+        <input ref={csvInput} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => e.target.files?.[0] && onImportCSV(e.target.files[0])} />
+      </div>
+
+      <h2>Installer sur l’iPhone</h2>
+      <div className="card small">
+        {standalone ? (
+          <>✅ L’app est installée sur ton écran d’accueil.</>
+        ) : (
+          <ol style={{ margin: 0, paddingLeft: 20 }}>
+            <li>Ouvre cette page dans Safari.</li>
+            <li>Touche le bouton Partager (carré avec une flèche).</li>
+            <li>Choisis « Sur l’écran d’accueil », vérifie que « Ouvrir comme app web » est activé, puis « Ajouter ».</li>
+          </ol>
+        )}
+      </div>
+
+      <h2>À propos</h2>
+      <div className="card small muted stack">
+        <div>
+          Fala · {catalog.items.length} mots et expressions, {catalog.dialogues.length} conversations. Portugais européen uniquement.
+        </div>
+        <div>
+          Révisions : algorithme FSRS (ts-fsrs, licence MIT). Voix : synthèse neuronale Microsoft (pt-PT), générée à l’avance. Ordre du vocabulaire
+          vérifié avec les fréquences de FrequencyWords (H. Dave, CC BY-SA 4.0, sous-titres OpenSubtitles).
+        </div>
+        <button
+          className="btn coral small"
+          onClick={async () => {
+            if (!confirm('Effacer toute ta progression ? Exporte une sauvegarde avant si tu veux la garder.')) return
+            await db.delete()
+            location.reload()
+          }}
+        >
+          Tout effacer
+        </button>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,226 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Dialogue } from '../core/types'
+import { compareSpeech } from '../core/text'
+import { mulberry32, shuffle } from '../core/rng'
+import { getDialogueResults, recordDialogue } from '../data/repo'
+import { listenOnce, sttSupported } from '../platform/stt'
+import { sfx, vibrate } from '../platform/feedback'
+import { stop as stopAudio } from '../platform/tts'
+import { useApp } from './context'
+import { AudioButton, useSpeak } from './Audio'
+import { IconBack, IconMic } from './icons'
+
+export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
+  const { catalog } = useApp()
+  const [results, setResults] = useState<Map<string, { best: number }>>(new Map())
+  useEffect(() => {
+    getDialogueResults().then(setResults)
+  }, [])
+  return (
+    <div className="page">
+      <h1>Conversations</h1>
+      <p className="muted">
+        Des situations de la vie au Portugal, de plus en plus difficiles. Écoute la réplique, puis choisis ou dis ta réponse.
+      </p>
+      <div className="stack">
+        {catalog.dialogues.map((d) => {
+          const r = results.get(d.id)
+          return (
+            <button key={d.id} className="card" style={{ width: '100%', textAlign: 'left' }} onClick={() => onOpen(d)}>
+              <div className="row spread">
+                <b>{d.title}</b>
+                <span className="badge soft">{d.level}</span>
+              </div>
+              <div className="small muted" style={{ marginTop: 4 }}>
+                {d.situation}
+              </div>
+              {r && <div className="small" style={{ marginTop: 6, color: 'var(--mint)', fontWeight: 700 }}>Meilleur score : {r.best} %</div>}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+interface Line {
+  who: 'npc' | 'me'
+  pt: string
+  fr: string
+}
+
+export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBack: () => void }) {
+  const { settings } = useApp()
+  const say = useSpeak()
+  const [turn, setTurn] = useState(0)
+  const [mine, setMine] = useState<Line[]>([])
+  const [showFr, setShowFr] = useState(false)
+  const [picked, setPicked] = useState<number | null>(null)
+  const [score, setScore] = useState(0)
+  const [listening, setListening] = useState(false)
+  const [speechMsg, setSpeechMsg] = useState<string | null>(null)
+  const end = useRef<HTMLDivElement>(null)
+  const t = dialogue.turns[turn]
+  const options = useMemo(() => (t ? shuffle(t.options, mulberry32(turn * 31 + dialogue.order)) : []), [t, turn, dialogue.order])
+  const finished = turn >= dialogue.turns.length
+  // Fil de la conversation : répliques de l'interlocuteur et mes réponses.
+  const lines: Line[] = []
+  dialogue.turns.slice(0, turn + 1).forEach((tt, i) => {
+    lines.push({ who: 'npc', pt: tt.npc.pt, fr: tt.npc.fr })
+    if (mine[i]) lines.push(mine[i])
+  })
+
+  useEffect(() => {
+    if (!t) return
+    const timer = setTimeout(() => void say(t.npc.pt).catch(() => undefined), 300)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [turn])
+
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [lines, picked])
+
+  useEffect(() => {
+    if (finished) {
+      const pct = Math.round((score / dialogue.turns.length) * 100)
+      recordDialogue(dialogue.id, pct)
+      if (settings.sound) sfx.complete()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished])
+
+  const choose = (i: number) => {
+    if (picked !== null) return
+    setPicked(i)
+    const o = options[i]
+    if (o.ok) {
+      setScore((s) => s + 1)
+      if (settings.sound) sfx.correct()
+      if (settings.haptics) vibrate(30)
+    } else {
+      if (settings.sound) sfx.wrong()
+      if (settings.haptics) vibrate([60, 40, 60])
+    }
+  }
+
+  const speakAnswer = async () => {
+    setListening(true)
+    const out = await listenOnce(8000)
+    setListening(false)
+    if (out.kind !== 'result') {
+      setSpeechMsg(
+        out.kind === 'timeout' || out.kind === 'unsupported'
+          ? 'La reconnaissance vocale n’a rien renvoyé (limite connue d’iOS). Dis ta réponse à voix haute puis touche-la ci-dessous.'
+          : 'Je n’ai rien entendu. Réessaie ou touche ta réponse.',
+      )
+      return
+    }
+    // Trouve l'option la plus proche de ce qui a été dit.
+    let best = -1
+    let bestScore = 0
+    options.forEach((o, i) => {
+      const r = compareSpeech(out.transcripts, [o.pt])
+      if (r.score > bestScore) {
+        bestScore = r.score
+        best = i
+      }
+    })
+    if (best >= 0 && bestScore >= 0.6) {
+      setSpeechMsg(`J’ai compris : « ${out.transcripts[0]} »`)
+      choose(best)
+    } else setSpeechMsg(`J’ai compris : « ${out.transcripts[0]} », ce qui ne correspond à aucune réponse. Réessaie ou touche-la.`)
+  }
+
+  const continueTurn = () => {
+    const o = options[picked!]
+    const good = t.options.find((x) => x.ok)!
+    setMine((l) => [...l, { who: 'me', pt: o.ok ? o.pt : good.pt, fr: o.ok ? o.fr : good.fr }])
+    stopAudio()
+    setPicked(null)
+    setSpeechMsg(null)
+    setTurn((n) => n + 1)
+  }
+
+  return (
+    <div className="session">
+      <div className="session-top">
+        <button className="icon-btn" onClick={() => (stopAudio(), onBack())} aria-label="Retour">
+          <IconBack />
+        </button>
+        <div style={{ flex: 1 }}>
+          <b>{dialogue.title}</b>
+          <div className="small muted">{dialogue.situation}</div>
+        </div>
+        <button className="chip" aria-pressed={showFr} onClick={() => setShowFr(!showFr)}>
+          FR
+        </button>
+      </div>
+      <div className="stage" style={{ paddingBottom: 16 }}>
+        {lines.map((l, i) => (
+          <div key={i} className={`bubble ${l.who}`}>
+            <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
+              <span lang="pt-PT" style={{ flex: 1 }}>
+                {l.pt}
+              </span>
+              {l.who === 'npc' && <AudioButton text={l.pt} />}
+            </div>
+            {(showFr || l.who === 'me' || (i === lines.length - 1 && picked !== null)) && <div className="tr">{l.fr}</div>}
+            {l.who === 'npc' && i === lines.length - 1 && !finished && (
+              <div style={{ marginTop: 6 }}>
+                <AudioButton text={l.pt} slow label="Lentement" />
+              </div>
+            )}
+          </div>
+        ))}
+
+        {!finished && t && (
+          <div className="stack" style={{ marginTop: 12 }}>
+            <div className="ex-label">Ta réponse</div>
+            {options.map((o, i) => {
+              let cls = 'choice'
+              if (picked !== null) {
+                if (o.ok) cls += ' right'
+                else if (i === picked) cls += ' wrong shake'
+              }
+              return (
+                <button key={i} className={cls} onClick={() => choose(i)} disabled={picked !== null} style={{ width: '100%' }}>
+                  <span lang="pt-PT">{o.pt}</span>
+                  {picked !== null && <div className="small muted" style={{ fontWeight: 500 }}>{o.fr}</div>}
+                  {picked !== null && o.why && (i === picked || o.ok) && <div className="small" style={{ fontWeight: 500, marginTop: 4 }}>{o.why}</div>}
+                </button>
+              )
+            })}
+            {picked === null && settings.speechExercises && sttSupported() && (
+              <button className="btn coral block" onClick={speakAnswer} disabled={listening}>
+                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute…' : 'Dire ma réponse'}
+              </button>
+            )}
+            {speechMsg && <div className="notice small">{speechMsg}</div>}
+            {picked !== null && (
+              <button className="btn block" onClick={continueTurn}>
+                Continuer
+              </button>
+            )}
+          </div>
+        )}
+
+        {finished && (
+          <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
+            <div style={{ fontSize: 44 }} aria-hidden>
+              🎉
+            </div>
+            <b>Conversation terminée</b>
+            <p className="muted">
+              {score} / {dialogue.turns.length} bonnes réponses
+            </p>
+            <button className="btn block" onClick={onBack}>
+              Retour aux conversations
+            </button>
+          </div>
+        )}
+        <div ref={end} />
+      </div>
+    </div>
+  )
+}

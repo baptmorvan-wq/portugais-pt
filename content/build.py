@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Génère les fichiers JSON du catalogue dans public/data/ à partir des sources Python."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from vocab_base import BASE
+from conjugaisons import F, PARADIGMS, VERB_ITEM
+from dialogues import D
+
+OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
+os.makedirs(OUT, exist_ok=True)
+
+items = []
+rank_of = {}
+for i, (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note) in enumerate(BASE):
+    r = (i + 1) * 10
+    rank_of[id_] = r
+    it = {'id': id_, 'fr': fr, 'pt': pt, 'kind': kind, 'rank': r, 'level': level, 'themes': themes,
+          'ex': {'pt': ex_pt, 'fr': ex_fr}}
+    if cloze: it['cloze'] = cloze
+    if alt: it['alt'] = alt
+    if note: it['note'] = note
+    items.append(it)
+
+slug = {'présent': 'pres', 'passé simple (pretérito perfeito)': 'perf', 'imparfait': 'impf', 'futur proche (ir + infinitif)': 'fut',
+        'impératif': 'imp', 'passé composé portugais': 'comp', 'imparfait de politesse': 'pol'}
+forms = []
+count = {}
+seen = set()
+for (verb, tense, form, fr, ex_pt, ex_fr, distr, note) in F:
+    k = count.get(verb, 0); count[verb] = k + 1
+    base = VERB_ITEM[verb]
+    fid = f"f.{verb.replace('ô','o')}.{slug[tense]}.{form.lower().replace(' ', '_')}"
+    assert fid not in seen, fid; seen.add(fid)
+    it = {'id': fid, 'fr': f'{fr} ({verb})', 'pt': form, 'kind': 'forme',
+          # Les formes arrivent progressivement après le verbe de base.
+          'rank': max(rank_of[base], 200) + 25 + k * 45 + 1,
+          'level': 'A1' if tense == 'présent' else ('B1' if tense in ('passé composé portugais',) else 'A2'),
+          'themes': ['conjugaison', verb], 'ex': {'pt': ex_pt, 'fr': ex_fr}, 'cloze': form,
+          'verb': verb, 'tense': tense, 'requires': [base]}
+    if distr: it['distractors'] = distr
+    if note: it['note'] = note
+    forms.append(it)
+
+paradigms = {v: sorted(set(s.split())) for v, s in PARADIGMS.items()}
+dialogues = [dict(d, order=i + 1) for i, d in enumerate(D)]
+
+def dump(name, obj):
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+dump('vocabulaire.json', {'items': items})
+dump('conjugaisons.json', {'items': forms})
+dump('paradigmes.json', paradigms)
+dump('dialogues.json', {'dialogues': dialogues})
+dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json'})
+
+# Liste de tous les textes à vocaliser (pour la génération audio).
+texts = set()
+for it in items + forms:
+    texts.add(it['pt'])
+    texts.add(it['ex']['pt'])
+for d in dialogues:
+    for t in d['turns']:
+        texts.add(t['npc']['pt'])
+        for o in t['options']:
+            texts.add(o['pt'])
+with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
+    json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
+print(f'{len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')

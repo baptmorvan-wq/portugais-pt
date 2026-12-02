@@ -1,0 +1,79 @@
+import { expect, type Page } from '@playwright/test'
+
+/** Répond correctement à l'étape affichée. Renvoie le type d'étape. */
+export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Promise<string> {
+  const done = page.getByRole('heading', { name: /terminées|terminée/ })
+  if (await done.isVisible().catch(() => false)) return 'done'
+
+  const intro = page.getByRole('button', { name: /J’ai compris|C’est noté/ })
+  if (await intro.isVisible().catch(() => false)) {
+    await intro.click({ timeout: 2000 }).catch(() => undefined)
+    return 'intro'
+  }
+  const cont = page.locator('.sheet').getByRole('button', { name: 'Continuer' })
+  if (await cont.isVisible().catch(() => false)) {
+    await cont.click({ timeout: 2000 }).catch(() => undefined)
+    return 'continue'
+  }
+  const skipSpeak = page.getByRole('button', { name: 'Je ne peux pas parler maintenant' })
+  if (await skipSpeak.isVisible().catch(() => false)) {
+    await skipSpeak.click()
+    return 'skip-speak'
+  }
+  const correct = page.locator('[data-correct="true"]')
+  if (await correct.count()) {
+    const target = opts.wrong ? page.locator('.choices .choice:not([data-correct])').first() : correct.first()
+    await target.click({ timeout: 2000 }).catch(() => undefined)
+    return 'choice'
+  }
+  const line = page.locator('.answer-line[data-answer]')
+  if (await line.count()) {
+    const words = (await line.getAttribute('data-answer'))!.split(' ')
+    for (const w of words) await page.locator('.tiles .tile:not(.used)', { hasText: new RegExp(`^${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first().click()
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    return 'order'
+  }
+  const input = page.locator('input[data-answer]')
+  if (await input.count()) {
+    await input.fill((await input.getAttribute('data-answer'))!)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    return 'type'
+  }
+  const match = page.getByText('Relie chaque mot à sa traduction')
+  if (await match.isVisible().catch(() => false)) {
+    // Associe chaque mot portugais à sa traduction grâce au catalogue chargé dans la page.
+    const pairs = await page.evaluate(async () => {
+      const r = await fetch('./data/vocabulaire.json').then((x) => x.json())
+      const c = await fetch('./data/conjugaisons.json').then((x) => x.json())
+      return [...r.items, ...c.items].map((i: { pt: string; fr: string }) => [i.pt, i.fr])
+    })
+    const map = new Map(pairs as [string, string][])
+    const left = page.locator('.match-grid > div:first-child .choice:not(.gone)')
+    while ((await left.count()) > 0) {
+      const pt = (await left.first().textContent())!.trim()
+      await left.first().click()
+      await page.locator('.match-grid > div:last-child .choice:not(.gone)', { hasText: map.get(pt)! }).first().click()
+      await page.waitForTimeout(80)
+    }
+    return 'match'
+  }
+  await page.waitForTimeout(150)
+  return 'wait'
+}
+
+export async function playUntilDone(page: Page, max = 400, wrongOnce = 0) {
+  const kinds: string[] = []
+  let wrongLeft = wrongOnce
+  for (let i = 0; i < max; i++) {
+    const k = await playStep(page, { wrong: wrongLeft > 0 && i > 1 })
+    if (k === 'choice' && wrongLeft > 0 && i > 1) wrongLeft--
+    kinds.push(k)
+    if (k === 'done') return kinds
+  }
+  throw new Error('Session non terminée : ' + kinds.slice(-20).join(','))
+}
+
+export async function bigNumber(page: Page) {
+  await expect(page.locator('.big-number')).toBeVisible()
+  return Number(await page.locator('.big-number').textContent())
+}

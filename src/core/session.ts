@@ -1,0 +1,220 @@
+// Moteur de session : fait découvrir les mots un par un, les fait retravailler
+// sous plusieurs formes et fait revenir plus vite ceux qui posent problème.
+// État 100 % sérialisable pour pouvoir reprendre une session interrompue.
+
+export type SessionMode = 'review' | 'learn'
+
+export interface SItem {
+  id: string
+  isNew: boolean
+  /** Bonnes réponses encore nécessaires avant de valider le mot. */
+  needed: number
+  correct: number
+  errors: number
+  /** Nombre d'étapes avant de pouvoir revoir ce mot. */
+  cooldown: number
+  introduced: boolean
+  done: boolean
+  firstCorrect?: boolean
+  firstMs?: number
+  /** Une fiche de rappel doit précéder le prochain exercice. */
+  remind: boolean
+  lastEx?: string
+}
+
+export interface SessionState {
+  mode: SessionMode
+  createdAt: number
+  items: SItem[]
+  /** Nouveaux mots pas encore introduits (ordre de priorité). */
+  pending: string[]
+  /** Objectif de nouveaux mots (Infinity = sans limite). */
+  target: number
+  step: number
+  /** Nombre maximum de nouveaux mots « en cours » en même temps. */
+  maxActive: number
+  lastMatchStep: number
+}
+
+export type Step =
+  | { kind: 'intro'; id: string }
+  | { kind: 'reminder'; id: string }
+  | { kind: 'exercise'; id: string }
+  | { kind: 'match'; ids: string[] }
+  | { kind: 'done' }
+
+export const NEW_REPS = 3 // un nouveau mot doit être réussi 3 fois, sous des formes différentes
+export const REVIEW_REPS = 1
+export const COOLDOWN_OK = 2
+export const COOLDOWN_KO = 2
+
+function sitem(id: string, isNew: boolean): SItem {
+  return {
+    id,
+    isNew,
+    needed: isNew ? NEW_REPS : REVIEW_REPS,
+    correct: 0,
+    errors: 0,
+    cooldown: 0,
+    introduced: !isNew,
+    done: false,
+    remind: false,
+  }
+}
+
+/**
+ * Session de révision. `resumeNew` : mots découverts lors d'une session
+ * interrompue mais pas encore validés — on les revoit (avec leur fiche).
+ */
+export function createReviewSession(dueIds: string[], resumeNew: string[] = [], now = Date.now()): SessionState {
+  const items = [
+    ...resumeNew.map((id) => ({ ...sitem(id, true), introduced: false })),
+    ...dueIds.filter((id) => !resumeNew.includes(id)).map((id) => sitem(id, false)),
+  ]
+  return { mode: 'review', createdAt: now, items, pending: [], target: 0, step: 0, maxActive: 3, lastMatchStep: 0 }
+}
+
+export function createLearnSession(newIds: string[], target: number, now = Date.now()): SessionState {
+  return {
+    mode: 'learn',
+    createdAt: now,
+    items: [],
+    pending: [...newIds],
+    target,
+    step: 0,
+    maxActive: 3,
+    lastMatchStep: 0,
+  }
+}
+
+/** Ajoute des nouveaux mots à apprendre (mode « sans limite »). */
+export function addPending(s: SessionState, ids: string[]): SessionState {
+  const known = new Set([...s.pending, ...s.items.map((i) => i.id)])
+  return { ...s, pending: [...s.pending, ...ids.filter((id) => !known.has(id))] }
+}
+
+export function introducedCount(s: SessionState): number {
+  return s.items.filter((i) => i.isNew && i.introduced).length
+}
+
+function activeNew(s: SessionState): number {
+  return s.items.filter((i) => i.isNew && i.introduced && !i.done).length
+}
+
+function canIntroduce(s: SessionState): boolean {
+  return s.pending.length > 0 && introducedCount(s) < s.target
+}
+
+/** Calcule la prochaine étape sans modifier l'état. */
+export function peekStep(s: SessionState): Step {
+  const open = s.items.filter((i) => !i.done)
+  // Mots repris d'une session interrompue : on remontre la fiche.
+  const notIntro = open.find((i) => !i.introduced)
+  if (notIntro) return { kind: 'intro', id: notIntro.id }
+
+  // Un mot qui vient d'être présenté est vérifié tout de suite par un petit exercice.
+  const fresh = open.find((i) => i.isNew && i.correct + i.errors === 0)
+  if (fresh) return fresh.remind ? { kind: 'reminder', id: fresh.id } : { kind: 'exercise', id: fresh.id }
+
+  const ready = open.filter((i) => i.cooldown <= 0)
+
+  // Introduire un nouveau mot quand il y a de la place, ou que rien n'est prêt.
+  if (canIntroduce(s) && (activeNew(s) < s.maxActive || ready.length === 0)) {
+    return { kind: 'intro', id: s.pending[0] }
+  }
+
+  // Exercice d'association de temps en temps, pour varier.
+  const seen = s.items.filter((i) => i.introduced)
+  if (seen.length >= 4 && s.step - s.lastMatchStep >= 9 && ready.length > 0) {
+    const ids = [...seen].sort((a, b) => a.correct - a.errors - (b.correct - b.errors)).slice(0, 4).map((i) => i.id)
+    return { kind: 'match', ids }
+  }
+
+  const pool = ready.length ? ready : open
+  if (!pool.length) return { kind: 'done' }
+  // Priorité : ceux qui posent le plus de problèmes, puis ceux qui attendent depuis le plus longtemps.
+  const sorted = [...pool].sort((a, b) => {
+    const pa = a.errors * 2 - a.correct + a.cooldown
+    const pb = b.errors * 2 - b.correct + b.cooldown
+    return pb - pa || a.cooldown - b.cooldown
+  })
+  const target = sorted[0]
+  if (target.remind) return { kind: 'reminder', id: target.id }
+  return { kind: 'exercise', id: target.id }
+}
+
+function tick(s: SessionState): SessionState {
+  return { ...s, step: s.step + 1, items: s.items.map((i) => ({ ...i, cooldown: Math.max(0, i.cooldown - 1) })) }
+}
+
+function update(s: SessionState, id: string, fn: (i: SItem) => SItem): SessionState {
+  return { ...s, items: s.items.map((i) => (i.id === id ? fn(i) : i)) }
+}
+
+/** Le mot vient d'être présenté (fiche découverte). */
+export function markIntroduced(s: SessionState, id: string): SessionState {
+  let next = tick(s)
+  if (next.items.some((i) => i.id === id)) {
+    next = update(next, id, (i) => ({ ...i, introduced: true, cooldown: 0 }))
+  } else {
+    next = { ...next, pending: next.pending.filter((p) => p !== id), items: [...next.items, { ...sitem(id, true), introduced: true }] }
+  }
+  return next
+}
+
+export function markReminded(s: SessionState, id: string): SessionState {
+  return update(s, id, (i) => ({ ...i, remind: false }))
+}
+
+export function markMatchDone(s: SessionState): SessionState {
+  return { ...tick(s), lastMatchStep: s.step + 1 }
+}
+
+export interface AnswerEffect {
+  state: SessionState
+  /** Le mot vient d'être validé pour cette session : il faut l'enregistrer dans FSRS. */
+  finished?: SItem
+}
+
+export function answer(s: SessionState, id: string, correct: boolean, ms: number, exType?: string): AnswerEffect {
+  let next = tick(s)
+  let finished: SItem | undefined
+  next = update(next, id, (i) => {
+    const first = i.firstCorrect === undefined
+    const u: SItem = {
+      ...i,
+      lastEx: exType ?? i.lastEx,
+      firstCorrect: first ? correct : i.firstCorrect,
+      firstMs: first ? ms : i.firstMs,
+    }
+    if (correct) {
+      u.correct += 1
+      u.needed = Math.max(0, u.needed - 1)
+      u.cooldown = COOLDOWN_OK + Math.min(u.correct, 3)
+    } else {
+      u.errors += 1
+      // Un mot raté revient vite et doit être réussi plusieurs fois.
+      u.needed = Math.min(u.needed + 1, u.isNew ? NEW_REPS + 1 : 2)
+      u.cooldown = COOLDOWN_KO
+      u.remind = u.errors >= 2
+    }
+    if (u.needed === 0) {
+      u.done = true
+      finished = u
+    }
+    return u
+  })
+  return { state: next, finished }
+}
+
+export function isFinished(s: SessionState): boolean {
+  return peekStep(s).kind === 'done'
+}
+
+export function progress(s: SessionState): { done: number; total: number } {
+  const totalItems = s.mode === 'learn' ? Math.min(s.target, s.items.length + s.pending.length) : s.items.length
+  const units = (i: SItem) => (i.isNew ? NEW_REPS : REVIEW_REPS)
+  const total = s.items.reduce((n, i) => n + units(i) + i.errors, 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
+  const done = s.items.reduce((n, i) => n + i.correct, 0)
+  return { done: Math.min(done, total), total: Math.max(total, 1) }
+}

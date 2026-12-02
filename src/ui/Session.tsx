@@ -1,0 +1,287 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  addPending,
+  answer as applyAnswer,
+  introducedCount,
+  markIntroduced,
+  markMatchDone,
+  markReminded,
+  peekStep,
+  progress,
+  type SessionState,
+  type Step,
+} from '../core/session'
+import { buildExercise, chooseType, type Exercise } from '../core/exercises'
+import { mulberry32 } from '../core/rng'
+import type { ExerciseType } from '../core/types'
+import type { CardRecord } from '../core/srs'
+import { getCards, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
+import { sttSupported } from '../platform/stt'
+import { recorderSupported } from '../platform/recorder'
+import { canSpeak, stop as stopAudio } from '../platform/tts'
+import { sfx, vibrate } from '../platform/feedback'
+import { useApp } from './context'
+import { Burst, ChoiceExercise, FeedbackSheet, IntroCard, MatchExercise, OrderExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
+import { IconClose } from './icons'
+
+interface Props {
+  initial: SessionState
+  onExit: () => void
+  onStartLearn: (target: number) => void
+}
+
+let speechPausedUntil = 0
+
+export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
+  const { catalog, settings } = useApp()
+  const [state, setState] = useState<SessionState>(initial)
+  const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
+  const [result, setResult] = useState<Result | null>(null)
+  const [pending, setPending] = useState<SessionState | null>(null)
+  const [burst, setBurst] = useState(0)
+  const [forced, setForced] = useState<ExerciseType | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const startedAt = useRef(Date.now())
+  const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0 })
+
+  useEffect(() => {
+    getCards().then(setCards)
+  }, [])
+
+  // Sauvegarde de la session à chaque étape : on peut quitter n'importe quand.
+  useEffect(() => {
+    saveSession(state).catch((e) => setError(String(e)))
+  }, [state])
+
+  // Ajoute des mots au fur et à mesure (mode « sans limite » ou réserve trop courte).
+  const exhausted = useRef(false)
+  useEffect(() => {
+    if (state.mode !== 'learn' || exhausted.current || state.pending.length >= 3) return
+    if (introducedCount(state) + state.pending.length >= state.target) return
+    const exclude = new Set([...state.items.map((i) => i.id), ...state.pending])
+    getCards().then((c) => {
+      const more = nextNewIds(c, catalog, 10, {}, exclude)
+      if (more.length) setState((s) => addPending(s, more))
+      else exhausted.current = true
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.pending.length, state.mode, catalog])
+
+  const step: Step = useMemo(() => peekStep(state), [state])
+
+  const caps = useMemo(
+    () => ({
+      audio: canSpeak(),
+      speech: settings.speechExercises && (sttSupported() || recorderSupported()) && Date.now() > speechPausedUntil,
+      typing: settings.typingExercises,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [settings, state.step],
+  )
+
+  const exercise: Exercise | null = useMemo(() => {
+    if (step.kind !== 'exercise') return null
+    const item = catalog.byId.get(step.id)
+    const si = state.items.find((i) => i.id === step.id)
+    if (!item || !si) return null
+    const rng = mulberry32(state.createdAt + state.step * 101)
+    const stability = cards.get(item.id)?.fsrs.stability ?? 0
+    const type = forced ?? chooseType(item, si, stability, caps, rng)
+    const learned = new Set([...cards.values()].filter((c) => c.learnedAt).map((c) => c.id))
+    return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, forced, catalog])
+
+  const shownAt = useRef(Date.now())
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [exercise])
+
+  const onResult = useCallback(
+    async (r: Result) => {
+      if (!exercise) return
+      const ms = Date.now() - shownAt.current
+      setResult(r)
+      if (r.correct) {
+        stats.current.correct++
+        if (settings.sound) sfx.correct()
+        if (settings.haptics) vibrate(30)
+        if (settings.animations) setBurst((b) => b + 1)
+      } else {
+        stats.current.wrong++
+        if (settings.sound) sfx.wrong()
+        if (settings.haptics) vibrate([60, 40, 60])
+      }
+      const eff = applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
+      try {
+        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given)
+        if (eff.finished) {
+          const rec = await recordFinished(eff.finished)
+          setCards((m) => new Map(m).set(rec.id, rec))
+          if (eff.finished.isNew) stats.current.learned++
+          else stats.current.reviewed++
+        }
+      } catch (e) {
+        setError('Erreur d’enregistrement : ' + String(e))
+      }
+      setPending(eff.state)
+    },
+    [exercise, state, settings],
+  )
+
+  const next = useCallback(() => {
+    stopAudio()
+    setResult(null)
+    setForced(null)
+    if (pending) setState(pending)
+    setPending(null)
+  }, [pending])
+
+  // Avance automatiquement après une bonne réponse (réglage).
+  useEffect(() => {
+    if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed) return
+    const t = setTimeout(next, 1100)
+    return () => clearTimeout(t)
+  }, [result, pending, settings.autoAdvance, next])
+
+  const onIntro = async (id: string) => {
+    stopAudio()
+    await recordIntro(id).catch(() => undefined)
+    setState((s) => markIntroduced(s, id))
+  }
+
+  const exit = () => {
+    stopAudio()
+    onExit()
+  }
+
+  if (step.kind === 'done') {
+    return <DoneScreen state={state} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
+  }
+
+  const p = progress(state)
+  const pct = Math.round((p.done / p.total) * 100)
+  const stageKey = `${state.step}-${step.kind}-${'id' in step ? step.id : ''}-${forced ?? ''}`
+
+  return (
+    <div className={`session${settings.animations ? '' : ' no-anim'}`}>
+      <div className="session-top">
+        <button className="icon-btn" onClick={exit} aria-label="Quitter la session (ta progression est enregistrée)">
+          <IconClose />
+        </button>
+        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
+          <div style={{ width: `${pct}%` }} />
+        </div>
+        <span className="small muted" style={{ minWidth: 48, textAlign: 'right' }}>
+          {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${state.items.length}`}
+        </span>
+      </div>
+      {error && <div className="notice err">{error}</div>}
+      <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>
+        {(step.kind === 'intro' || step.kind === 'reminder') && catalog.byId.get(step.id) && (
+          <IntroCard
+            item={catalog.byId.get(step.id)!}
+            reminder={step.kind === 'reminder'}
+            onNext={() => (step.kind === 'intro' ? onIntro(step.id) : setState((s) => markReminded(s, step.id)))}
+          />
+        )}
+        {step.kind === 'match' && (
+          <MatchExercise
+            items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
+            onDone={async (errors) => {
+              if (settings.sound) sfx.correct()
+              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0).catch(() => undefined)
+              setState((s) => markMatchDone(s))
+            }}
+          />
+        )}
+        {exercise && renderExercise(exercise, !!result, onResult, () => {
+          speechPausedUntil = Date.now() + 15 * 60 * 1000
+          setForced('fr2pt')
+        }, (state.items.find((i) => i.id === exercise.item.id)?.correct ?? 0) < 2 && !cards.get(exercise.item.id)?.learnedAt)}
+        {step.kind === 'exercise' && !exercise && (
+          <div className="notice err">
+            Ce mot n’existe plus dans le catalogue.{' '}
+            <button className="btn small" onClick={() => setState((s) => applyAnswer(s, step.id, true, 0).state)}>
+              Passer
+            </button>
+          </div>
+        )}
+      </div>
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} />}
+      {burst > 0 && result?.correct && <Burst key={burst} />}
+    </div>
+  )
+}
+
+function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, onSkip: () => void, showWord: boolean) {
+  switch (ex.type) {
+    case 'order':
+      return <OrderExercise ex={ex} locked={locked} onResult={onResult} />
+    case 'type':
+      return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
+    case 'speak':
+      return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onSkip} showWord={showWord} />
+    default:
+      return <ChoiceExercise ex={ex} locked={locked} onResult={onResult} />
+  }
+}
+
+function DoneScreen({
+  state,
+  stats,
+  minutes,
+  onExit,
+  onStartLearn,
+}: {
+  state: SessionState
+  stats: { correct: number; wrong: number; learned: number; reviewed: number }
+  minutes: number
+  onExit: () => void
+  onStartLearn: (target: number) => void
+}) {
+  const { settings } = useApp()
+  useEffect(() => {
+    if (settings.sound) sfx.complete()
+    saveSession(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const total = stats.correct + stats.wrong
+  const rate = total ? Math.round((stats.correct / total) * 100) : 100
+  return (
+    <div className="session">
+      <div className="done-screen stage">
+        <div className="medal">{state.mode === 'review' ? '✓' : '★'}</div>
+        <h1 style={{ margin: 0 }}>{state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
+        <p className="muted">
+          {state.mode === 'review'
+            ? `${state.items.filter((i) => !i.isNew).length} mot(s) révisé(s)`
+            : `${stats.learned} nouveau(x) mot(s) appris`}
+          {' · '}
+          {rate} % de bonnes réponses · {Math.max(1, Math.round(minutes))} min
+        </p>
+        <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
+          <b>{state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
+          <p className="small muted" style={{ marginTop: 4 }}>
+            Pas de quota : choisis combien tu veux en découvrir. Tu peux t’arrêter à tout moment.
+          </p>
+          <div className="chips" style={{ marginTop: 8 }}>
+            {[5, 10, 20].map((n) => (
+              <button key={n} className="chip" onClick={() => onStartLearn(n)}>
+                {n} mots
+              </button>
+            ))}
+            <button className="chip" onClick={() => onStartLearn(Infinity)}>
+              Sans limite
+            </button>
+          </div>
+        </div>
+        <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+          <button className="btn ghost block" onClick={onExit}>
+            Retour à l’accueil
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

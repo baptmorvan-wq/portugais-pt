@@ -1,0 +1,100 @@
+import { expect, test } from '@playwright/test'
+import { bigNumber, playStep, playUntilDone } from './helpers'
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as unknown as { __FALA_TEST__: boolean }).__FALA_TEST__ = true
+  })
+})
+
+test('parcours complet : apprendre 5 mots, recharger, réviser le lendemain', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
+  await page.goto('/')
+  expect(await bigNumber(page)).toBe(0)
+
+  // Premier mot : fiche découverte avant toute question.
+  await page.getByRole('button', { name: '5 mots' }).click()
+  await expect(page.getByText('Nouveau mot')).toBeVisible()
+  await expect(page.getByText('Mettre / poser (un objet)')).toBeVisible()
+  await expect(page.getByText('Põe o casaco em cima da cadeira.')).toBeVisible()
+  await expect(page.getByRole('button', { name: /Écouter lentement/ }).first()).toBeVisible()
+
+  const kinds = await playUntilDone(page, 400, 2)
+  expect(kinds.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(5)
+  await expect(page.getByText(/5 nouveau\(x\) mot\(s\) appris/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  expect(await bigNumber(page)).toBe(5)
+
+  // Fermeture de l'app : la progression est conservée.
+  await page.reload()
+  expect(await bigNumber(page)).toBe(5)
+  await expect(page.getByRole('button', { name: /Réviser/ })).toHaveCount(0)
+
+  // Le lendemain : l'app propose d'abord les révisions.
+  await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Réviser 5 mots' })).toBeVisible()
+  await expect(page.locator('.streak')).toContainText('1')
+  await page.getByRole('button', { name: 'Réviser 5 mots' }).click()
+  await playUntilDone(page)
+  await expect(page.getByRole('heading', { name: 'Révisions terminées !' })).toBeVisible()
+  // Puis elle propose de continuer avec de nouveaux mots.
+  await page.getByRole('button', { name: '5 mots' }).click()
+  await expect(page.getByText('Nouveau mot')).toBeVisible()
+})
+
+test('quitter en pleine session puis reprendre', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '10 mots' }).click()
+  for (let i = 0; i < 6; i++) await playStep(page)
+  await page.getByRole('button', { name: /Quitter la session/ }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Reprendre ma session' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reprendre ma session' }).click()
+  await expect(page.locator('.progress')).toBeVisible()
+})
+
+test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: 'J’ai compris' }).click()
+  await page.locator('.choices .choice:not([data-correct])').first().click()
+  await expect(page.locator('.sheet.ko')).toBeVisible()
+  await expect(page.locator('.sheet.ko')).toContainText('Bonne réponse')
+  await expect(page.locator('.choice.right')).toHaveCount(1)
+})
+
+test('réglages conservés et export de sauvegarde', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Réglages', exact: true }).click()
+  const sound = page.getByRole('switch', { name: 'Sons' })
+  await expect(sound).toHaveAttribute('aria-checked', 'true')
+  await sound.click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Réglages', exact: true }).click()
+  await expect(page.getByRole('switch', { name: 'Sons' })).toHaveAttribute('aria-checked', 'false')
+  const dl = page.waitForEvent('download')
+  await page.getByRole('button', { name: /Exporter une sauvegarde/ }).click()
+  const file = await dl
+  expect(file.suggestedFilename()).toMatch(/fala-sauvegarde-.*\.json/)
+})
+
+test('conversation : choisir les réponses jusqu’au bout', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Parler', exact: true }).click()
+  await page.getByRole('button', { name: /Un café avec un ami/ }).click()
+  await expect(page.getByText('Olá! Então, tudo bem?')).toBeVisible()
+  await page.getByRole('button', { name: /Tudo, e contigo/ }).click()
+  await expect(page.locator('.choice.right')).toBeVisible()
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page.getByText('Queres tomar alguma coisa?')).toBeVisible()
+})
+
+test('liste de vocabulaire et recherche', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Mots', exact: true }).click()
+  await page.getByRole('searchbox').fill('zangad')
+  await expect(page.locator('.word-row')).toHaveCount(2)
+  await page.locator('.word-row').first().click()
+  await expect(page.getByText(/Aussi accepté : chateado/)).toBeVisible()
+})

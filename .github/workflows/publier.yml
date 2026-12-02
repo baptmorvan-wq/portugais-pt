@@ -1,0 +1,73 @@
+name: Publier l'app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tests unitaires (révisions, sauvegarde, catalogue)
+        run: npm test
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Catalogue JSON
+        run: python content/build.py
+
+      # Audio : on garde les fichiers déjà générés d'une publication à l'autre.
+      - name: Récupérer l'audio déjà généré
+        uses: actions/cache@v4
+        with:
+          path: public/audio
+          key: audio-${{ github.run_id }}
+          restore-keys: audio-
+
+      - name: Générer l'audio pt-PT manquant (voix neuronales gratuites)
+        continue-on-error: true
+        run: |
+          pip install "edge-tts>=7.2.7"
+          python scripts/gen_audio.py
+
+      - name: Construire l'app
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,4309 @@
+{
+ "items": [
+  {
+   "id": "v.por",
+   "fr": "Mettre / poser (un objet)",
+   "pt": "pôr",
+   "kind": "verbe",
+   "rank": 10,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Põe o casaco em cima da cadeira.",
+    "fr": "Pose ton manteau sur la chaise."
+   },
+   "cloze": "Põe",
+   "note": "Irrégulier : eu ponho, tu pões, ele põe. Passé : pus, pôs. « Pôr a mesa » = mettre la table."
+  },
+  {
+   "id": "v.fazer",
+   "fr": "Faire",
+   "pt": "fazer",
+   "kind": "verbe",
+   "rank": 20,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O que é que vais fazer amanhã?",
+    "fr": "Qu’est-ce que tu vas faire demain ?"
+   },
+   "cloze": "fazer",
+   "note": "« O que é que… ? » est la façon la plus naturelle de poser une question au Portugal."
+  },
+  {
+   "id": "v.querer",
+   "fr": "Vouloir",
+   "pt": "querer",
+   "kind": "verbe",
+   "rank": 30,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Queres tomar um café?",
+    "fr": "Tu veux prendre un café ?"
+   },
+   "cloze": "Queres",
+   "note": "Pour commander poliment : « Queria um café, se faz favor » (je voudrais)."
+  },
+  {
+   "id": "v.poder",
+   "fr": "Pouvoir",
+   "pt": "poder",
+   "kind": "verbe",
+   "rank": 40,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Posso abrir a janela?",
+    "fr": "Je peux ouvrir la fenêtre ?"
+   },
+   "cloze": "Posso",
+   "note": "Irrégulier : eu posso. « Podias…? » (tu pourrais…?) est une demande polie."
+  },
+  {
+   "id": "v.terde",
+   "fr": "Devoir (obligation)",
+   "pt": "ter de",
+   "kind": "verbe",
+   "rank": 50,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels",
+    "obligation"
+   ],
+   "ex": {
+    "pt": "Tenho de ir trabalhar amanhã cedo.",
+    "fr": "Je dois aller travailler tôt demain."
+   },
+   "cloze": "Tenho de",
+   "alt": [
+    "ter que"
+   ],
+   "note": "Au Portugal, « ter de » est la forme correcte ; « ter que » s’entend aussi à l’oral."
+  },
+  {
+   "id": "v.precisarde",
+   "fr": "Avoir besoin de",
+   "pt": "precisar de",
+   "kind": "verbe",
+   "rank": 60,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels",
+    "besoin"
+   ],
+   "ex": {
+    "pt": "Preciso de falar contigo.",
+    "fr": "J’ai besoin de te parler."
+   },
+   "cloze": "Preciso de",
+   "note": "Au Portugal, on garde « de », même devant un verbe : preciso de sair. Sans « de », c’est brésilien."
+  },
+  {
+   "id": "v.tentar",
+   "fr": "Essayer",
+   "pt": "tentar",
+   "kind": "verbe",
+   "rank": 70,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vou tentar chegar a horas.",
+    "fr": "Je vais essayer d’arriver à l’heure."
+   },
+   "cloze": "tentar",
+   "note": "« A horas » = à l’heure. Essayer un vêtement se dit « experimentar »."
+  },
+  {
+   "id": "v.conseguir",
+   "fr": "Réussir à / arriver à",
+   "pt": "conseguir",
+   "kind": "verbe",
+   "rank": 80,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Não consigo dormir com este barulho.",
+    "fr": "Je n’arrive pas à dormir avec ce bruit."
+   },
+   "cloze": "consigo",
+   "note": "Très fréquent à l’oral. Irrégulier : eu consigo, tu consegues."
+  },
+  {
+   "id": "v.acharque",
+   "fr": "Penser que / trouver que",
+   "pt": "achar que",
+   "kind": "verbe",
+   "rank": 90,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Acho que vai chover.",
+    "fr": "Je pense qu’il va pleuvoir."
+   },
+   "cloze": "Acho que",
+   "alt": [
+    "pensar que"
+   ],
+   "note": "« Acho que sim » = je pense que oui. « O que é que achas? » = qu’en penses-tu ?"
+  },
+  {
+   "id": "v.esperar",
+   "fr": "Attendre",
+   "pt": "esperar",
+   "kind": "verbe",
+   "rank": 100,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Espera por mim, já vou!",
+    "fr": "Attends-moi, j’arrive !"
+   },
+   "cloze": "Espera",
+   "note": "On dit « esperar por alguém ». « Estou à espera » = j’attends. Esperar veut aussi dire « espérer »."
+  },
+  {
+   "id": "v.trazer",
+   "fr": "Apporter (vers ici)",
+   "pt": "trazer",
+   "kind": "verbe",
+   "rank": 110,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Podes trazer o pão quando vieres?",
+    "fr": "Tu peux apporter le pain quand tu viendras ?"
+   },
+   "cloze": "trazer",
+   "note": "Irrégulier : eu trago, ele traz. Passé : trouxe. Trazer = vers celui qui parle."
+  },
+  {
+   "id": "v.levar",
+   "fr": "Emporter / prendre avec soi",
+   "pt": "levar",
+   "kind": "verbe",
+   "rank": 120,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Leva o guarda-chuva, vai chover.",
+    "fr": "Prends le parapluie, il va pleuvoir."
+   },
+   "cloze": "Leva",
+   "note": "Levar = vers ailleurs. Aussi « prendre du temps » : leva uma hora (ça prend une heure)."
+  },
+  {
+   "id": "v.tirar",
+   "fr": "Enlever / retirer",
+   "pt": "tirar",
+   "kind": "verbe",
+   "rank": 130,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Tira os sapatos antes de entrar.",
+    "fr": "Enlève tes chaussures avant d’entrer."
+   },
+   "cloze": "Tira",
+   "note": "Aussi : tirar uma fotografia (prendre une photo), tirar um curso (faire des études)."
+  },
+  {
+   "id": "v.deixar",
+   "fr": "Laisser",
+   "pt": "deixar",
+   "kind": "verbe",
+   "rank": 140,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Deixei as chaves em casa.",
+    "fr": "J’ai laissé les clés à la maison."
+   },
+   "cloze": "Deixei",
+   "note": "« Deixar de » + verbe = arrêter de : deixei de fumar."
+  },
+  {
+   "id": "v.lembrarse",
+   "fr": "Se souvenir de",
+   "pt": "lembrar-se de",
+   "kind": "verbe",
+   "rank": 150,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Lembras-te do nome dele?",
+    "fr": "Tu te souviens de son nom ?"
+   },
+   "cloze": "Lembras-te",
+   "alt": [
+    "lembrar-se"
+   ],
+   "note": "Au Portugal, le pronom se met après le verbe : lembro-me, lembras-te. Mais avec « não » : não me lembro."
+  },
+  {
+   "id": "v.esquecer",
+   "fr": "Oublier",
+   "pt": "esquecer",
+   "kind": "verbe",
+   "rank": 160,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Esqueci-me do telemóvel no café.",
+    "fr": "J’ai oublié mon portable au café."
+   },
+   "cloze": "Esqueci-me",
+   "alt": [
+    "esquecer-se",
+    "esquecer-se de"
+   ],
+   "note": "À l’oral on dit surtout « esquecer-se de » : esqueci-me. « Não te esqueças! » = n’oublie pas !"
+  },
+  {
+   "id": "a.zangado",
+   "fr": "En colère (masculin)",
+   "pt": "zangado",
+   "kind": "adjectif",
+   "rank": 170,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "O meu pai está zangado comigo.",
+    "fr": "Mon père est en colère contre moi."
+   },
+   "cloze": "zangado",
+   "alt": [
+    "chateado",
+    "irritado",
+    "furioso"
+   ],
+   "note": "Avec estar (état passager) : estar zangado com alguém. « Chateado » est aussi très courant."
+  },
+  {
+   "id": "a.zangada",
+   "fr": "En colère (féminin)",
+   "pt": "zangada",
+   "kind": "adjectif",
+   "rank": 180,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "A Ana está zangada com o namorado.",
+    "fr": "Ana est fâchée contre son copain."
+   },
+   "cloze": "zangada",
+   "alt": [
+    "chateada",
+    "irritada",
+    "furiosa"
+   ]
+  },
+  {
+   "id": "a.cansado",
+   "fr": "Fatigué (masculin)",
+   "pt": "cansado",
+   "kind": "adjectif",
+   "rank": 190,
+   "level": "A1",
+   "themes": [
+    "ma liste",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Estou muito cansado hoje.",
+    "fr": "Je suis très fatigué aujourd’hui."
+   },
+   "cloze": "cansado",
+   "alt": [
+    "estafado"
+   ],
+   "note": "Féminin : cansada. Épuisé : estafado, ou « estou morto de cansaço »."
+  },
+  {
+   "id": "e.naotenhoacerteza",
+   "fr": "Je ne suis pas sûr(e)",
+   "pt": "não tenho a certeza",
+   "kind": "expression",
+   "rank": 200,
+   "level": "A2",
+   "themes": [
+    "ma liste",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Não tenho a certeza se ele vem hoje.",
+    "fr": "Je ne suis pas sûr qu’il vienne aujourd’hui."
+   },
+   "cloze": "Não tenho a certeza",
+   "alt": [
+    "não tenho bem a certeza"
+   ],
+   "note": "Au Portugal : « ter a certeza », avec l’article (au Brésil : ter certeza). « Tens a certeza? » = tu es sûr ?"
+  },
+  {
+   "id": "v.ser",
+   "fr": "Être (identité, caractère)",
+   "pt": "ser",
+   "kind": "verbe",
+   "rank": 210,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Sou francês e sou estudante.",
+    "fr": "Je suis français et je suis étudiant."
+   },
+   "cloze": "Sou",
+   "note": "Ser = ce qu’on est durablement. Estar = un état passager ou un lieu."
+  },
+  {
+   "id": "v.estar",
+   "fr": "Être (état, situation)",
+   "pt": "estar",
+   "kind": "verbe",
+   "rank": 220,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Estou um bocado cansado hoje.",
+    "fr": "Je suis un peu fatigué aujourd’hui."
+   },
+   "cloze": "Estou",
+   "note": "« Um bocado » = un peu, très portugais."
+  },
+  {
+   "id": "v.ter",
+   "fr": "Avoir",
+   "pt": "ter",
+   "kind": "verbe",
+   "rank": 230,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Tens tempo amanhã?",
+    "fr": "Tu as du temps demain ?"
+   },
+   "cloze": "Tens"
+  },
+  {
+   "id": "v.ir",
+   "fr": "Aller",
+   "pt": "ir",
+   "kind": "verbe",
+   "rank": 240,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vamos à praia no domingo?",
+    "fr": "On va à la plage dimanche ?"
+   },
+   "cloze": "Vamos",
+   "note": "« Vamos! » = allons-y ! Ir + infinitif = futur proche : vou sair."
+  },
+  {
+   "id": "v.vir",
+   "fr": "Venir",
+   "pt": "vir",
+   "kind": "verbe",
+   "rank": 250,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vens jantar connosco?",
+    "fr": "Tu viens dîner avec nous ?"
+   },
+   "cloze": "Vens",
+   "note": "« Connosco » (avec nous) s’écrit ainsi au Portugal."
+  },
+  {
+   "id": "v.saber",
+   "fr": "Savoir",
+   "pt": "saber",
+   "kind": "verbe",
+   "rank": 260,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Sabes a que horas começa o filme?",
+    "fr": "Tu sais à quelle heure commence le film ?"
+   },
+   "cloze": "Sabes",
+   "note": "Connaître une personne ou un lieu : conhecer. Savoir faire : sei nadar."
+  },
+  {
+   "id": "v.dizer",
+   "fr": "Dire",
+   "pt": "dizer",
+   "kind": "verbe",
+   "rank": 270,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O que é que ele disse?",
+    "fr": "Qu’est-ce qu’il a dit ?"
+   },
+   "cloze": "disse",
+   "note": "Irrégulier : eu digo ; passé : disse."
+  },
+  {
+   "id": "v.falar",
+   "fr": "Parler",
+   "pt": "falar",
+   "kind": "verbe",
+   "rank": 280,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "communication"
+   ],
+   "ex": {
+    "pt": "Falas inglês?",
+    "fr": "Tu parles anglais ?"
+   },
+   "cloze": "Falas"
+  },
+  {
+   "id": "v.gostarde",
+   "fr": "Aimer (bien)",
+   "pt": "gostar de",
+   "kind": "verbe",
+   "rank": 290,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Gosto muito de viver em Lisboa.",
+    "fr": "J’aime beaucoup vivre à Lisbonne."
+   },
+   "cloze": "Gosto",
+   "alt": [
+    "gostar"
+   ],
+   "note": "Toujours avec « de » : gosto de café. « Gostava de… » = j’aimerais."
+  },
+  {
+   "id": "v.perceber",
+   "fr": "Comprendre",
+   "pt": "perceber",
+   "kind": "verbe",
+   "rank": 300,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "communication"
+   ],
+   "ex": {
+    "pt": "Percebes o que eu digo?",
+    "fr": "Tu comprends ce que je dis ?"
+   },
+   "cloze": "Percebes",
+   "alt": [
+    "entender",
+    "compreender"
+   ],
+   "note": "Au Portugal, « perceber » est le mot courant pour comprendre."
+  },
+  {
+   "id": "v.dar",
+   "fr": "Donner",
+   "pt": "dar",
+   "kind": "verbe",
+   "rank": 310,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Dás-me o teu número?",
+    "fr": "Tu me donnes ton numéro ?"
+   },
+   "cloze": "Dás-me",
+   "note": "« Dá para… » = c’est possible de… : dá para ir a pé (on peut y aller à pied)."
+  },
+  {
+   "id": "v.ver",
+   "fr": "Voir / regarder",
+   "pt": "ver",
+   "kind": "verbe",
+   "rank": 320,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Viste o jogo ontem?",
+    "fr": "Tu as vu le match hier ?"
+   },
+   "cloze": "Viste"
+  },
+  {
+   "id": "v.ficar",
+   "fr": "Rester / se trouver / devenir",
+   "pt": "ficar",
+   "kind": "verbe",
+   "rank": 330,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Onde fica a casa de banho?",
+    "fr": "Où sont les toilettes ?"
+   },
+   "cloze": "fica",
+   "note": "Fica em… = se trouve à. Fico em casa = je reste chez moi. Fiquei contente = j’ai été content."
+  },
+  {
+   "id": "e.pensavaque",
+   "fr": "Je pensais que",
+   "pt": "pensava que",
+   "kind": "expression",
+   "rank": 340,
+   "level": "A2",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Pensava que já tinhas saído.",
+    "fr": "Je pensais que tu étais déjà parti."
+   },
+   "cloze": "Pensava que",
+   "alt": [
+    "achava que"
+   ]
+  },
+  {
+   "id": "e.acabeide",
+   "fr": "Je viens de (faire)",
+   "pt": "acabei de",
+   "kind": "expression",
+   "rank": 350,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Acabei de chegar a casa.",
+    "fr": "Je viens de rentrer à la maison."
+   },
+   "cloze": "Acabei de",
+   "note": "Acabar de + infinitif = venir de. « Acabámos de jantar » = on vient de dîner."
+  },
+  {
+   "id": "e.depende",
+   "fr": "Ça dépend",
+   "pt": "depende",
+   "kind": "expression",
+   "rank": 360,
+   "level": "A1",
+   "themes": [
+    "opinion",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Vou contigo? Depende da hora.",
+    "fr": "Je viens avec toi ? Ça dépend de l’heure."
+   },
+   "cloze": "Depende"
+  },
+  {
+   "id": "e.naotivetempo",
+   "fr": "Je n’ai pas eu le temps",
+   "pt": "não tive tempo",
+   "kind": "expression",
+   "rank": 370,
+   "level": "A2",
+   "themes": [
+    "temps",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Desculpa, não tive tempo de te ligar.",
+    "fr": "Désolé, je n’ai pas eu le temps de t’appeler."
+   },
+   "cloze": "não tive tempo"
+  },
+  {
+   "id": "e.oquequeresdizer",
+   "fr": "Qu’est-ce que tu veux dire ?",
+   "pt": "o que é que queres dizer?",
+   "kind": "expression",
+   "rank": 380,
+   "level": "A2",
+   "themes": [
+    "communication",
+    "questions"
+   ],
+   "ex": {
+    "pt": "Não percebi. O que é que queres dizer?",
+    "fr": "Je n’ai pas compris. Qu’est-ce que tu veux dire ?"
+   },
+   "cloze": "O que é que queres dizer",
+   "alt": [
+    "o que queres dizer?"
+   ]
+  },
+  {
+   "id": "e.secalhar",
+   "fr": "Peut-être (sans doute)",
+   "pt": "se calhar",
+   "kind": "expression",
+   "rank": 390,
+   "level": "A2",
+   "themes": [
+    "conversation",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Se calhar vou ficar em casa hoje.",
+    "fr": "Je vais peut-être rester à la maison aujourd’hui."
+   },
+   "cloze": "Se calhar",
+   "alt": [
+    "talvez"
+   ],
+   "note": "Typiquement portugais et très fréquent à l’oral, plus que « talvez »."
+  },
+  {
+   "id": "v.sair",
+   "fr": "Sortir / partir",
+   "pt": "sair",
+   "kind": "verbe",
+   "rank": 400,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "A que horas sais do trabalho?",
+    "fr": "À quelle heure tu sors du travail ?"
+   },
+   "cloze": "sais",
+   "note": "Irrégulier : eu saio, tu sais, ele sai."
+  },
+  {
+   "id": "v.chegar",
+   "fr": "Arriver",
+   "pt": "chegar",
+   "kind": "verbe",
+   "rank": 410,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "transports"
+   ],
+   "ex": {
+    "pt": "O comboio chega às dez.",
+    "fr": "Le train arrive à dix heures."
+   },
+   "cloze": "chega",
+   "note": "« Chega! » = ça suffit ! « Chegar a casa » = rentrer chez soi."
+  },
+  {
+   "id": "v.voltar",
+   "fr": "Revenir / rentrer",
+   "pt": "voltar",
+   "kind": "verbe",
+   "rank": 420,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Volto já!",
+    "fr": "Je reviens tout de suite !"
+   },
+   "cloze": "Volto",
+   "note": "Voltar a + infinitif = refaire : voltei a ligar (j’ai rappelé)."
+  },
+  {
+   "id": "e.estabem",
+   "fr": "D’accord",
+   "pt": "está bem",
+   "kind": "expression",
+   "rank": 430,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Encontramo-nos às oito? Está bem.",
+    "fr": "On se retrouve à huit heures ? D’accord."
+   },
+   "cloze": "Está bem",
+   "alt": [
+    "ok",
+    "tá bem",
+    "combinado"
+   ],
+   "note": "À l’oral : « tá bem ». « Combinado! » = c’est entendu !"
+  },
+  {
+   "id": "e.claro",
+   "fr": "Bien sûr",
+   "pt": "claro",
+   "kind": "expression",
+   "rank": 440,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Podes ajudar-me? Claro!",
+    "fr": "Tu peux m’aider ? Bien sûr !"
+   },
+   "cloze": "Claro",
+   "alt": [
+    "com certeza",
+    "claro que sim"
+   ],
+   "note": "« Com certeza » est très utilisé au Portugal, surtout dans les commerces."
+  },
+  {
+   "id": "e.pois",
+   "fr": "Eh oui / c’est vrai",
+   "pt": "pois é",
+   "kind": "expression",
+   "rank": 450,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Está muito calor hoje. Pois é!",
+    "fr": "Il fait très chaud aujourd’hui. Eh oui !"
+   },
+   "cloze": "Pois é",
+   "alt": [
+    "pois"
+   ],
+   "note": "« Pois » et « pois é » ponctuent toutes les conversations au Portugal."
+  },
+  {
+   "id": "e.pronto",
+   "fr": "Bon / voilà (pour conclure)",
+   "pt": "pronto",
+   "kind": "expression",
+   "rank": 460,
+   "level": "A2",
+   "themes": [
+    "conversation",
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Pronto, então vemo-nos amanhã.",
+    "fr": "Bon, alors on se voit demain."
+   },
+   "cloze": "Pronto",
+   "note": "Aussi adjectif : estou pronto = je suis prêt."
+  },
+  {
+   "id": "e.naopercebi",
+   "fr": "Je n’ai pas compris",
+   "pt": "não percebi",
+   "kind": "expression",
+   "rank": 470,
+   "level": "A1",
+   "themes": [
+    "communication"
+   ],
+   "ex": {
+    "pt": "Desculpe, não percebi. Pode repetir?",
+    "fr": "Pardon, je n’ai pas compris. Vous pouvez répéter ?"
+   },
+   "cloze": "não percebi",
+   "alt": [
+    "não entendi"
+   ]
+  },
+  {
+   "id": "e.podesrepetir",
+   "fr": "Tu peux répéter ?",
+   "pt": "podes repetir?",
+   "kind": "expression",
+   "rank": 480,
+   "level": "A1",
+   "themes": [
+    "communication",
+    "questions"
+   ],
+   "ex": {
+    "pt": "Podes repetir mais devagar?",
+    "fr": "Tu peux répéter plus lentement ?"
+   },
+   "cloze": "Podes repetir",
+   "alt": [
+    "pode repetir?"
+   ],
+   "note": "Au vouvoiement : pode repetir?"
+  },
+  {
+   "id": "e.comosediz",
+   "fr": "Comment on dit… ?",
+   "pt": "como é que se diz?",
+   "kind": "expression",
+   "rank": 490,
+   "level": "A1",
+   "themes": [
+    "communication",
+    "questions"
+   ],
+   "ex": {
+    "pt": "Como é que se diz isto em português?",
+    "fr": "Comment on dit ça en portugais ?"
+   },
+   "cloze": "Como é que se diz",
+   "alt": [
+    "como se diz?"
+   ]
+  },
+  {
+   "id": "e.oquequerdizer",
+   "fr": "Qu’est-ce que ça veut dire ?",
+   "pt": "o que quer dizer?",
+   "kind": "expression",
+   "rank": 500,
+   "level": "A1",
+   "themes": [
+    "communication",
+    "questions"
+   ],
+   "ex": {
+    "pt": "O que quer dizer « fixe »?",
+    "fr": "Qu’est-ce que veut dire « fixe » ?"
+   },
+   "cloze": "O que quer dizer",
+   "alt": [
+    "o que significa?"
+   ]
+  },
+  {
+   "id": "e.tudobem",
+   "fr": "Ça va ?",
+   "pt": "tudo bem?",
+   "kind": "expression",
+   "rank": 510,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Olá, Rita! Tudo bem?",
+    "fr": "Salut Rita ! Ça va ?"
+   },
+   "cloze": "Tudo bem",
+   "alt": [
+    "como estás?"
+   ],
+   "note": "Réponse typique : « Tudo, e contigo? » (Oui, et toi ?)."
+  },
+  {
+   "id": "e.maisoumenos",
+   "fr": "Bof / comme ci, comme ça",
+   "pt": "mais ou menos",
+   "kind": "expression",
+   "rank": 520,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Como correu o exame? Mais ou menos.",
+    "fr": "Comment s’est passé l’examen ? Bof."
+   },
+   "cloze": "Mais ou menos"
+  },
+  {
+   "id": "e.comocorreu",
+   "fr": "Comment ça s’est passé ?",
+   "pt": "como correu?",
+   "kind": "expression",
+   "rank": 530,
+   "level": "A2",
+   "themes": [
+    "conversation",
+    "questions"
+   ],
+   "ex": {
+    "pt": "Como correu a entrevista?",
+    "fr": "Comment s’est passé l’entretien ?"
+   },
+   "cloze": "Como correu",
+   "note": "Correr bem / mal = bien / mal se passer : correu tudo bem."
+  },
+  {
+   "id": "e.sefazfavor",
+   "fr": "S’il vous plaît / s’il te plaît",
+   "pt": "se faz favor",
+   "kind": "expression",
+   "rank": 540,
+   "level": "A1",
+   "themes": [
+    "politesse",
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "Um café, se faz favor.",
+    "fr": "Un café, s’il vous plaît."
+   },
+   "cloze": "se faz favor",
+   "alt": [
+    "por favor"
+   ],
+   "note": "Typique du Portugal. À l’oral, ça sonne comme « s’fáfavor »."
+  },
+  {
+   "id": "e.obrigado",
+   "fr": "Merci (dit par un homme)",
+   "pt": "obrigado",
+   "kind": "expression",
+   "rank": 550,
+   "level": "A1",
+   "themes": [
+    "politesse"
+   ],
+   "ex": {
+    "pt": "Obrigado pela ajuda!",
+    "fr": "Merci pour l’aide !"
+   },
+   "cloze": "Obrigado",
+   "alt": [
+    "muito obrigado"
+   ],
+   "note": "Une femme dit « obrigada ». Réponse : « de nada »."
+  },
+  {
+   "id": "e.desculpa",
+   "fr": "Pardon / désolé (à un ami)",
+   "pt": "desculpa",
+   "kind": "expression",
+   "rank": 560,
+   "level": "A1",
+   "themes": [
+    "politesse"
+   ],
+   "ex": {
+    "pt": "Desculpa, não te vi.",
+    "fr": "Pardon, je ne t’ai pas vu."
+   },
+   "cloze": "Desculpa",
+   "alt": [
+    "desculpe"
+   ],
+   "note": "Au vouvoiement : desculpe. Pour passer : com licença."
+  },
+  {
+   "id": "e.fazfavor",
+   "fr": "Je vous en prie / allez-y",
+   "pt": "faça favor",
+   "kind": "expression",
+   "rank": 570,
+   "level": "A2",
+   "themes": [
+    "politesse"
+   ],
+   "ex": {
+    "pt": "Posso sentar-me aqui? Faça favor.",
+    "fr": "Je peux m’asseoir ici ? Je vous en prie."
+   },
+   "cloze": "Faça favor",
+   "note": "Aussi pour attirer l’attention d’un serveur."
+  },
+  {
+   "id": "e.atelogo",
+   "fr": "À plus tard",
+   "pt": "até logo",
+   "kind": "expression",
+   "rank": 580,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Até logo, bom trabalho!",
+    "fr": "À plus tard, bon travail !"
+   },
+   "cloze": "Até logo",
+   "alt": [
+    "até depois"
+   ],
+   "note": "« Até já » = à tout de suite."
+  },
+  {
+   "id": "e.ateja",
+   "fr": "À tout de suite",
+   "pt": "até já",
+   "kind": "expression",
+   "rank": 590,
+   "level": "A1",
+   "themes": [
+    "salutations"
+   ],
+   "ex": {
+    "pt": "Estou a chegar, até já!",
+    "fr": "J’arrive, à tout de suite !"
+   },
+   "cloze": "até já"
+  },
+  {
+   "id": "m.onde",
+   "fr": "Où ?",
+   "pt": "onde",
+   "kind": "mot",
+   "rank": 600,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Onde é que fica a estação?",
+    "fr": "Où se trouve la gare ?"
+   },
+   "cloze": "Onde",
+   "note": "Avec un mouvement : aonde / para onde vais?"
+  },
+  {
+   "id": "m.quando",
+   "fr": "Quand ?",
+   "pt": "quando",
+   "kind": "mot",
+   "rank": 610,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Quando é que chegas?",
+    "fr": "Quand est-ce que tu arrives ?"
+   },
+   "cloze": "Quando"
+  },
+  {
+   "id": "m.quem",
+   "fr": "Qui ?",
+   "pt": "quem",
+   "kind": "mot",
+   "rank": 620,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Quem é aquela rapariga?",
+    "fr": "Qui est cette fille ?"
+   },
+   "cloze": "Quem"
+  },
+  {
+   "id": "m.qual",
+   "fr": "Quel / lequel ?",
+   "pt": "qual",
+   "kind": "mot",
+   "rank": 630,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Qual é o teu número de telemóvel?",
+    "fr": "C’est quoi ton numéro de portable ?"
+   },
+   "cloze": "Qual",
+   "note": "Pluriel : quais."
+  },
+  {
+   "id": "m.como",
+   "fr": "Comment ?",
+   "pt": "como",
+   "kind": "mot",
+   "rank": 640,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Como é que vais para o trabalho?",
+    "fr": "Comment tu vas au travail ?"
+   },
+   "cloze": "Como"
+  },
+  {
+   "id": "m.porque",
+   "fr": "Pourquoi ? (début de question)",
+   "pt": "porque é que",
+   "kind": "mot",
+   "rank": 650,
+   "level": "A1",
+   "themes": [
+    "questions"
+   ],
+   "ex": {
+    "pt": "Porque é que estás triste?",
+    "fr": "Pourquoi tu es triste ?"
+   },
+   "cloze": "Porque é que",
+   "alt": [
+    "porquê"
+   ],
+   "note": "Seul ou en fin de phrase : « Porquê? ». La réponse : « Porque… » (parce que)."
+  },
+  {
+   "id": "e.quantocusta",
+   "fr": "Combien ça coûte ?",
+   "pt": "quanto custa?",
+   "kind": "expression",
+   "rank": 660,
+   "level": "A1",
+   "themes": [
+    "questions",
+    "courses"
+   ],
+   "ex": {
+    "pt": "Quanto custa este bilhete?",
+    "fr": "Combien coûte ce billet ?"
+   },
+   "cloze": "Quanto custa",
+   "alt": [
+    "quanto é?"
+   ]
+  },
+  {
+   "id": "e.aquehoras",
+   "fr": "À quelle heure ?",
+   "pt": "a que horas?",
+   "kind": "expression",
+   "rank": 670,
+   "level": "A1",
+   "themes": [
+    "questions",
+    "temps"
+   ],
+   "ex": {
+    "pt": "A que horas abre o museu?",
+    "fr": "À quelle heure ouvre le musée ?"
+   },
+   "cloze": "A que horas"
+  },
+  {
+   "id": "e.oque",
+   "fr": "Quoi ? / Comment ? (pas entendu)",
+   "pt": "o quê?",
+   "kind": "expression",
+   "rank": 680,
+   "level": "A1",
+   "themes": [
+    "questions",
+    "communication"
+   ],
+   "ex": {
+    "pt": "O quê? Não ouvi nada.",
+    "fr": "Quoi ? Je n’ai rien entendu."
+   },
+   "cloze": "O quê",
+   "alt": [
+    "como?"
+   ]
+  },
+  {
+   "id": "e.acheiquesim",
+   "fr": "Je pense que oui",
+   "pt": "acho que sim",
+   "kind": "expression",
+   "rank": 690,
+   "level": "A1",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Ele vem à festa? Acho que sim.",
+    "fr": "Il vient à la fête ? Je pense que oui."
+   },
+   "cloze": "Acho que sim",
+   "note": "Le contraire : acho que não."
+  },
+  {
+   "id": "m.entao",
+   "fr": "Alors / donc",
+   "pt": "então",
+   "kind": "mot",
+   "rank": 700,
+   "level": "A1",
+   "themes": [
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Então, vamos?",
+    "fr": "Alors, on y va ?"
+   },
+   "cloze": "Então",
+   "note": "Le mot de liaison le plus fréquent à l’oral au Portugal."
+  },
+  {
+   "id": "m.mas",
+   "fr": "Mais",
+   "pt": "mas",
+   "kind": "mot",
+   "rank": 710,
+   "level": "A1",
+   "themes": [
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Queria ir, mas não posso.",
+    "fr": "Je voudrais y aller, mais je ne peux pas."
+   },
+   "cloze": "mas"
+  },
+  {
+   "id": "m.porque2",
+   "fr": "Parce que",
+   "pt": "porque",
+   "kind": "mot",
+   "rank": 720,
+   "level": "A1",
+   "themes": [
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Não fui porque estava doente.",
+    "fr": "Je n’y suis pas allé parce que j’étais malade."
+   },
+   "cloze": "porque"
+  },
+  {
+   "id": "m.ja",
+   "fr": "Déjà / tout de suite",
+   "pt": "já",
+   "kind": "mot",
+   "rank": 730,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Já acabaste?",
+    "fr": "Tu as déjà fini ?"
+   },
+   "cloze": "Já",
+   "note": "« Já vou! » = j’arrive ! « Já não » = ne… plus."
+  },
+  {
+   "id": "m.ainda",
+   "fr": "Encore / toujours",
+   "pt": "ainda",
+   "kind": "mot",
+   "rank": 740,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Ainda não jantei.",
+    "fr": "Je n’ai pas encore dîné."
+   },
+   "cloze": "Ainda",
+   "note": "« Ainda bem! » = heureusement / tant mieux !"
+  },
+  {
+   "id": "m.tambem",
+   "fr": "Aussi",
+   "pt": "também",
+   "kind": "mot",
+   "rank": 750,
+   "level": "A1",
+   "themes": [
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Eu também gosto de jazz.",
+    "fr": "Moi aussi j’aime le jazz."
+   },
+   "cloze": "também"
+  },
+  {
+   "id": "e.tambemnao",
+   "fr": "Moi non plus / non plus",
+   "pt": "também não",
+   "kind": "expression",
+   "rank": 760,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Não gosto de peixe. Eu também não.",
+    "fr": "Je n’aime pas le poisson. Moi non plus."
+   },
+   "cloze": "também não"
+  },
+  {
+   "id": "e.naofazmal",
+   "fr": "Ce n’est pas grave",
+   "pt": "não faz mal",
+   "kind": "expression",
+   "rank": 770,
+   "level": "A1",
+   "themes": [
+    "conversation",
+    "politesse"
+   ],
+   "ex": {
+    "pt": "Desculpa o atraso! Não faz mal.",
+    "fr": "Désolé pour le retard ! Ce n’est pas grave."
+   },
+   "cloze": "Não faz mal",
+   "alt": [
+    "não há problema"
+   ]
+  },
+  {
+   "id": "e.tantofaz",
+   "fr": "Peu importe / ça m’est égal",
+   "pt": "tanto faz",
+   "kind": "expression",
+   "rank": 780,
+   "level": "A2",
+   "themes": [
+    "opinion",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Cinema ou jantar? Tanto faz.",
+    "fr": "Ciné ou dîner ? Peu importe."
+   },
+   "cloze": "Tanto faz",
+   "alt": [
+    "é igual",
+    "é-me igual"
+   ]
+  },
+  {
+   "id": "e.aserio",
+   "fr": "Sérieux ? / Vraiment ?",
+   "pt": "a sério?",
+   "kind": "expression",
+   "rank": 790,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Vou mudar-me para o Porto. A sério?",
+    "fr": "Je vais déménager à Porto. Sérieux ?"
+   },
+   "cloze": "A sério"
+  },
+  {
+   "id": "e.japgora",
+   "fr": "Au fait / tant que j’y suis",
+   "pt": "já agora",
+   "kind": "expression",
+   "rank": 800,
+   "level": "A2",
+   "themes": [
+    "conversation",
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Já agora, sabes onde fica a farmácia?",
+    "fr": "Au fait, tu sais où se trouve la pharmacie ?"
+   },
+   "cloze": "Já agora",
+   "note": "Très portugais, pour enchaîner sur un autre sujet."
+  },
+  {
+   "id": "e.olha",
+   "fr": "Écoute / dis (pour attirer l’attention)",
+   "pt": "olha",
+   "kind": "expression",
+   "rank": 810,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Olha, amanhã não posso ir.",
+    "fr": "Écoute, demain je ne peux pas venir."
+   },
+   "cloze": "Olha",
+   "alt": [
+    "olhe"
+   ],
+   "note": "Au vouvoiement : olhe. Littéralement « regarde »."
+  },
+  {
+   "id": "e.ouseja",
+   "fr": "C’est-à-dire",
+   "pt": "ou seja",
+   "kind": "expression",
+   "rank": 820,
+   "level": "A2",
+   "themes": [
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Chego na sexta, ou seja, daqui a três dias.",
+    "fr": "J’arrive vendredi, c’est-à-dire dans trois jours."
+   },
+   "cloze": "ou seja"
+  },
+  {
+   "id": "e.querdizer",
+   "fr": "Enfin / je veux dire",
+   "pt": "quer dizer",
+   "kind": "expression",
+   "rank": 830,
+   "level": "A2",
+   "themes": [
+    "liaison",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Ele chega amanhã… quer dizer, depois de amanhã.",
+    "fr": "Il arrive demain… enfin, après-demain."
+   },
+   "cloze": "quer dizer"
+  },
+  {
+   "id": "e.apeteceme",
+   "fr": "J’ai envie de",
+   "pt": "apetece-me",
+   "kind": "expression",
+   "rank": 840,
+   "level": "A2",
+   "themes": [
+    "envie",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Apetece-me um gelado.",
+    "fr": "J’ai envie d’une glace."
+   },
+   "cloze": "Apetece-me",
+   "alt": [
+    "tenho vontade de"
+   ],
+   "note": "Tournure très portugaise. « Não me apetece » = je n’ai pas envie. « Apetece-te? » = ça te dit ?"
+  },
+  {
+   "id": "e.gostavade",
+   "fr": "J’aimerais",
+   "pt": "gostava de",
+   "kind": "expression",
+   "rank": 850,
+   "level": "A2",
+   "themes": [
+    "envie",
+    "politesse"
+   ],
+   "ex": {
+    "pt": "Gostava de ir a Sintra no sábado.",
+    "fr": "J’aimerais aller à Sintra samedi."
+   },
+   "cloze": "Gostava de",
+   "alt": [
+    "gostaria de"
+   ],
+   "note": "Au Portugal on utilise l’imparfait pour exprimer un souhait poli."
+  },
+  {
+   "id": "e.tenhosaudades",
+   "fr": "Tu me manques / J’ai la nostalgie",
+   "pt": "tenho saudades",
+   "kind": "expression",
+   "rank": 860,
+   "level": "A2",
+   "themes": [
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Tenho saudades tuas.",
+    "fr": "Tu me manques."
+   },
+   "cloze": "Tenho saudades",
+   "note": "« Ter saudades de » : regretter l’absence de quelqu’un ou de quelque chose."
+  },
+  {
+   "id": "e.estoufarto",
+   "fr": "J’en ai marre (de)",
+   "pt": "estou farto",
+   "kind": "expression",
+   "rank": 870,
+   "level": "A2",
+   "themes": [
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Estou farto de esperar.",
+    "fr": "J’en ai marre d’attendre."
+   },
+   "cloze": "Estou farto",
+   "alt": [
+    "estou farta"
+   ],
+   "note": "Au féminin : estou farta."
+  },
+  {
+   "id": "e.estouatrabalhar",
+   "fr": "Je suis en train de travailler",
+   "pt": "estou a trabalhar",
+   "kind": "expression",
+   "rank": 880,
+   "level": "A1",
+   "themes": [
+    "travail",
+    "temps"
+   ],
+   "ex": {
+    "pt": "Estou a trabalhar, ligo-te depois.",
+    "fr": "Je suis en train de travailler, je te rappelle après."
+   },
+   "cloze": "Estou a trabalhar",
+   "note": "Au Portugal : estar a + infinitif pour une action en cours (au Brésil : estou trabalhando)."
+  },
+  {
+   "id": "e.estouaespera",
+   "fr": "J’attends (en ce moment)",
+   "pt": "estou à espera",
+   "kind": "expression",
+   "rank": 890,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Estou à espera do autocarro.",
+    "fr": "J’attends le bus."
+   },
+   "cloze": "Estou à espera"
+  },
+  {
+   "id": "e.temrazao",
+   "fr": "Tu as raison",
+   "pt": "tens razão",
+   "kind": "expression",
+   "rank": 900,
+   "level": "A1",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Tens razão, é melhor irmos de metro.",
+    "fr": "Tu as raison, il vaut mieux y aller en métro."
+   },
+   "cloze": "Tens razão",
+   "note": "Au vouvoiement : tem razão."
+  },
+  {
+   "id": "e.concordo",
+   "fr": "Je suis d’accord",
+   "pt": "concordo",
+   "kind": "expression",
+   "rank": 910,
+   "level": "A2",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Concordo contigo.",
+    "fr": "Je suis d’accord avec toi."
+   },
+   "cloze": "Concordo",
+   "alt": [
+    "estou de acordo"
+   ],
+   "note": "Pas d’accord : não concordo."
+  },
+  {
+   "id": "e.naofacoideia",
+   "fr": "Je n’en ai aucune idée",
+   "pt": "não faço ideia",
+   "kind": "expression",
+   "rank": 920,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Onde está o Pedro? Não faço ideia.",
+    "fr": "Où est Pedro ? Aucune idée."
+   },
+   "cloze": "Não faço ideia"
+  },
+  {
+   "id": "e.naovalepena",
+   "fr": "Ça ne vaut pas la peine",
+   "pt": "não vale a pena",
+   "kind": "expression",
+   "rank": 930,
+   "level": "A2",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Não vale a pena ir de carro, há muito trânsito.",
+    "fr": "Ça ne vaut pas la peine d’y aller en voiture, il y a beaucoup de circulation."
+   },
+   "cloze": "Não vale a pena",
+   "note": "Positif : vale a pena (ça vaut le coup)."
+  },
+  {
+   "id": "e.naminhaopiniao",
+   "fr": "À mon avis",
+   "pt": "na minha opinião",
+   "kind": "expression",
+   "rank": 940,
+   "level": "A2",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Na minha opinião, o filme é muito longo.",
+    "fr": "À mon avis, le film est trop long."
+   },
+   "cloze": "Na minha opinião",
+   "alt": [
+    "acho que"
+   ]
+  },
+  {
+   "id": "e.pareceme",
+   "fr": "Il me semble que",
+   "pt": "parece-me que",
+   "kind": "expression",
+   "rank": 950,
+   "level": "B1",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Parece-me que vai chover.",
+    "fr": "Il me semble qu’il va pleuvoir."
+   },
+   "cloze": "Parece-me que"
+  },
+  {
+   "id": "e.eprecis",
+   "fr": "Il faut",
+   "pt": "é preciso",
+   "kind": "expression",
+   "rank": 960,
+   "level": "A2",
+   "themes": [
+    "obligation"
+   ],
+   "ex": {
+    "pt": "É preciso marcar com antecedência.",
+    "fr": "Il faut réserver à l’avance."
+   },
+   "cloze": "É preciso",
+   "note": "« Não é preciso » = ce n’est pas la peine / pas nécessaire."
+  },
+  {
+   "id": "e.devia",
+   "fr": "Je devrais",
+   "pt": "devia",
+   "kind": "expression",
+   "rank": 970,
+   "level": "A2",
+   "themes": [
+    "obligation",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Devia estudar mais.",
+    "fr": "Je devrais étudier davantage."
+   },
+   "cloze": "Devia",
+   "alt": [
+    "deveria"
+   ],
+   "note": "Conseil ou regret. « Devias descansar » = tu devrais te reposer."
+  },
+  {
+   "id": "e.tenhofome",
+   "fr": "J’ai faim",
+   "pt": "tenho fome",
+   "kind": "expression",
+   "rank": 980,
+   "level": "A1",
+   "themes": [
+    "besoin",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Tenho uma fome! Vamos comer?",
+    "fr": "J’ai une de ces faims ! On va manger ?"
+   },
+   "cloze": "Tenho uma fome",
+   "note": "Soif : tenho sede. Sommeil : tenho sono. Peur : tenho medo."
+  },
+  {
+   "id": "e.tenhosono",
+   "fr": "J’ai sommeil",
+   "pt": "tenho sono",
+   "kind": "expression",
+   "rank": 990,
+   "level": "A1",
+   "themes": [
+    "besoin"
+   ],
+   "ex": {
+    "pt": "Vou deitar-me, tenho imenso sono.",
+    "fr": "Je vais me coucher, j’ai très sommeil."
+   },
+   "cloze": "tenho imenso sono"
+  },
+  {
+   "id": "e.estoucompressa",
+   "fr": "Je suis pressé(e)",
+   "pt": "estou com pressa",
+   "kind": "expression",
+   "rank": 1000,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Desculpa, estou com pressa.",
+    "fr": "Désolé, je suis pressé."
+   },
+   "cloze": "estou com pressa",
+   "alt": [
+    "tenho pressa"
+   ]
+  },
+  {
+   "id": "e.devezemquando",
+   "fr": "De temps en temps",
+   "pt": "de vez em quando",
+   "kind": "expression",
+   "rank": 1010,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "De vez em quando vou ao ginásio.",
+    "fr": "De temps en temps, je vais à la salle de sport."
+   },
+   "cloze": "De vez em quando",
+   "alt": [
+    "às vezes"
+   ]
+  },
+  {
+   "id": "m.asvezes",
+   "fr": "Parfois",
+   "pt": "às vezes",
+   "kind": "mot",
+   "rank": 1020,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Às vezes trabalho a partir de casa.",
+    "fr": "Parfois je travaille depuis la maison."
+   },
+   "cloze": "Às vezes"
+  },
+  {
+   "id": "m.nunca",
+   "fr": "Jamais",
+   "pt": "nunca",
+   "kind": "mot",
+   "rank": 1030,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Nunca fui aos Açores.",
+    "fr": "Je ne suis jamais allé aux Açores."
+   },
+   "cloze": "Nunca"
+  },
+  {
+   "id": "m.sempre",
+   "fr": "Toujours",
+   "pt": "sempre",
+   "kind": "mot",
+   "rank": 1040,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Ele chega sempre atrasado.",
+    "fr": "Il arrive toujours en retard."
+   },
+   "cloze": "sempre",
+   "note": "« Sempre em frente » = tout droit."
+  },
+  {
+   "id": "e.janao",
+   "fr": "Ne… plus",
+   "pt": "já não",
+   "kind": "expression",
+   "rank": 1050,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Já não moro em Paris.",
+    "fr": "Je n’habite plus à Paris."
+   },
+   "cloze": "Já não"
+  },
+  {
+   "id": "e.daquia",
+   "fr": "Dans (+ durée)",
+   "pt": "daqui a",
+   "kind": "expression",
+   "rank": 1060,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "O filme começa daqui a dez minutos.",
+    "fr": "Le film commence dans dix minutes."
+   },
+   "cloze": "daqui a",
+   "alt": [
+    "dentro de"
+   ]
+  },
+  {
+   "id": "e.ha",
+   "fr": "Depuis / il y a (+ durée)",
+   "pt": "há",
+   "kind": "mot",
+   "rank": 1070,
+   "level": "A2",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Moro aqui há dois anos.",
+    "fr": "J’habite ici depuis deux ans."
+   },
+   "cloze": "há",
+   "note": "« Há » vient du verbe haver. « Há um mês » = il y a un mois."
+  },
+  {
+   "id": "m.ontem",
+   "fr": "Hier",
+   "pt": "ontem",
+   "kind": "mot",
+   "rank": 1080,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Ontem fiquei em casa.",
+    "fr": "Hier je suis resté à la maison."
+   },
+   "cloze": "Ontem",
+   "note": "Avant-hier : anteontem."
+  },
+  {
+   "id": "m.hoje",
+   "fr": "Aujourd’hui",
+   "pt": "hoje",
+   "kind": "mot",
+   "rank": 1090,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Hoje está um dia lindo.",
+    "fr": "Aujourd’hui il fait un temps magnifique."
+   },
+   "cloze": "Hoje"
+  },
+  {
+   "id": "m.amanha",
+   "fr": "Demain",
+   "pt": "amanhã",
+   "kind": "mot",
+   "rank": 1100,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Amanhã tenho uma reunião às nove.",
+    "fr": "Demain j’ai une réunion à neuf heures."
+   },
+   "cloze": "Amanhã",
+   "note": "Après-demain : depois de amanhã."
+  },
+  {
+   "id": "m.agora",
+   "fr": "Maintenant",
+   "pt": "agora",
+   "kind": "mot",
+   "rank": 1110,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Agora não posso, estou ocupado.",
+    "fr": "Là je ne peux pas, je suis occupé."
+   },
+   "cloze": "Agora"
+  },
+  {
+   "id": "m.depois",
+   "fr": "Après / ensuite",
+   "pt": "depois",
+   "kind": "mot",
+   "rank": 1120,
+   "level": "A1",
+   "themes": [
+    "temps",
+    "liaison"
+   ],
+   "ex": {
+    "pt": "Primeiro jantamos e depois vamos ao cinema.",
+    "fr": "D’abord on dîne et ensuite on va au cinéma."
+   },
+   "cloze": "depois"
+  },
+  {
+   "id": "m.cedo",
+   "fr": "Tôt",
+   "pt": "cedo",
+   "kind": "mot",
+   "rank": 1130,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Amanhã tenho de acordar cedo.",
+    "fr": "Demain je dois me lever tôt."
+   },
+   "cloze": "cedo",
+   "note": "Le contraire : tarde."
+  },
+  {
+   "id": "m.tarde",
+   "fr": "Tard",
+   "pt": "tarde",
+   "kind": "mot",
+   "rank": 1140,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Já é tarde, vou para casa.",
+    "fr": "Il est déjà tard, je rentre."
+   },
+   "cloze": "tarde",
+   "note": "« À tarde » = l’après-midi. « Boa tarde » = bonjour (l’après-midi)."
+  },
+  {
+   "id": "e.fimdesemana",
+   "fr": "Le week-end",
+   "pt": "o fim de semana",
+   "kind": "nom",
+   "rank": 1150,
+   "level": "A1",
+   "themes": [
+    "temps",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "O que é que fizeste no fim de semana?",
+    "fr": "Qu’est-ce que tu as fait ce week-end ?"
+   },
+   "cloze": "fim de semana",
+   "alt": [
+    "fim-de-semana"
+   ]
+  },
+  {
+   "id": "v.comecar",
+   "fr": "Commencer",
+   "pt": "começar",
+   "kind": "verbe",
+   "rank": 1160,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "A aula começa às nove.",
+    "fr": "Le cours commence à neuf heures."
+   },
+   "cloze": "começa"
+  },
+  {
+   "id": "v.acabar",
+   "fr": "Finir / terminer",
+   "pt": "acabar",
+   "kind": "verbe",
+   "rank": 1170,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Ainda não acabei o trabalho.",
+    "fr": "Je n’ai pas encore fini le travail."
+   },
+   "cloze": "acabei",
+   "alt": [
+    "terminar"
+   ]
+  },
+  {
+   "id": "v.pensar",
+   "fr": "Penser / réfléchir",
+   "pt": "pensar",
+   "kind": "verbe",
+   "rank": 1180,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Estou a pensar em mudar de casa.",
+    "fr": "Je pense à déménager."
+   },
+   "cloze": "pensar",
+   "note": "Pensar em = penser à."
+  },
+  {
+   "id": "v.ouvir",
+   "fr": "Entendre / écouter",
+   "pt": "ouvir",
+   "kind": "verbe",
+   "rank": 1190,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "communication"
+   ],
+   "ex": {
+    "pt": "Não te ouço bem, há muito barulho.",
+    "fr": "Je ne t’entends pas bien, il y a beaucoup de bruit."
+   },
+   "cloze": "ouço",
+   "note": "Irrégulier : eu ouço."
+  },
+  {
+   "id": "v.sentirse",
+   "fr": "Se sentir",
+   "pt": "sentir-se",
+   "kind": "verbe",
+   "rank": 1200,
+   "level": "A2",
+   "themes": [
+    "santé",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Sinto-me muito melhor hoje.",
+    "fr": "Je me sens beaucoup mieux aujourd’hui."
+   },
+   "cloze": "Sinto-me",
+   "note": "Irrégulier : eu sinto. « Sinto muito » = je suis désolé."
+  },
+  {
+   "id": "v.encontrar",
+   "fr": "Trouver / retrouver",
+   "pt": "encontrar",
+   "kind": "verbe",
+   "rank": 1210,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Não encontro as minhas chaves.",
+    "fr": "Je ne trouve pas mes clés."
+   },
+   "cloze": "encontro",
+   "note": "Encontrar-se com alguém = retrouver quelqu’un."
+  },
+  {
+   "id": "v.pedir",
+   "fr": "Demander (qqch) / commander",
+   "pt": "pedir",
+   "kind": "verbe",
+   "rank": 1220,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels",
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "Vou pedir uma francesinha.",
+    "fr": "Je vais commander une francesinha."
+   },
+   "cloze": "pedir",
+   "note": "Pedir = demander quelque chose. Poser une question = perguntar. Irrégulier : eu peço."
+  },
+  {
+   "id": "v.perguntar",
+   "fr": "Demander (une question)",
+   "pt": "perguntar",
+   "kind": "verbe",
+   "rank": 1230,
+   "level": "A1",
+   "themes": [
+    "communication"
+   ],
+   "ex": {
+    "pt": "Pergunta ao empregado onde é a saída.",
+    "fr": "Demande au serveur où est la sortie."
+   },
+   "cloze": "Pergunta"
+  },
+  {
+   "id": "v.pagar",
+   "fr": "Payer",
+   "pt": "pagar",
+   "kind": "verbe",
+   "rank": 1240,
+   "level": "A1",
+   "themes": [
+    "courses",
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "Posso pagar com cartão?",
+    "fr": "Je peux payer par carte ?"
+   },
+   "cloze": "pagar"
+  },
+  {
+   "id": "v.comprar",
+   "fr": "Acheter",
+   "pt": "comprar",
+   "kind": "verbe",
+   "rank": 1250,
+   "level": "A1",
+   "themes": [
+    "courses"
+   ],
+   "ex": {
+    "pt": "Tenho de comprar pão.",
+    "fr": "Je dois acheter du pain."
+   },
+   "cloze": "comprar"
+  },
+  {
+   "id": "v.trabalhar",
+   "fr": "Travailler",
+   "pt": "trabalhar",
+   "kind": "verbe",
+   "rank": 1260,
+   "level": "A1",
+   "themes": [
+    "travail"
+   ],
+   "ex": {
+    "pt": "Trabalho numa empresa de informática.",
+    "fr": "Je travaille dans une entreprise d’informatique."
+   },
+   "cloze": "Trabalho"
+  },
+  {
+   "id": "v.estudar",
+   "fr": "Étudier",
+   "pt": "estudar",
+   "kind": "verbe",
+   "rank": 1270,
+   "level": "A1",
+   "themes": [
+    "études"
+   ],
+   "ex": {
+    "pt": "Estudo engenharia na universidade.",
+    "fr": "J’étudie l’ingénierie à l’université."
+   },
+   "cloze": "Estudo"
+  },
+  {
+   "id": "v.morar",
+   "fr": "Habiter",
+   "pt": "morar",
+   "kind": "verbe",
+   "rank": 1280,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Moro perto do centro.",
+    "fr": "J’habite près du centre."
+   },
+   "cloze": "Moro",
+   "alt": [
+    "viver"
+   ]
+  },
+  {
+   "id": "v.conhecer",
+   "fr": "Connaître / faire la connaissance",
+   "pt": "conhecer",
+   "kind": "verbe",
+   "rank": 1290,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Conheces o Porto?",
+    "fr": "Tu connais Porto ?"
+   },
+   "cloze": "Conheces",
+   "note": "« Prazer em conhecer-te » = ravi de te connaître."
+  },
+  {
+   "id": "v.parecer",
+   "fr": "Sembler / avoir l’air",
+   "pt": "parecer",
+   "kind": "verbe",
+   "rank": 1300,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Pareces cansado.",
+    "fr": "Tu as l’air fatigué."
+   },
+   "cloze": "Pareces"
+  },
+  {
+   "id": "v.ajudar",
+   "fr": "Aider",
+   "pt": "ajudar",
+   "kind": "verbe",
+   "rank": 1310,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Podes ajudar-me com as malas?",
+    "fr": "Tu peux m’aider avec les valises ?"
+   },
+   "cloze": "ajudar-me"
+  },
+  {
+   "id": "v.ligar",
+   "fr": "Appeler (téléphoner)",
+   "pt": "ligar",
+   "kind": "verbe",
+   "rank": 1320,
+   "level": "A1",
+   "themes": [
+    "communication"
+   ],
+   "ex": {
+    "pt": "Liga-me quando chegares.",
+    "fr": "Appelle-moi quand tu arriveras."
+   },
+   "cloze": "Liga-me",
+   "alt": [
+    "telefonar"
+   ],
+   "note": "Au Portugal : ligar a alguém. Aussi « allumer » : ligar a luz."
+  },
+  {
+   "id": "v.apanhar",
+   "fr": "Prendre (bus, train) / attraper",
+   "pt": "apanhar",
+   "kind": "verbe",
+   "rank": 1330,
+   "level": "A2",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "Vou apanhar o autocarro das oito.",
+    "fr": "Je vais prendre le bus de huit heures."
+   },
+   "cloze": "apanhar",
+   "note": "Au Portugal on « attrape » les transports : apanhar o comboio, o metro."
+  },
+  {
+   "id": "v.passar",
+   "fr": "Passer",
+   "pt": "passar",
+   "kind": "verbe",
+   "rank": 1340,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Passo por tua casa às sete.",
+    "fr": "Je passe chez toi à sept heures."
+   },
+   "cloze": "Passo"
+  },
+  {
+   "id": "v.perder",
+   "fr": "Perdre / rater",
+   "pt": "perder",
+   "kind": "verbe",
+   "rank": 1350,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Perdi o comboio!",
+    "fr": "J’ai raté le train !"
+   },
+   "cloze": "Perdi"
+  },
+  {
+   "id": "v.jantar",
+   "fr": "Dîner",
+   "pt": "jantar",
+   "kind": "verbe",
+   "rank": 1360,
+   "level": "A1",
+   "themes": [
+    "nourriture",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Vamos jantar fora hoje?",
+    "fr": "On dîne dehors ce soir ?"
+   },
+   "cloze": "jantar",
+   "note": "Déjeuner : almoçar. Petit-déjeuner : tomar o pequeno-almoço."
+  },
+  {
+   "id": "v.almocar",
+   "fr": "Déjeuner",
+   "pt": "almoçar",
+   "kind": "verbe",
+   "rank": 1370,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Já almoçaste?",
+    "fr": "Tu as déjà déjeuné ?"
+   },
+   "cloze": "almoçaste"
+  },
+  {
+   "id": "v.beber",
+   "fr": "Boire",
+   "pt": "beber",
+   "kind": "verbe",
+   "rank": 1380,
+   "level": "A1",
+   "themes": [
+    "nourriture",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Vamos beber um copo?",
+    "fr": "On va boire un verre ?"
+   },
+   "cloze": "beber"
+  },
+  {
+   "id": "v.comer",
+   "fr": "Manger",
+   "pt": "comer",
+   "kind": "verbe",
+   "rank": 1390,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "O que é que queres comer?",
+    "fr": "Qu’est-ce que tu veux manger ?"
+   },
+   "cloze": "comer"
+  },
+  {
+   "id": "v.dormir",
+   "fr": "Dormir",
+   "pt": "dormir",
+   "kind": "verbe",
+   "rank": 1400,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Dormiste bem?",
+    "fr": "Tu as bien dormi ?"
+   },
+   "cloze": "Dormiste",
+   "note": "Irrégulier : eu durmo."
+  },
+  {
+   "id": "v.acordar",
+   "fr": "Se réveiller",
+   "pt": "acordar",
+   "kind": "verbe",
+   "rank": 1410,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Acordo todos os dias às sete.",
+    "fr": "Je me réveille tous les jours à sept heures."
+   },
+   "cloze": "Acordo"
+  },
+  {
+   "id": "v.levantarse",
+   "fr": "Se lever",
+   "pt": "levantar-se",
+   "kind": "verbe",
+   "rank": 1420,
+   "level": "A2",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Hoje levantei-me tarde.",
+    "fr": "Aujourd’hui je me suis levé tard."
+   },
+   "cloze": "levantei-me"
+  },
+  {
+   "id": "v.abrir",
+   "fr": "Ouvrir",
+   "pt": "abrir",
+   "kind": "verbe",
+   "rank": 1430,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "A que horas abre a farmácia?",
+    "fr": "À quelle heure ouvre la pharmacie ?"
+   },
+   "cloze": "abre"
+  },
+  {
+   "id": "v.fechar",
+   "fr": "Fermer",
+   "pt": "fechar",
+   "kind": "verbe",
+   "rank": 1440,
+   "level": "A1",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "O supermercado fecha às dez.",
+    "fr": "Le supermarché ferme à dix heures."
+   },
+   "cloze": "fecha"
+  },
+  {
+   "id": "v.conduzir",
+   "fr": "Conduire",
+   "pt": "conduzir",
+   "kind": "verbe",
+   "rank": 1450,
+   "level": "A2",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "Não gosto de conduzir em Lisboa.",
+    "fr": "Je n’aime pas conduire à Lisbonne."
+   },
+   "cloze": "conduzir",
+   "note": "Au Brésil on dit « dirigir » : à éviter au Portugal."
+  },
+  {
+   "id": "v.arranjar",
+   "fr": "Trouver / obtenir / réparer",
+   "pt": "arranjar",
+   "kind": "verbe",
+   "rank": 1460,
+   "level": "A2",
+   "themes": [
+    "travail",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Ela arranjou um emprego novo.",
+    "fr": "Elle a trouvé un nouveau travail."
+   },
+   "cloze": "arranjou",
+   "note": "Très portugais : arranjar trabalho (trouver), arranjar o carro (réparer), arranjar-se (se préparer)."
+  },
+  {
+   "id": "v.marcar",
+   "fr": "Réserver / fixer (un rendez-vous)",
+   "pt": "marcar",
+   "kind": "verbe",
+   "rank": 1470,
+   "level": "A2",
+   "themes": [
+    "santé",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Tenho de marcar uma consulta no médico.",
+    "fr": "Je dois prendre rendez-vous chez le médecin."
+   },
+   "cloze": "marcar",
+   "alt": [
+    "reservar"
+   ],
+   "note": "Marcar uma mesa = réserver une table."
+  },
+  {
+   "id": "v.combinar",
+   "fr": "Convenir / prévoir ensemble",
+   "pt": "combinar",
+   "kind": "verbe",
+   "rank": 1480,
+   "level": "A2",
+   "themes": [
+    "sorties",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Combinámos jantar às oito.",
+    "fr": "On a prévu de dîner à huit heures."
+   },
+   "cloze": "Combinámos",
+   "note": "« Está combinado! » = c’est entendu ! Au passé, nós prend un accent au Portugal : combinámos."
+  },
+  {
+   "id": "v.aproveitar",
+   "fr": "Profiter",
+   "pt": "aproveitar",
+   "kind": "verbe",
+   "rank": 1490,
+   "level": "A2",
+   "themes": [
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Aproveita as férias!",
+    "fr": "Profite de tes vacances !"
+   },
+   "cloze": "Aproveita"
+  },
+  {
+   "id": "v.mudar",
+   "fr": "Changer / déménager",
+   "pt": "mudar",
+   "kind": "verbe",
+   "rank": 1500,
+   "level": "A2",
+   "themes": [
+    "maison",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Mudei de casa no mês passado.",
+    "fr": "J’ai déménagé le mois dernier."
+   },
+   "cloze": "Mudei",
+   "note": "Mudar de casa = déménager. Mudar de ideias = changer d’avis."
+  },
+  {
+   "id": "v.preocuparse",
+   "fr": "S’inquiéter",
+   "pt": "preocupar-se",
+   "kind": "verbe",
+   "rank": 1510,
+   "level": "A2",
+   "themes": [
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Não te preocupes, vai correr bem.",
+    "fr": "Ne t’inquiète pas, ça va bien se passer."
+   },
+   "cloze": "Não te preocupes"
+  },
+  {
+   "id": "v.divertirse",
+   "fr": "S’amuser",
+   "pt": "divertir-se",
+   "kind": "verbe",
+   "rank": 1520,
+   "level": "A2",
+   "themes": [
+    "sorties",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Divertimo-nos imenso na festa.",
+    "fr": "On s’est super bien amusés à la fête."
+   },
+   "cloze": "Divertimo-nos",
+   "note": "« Imenso » = énormément, très portugais."
+  },
+  {
+   "id": "v.ler",
+   "fr": "Lire",
+   "pt": "ler",
+   "kind": "verbe",
+   "rank": 1530,
+   "level": "A1",
+   "themes": [
+    "loisirs"
+   ],
+   "ex": {
+    "pt": "Ainda estou a ler o livro que me deste.",
+    "fr": "Je suis encore en train de lire le livre que tu m’as donné."
+   },
+   "cloze": "ler"
+  },
+  {
+   "id": "v.escrever",
+   "fr": "Écrire",
+   "pt": "escrever",
+   "kind": "verbe",
+   "rank": 1540,
+   "level": "A1",
+   "themes": [
+    "communication"
+   ],
+   "ex": {
+    "pt": "Escreve-me uma mensagem quando chegares.",
+    "fr": "Écris-moi un message quand tu arrives."
+   },
+   "cloze": "Escreve-me",
+   "alt": [
+    "mandar mensagem"
+   ]
+  },
+  {
+   "id": "v.jogar",
+   "fr": "Jouer (sport, jeu)",
+   "pt": "jogar",
+   "kind": "verbe",
+   "rank": 1550,
+   "level": "A1",
+   "themes": [
+    "loisirs"
+   ],
+   "ex": {
+    "pt": "Jogas futebol ao fim de semana?",
+    "fr": "Tu joues au foot le week-end ?"
+   },
+   "cloze": "Jogas",
+   "note": "Jouer d’un instrument : tocar."
+  },
+  {
+   "id": "v.alugar",
+   "fr": "Louer",
+   "pt": "alugar",
+   "kind": "verbe",
+   "rank": 1560,
+   "level": "A2",
+   "themes": [
+    "maison",
+    "transports"
+   ],
+   "ex": {
+    "pt": "Alugámos um carro para ir ao Algarve.",
+    "fr": "On a loué une voiture pour aller en Algarve."
+   },
+   "cloze": "Alugámos"
+  },
+  {
+   "id": "v.ganhar",
+   "fr": "Gagner",
+   "pt": "ganhar",
+   "kind": "verbe",
+   "rank": 1570,
+   "level": "A1",
+   "themes": [
+    "loisirs",
+    "travail"
+   ],
+   "ex": {
+    "pt": "Quem ganhou o jogo?",
+    "fr": "Qui a gagné le match ?"
+   },
+   "cloze": "ganhou"
+  },
+  {
+   "id": "v.buscar",
+   "fr": "Aller chercher",
+   "pt": "ir buscar",
+   "kind": "verbe",
+   "rank": 1580,
+   "level": "A2",
+   "themes": [
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Vou buscar-te ao aeroporto.",
+    "fr": "Je vais venir te chercher à l’aéroport."
+   },
+   "cloze": "buscar-te",
+   "alt": [
+    "buscar"
+   ],
+   "note": "Très utile : ir buscar alguém / alguma coisa."
+  },
+  {
+   "id": "v.alinhar",
+   "fr": "Être partant (familier)",
+   "pt": "alinhar",
+   "kind": "verbe",
+   "rank": 1590,
+   "level": "B1",
+   "themes": [
+    "sorties",
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Vamos ao cinema logo. Alinhas?",
+    "fr": "On va au cinéma tout à l’heure. Tu es partant ?"
+   },
+   "cloze": "Alinhas",
+   "note": "Familier, très portugais. « Alinho! » = je suis partant !"
+  },
+  {
+   "id": "n.casadebanho",
+   "fr": "Les toilettes / la salle de bain",
+   "pt": "a casa de banho",
+   "kind": "nom",
+   "rank": 1600,
+   "level": "A1",
+   "themes": [
+    "maison",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Desculpe, onde é a casa de banho?",
+    "fr": "Excusez-moi, où sont les toilettes ?"
+   },
+   "cloze": "casa de banho",
+   "note": "Au Brésil : banheiro. À éviter au Portugal."
+  },
+  {
+   "id": "n.telemovel",
+   "fr": "Le téléphone portable",
+   "pt": "o telemóvel",
+   "kind": "nom",
+   "rank": 1610,
+   "level": "A1",
+   "themes": [
+    "technologie"
+   ],
+   "ex": {
+    "pt": "Fiquei sem bateria no telemóvel.",
+    "fr": "Mon portable n’a plus de batterie."
+   },
+   "cloze": "telemóvel",
+   "note": "Au Brésil : celular. Au Portugal : telemóvel."
+  },
+  {
+   "id": "n.autocarro",
+   "fr": "Le bus",
+   "pt": "o autocarro",
+   "kind": "nom",
+   "rank": 1620,
+   "level": "A1",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "O autocarro está atrasado.",
+    "fr": "Le bus est en retard."
+   },
+   "cloze": "autocarro",
+   "note": "Au Brésil : ônibus. Au Portugal : autocarro."
+  },
+  {
+   "id": "n.comboio",
+   "fr": "Le train",
+   "pt": "o comboio",
+   "kind": "nom",
+   "rank": 1630,
+   "level": "A1",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "O comboio para Sintra sai do Rossio.",
+    "fr": "Le train pour Sintra part du Rossio."
+   },
+   "cloze": "comboio",
+   "note": "Au Brésil : trem."
+  },
+  {
+   "id": "n.paragem",
+   "fr": "L’arrêt (de bus)",
+   "pt": "a paragem",
+   "kind": "nom",
+   "rank": 1640,
+   "level": "A2",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "A paragem fica mesmo em frente.",
+    "fr": "L’arrêt est juste en face."
+   },
+   "cloze": "paragem",
+   "note": "Au Brésil : ponto de ônibus."
+  },
+  {
+   "id": "n.bilhete",
+   "fr": "Le billet / ticket",
+   "pt": "o bilhete",
+   "kind": "nom",
+   "rank": 1650,
+   "level": "A1",
+   "themes": [
+    "transports",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Já compraste os bilhetes para o concerto?",
+    "fr": "Tu as déjà acheté les billets pour le concert ?"
+   },
+   "cloze": "bilhetes"
+  },
+  {
+   "id": "n.pequenoalmoco",
+   "fr": "Le petit-déjeuner",
+   "pt": "o pequeno-almoço",
+   "kind": "nom",
+   "rank": 1660,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Ao pequeno-almoço como pão com manteiga.",
+    "fr": "Au petit-déjeuner je mange du pain avec du beurre."
+   },
+   "cloze": "pequeno-almoço",
+   "note": "Au Brésil : café da manhã."
+  },
+  {
+   "id": "n.almoco",
+   "fr": "Le déjeuner",
+   "pt": "o almoço",
+   "kind": "nom",
+   "rank": 1670,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "O almoço está pronto!",
+    "fr": "Le déjeuner est prêt !"
+   },
+   "cloze": "almoço"
+  },
+  {
+   "id": "n.empregado",
+   "fr": "Le serveur",
+   "pt": "o empregado",
+   "kind": "nom",
+   "rank": 1680,
+   "level": "A1",
+   "themes": [
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "O empregado já vem.",
+    "fr": "Le serveur arrive."
+   },
+   "cloze": "empregado",
+   "alt": [
+    "o empregado de mesa"
+   ],
+   "note": "Serveuse : a empregada."
+  },
+  {
+   "id": "n.conta",
+   "fr": "L’addition",
+   "pt": "a conta",
+   "kind": "nom",
+   "rank": 1690,
+   "level": "A1",
+   "themes": [
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "A conta, se faz favor.",
+    "fr": "L’addition, s’il vous plaît."
+   },
+   "cloze": "conta",
+   "note": "Aussi : le compte (bancaire)."
+  },
+  {
+   "id": "n.ementa",
+   "fr": "Le menu / la carte",
+   "pt": "a ementa",
+   "kind": "nom",
+   "rank": 1700,
+   "level": "A2",
+   "themes": [
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "Pode trazer a ementa, se faz favor?",
+    "fr": "Vous pouvez apporter la carte, s’il vous plaît ?"
+   },
+   "cloze": "ementa",
+   "note": "Au Brésil : cardápio."
+  },
+  {
+   "id": "n.bica",
+   "fr": "Un expresso (à Lisbonne)",
+   "pt": "uma bica",
+   "kind": "nom",
+   "rank": 1710,
+   "level": "A2",
+   "themes": [
+    "restaurant",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Uma bica e um pastel de nata, se faz favor.",
+    "fr": "Un expresso et un pastel de nata, s’il vous plaît."
+   },
+   "cloze": "bica",
+   "alt": [
+    "um café",
+    "um cimbalino"
+   ],
+   "note": "À Porto on dit « um cimbalino », ailleurs simplement « um café »."
+  },
+  {
+   "id": "n.galao",
+   "fr": "Un café au lait (en verre)",
+   "pt": "um galão",
+   "kind": "nom",
+   "rank": 1720,
+   "level": "A2",
+   "themes": [
+    "restaurant",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Ao pequeno-almoço tomo sempre um galão.",
+    "fr": "Au petit-déjeuner je prends toujours un galão."
+   },
+   "cloze": "galão"
+  },
+  {
+   "id": "n.imperial",
+   "fr": "Une bière pression",
+   "pt": "uma imperial",
+   "kind": "nom",
+   "rank": 1730,
+   "level": "A2",
+   "themes": [
+    "restaurant",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Duas imperiais, se faz favor!",
+    "fr": "Deux bières pression, s’il vous plaît !"
+   },
+   "cloze": "imperiais",
+   "alt": [
+    "um fino"
+   ],
+   "note": "À Lisbonne : imperial. À Porto : fino."
+  },
+  {
+   "id": "n.sumo",
+   "fr": "Le jus",
+   "pt": "o sumo",
+   "kind": "nom",
+   "rank": 1740,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Queria um sumo de laranja natural.",
+    "fr": "Je voudrais un jus d’orange pressé."
+   },
+   "cloze": "sumo",
+   "note": "Au Brésil : suco."
+  },
+  {
+   "id": "n.agua",
+   "fr": "L’eau",
+   "pt": "a água",
+   "kind": "nom",
+   "rank": 1750,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Uma garrafa de água fresca, se faz favor.",
+    "fr": "Une bouteille d’eau fraîche, s’il vous plaît."
+   },
+   "cloze": "água",
+   "note": "« Água fresca » = eau fraîche ; « natural » = température ambiante."
+  },
+  {
+   "id": "n.copo",
+   "fr": "Le verre",
+   "pt": "o copo",
+   "kind": "nom",
+   "rank": 1760,
+   "level": "A1",
+   "themes": [
+    "nourriture",
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Queres mais um copo de vinho?",
+    "fr": "Tu veux un autre verre de vin ?"
+   },
+   "cloze": "copo"
+  },
+  {
+   "id": "n.prato",
+   "fr": "L’assiette / le plat",
+   "pt": "o prato",
+   "kind": "nom",
+   "rank": 1770,
+   "level": "A1",
+   "themes": [
+    "nourriture",
+    "restaurant"
+   ],
+   "ex": {
+    "pt": "O prato do dia é bacalhau.",
+    "fr": "Le plat du jour, c’est de la morue."
+   },
+   "cloze": "prato"
+  },
+  {
+   "id": "n.pao",
+   "fr": "Le pain",
+   "pt": "o pão",
+   "kind": "nom",
+   "rank": 1780,
+   "level": "A1",
+   "themes": [
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Vou à padaria buscar pão.",
+    "fr": "Je vais à la boulangerie chercher du pain."
+   },
+   "cloze": "pão",
+   "note": "Petits pains : papo-secos."
+  },
+  {
+   "id": "n.dinheiro",
+   "fr": "L’argent",
+   "pt": "o dinheiro",
+   "kind": "nom",
+   "rank": 1790,
+   "level": "A1",
+   "themes": [
+    "courses"
+   ],
+   "ex": {
+    "pt": "Não tenho dinheiro trocado.",
+    "fr": "Je n’ai pas de monnaie."
+   },
+   "cloze": "dinheiro"
+  },
+  {
+   "id": "n.multibanco",
+   "fr": "Le distributeur / la carte bancaire",
+   "pt": "o multibanco",
+   "kind": "nom",
+   "rank": 1800,
+   "level": "A2",
+   "themes": [
+    "courses"
+   ],
+   "ex": {
+    "pt": "Há um multibanco aqui perto?",
+    "fr": "Il y a un distributeur près d’ici ?"
+   },
+   "cloze": "multibanco",
+   "note": "Spécifique au Portugal : le réseau des distributeurs et le paiement par carte."
+  },
+  {
+   "id": "n.amigo",
+   "fr": "L’ami",
+   "pt": "o amigo",
+   "kind": "nom",
+   "rank": 1810,
+   "level": "A1",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "Vou sair com uns amigos.",
+    "fr": "Je vais sortir avec des amis."
+   },
+   "cloze": "amigos",
+   "note": "Amie : a amiga."
+  },
+  {
+   "id": "n.namorado",
+   "fr": "Le copain (petit ami)",
+   "pt": "o namorado",
+   "kind": "nom",
+   "rank": 1820,
+   "level": "A1",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "O namorado dela é muito simpático.",
+    "fr": "Son copain est très sympa."
+   },
+   "cloze": "namorado",
+   "note": "Copine : a namorada."
+  },
+  {
+   "id": "n.rapariga",
+   "fr": "La fille / jeune femme",
+   "pt": "a rapariga",
+   "kind": "nom",
+   "rank": 1830,
+   "level": "A1",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "Aquela rapariga é a minha prima.",
+    "fr": "Cette fille, c’est ma cousine."
+   },
+   "cloze": "rapariga",
+   "note": "Neutre au Portugal, mais vulgaire au Brésil (où l’on dit moça)."
+  },
+  {
+   "id": "n.rapaz",
+   "fr": "Le garçon / jeune homme",
+   "pt": "o rapaz",
+   "kind": "nom",
+   "rank": 1840,
+   "level": "A1",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "O rapaz do café é muito simpático.",
+    "fr": "Le garçon du café est très sympa."
+   },
+   "cloze": "rapaz"
+  },
+  {
+   "id": "n.miudo",
+   "fr": "L’enfant / le gamin",
+   "pt": "o miúdo",
+   "kind": "nom",
+   "rank": 1850,
+   "level": "A2",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "Os miúdos estão a brincar no jardim.",
+    "fr": "Les enfants jouent dans le jardin."
+   },
+   "cloze": "miúdos",
+   "alt": [
+    "a criança"
+   ],
+   "note": "Très courant au Portugal (familier)."
+  },
+  {
+   "id": "n.pais",
+   "fr": "Les parents",
+   "pt": "os pais",
+   "kind": "nom",
+   "rank": 1860,
+   "level": "A1",
+   "themes": [
+    "relations"
+   ],
+   "ex": {
+    "pt": "Os meus pais vivem em Bordéus.",
+    "fr": "Mes parents vivent à Bordeaux."
+   },
+   "cloze": "pais",
+   "note": "Attention : o país = le pays."
+  },
+  {
+   "id": "n.agente",
+   "fr": "On / nous (familier)",
+   "pt": "a gente",
+   "kind": "mot",
+   "rank": 1870,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "A gente vê-se amanhã!",
+    "fr": "On se voit demain !"
+   },
+   "cloze": "A gente",
+   "note": "Familier. Au Portugal on utilise aussi beaucoup « nós »."
+  },
+  {
+   "id": "n.trabalho",
+   "fr": "Le travail",
+   "pt": "o trabalho",
+   "kind": "nom",
+   "rank": 1880,
+   "level": "A1",
+   "themes": [
+    "travail"
+   ],
+   "ex": {
+    "pt": "Tenho muito trabalho esta semana.",
+    "fr": "J’ai beaucoup de travail cette semaine."
+   },
+   "cloze": "trabalho"
+  },
+  {
+   "id": "n.emprego",
+   "fr": "L’emploi / le poste",
+   "pt": "o emprego",
+   "kind": "nom",
+   "rank": 1890,
+   "level": "A2",
+   "themes": [
+    "travail"
+   ],
+   "ex": {
+    "pt": "Estou à procura de emprego.",
+    "fr": "Je cherche un emploi."
+   },
+   "cloze": "emprego",
+   "note": "« À procura de » = à la recherche de."
+  },
+  {
+   "id": "n.reuniao",
+   "fr": "La réunion",
+   "pt": "a reunião",
+   "kind": "nom",
+   "rank": 1900,
+   "level": "A2",
+   "themes": [
+    "travail"
+   ],
+   "ex": {
+    "pt": "A reunião foi adiada para amanhã.",
+    "fr": "La réunion a été reportée à demain."
+   },
+   "cloze": "reunião"
+  },
+  {
+   "id": "n.aula",
+   "fr": "Le cours",
+   "pt": "a aula",
+   "kind": "nom",
+   "rank": 1910,
+   "level": "A1",
+   "themes": [
+    "études"
+   ],
+   "ex": {
+    "pt": "Hoje não tenho aulas.",
+    "fr": "Aujourd’hui je n’ai pas cours."
+   },
+   "cloze": "aulas"
+  },
+  {
+   "id": "n.faculdade",
+   "fr": "La fac",
+   "pt": "a faculdade",
+   "kind": "nom",
+   "rank": 1920,
+   "level": "A2",
+   "themes": [
+    "études"
+   ],
+   "ex": {
+    "pt": "Vou almoçar na faculdade.",
+    "fr": "Je vais déjeuner à la fac."
+   },
+   "cloze": "faculdade"
+  },
+  {
+   "id": "n.exame",
+   "fr": "L’examen",
+   "pt": "o exame",
+   "kind": "nom",
+   "rank": 1930,
+   "level": "A1",
+   "themes": [
+    "études"
+   ],
+   "ex": {
+    "pt": "Tenho um exame na segunda-feira.",
+    "fr": "J’ai un examen lundi."
+   },
+   "cloze": "exame"
+  },
+  {
+   "id": "n.ferias",
+   "fr": "Les vacances",
+   "pt": "as férias",
+   "kind": "nom",
+   "rank": 1940,
+   "level": "A1",
+   "themes": [
+    "sorties",
+    "temps"
+   ],
+   "ex": {
+    "pt": "Onde é que vais passar as férias?",
+    "fr": "Où est-ce que tu vas passer les vacances ?"
+   },
+   "cloze": "férias"
+  },
+  {
+   "id": "n.praia",
+   "fr": "La plage",
+   "pt": "a praia",
+   "kind": "nom",
+   "rank": 1950,
+   "level": "A1",
+   "themes": [
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Vamos à praia à tarde?",
+    "fr": "On va à la plage cet après-midi ?"
+   },
+   "cloze": "praia"
+  },
+  {
+   "id": "n.festa",
+   "fr": "La fête",
+   "pt": "a festa",
+   "kind": "nom",
+   "rank": 1960,
+   "level": "A1",
+   "themes": [
+    "sorties"
+   ],
+   "ex": {
+    "pt": "Vais à festa da Joana?",
+    "fr": "Tu vas à la fête de Joana ?"
+   },
+   "cloze": "festa"
+  },
+  {
+   "id": "n.jogo",
+   "fr": "Le match / le jeu",
+   "pt": "o jogo",
+   "kind": "nom",
+   "rank": 1970,
+   "level": "A1",
+   "themes": [
+    "loisirs"
+   ],
+   "ex": {
+    "pt": "Vamos ver o jogo do Benfica?",
+    "fr": "On va voir le match du Benfica ?"
+   },
+   "cloze": "jogo"
+  },
+  {
+   "id": "n.tempo",
+   "fr": "Le temps (durée et météo)",
+   "pt": "o tempo",
+   "kind": "nom",
+   "rank": 1980,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Está bom tempo hoje.",
+    "fr": "Il fait beau aujourd’hui."
+   },
+   "cloze": "tempo",
+   "note": "« Não tenho tempo » = je n’ai pas le temps."
+  },
+  {
+   "id": "n.semana",
+   "fr": "La semaine",
+   "pt": "a semana",
+   "kind": "nom",
+   "rank": 1990,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "Para a semana vou a Coimbra.",
+    "fr": "La semaine prochaine je vais à Coimbra."
+   },
+   "cloze": "semana",
+   "note": "« Para a semana » = la semaine prochaine (très portugais)."
+  },
+  {
+   "id": "n.vez",
+   "fr": "La fois",
+   "pt": "a vez",
+   "kind": "nom",
+   "rank": 2000,
+   "level": "A1",
+   "themes": [
+    "temps"
+   ],
+   "ex": {
+    "pt": "É a primeira vez que venho a Portugal.",
+    "fr": "C’est la première fois que je viens au Portugal."
+   },
+   "cloze": "vez"
+  },
+  {
+   "id": "n.bocado",
+   "fr": "Un morceau / un peu",
+   "pt": "um bocado",
+   "kind": "nom",
+   "rank": 2010,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Estou um bocado cansado.",
+    "fr": "Je suis un peu fatigué."
+   },
+   "cloze": "um bocado",
+   "alt": [
+    "um pouco"
+   ],
+   "note": "Très fréquent au Portugal : « um bocadinho » = un tout petit peu."
+  },
+  {
+   "id": "n.coisa",
+   "fr": "La chose",
+   "pt": "a coisa",
+   "kind": "nom",
+   "rank": 2020,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Precisas de alguma coisa?",
+    "fr": "Tu as besoin de quelque chose ?"
+   },
+   "cloze": "coisa",
+   "note": "« Alguma coisa » = quelque chose. « Nada » = rien."
+  },
+  {
+   "id": "n.problema",
+   "fr": "Le problème",
+   "pt": "o problema",
+   "kind": "nom",
+   "rank": 2030,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Não há problema nenhum.",
+    "fr": "Il n’y a aucun problème."
+   },
+   "cloze": "problema"
+  },
+  {
+   "id": "n.ideia",
+   "fr": "L’idée",
+   "pt": "a ideia",
+   "kind": "nom",
+   "rank": 2040,
+   "level": "A1",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Boa ideia! Vamos!",
+    "fr": "Bonne idée ! Allons-y !"
+   },
+   "cloze": "ideia"
+  },
+  {
+   "id": "n.barulho",
+   "fr": "Le bruit",
+   "pt": "o barulho",
+   "kind": "nom",
+   "rank": 2050,
+   "level": "A2",
+   "themes": [
+    "maison",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Há muito barulho nesta rua.",
+    "fr": "Il y a beaucoup de bruit dans cette rue."
+   },
+   "cloze": "barulho"
+  },
+  {
+   "id": "n.transito",
+   "fr": "La circulation",
+   "pt": "o trânsito",
+   "kind": "nom",
+   "rank": 2060,
+   "level": "A2",
+   "themes": [
+    "transports",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Apanhei imenso trânsito.",
+    "fr": "J’ai eu énormément de circulation."
+   },
+   "cloze": "trânsito"
+  },
+  {
+   "id": "n.chave",
+   "fr": "La clé",
+   "pt": "a chave",
+   "kind": "nom",
+   "rank": 2070,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Viste as minhas chaves?",
+    "fr": "Tu as vu mes clés ?"
+   },
+   "cloze": "chaves"
+  },
+  {
+   "id": "n.quarto",
+   "fr": "La chambre",
+   "pt": "o quarto",
+   "kind": "nom",
+   "rank": 2080,
+   "level": "A1",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "O meu quarto é pequeno mas tem muita luz.",
+    "fr": "Ma chambre est petite mais très lumineuse."
+   },
+   "cloze": "quarto",
+   "note": "Attention : quarto = aussi « quart »."
+  },
+  {
+   "id": "n.frigorifico",
+   "fr": "Le frigo",
+   "pt": "o frigorífico",
+   "kind": "nom",
+   "rank": 2090,
+   "level": "A2",
+   "themes": [
+    "maison"
+   ],
+   "ex": {
+    "pt": "Há cerveja no frigorífico.",
+    "fr": "Il y a de la bière dans le frigo."
+   },
+   "cloze": "frigorífico",
+   "note": "Au Brésil : geladeira."
+  },
+  {
+   "id": "n.ecra",
+   "fr": "L’écran",
+   "pt": "o ecrã",
+   "kind": "nom",
+   "rank": 2100,
+   "level": "B1",
+   "themes": [
+    "technologie"
+   ],
+   "ex": {
+    "pt": "O ecrã do meu computador partiu-se.",
+    "fr": "L’écran de mon ordinateur s’est cassé."
+   },
+   "cloze": "ecrã",
+   "note": "Au Brésil : tela."
+  },
+  {
+   "id": "n.medico",
+   "fr": "Le médecin",
+   "pt": "o médico",
+   "kind": "nom",
+   "rank": 2110,
+   "level": "A1",
+   "themes": [
+    "santé"
+   ],
+   "ex": {
+    "pt": "Tenho de ir ao médico.",
+    "fr": "Je dois aller chez le médecin."
+   },
+   "cloze": "médico"
+  },
+  {
+   "id": "n.constipacao",
+   "fr": "Le rhume",
+   "pt": "a constipação",
+   "kind": "nom",
+   "rank": 2120,
+   "level": "A2",
+   "themes": [
+    "santé"
+   ],
+   "ex": {
+    "pt": "Apanhei uma constipação.",
+    "fr": "J’ai attrapé un rhume."
+   },
+   "cloze": "constipação",
+   "note": "Faux ami ! Au Portugal, constipação = rhume (constipé = com prisão de ventre)."
+  },
+  {
+   "id": "e.doime",
+   "fr": "J’ai mal à…",
+   "pt": "dói-me",
+   "kind": "expression",
+   "rank": 2130,
+   "level": "A2",
+   "themes": [
+    "santé"
+   ],
+   "ex": {
+    "pt": "Dói-me a cabeça.",
+    "fr": "J’ai mal à la tête."
+   },
+   "cloze": "Dói-me",
+   "alt": [
+    "tenho dores de"
+   ],
+   "note": "Pluriel : doem-me as costas (j’ai mal au dos)."
+  },
+  {
+   "id": "n.boleia",
+   "fr": "Le trajet en voiture offert",
+   "pt": "a boleia",
+   "kind": "nom",
+   "rank": 2140,
+   "level": "B1",
+   "themes": [
+    "transports"
+   ],
+   "ex": {
+    "pt": "Dás-me boleia até casa?",
+    "fr": "Tu me ramènes à la maison ?"
+   },
+   "cloze": "boleia",
+   "note": "Au Brésil : carona."
+  },
+  {
+   "id": "n.pastelaria",
+   "fr": "La pâtisserie-café",
+   "pt": "a pastelaria",
+   "kind": "nom",
+   "rank": 2150,
+   "level": "A2",
+   "themes": [
+    "ville",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Encontramo-nos na pastelaria da esquina.",
+    "fr": "On se retrouve à la pâtisserie du coin."
+   },
+   "cloze": "pastelaria",
+   "note": "Lieu central de la vie quotidienne au Portugal."
+  },
+  {
+   "id": "a.bom",
+   "fr": "Bon / bien",
+   "pt": "bom",
+   "kind": "adjectif",
+   "rank": 2160,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Este vinho é muito bom.",
+    "fr": "Ce vin est très bon."
+   },
+   "cloze": "bom",
+   "note": "Féminin : boa. « Boa! » = super !"
+  },
+  {
+   "id": "a.giro",
+   "fr": "Mignon / sympa / joli",
+   "pt": "giro",
+   "kind": "adjectif",
+   "rank": 2170,
+   "level": "A2",
+   "themes": [
+    "adjectifs",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Que giro! Onde compraste isso?",
+    "fr": "Trop mignon ! Où tu as acheté ça ?"
+   },
+   "cloze": "giro",
+   "alt": [
+    "bonito",
+    "gira"
+   ],
+   "note": "Très portugais et très fréquent. Féminin : gira."
+  },
+  {
+   "id": "a.fixe",
+   "fr": "Cool / sympa",
+   "pt": "fixe",
+   "kind": "adjectif",
+   "rank": 2180,
+   "level": "A2",
+   "themes": [
+    "adjectifs",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "O concerto foi mesmo fixe!",
+    "fr": "Le concert était vraiment cool !"
+   },
+   "cloze": "fixe",
+   "alt": [
+    "porreiro"
+   ],
+   "note": "Familier, typique du Portugal. « Porreiro » est un synonyme."
+  },
+  {
+   "id": "a.simpatico",
+   "fr": "Sympathique / gentil",
+   "pt": "simpático",
+   "kind": "adjectif",
+   "rank": 2190,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "relations"
+   ],
+   "ex": {
+    "pt": "A tua irmã é muito simpática.",
+    "fr": "Ta sœur est très sympa."
+   },
+   "cloze": "simpática",
+   "alt": [
+    "simpática",
+    "querido"
+   ]
+  },
+  {
+   "id": "a.chato",
+   "fr": "Pénible / ennuyeux",
+   "pt": "chato",
+   "kind": "adjectif",
+   "rank": 2200,
+   "level": "A2",
+   "themes": [
+    "adjectifs",
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Que chato, o jogo foi cancelado.",
+    "fr": "Quelle barbe, le match a été annulé."
+   },
+   "cloze": "chato",
+   "note": "Chateado = contrarié, fâché."
+  },
+  {
+   "id": "e.seca",
+   "fr": "C’est barbant",
+   "pt": "é uma seca",
+   "kind": "expression",
+   "rank": 2210,
+   "level": "B1",
+   "themes": [
+    "opinion"
+   ],
+   "ex": {
+    "pt": "Esta reunião é uma seca.",
+    "fr": "Cette réunion est barbante."
+   },
+   "cloze": "é uma seca",
+   "alt": [
+    "é chato"
+   ],
+   "note": "Familier, typiquement portugais."
+  },
+  {
+   "id": "a.engracado",
+   "fr": "Drôle",
+   "pt": "engraçado",
+   "kind": "adjectif",
+   "rank": 2220,
+   "level": "A2",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O teu amigo é tão engraçado!",
+    "fr": "Ton ami est tellement drôle !"
+   },
+   "cloze": "engraçado"
+  },
+  {
+   "id": "a.caro",
+   "fr": "Cher",
+   "pt": "caro",
+   "kind": "adjectif",
+   "rank": 2230,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "courses"
+   ],
+   "ex": {
+    "pt": "Este restaurante é um bocado caro.",
+    "fr": "Ce restaurant est un peu cher."
+   },
+   "cloze": "caro",
+   "note": "Pas cher : barato."
+  },
+  {
+   "id": "a.barato",
+   "fr": "Pas cher / bon marché",
+   "pt": "barato",
+   "kind": "adjectif",
+   "rank": 2240,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "courses"
+   ],
+   "ex": {
+    "pt": "Em Portugal o café é muito barato.",
+    "fr": "Au Portugal le café est très bon marché."
+   },
+   "cloze": "barato"
+  },
+  {
+   "id": "a.facil",
+   "fr": "Facile",
+   "pt": "fácil",
+   "kind": "adjectif",
+   "rank": 2250,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O exame foi mais fácil do que pensava.",
+    "fr": "L’examen était plus facile que je ne le pensais."
+   },
+   "cloze": "fácil"
+  },
+  {
+   "id": "a.dificil",
+   "fr": "Difficile",
+   "pt": "difícil",
+   "kind": "adjectif",
+   "rank": 2260,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "A pronúncia é difícil, mas vou conseguir.",
+    "fr": "La prononciation est difficile, mais je vais y arriver."
+   },
+   "cloze": "difícil"
+  },
+  {
+   "id": "a.cheio",
+   "fr": "Plein / bondé",
+   "pt": "cheio",
+   "kind": "adjectif",
+   "rank": 2270,
+   "level": "A2",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "O metro estava cheio de gente.",
+    "fr": "Le métro était bondé."
+   },
+   "cloze": "cheio",
+   "note": "« Estou cheio » = je n’ai plus faim."
+  },
+  {
+   "id": "a.ocupado",
+   "fr": "Occupé",
+   "pt": "ocupado",
+   "kind": "adjectif",
+   "rank": 2280,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "travail"
+   ],
+   "ex": {
+    "pt": "Agora estou ocupado, falamos depois?",
+    "fr": "Là je suis occupé, on en parle après ?"
+   },
+   "cloze": "ocupado"
+  },
+  {
+   "id": "a.livre",
+   "fr": "Libre",
+   "pt": "livre",
+   "kind": "adjectif",
+   "rank": 2290,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Estás livre no sábado?",
+    "fr": "Tu es libre samedi ?"
+   },
+   "cloze": "livre"
+  },
+  {
+   "id": "a.contente",
+   "fr": "Content",
+   "pt": "contente",
+   "kind": "adjectif",
+   "rank": 2300,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Fiquei muito contente com a notícia.",
+    "fr": "J’ai été très content de la nouvelle."
+   },
+   "cloze": "contente",
+   "alt": [
+    "feliz"
+   ]
+  },
+  {
+   "id": "a.preocupado",
+   "fr": "Inquiet",
+   "pt": "preocupado",
+   "kind": "adjectif",
+   "rank": 2310,
+   "level": "A2",
+   "themes": [
+    "adjectifs",
+    "émotions"
+   ],
+   "ex": {
+    "pt": "Estou preocupado com o exame.",
+    "fr": "Je suis inquiet pour l’examen."
+   },
+   "cloze": "preocupado"
+  },
+  {
+   "id": "a.doente",
+   "fr": "Malade",
+   "pt": "doente",
+   "kind": "adjectif",
+   "rank": 2320,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "santé"
+   ],
+   "ex": {
+    "pt": "Hoje não vou trabalhar, estou doente.",
+    "fr": "Aujourd’hui je ne vais pas travailler, je suis malade."
+   },
+   "cloze": "doente"
+  },
+  {
+   "id": "a.certo",
+   "fr": "Juste / exact",
+   "pt": "certo",
+   "kind": "adjectif",
+   "rank": 2330,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Está certo, é por aqui.",
+    "fr": "C’est juste, c’est par ici."
+   },
+   "cloze": "certo",
+   "note": "« Certo? » en fin de phrase = d’accord ? / c’est ça ?"
+  },
+  {
+   "id": "a.perto",
+   "fr": "Près",
+   "pt": "perto",
+   "kind": "mot",
+   "rank": 2340,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "A estação fica perto daqui?",
+    "fr": "La gare est près d’ici ?"
+   },
+   "cloze": "perto",
+   "note": "Loin : longe."
+  },
+  {
+   "id": "a.longe",
+   "fr": "Loin",
+   "pt": "longe",
+   "kind": "mot",
+   "rank": 2350,
+   "level": "A1",
+   "themes": [
+    "ville"
+   ],
+   "ex": {
+    "pt": "É muito longe para ir a pé.",
+    "fr": "C’est trop loin pour y aller à pied."
+   },
+   "cloze": "longe"
+  },
+  {
+   "id": "a.quente",
+   "fr": "Chaud",
+   "pt": "quente",
+   "kind": "adjectif",
+   "rank": 2360,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Cuidado, a sopa está muito quente.",
+    "fr": "Attention, la soupe est très chaude."
+   },
+   "cloze": "quente",
+   "note": "Il fait chaud : está calor."
+  },
+  {
+   "id": "a.frio",
+   "fr": "Froid",
+   "pt": "frio",
+   "kind": "adjectif",
+   "rank": 2370,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Está frio, leva um casaco.",
+    "fr": "Il fait froid, prends une veste."
+   },
+   "cloze": "frio"
+  },
+  {
+   "id": "a.proximo",
+   "fr": "Prochain",
+   "pt": "próximo",
+   "kind": "adjectif",
+   "rank": 2380,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "temps"
+   ],
+   "ex": {
+    "pt": "O próximo comboio é às cinco.",
+    "fr": "Le prochain train est à cinq heures."
+   },
+   "cloze": "próximo"
+  },
+  {
+   "id": "a.ultimo",
+   "fr": "Dernier",
+   "pt": "último",
+   "kind": "adjectif",
+   "rank": 2390,
+   "level": "A1",
+   "themes": [
+    "adjectifs",
+    "temps"
+   ],
+   "ex": {
+    "pt": "É a última vez que te digo!",
+    "fr": "C’est la dernière fois que je te le dis !"
+   },
+   "cloze": "última",
+   "alt": [
+    "última"
+   ]
+  },
+  {
+   "id": "a.melhor",
+   "fr": "Meilleur / mieux",
+   "pt": "melhor",
+   "kind": "adjectif",
+   "rank": 2400,
+   "level": "A1",
+   "themes": [
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "É melhor irmos agora.",
+    "fr": "Il vaut mieux qu’on y aille maintenant."
+   },
+   "cloze": "melhor",
+   "note": "Le contraire : pior."
+  },
+  {
+   "id": "m.imenso",
+   "fr": "Énormément / très",
+   "pt": "imenso",
+   "kind": "mot",
+   "rank": 2410,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Gostei imenso do jantar.",
+    "fr": "J’ai énormément aimé le dîner."
+   },
+   "cloze": "imenso",
+   "alt": [
+    "muito"
+   ],
+   "note": "Très portugais. En argot jeune : bué (« bué fixe »)."
+  },
+  {
+   "id": "m.demasiado",
+   "fr": "Trop",
+   "pt": "demasiado",
+   "kind": "mot",
+   "rank": 2420,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "Comi demasiado!",
+    "fr": "J’ai trop mangé !"
+   },
+   "cloze": "demasiado"
+  },
+  {
+   "id": "m.bastante",
+   "fr": "Assez / pas mal",
+   "pt": "bastante",
+   "kind": "mot",
+   "rank": 2430,
+   "level": "A2",
+   "themes": [
+    "conversation"
+   ],
+   "ex": {
+    "pt": "O exame foi bastante difícil.",
+    "fr": "L’examen était assez difficile."
+   },
+   "cloze": "bastante"
+  }
+ ]
+}

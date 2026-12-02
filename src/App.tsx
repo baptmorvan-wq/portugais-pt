@@ -1,0 +1,144 @@
+import { useCallback, useEffect, useState } from 'react'
+import { loadCatalog, type Catalog } from './data/catalog'
+import { getCards, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { requestPersistence } from './data/db'
+import { createLearnSession, createReviewSession, type SessionState } from './core/session'
+import type { Dialogue } from './core/types'
+import { setAudioFiles } from './platform/tts'
+import { sfx } from './platform/feedback'
+import { AppContext } from './ui/context'
+import { Home } from './ui/Home'
+import { SessionScreen } from './ui/Session'
+import { Words } from './ui/Words'
+import { DialoguePlayer, TalkList } from './ui/Talk'
+import { SettingsScreen } from './ui/Settings'
+import { IconBook, IconChat, IconGear, IconHome } from './ui/icons'
+
+type Tab = 'home' | 'words' | 'talk' | 'settings'
+
+export default function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null)
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  const [error, setError] = useState<string | null>(null)
+  const [tab, setTab] = useState<Tab>('home')
+  const [session, setSessionRaw] = useState<SessionState | null>(null)
+  const [sessionKey, setSessionKey] = useState(0)
+  const setSession = (s: SessionState | null) => {
+    setSessionKey((k) => k + 1)
+    setSessionRaw(s)
+  }
+  const [dialogue, setDialogue] = useState<Dialogue | null>(null)
+  const [homeKey, setHomeKey] = useState(0)
+
+  const reloadCatalog = useCallback(async () => {
+    const c = await loadCatalog(await getCustomItems())
+    setAudioFiles(c.audio)
+    setCatalog(c)
+  }, [])
+
+  useEffect(() => {
+    Promise.all([reloadCatalog(), getSettings().then(setSettings)]).catch((e) => setError(String(e?.message ?? e)))
+    void requestPersistence()
+    const unlock = () => sfx.unlock()
+    window.addEventListener('pointerdown', unlock, { once: true })
+    return () => window.removeEventListener('pointerdown', unlock)
+  }, [reloadCatalog])
+
+  const updateSettings = useCallback((patch: Partial<Settings>) => {
+    setSettings((s) => {
+      const next = { ...s, ...patch }
+      void saveSettings(next)
+      return next
+    })
+  }, [])
+
+  if (error)
+    return (
+      <div className="app">
+        <div className="page">
+          <h1>Oups</h1>
+          <div className="notice err">Impossible de charger l’app : {error}</div>
+          <button className="btn" style={{ marginTop: 16 }} onClick={() => location.reload()}>
+            Réessayer
+          </button>
+        </div>
+      </div>
+    )
+  if (!catalog) return <div className="app" aria-busy="true" />
+
+  const startReview = async () => {
+    const cards = await getCards()
+    setSession(createReviewSession(dueIds(cards, catalog), unfinishedIds(cards, catalog)))
+  }
+  const startLearn = async (target: number, theme?: string) => {
+    const cards = await getCards()
+    const ids = nextNewIds(cards, catalog, Number.isFinite(target) ? target : 10, theme ? { theme } : {})
+    // Les mots commencés mais pas validés passent en premier.
+    const resume = unfinishedIds(cards, catalog)
+    const s = createLearnSession([...resume, ...ids.filter((i) => !resume.includes(i))], target)
+    await saveSession(s)
+    setSession(s)
+  }
+
+  const ctx = { catalog, settings, updateSettings, reloadCatalog }
+
+  return (
+    <AppContext.Provider value={ctx}>
+      <div className={settings.animations ? '' : 'no-anim'}>
+        {session ? (
+          <SessionScreen
+            key={sessionKey}
+            initial={session}
+            onExit={() => {
+              setSession(null)
+              setHomeKey((k) => k + 1)
+            }}
+            onStartLearn={(n) => void startLearn(n)}
+          />
+        ) : dialogue ? (
+          <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
+        ) : (
+          <div className="app">
+            <main>
+              {tab === 'home' && (
+                <Home
+                  key={homeKey}
+                  onReview={startReview}
+                  onLearn={(n) => void startLearn(n)}
+                  onResume={(s) => setSession(s)}
+                  onTalk={() => setTab('talk')}
+                />
+              )}
+              {tab === 'words' && (
+                <Words
+                  onLearnTheme={(t) => {
+                    void startLearn(5, t)
+                  }}
+                />
+              )}
+              {tab === 'talk' && <TalkList onOpen={setDialogue} />}
+              {tab === 'settings' && <SettingsScreen />}
+            </main>
+            <div className="tabbar">
+              <nav aria-label="Navigation principale">
+                {(
+                  [
+                    ['home', 'Accueil', IconHome],
+                    ['words', 'Mots', IconBook],
+                    ['talk', 'Parler', IconChat],
+                    ['settings', 'Réglages', IconGear],
+                  ] as const
+                ).map(([id, label, Icon]) => (
+                  <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+                    <Icon />
+                    {label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+          </div>
+        )}
+      </div>
+    </AppContext.Provider>
+  )
+}

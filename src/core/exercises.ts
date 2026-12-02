@@ -1,0 +1,184 @@
+// Choix adaptatif du type d'exercice et construction des choix de réponse.
+import type { ExerciseType, Item } from './types'
+import type { SItem } from './session'
+import { type Rng, pick, shuffle } from './rng'
+import { normalize, stripAccents, tokenize } from './text'
+
+export interface Capabilities {
+  audio: boolean
+  speech: boolean
+  typing: boolean
+}
+
+export interface Exercise {
+  type: ExerciseType
+  item: Item
+  prompt: string
+  /** Texte à faire écouter (exercice d'écoute). */
+  audio?: string
+  /** Phrase avec un trou (cloze, conj). */
+  sentence?: { before: string; after: string; fr: string }
+  choices?: string[]
+  answer: string
+  /** Toutes les réponses acceptées (clavier, voix). */
+  accepted: string[]
+  /** Mots mélangés (exercice d'ordre). */
+  tiles?: string[]
+}
+
+const PROMPTS: Record<ExerciseType, string> = {
+  pt2fr: 'Que veut dire ce mot ?',
+  fr2pt: 'Comment dit-on en portugais ?',
+  listen: 'Écoute et choisis ce que tu entends',
+  cloze: 'Complète la phrase',
+  conj: 'Choisis la bonne forme',
+  order: 'Remets les mots dans l’ordre',
+  speak: 'Dis-le à voix haute',
+  type: 'Écris en portugais',
+}
+
+export function canCloze(item: Item): boolean {
+  return !!item.cloze && item.ex.pt.includes(item.cloze)
+}
+
+export function canOrder(item: Item): boolean {
+  const n = tokenize(item.ex.pt).length
+  return n >= 3 && n <= 8
+}
+
+/** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
+export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
+  const avoid = (list: ExerciseType[]) => {
+    const filtered = list.filter((t) => t !== si.lastEx)
+    return filtered.length ? filtered : list
+  }
+  const opts = (list: (ExerciseType | false)[]) => avoid(list.filter(Boolean) as ExerciseType[])
+
+  if (item.kind === 'forme') {
+    return pick(opts([canCloze(item) && 'conj', canCloze(item) && 'conj', 'pt2fr', caps.audio && 'listen', caps.speech && si.correct > 0 && 'speak']), rng)
+  }
+
+  // Après une erreur : revenir à une reconnaissance simple.
+  if (si.errors > 0 && si.lastEx && si.correct < si.errors) {
+    return pick(opts(['pt2fr', 'fr2pt', caps.audio && 'listen']), rng)
+  }
+
+  if (si.isNew) {
+    if (si.correct === 0) return 'pt2fr'
+    if (si.correct === 1) return pick(opts([caps.audio && 'listen', 'fr2pt']), rng)
+    return pick(opts(['fr2pt', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+  }
+
+  if (stability < 4) return pick(opts(['pt2fr', 'fr2pt', caps.audio && 'listen', canCloze(item) && 'cloze']), rng)
+  if (stability < 21) {
+    return pick(opts(['fr2pt', canCloze(item) && 'cloze', caps.audio && 'listen', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+  }
+  return pick(opts([canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak', caps.typing && 'type', 'fr2pt']), rng)
+}
+
+const key = (s: string) => stripAccents(normalize(s))
+
+/** Choisit des mauvaises réponses plausibles, jamais synonymes de la bonne. */
+export function distractors(
+  item: Item,
+  pool: Item[],
+  field: 'pt' | 'fr' | 'cloze',
+  n: number,
+  rng: Rng,
+  preferIds: Set<string> = new Set(),
+): string[] {
+  const value = (i: Item) => (field === 'cloze' ? i.cloze ?? '' : i[field])
+  const forbidden = new Set([key(value(item)), ...(item.alt ?? []).map(key), key(item.pt)])
+  if (field === 'fr') forbidden.add(key(item.fr))
+  const out: string[] = []
+  const seen = new Set<string>()
+  const add = (v: string) => {
+    const k = key(v)
+    if (!v || forbidden.has(k) || seen.has(k)) return
+    seen.add(k)
+    out.push(v)
+  }
+  if (field !== 'fr') for (const d of item.distractors ?? []) add(d)
+  const candidates = pool.filter((p) => p.id !== item.id && !(p.alt ?? []).some((a) => key(a) === key(item.pt)))
+  const sameKind = shuffle(candidates.filter((p) => p.kind === item.kind), rng)
+  const preferred = sameKind.filter((p) => preferIds.has(p.id))
+  const others = shuffle(candidates.filter((p) => p.kind !== item.kind), rng)
+  for (const p of [...preferred, ...sameKind, ...others]) {
+    if (out.length >= n) break
+    add(value(p))
+  }
+  return out.slice(0, n)
+}
+
+/** Formes de la même famille de verbes pour l'exercice de conjugaison. */
+export function conjugationChoices(item: Item, paradigms: Record<string, string[]>, rng: Rng): string[] {
+  const answer = item.cloze ?? item.pt
+  // Ici les accents comptent : ficamos (présent) ≠ ficámos (passé).
+  const k = (s: string) => normalize(s)
+  const forms = new Map<string, string>()
+  const add = (f: string) => {
+    if (k(f) !== k(answer) && !forms.has(k(f))) forms.set(k(f), f)
+  }
+  for (const d of item.distractors ?? []) add(d)
+  const family = item.verb ? paradigms[item.verb] ?? [] : []
+  for (const f of shuffle(family, rng)) {
+    if (forms.size >= 3) break
+    add(f)
+  }
+  // Respecte la majuscule de début de phrase.
+  const cap = /^[A-ZÀ-Ý]/.test(answer)
+  const fix = (s: string) => (cap ? s.charAt(0).toUpperCase() + s.slice(1) : s.toLowerCase())
+  return shuffle([answer, ...[...forms.values()].slice(0, 3).map(fix)], rng)
+}
+
+/** Réponses acceptées : le mot, ses synonymes, et la forme sans article ni « ? ». */
+export function acceptedAnswers(item: Item): string[] {
+  const out = new Set<string>()
+  for (const a of [item.pt, ...(item.alt ?? [])]) {
+    out.add(a)
+    const bare = a.replace(/[?…]/g, '').trim()
+    out.add(bare)
+    out.add(bare.replace(/^(o|a|os|as|um|uma)\s+/i, ''))
+  }
+  return [...out].filter(Boolean)
+}
+
+export function buildExercise(
+  type: ExerciseType,
+  item: Item,
+  pool: Item[],
+  rng: Rng,
+  paradigms: Record<string, string[]> = {},
+  preferIds: Set<string> = new Set(),
+): Exercise {
+  const accepted = acceptedAnswers(item)
+  const base = { type, item, prompt: PROMPTS[type], accepted }
+  switch (type) {
+    case 'pt2fr':
+      return { ...base, answer: item.fr, choices: shuffle([item.fr, ...distractors(item, pool, 'fr', 3, rng, preferIds)], rng) }
+    case 'fr2pt':
+      return { ...base, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds)], rng) }
+    case 'listen':
+      return { ...base, audio: item.pt, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds)], rng) }
+    case 'cloze':
+    case 'conj': {
+      const gap = item.cloze ?? item.pt
+      const at = item.ex.pt.indexOf(gap)
+      const sentence = { before: item.ex.pt.slice(0, at), after: item.ex.pt.slice(at + gap.length), fr: item.ex.fr }
+      const choices =
+        type === 'conj'
+          ? conjugationChoices(item, paradigms, rng)
+          : shuffle([gap, ...distractors(item, pool.filter((p) => p.cloze), 'cloze', 3, rng, preferIds)], rng)
+      return { ...base, sentence, answer: gap, choices, accepted: [gap] }
+    }
+    case 'order': {
+      const words = tokenize(item.ex.pt)
+      let tiles = shuffle(words, rng)
+      for (let k = 0; k < 5 && tiles.join(' ') === words.join(' '); k++) tiles = shuffle(words, rng)
+      return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
+    }
+    case 'speak':
+    case 'type':
+      return { ...base, answer: item.pt }
+  }
+}

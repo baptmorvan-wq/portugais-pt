@@ -1,0 +1,10 @@
+{
+ "packs": [
+  "vocabulaire.json",
+  "conjugaisons.json"
+ ],
+ "dialogues": [
+  "dialogues.json"
+ ],
+ "paradigms": "paradigmes.json"
+}

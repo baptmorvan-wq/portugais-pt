@@ -1,0 +1,2261 @@
+{
+ "items": [
+  {
+   "id": "f.ser.pres.sou",
+   "fr": "je suis (ser)",
+   "pt": "Sou",
+   "kind": "forme",
+   "rank": 236,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Sou de Lyon, mas moro em Lisboa.",
+    "fr": "Je suis de Lyon, mais j’habite à Lisbonne."
+   },
+   "cloze": "Sou",
+   "verb": "ser",
+   "tense": "présent",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "Estou"
+   ],
+   "note": "Ser pour l’origine, l’identité, la profession."
+  },
+  {
+   "id": "f.ser.pres.és",
+   "fr": "tu es (ser)",
+   "pt": "és",
+   "kind": "forme",
+   "rank": 281,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Tu és muito simpático!",
+    "fr": "Tu es très sympa !"
+   },
+   "cloze": "és",
+   "verb": "ser",
+   "tense": "présent",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "estás"
+   ]
+  },
+  {
+   "id": "f.ser.pres.é",
+   "fr": "il / elle est (ser)",
+   "pt": "é",
+   "kind": "forme",
+   "rank": 326,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Ela é professora de matemática.",
+    "fr": "Elle est professeure de maths."
+   },
+   "cloze": "é",
+   "verb": "ser",
+   "tense": "présent",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "está",
+    "sou",
+    "és"
+   ]
+  },
+  {
+   "id": "f.ser.pres.são",
+   "fr": "ils / elles sont (ser)",
+   "pt": "são",
+   "kind": "forme",
+   "rank": 371,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Eles são do Porto.",
+    "fr": "Ils sont de Porto."
+   },
+   "cloze": "são",
+   "verb": "ser",
+   "tense": "présent",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "estão",
+    "somos",
+    "é"
+   ]
+  },
+  {
+   "id": "f.ser.perf.foi",
+   "fr": "c’était (moment précis) (ser)",
+   "pt": "foi",
+   "kind": "forme",
+   "rank": 416,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Ontem foi o meu aniversário.",
+    "fr": "Hier, c’était mon anniversaire."
+   },
+   "cloze": "foi",
+   "verb": "ser",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "é",
+    "sou",
+    "fomos"
+   ],
+   "note": "Pour un événement terminé : foi. Pour une description dans le passé : era."
+  },
+  {
+   "id": "f.ser.impf.era",
+   "fr": "j’étais (description, habitude) (ser)",
+   "pt": "era",
+   "kind": "forme",
+   "rank": 461,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ser"
+   ],
+   "ex": {
+    "pt": "Quando era pequeno, morava no campo.",
+    "fr": "Quand j’étais petit, j’habitais à la campagne."
+   },
+   "cloze": "era",
+   "verb": "ser",
+   "tense": "imparfait",
+   "requires": [
+    "v.ser"
+   ],
+   "distractors": [
+    "fui"
+   ]
+  },
+  {
+   "id": "f.estar.pres.estou",
+   "fr": "je suis (lieu, état) (estar)",
+   "pt": "Estou",
+   "kind": "forme",
+   "rank": 246,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Estou em casa, queres vir?",
+    "fr": "Je suis à la maison, tu veux venir ?"
+   },
+   "cloze": "Estou",
+   "verb": "estar",
+   "tense": "présent",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "Sou"
+   ],
+   "note": "Estar pour un lieu ou un état passager."
+  },
+  {
+   "id": "f.estar.pres.estás",
+   "fr": "tu vas / tu es (état) (estar)",
+   "pt": "estás",
+   "kind": "forme",
+   "rank": 291,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Olá! Como estás?",
+    "fr": "Salut ! Comment vas-tu ?"
+   },
+   "cloze": "estás",
+   "verb": "estar",
+   "tense": "présent",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "és"
+   ]
+  },
+  {
+   "id": "f.estar.pres.está",
+   "fr": "il fait / c’est (météo, état) (estar)",
+   "pt": "está",
+   "kind": "forme",
+   "rank": 336,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Hoje está muito calor.",
+    "fr": "Aujourd’hui il fait très chaud."
+   },
+   "cloze": "está",
+   "verb": "estar",
+   "tense": "présent",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "é",
+    "estão",
+    "estou"
+   ]
+  },
+  {
+   "id": "f.estar.pres.estamos",
+   "fr": "nous sommes (estar)",
+   "pt": "Estamos",
+   "kind": "forme",
+   "rank": 381,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Estamos à tua espera!",
+    "fr": "On t’attend !"
+   },
+   "cloze": "Estamos",
+   "verb": "estar",
+   "tense": "présent",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "Somos"
+   ]
+  },
+  {
+   "id": "f.estar.perf.estive",
+   "fr": "j’ai été (quelque part) (estar)",
+   "pt": "Estive",
+   "kind": "forme",
+   "rank": 426,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Estive em Coimbra no fim de semana.",
+    "fr": "J’ai été à Coimbra ce week-end."
+   },
+   "cloze": "Estive",
+   "verb": "estar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "Estava"
+   ]
+  },
+  {
+   "id": "f.estar.impf.estava",
+   "fr": "j’étais en train de (estar)",
+   "pt": "Estava",
+   "kind": "forme",
+   "rank": 471,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "estar"
+   ],
+   "ex": {
+    "pt": "Estava a dormir quando ligaste.",
+    "fr": "Je dormais quand tu as appelé."
+   },
+   "cloze": "Estava",
+   "verb": "estar",
+   "tense": "imparfait",
+   "requires": [
+    "v.estar"
+   ],
+   "distractors": [
+    "Estive"
+   ],
+   "note": "Estava a + infinitif = j’étais en train de."
+  },
+  {
+   "id": "f.ter.pres.tenho",
+   "fr": "j’ai (ter)",
+   "pt": "Tenho",
+   "kind": "forme",
+   "rank": 256,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Tenho vinte e cinco anos.",
+    "fr": "J’ai vingt-cinq ans."
+   },
+   "cloze": "Tenho",
+   "verb": "ter",
+   "tense": "présent",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "Sou"
+   ],
+   "note": "L’âge se dit avec ter."
+  },
+  {
+   "id": "f.ter.pres.tens",
+   "fr": "tu as (ter)",
+   "pt": "Tens",
+   "kind": "forme",
+   "rank": 301,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Tens irmãos?",
+    "fr": "Tu as des frères et sœurs ?"
+   },
+   "cloze": "Tens",
+   "verb": "ter",
+   "tense": "présent",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "Tem"
+   ]
+  },
+  {
+   "id": "f.ter.pres.tem",
+   "fr": "il / elle a (ter)",
+   "pt": "tem",
+   "kind": "forme",
+   "rank": 346,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "A casa tem dois quartos.",
+    "fr": "La maison a deux chambres."
+   },
+   "cloze": "tem",
+   "verb": "ter",
+   "tense": "présent",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "têm"
+   ]
+  },
+  {
+   "id": "f.ter.pres.temos",
+   "fr": "nous avons / on doit (ter)",
+   "pt": "Temos",
+   "kind": "forme",
+   "rank": 391,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Temos de ir embora.",
+    "fr": "On doit partir."
+   },
+   "cloze": "Temos",
+   "verb": "ter",
+   "tense": "présent",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "Tenho"
+   ]
+  },
+  {
+   "id": "f.ter.perf.tive",
+   "fr": "j’ai eu (ter)",
+   "pt": "Tive",
+   "kind": "forme",
+   "rank": 436,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Tive um dia horrível.",
+    "fr": "J’ai eu une journée horrible."
+   },
+   "cloze": "Tive",
+   "verb": "ter",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "Tinha"
+   ]
+  },
+  {
+   "id": "f.ter.perf.teve",
+   "fr": "il / elle a eu (ter)",
+   "pt": "teve",
+   "kind": "forme",
+   "rank": 481,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Ela teve muita sorte.",
+    "fr": "Elle a eu beaucoup de chance."
+   },
+   "cloze": "teve",
+   "verb": "ter",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "tinha"
+   ]
+  },
+  {
+   "id": "f.ter.impf.tinha",
+   "fr": "j’avais (ter)",
+   "pt": "tinha",
+   "kind": "forme",
+   "rank": 526,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Eu tinha um carro, mas vendi-o.",
+    "fr": "J’avais une voiture, mais je l’ai vendue."
+   },
+   "cloze": "tinha",
+   "verb": "ter",
+   "tense": "imparfait",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "tive"
+   ]
+  },
+  {
+   "id": "f.ter.comp.tenho_trabalhado",
+   "fr": "j’ai beaucoup travaillé (ces derniers temps) (ter)",
+   "pt": "Tenho trabalhado",
+   "kind": "forme",
+   "rank": 571,
+   "level": "B1",
+   "themes": [
+    "conjugaison",
+    "ter"
+   ],
+   "ex": {
+    "pt": "Tenho trabalhado muito ultimamente.",
+    "fr": "J’ai beaucoup travaillé ces derniers temps."
+   },
+   "cloze": "Tenho trabalhado",
+   "verb": "ter",
+   "tense": "passé composé portugais",
+   "requires": [
+    "v.ter"
+   ],
+   "distractors": [
+    "Trabalhei",
+    "Trabalhava"
+   ],
+   "note": "Au Portugal, ter + participe = action répétée jusqu’à maintenant. Pour une action ponctuelle : trabalhei."
+  },
+  {
+   "id": "f.fazer.pres.faço",
+   "fr": "je fais (fazer)",
+   "pt": "Faço",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "Faço desporto três vezes por semana.",
+    "fr": "Je fais du sport trois fois par semaine."
+   },
+   "cloze": "Faço",
+   "verb": "fazer",
+   "tense": "présent",
+   "requires": [
+    "v.fazer"
+   ],
+   "note": "Desporto (pt-PT) = sport. Au Brésil : esporte."
+  },
+  {
+   "id": "f.fazer.pres.fazes",
+   "fr": "tu fais (fazer)",
+   "pt": "fazes",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "O que é que fazes na vida?",
+    "fr": "Qu’est-ce que tu fais dans la vie ?"
+   },
+   "cloze": "fazes",
+   "verb": "fazer",
+   "tense": "présent",
+   "requires": [
+    "v.fazer"
+   ]
+  },
+  {
+   "id": "f.fazer.pres.faz",
+   "fr": "il fait (météo) (fazer)",
+   "pt": "Faz",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "Faz frio hoje.",
+    "fr": "Il fait froid aujourd’hui."
+   },
+   "cloze": "Faz",
+   "verb": "fazer",
+   "tense": "présent",
+   "requires": [
+    "v.fazer"
+   ],
+   "distractors": [
+    "Fazes",
+    "Fiz",
+    "Faço"
+   ],
+   "note": "On dit aussi « está frio »."
+  },
+  {
+   "id": "f.fazer.perf.fiz",
+   "fr": "j’ai fait (fazer)",
+   "pt": "Fiz",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "Fiz o jantar para todos.",
+    "fr": "J’ai fait le dîner pour tout le monde."
+   },
+   "cloze": "Fiz",
+   "verb": "fazer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.fazer"
+   ]
+  },
+  {
+   "id": "f.fazer.perf.fizeste",
+   "fr": "tu as fait (fazer)",
+   "pt": "fizeste",
+   "kind": "forme",
+   "rank": 406,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "O que é que fizeste ontem?",
+    "fr": "Qu’est-ce que tu as fait hier ?"
+   },
+   "cloze": "fizeste",
+   "verb": "fazer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.fazer"
+   ]
+  },
+  {
+   "id": "f.fazer.perf.fez",
+   "fr": "il / elle a fait (fazer)",
+   "pt": "fez",
+   "kind": "forme",
+   "rank": 451,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "O Rui fez anos ontem.",
+    "fr": "C’était l’anniversaire de Rui hier."
+   },
+   "cloze": "fez",
+   "verb": "fazer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.fazer"
+   ],
+   "note": "« Fazer anos » = avoir son anniversaire."
+  },
+  {
+   "id": "f.fazer.impf.fazia",
+   "fr": "je faisais (fazer)",
+   "pt": "fazia",
+   "kind": "forme",
+   "rank": 496,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "fazer"
+   ],
+   "ex": {
+    "pt": "Antigamente fazia muito surf.",
+    "fr": "Avant, je faisais beaucoup de surf."
+   },
+   "cloze": "fazia",
+   "verb": "fazer",
+   "tense": "imparfait",
+   "requires": [
+    "v.fazer"
+   ]
+  },
+  {
+   "id": "f.ir.pres.vou",
+   "fr": "je vais (ir)",
+   "pt": "Vou",
+   "kind": "forme",
+   "rank": 266,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Vou ao supermercado, precisas de alguma coisa?",
+    "fr": "Je vais au supermarché, tu as besoin de quelque chose ?"
+   },
+   "cloze": "Vou",
+   "verb": "ir",
+   "tense": "présent",
+   "requires": [
+    "v.ir"
+   ]
+  },
+  {
+   "id": "f.ir.pres.vais",
+   "fr": "tu vas (ir)",
+   "pt": "Vais",
+   "kind": "forme",
+   "rank": 311,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Vais sair hoje à noite?",
+    "fr": "Tu sors ce soir ?"
+   },
+   "cloze": "Vais",
+   "verb": "ir",
+   "tense": "présent",
+   "requires": [
+    "v.ir"
+   ]
+  },
+  {
+   "id": "f.ir.pres.vamos",
+   "fr": "allons-y / nous allons (ir)",
+   "pt": "Vamos",
+   "kind": "forme",
+   "rank": 356,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Vamos embora!",
+    "fr": "On s’en va !"
+   },
+   "cloze": "Vamos",
+   "verb": "ir",
+   "tense": "présent",
+   "requires": [
+    "v.ir"
+   ]
+  },
+  {
+   "id": "f.ir.perf.fui",
+   "fr": "je suis allé(e) (ir)",
+   "pt": "fui",
+   "kind": "forme",
+   "rank": 401,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Ontem fui ao cinema com a Marta.",
+    "fr": "Hier je suis allé au cinéma avec Marta."
+   },
+   "cloze": "fui",
+   "verb": "ir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "ia",
+    "vou"
+   ],
+   "note": "Fui = je suis allé ET j’ai été (ser). Le contexte fait la différence."
+  },
+  {
+   "id": "f.ir.perf.foste",
+   "fr": "tu es allé(e) (ir)",
+   "pt": "Foste",
+   "kind": "forme",
+   "rank": 446,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Foste à festa do Miguel?",
+    "fr": "Tu es allé à la fête de Miguel ?"
+   },
+   "cloze": "Foste",
+   "verb": "ir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ir"
+   ]
+  },
+  {
+   "id": "f.ir.perf.fomos",
+   "fr": "nous sommes allés (ir)",
+   "pt": "fomos",
+   "kind": "forme",
+   "rank": 491,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Ontem fomos jantar a um restaurante novo.",
+    "fr": "Hier on est allés dîner dans un nouveau restaurant."
+   },
+   "cloze": "fomos",
+   "verb": "ir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "vamos",
+    "íamos"
+   ]
+  },
+  {
+   "id": "f.ir.impf.ia",
+   "fr": "j’allais (ir)",
+   "pt": "ia",
+   "kind": "forme",
+   "rank": 536,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Eu ia ligar-te agora mesmo!",
+    "fr": "J’allais t’appeler à l’instant !"
+   },
+   "cloze": "ia",
+   "verb": "ir",
+   "tense": "imparfait",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "fui"
+   ]
+  },
+  {
+   "id": "f.ir.fut.vou_visitar",
+   "fr": "je vais rendre visite (ir)",
+   "pt": "vou visitar",
+   "kind": "forme",
+   "rank": 581,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Amanhã vou visitar os meus avós.",
+    "fr": "Demain je vais rendre visite à mes grands-parents."
+   },
+   "cloze": "vou visitar",
+   "verb": "ir",
+   "tense": "futur proche (ir + infinitif)",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "visitei",
+    "visitava"
+   ],
+   "note": "Pour parler du futur à l’oral : ir + infinitif."
+  },
+  {
+   "id": "f.ir.fut.vamos_ver",
+   "fr": "on va voir (ir)",
+   "pt": "Vamos ver",
+   "kind": "forme",
+   "rank": 626,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Vamos ver o que acontece.",
+    "fr": "On va voir ce qui se passe."
+   },
+   "cloze": "Vamos ver",
+   "verb": "ir",
+   "tense": "futur proche (ir + infinitif)",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "Vimos",
+    "Víamos"
+   ]
+  },
+  {
+   "id": "f.ir.imp.vai",
+   "fr": "vas-y (ir)",
+   "pt": "Vai",
+   "kind": "forme",
+   "rank": 671,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ir"
+   ],
+   "ex": {
+    "pt": "Vai lá, eu espero aqui.",
+    "fr": "Vas-y, j’attends ici."
+   },
+   "cloze": "Vai",
+   "verb": "ir",
+   "tense": "impératif",
+   "requires": [
+    "v.ir"
+   ],
+   "distractors": [
+    "Vais"
+   ]
+  },
+  {
+   "id": "f.vir.pres.venho",
+   "fr": "je viens (vir)",
+   "pt": "Venho",
+   "kind": "forme",
+   "rank": 276,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "Venho de França.",
+    "fr": "Je viens de France."
+   },
+   "cloze": "Venho",
+   "verb": "vir",
+   "tense": "présent",
+   "requires": [
+    "v.vir"
+   ]
+  },
+  {
+   "id": "f.vir.pres.vem",
+   "fr": "il / elle vient (vir)",
+   "pt": "vem",
+   "kind": "forme",
+   "rank": 321,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "O autocarro vem aí.",
+    "fr": "Le bus arrive."
+   },
+   "cloze": "vem",
+   "verb": "vir",
+   "tense": "présent",
+   "requires": [
+    "v.vir"
+   ]
+  },
+  {
+   "id": "f.vir.pres.vêm",
+   "fr": "ils viennent (vir)",
+   "pt": "vêm",
+   "kind": "forme",
+   "rank": 366,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "Os meus pais vêm cá no Natal.",
+    "fr": "Mes parents viennent ici à Noël."
+   },
+   "cloze": "vêm",
+   "verb": "vir",
+   "tense": "présent",
+   "requires": [
+    "v.vir"
+   ],
+   "distractors": [
+    "vem"
+   ],
+   "note": "Pluriel avec accent circonflexe : vêm (prononcé « vèiãi »)."
+  },
+  {
+   "id": "f.vir.perf.vim",
+   "fr": "je suis venu(e) (vir)",
+   "pt": "Vim",
+   "kind": "forme",
+   "rank": 411,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "Vim de comboio.",
+    "fr": "Je suis venu en train."
+   },
+   "cloze": "Vim",
+   "verb": "vir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.vir"
+   ]
+  },
+  {
+   "id": "f.vir.perf.veio",
+   "fr": "il / elle est venu(e) (vir)",
+   "pt": "veio",
+   "kind": "forme",
+   "rank": 456,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "Ele não veio à aula.",
+    "fr": "Il n’est pas venu en cours."
+   },
+   "cloze": "veio",
+   "verb": "vir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.vir"
+   ]
+  },
+  {
+   "id": "f.vir.imp.vem",
+   "fr": "viens (vir)",
+   "pt": "Vem",
+   "kind": "forme",
+   "rank": 501,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "vir"
+   ],
+   "ex": {
+    "pt": "Vem cá!",
+    "fr": "Viens ici !"
+   },
+   "cloze": "Vem",
+   "verb": "vir",
+   "tense": "impératif",
+   "requires": [
+    "v.vir"
+   ],
+   "distractors": [
+    "Vens"
+   ]
+  },
+  {
+   "id": "f.querer.pres.quero",
+   "fr": "je veux (querer)",
+   "pt": "Quero",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "querer"
+   ],
+   "ex": {
+    "pt": "Quero ir a Sintra este fim de semana.",
+    "fr": "Je veux aller à Sintra ce week-end."
+   },
+   "cloze": "Quero",
+   "verb": "querer",
+   "tense": "présent",
+   "requires": [
+    "v.querer"
+   ]
+  },
+  {
+   "id": "f.querer.pres.queres",
+   "fr": "tu veux (querer)",
+   "pt": "queres",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "querer"
+   ],
+   "ex": {
+    "pt": "O que é que queres beber?",
+    "fr": "Qu’est-ce que tu veux boire ?"
+   },
+   "cloze": "queres",
+   "verb": "querer",
+   "tense": "présent",
+   "requires": [
+    "v.querer"
+   ]
+  },
+  {
+   "id": "f.querer.perf.quis",
+   "fr": "je n’ai pas voulu (querer)",
+   "pt": "quis",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "querer"
+   ],
+   "ex": {
+    "pt": "Não quis incomodar.",
+    "fr": "Je n’ai pas voulu déranger."
+   },
+   "cloze": "quis",
+   "verb": "querer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.querer"
+   ],
+   "distractors": [
+    "quero",
+    "quiseste",
+    "quer"
+   ]
+  },
+  {
+   "id": "f.querer.pol.queria",
+   "fr": "je voudrais (querer)",
+   "pt": "Queria",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "querer"
+   ],
+   "ex": {
+    "pt": "Queria uma imperial, se faz favor.",
+    "fr": "Je voudrais une bière pression, s’il vous plaît."
+   },
+   "cloze": "Queria",
+   "verb": "querer",
+   "tense": "imparfait de politesse",
+   "requires": [
+    "v.querer"
+   ],
+   "distractors": [
+    "Quero",
+    "Quis"
+   ],
+   "note": "Au Portugal, l’imparfait sert à demander poliment."
+  },
+  {
+   "id": "f.poder.pres.posso",
+   "fr": "je peux (poder)",
+   "pt": "Posso",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "poder"
+   ],
+   "ex": {
+    "pt": "Posso ajudar?",
+    "fr": "Je peux aider ?"
+   },
+   "cloze": "Posso",
+   "verb": "poder",
+   "tense": "présent",
+   "requires": [
+    "v.poder"
+   ]
+  },
+  {
+   "id": "f.poder.pres.pode",
+   "fr": "vous pouvez (poder)",
+   "pt": "Pode",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "poder"
+   ],
+   "ex": {
+    "pt": "Pode trazer a conta, se faz favor?",
+    "fr": "Vous pouvez apporter l’addition, s’il vous plaît ?"
+   },
+   "cloze": "Pode",
+   "verb": "poder",
+   "tense": "présent",
+   "requires": [
+    "v.poder"
+   ],
+   "note": "Au vouvoiement, le verbe est à la 3e personne."
+  },
+  {
+   "id": "f.poder.pres.podemos",
+   "fr": "nous pouvons (poder)",
+   "pt": "podemos",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "poder"
+   ],
+   "ex": {
+    "pt": "Se quiseres, podemos ir amanhã.",
+    "fr": "Si tu veux, on peut y aller demain."
+   },
+   "cloze": "podemos",
+   "verb": "poder",
+   "tense": "présent",
+   "requires": [
+    "v.poder"
+   ]
+  },
+  {
+   "id": "f.poder.perf.pude",
+   "fr": "je n’ai pas pu (poder)",
+   "pt": "pude",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "poder"
+   ],
+   "ex": {
+    "pt": "Não pude ir à reunião.",
+    "fr": "Je n’ai pas pu aller à la réunion."
+   },
+   "cloze": "pude",
+   "verb": "poder",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.poder"
+   ],
+   "distractors": [
+    "posso",
+    "pudeste",
+    "pode"
+   ]
+  },
+  {
+   "id": "f.poder.pol.podias",
+   "fr": "tu pourrais (poder)",
+   "pt": "Podias",
+   "kind": "forme",
+   "rank": 406,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "poder"
+   ],
+   "ex": {
+    "pt": "Podias ajudar-me com isto?",
+    "fr": "Tu pourrais m’aider avec ça ?"
+   },
+   "cloze": "Podias",
+   "verb": "poder",
+   "tense": "imparfait de politesse",
+   "requires": [
+    "v.poder"
+   ],
+   "distractors": [
+    "Podes",
+    "Pudeste"
+   ],
+   "note": "Demande polie."
+  },
+  {
+   "id": "f.saber.pres.sei",
+   "fr": "je sais (saber)",
+   "pt": "sei",
+   "kind": "forme",
+   "rank": 286,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "saber"
+   ],
+   "ex": {
+    "pt": "Não sei onde ele mora.",
+    "fr": "Je ne sais pas où il habite."
+   },
+   "cloze": "sei",
+   "verb": "saber",
+   "tense": "présent",
+   "requires": [
+    "v.saber"
+   ]
+  },
+  {
+   "id": "f.saber.pres.sabe",
+   "fr": "il / elle sait (saber)",
+   "pt": "sabe",
+   "kind": "forme",
+   "rank": 331,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "saber"
+   ],
+   "ex": {
+    "pt": "Ela sabe falar alemão.",
+    "fr": "Elle sait parler allemand."
+   },
+   "cloze": "sabe",
+   "verb": "saber",
+   "tense": "présent",
+   "requires": [
+    "v.saber"
+   ]
+  },
+  {
+   "id": "f.saber.perf.soube",
+   "fr": "j’ai appris (une nouvelle) (saber)",
+   "pt": "Soube",
+   "kind": "forme",
+   "rank": 376,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "saber"
+   ],
+   "ex": {
+    "pt": "Soube ontem que ele vai casar.",
+    "fr": "J’ai appris hier qu’il va se marier."
+   },
+   "cloze": "Soube",
+   "verb": "saber",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.saber"
+   ],
+   "distractors": [
+    "Sabia"
+   ],
+   "note": "Au passé simple, saber = apprendre une nouvelle."
+  },
+  {
+   "id": "f.saber.impf.sabia",
+   "fr": "je ne savais pas (saber)",
+   "pt": "sabia",
+   "kind": "forme",
+   "rank": 421,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "saber"
+   ],
+   "ex": {
+    "pt": "Não sabia que eras vegetariano.",
+    "fr": "Je ne savais pas que tu étais végétarien."
+   },
+   "cloze": "sabia",
+   "verb": "saber",
+   "tense": "imparfait",
+   "requires": [
+    "v.saber"
+   ],
+   "distractors": [
+    "soube"
+   ]
+  },
+  {
+   "id": "f.dizer.pres.digo",
+   "fr": "je (te) dis (dizer)",
+   "pt": "Digo",
+   "kind": "forme",
+   "rank": 296,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "dizer"
+   ],
+   "ex": {
+    "pt": "Digo-te amanhã.",
+    "fr": "Je te dis demain."
+   },
+   "cloze": "Digo",
+   "verb": "dizer",
+   "tense": "présent",
+   "requires": [
+    "v.dizer"
+   ]
+  },
+  {
+   "id": "f.dizer.pres.diz",
+   "fr": "il / elle dit (dizer)",
+   "pt": "diz",
+   "kind": "forme",
+   "rank": 341,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "dizer"
+   ],
+   "ex": {
+    "pt": "Ele diz que está doente.",
+    "fr": "Il dit qu’il est malade."
+   },
+   "cloze": "diz",
+   "verb": "dizer",
+   "tense": "présent",
+   "requires": [
+    "v.dizer"
+   ]
+  },
+  {
+   "id": "f.dizer.perf.disse",
+   "fr": "elle a dit (dizer)",
+   "pt": "disse",
+   "kind": "forme",
+   "rank": 386,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "dizer"
+   ],
+   "ex": {
+    "pt": "Ela disse que vinha.",
+    "fr": "Elle a dit qu’elle venait."
+   },
+   "cloze": "disse",
+   "verb": "dizer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.dizer"
+   ]
+  },
+  {
+   "id": "f.dizer.perf.disseste",
+   "fr": "tu as dit (dizer)",
+   "pt": "disseste",
+   "kind": "forme",
+   "rank": 431,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "dizer"
+   ],
+   "ex": {
+    "pt": "Desculpa, o que é que disseste?",
+    "fr": "Pardon, qu’est-ce que tu as dit ?"
+   },
+   "cloze": "disseste",
+   "verb": "dizer",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.dizer"
+   ]
+  },
+  {
+   "id": "f.dizer.imp.diga",
+   "fr": "je vous écoute / dites (dizer)",
+   "pt": "Diga",
+   "kind": "forme",
+   "rank": 476,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "dizer"
+   ],
+   "ex": {
+    "pt": "Diga, em que posso ajudar?",
+    "fr": "Je vous écoute, en quoi puis-je vous aider ?"
+   },
+   "cloze": "Diga",
+   "verb": "dizer",
+   "tense": "impératif",
+   "requires": [
+    "v.dizer"
+   ],
+   "distractors": [
+    "Diz",
+    "Digo"
+   ],
+   "note": "Formule typique au téléphone ou au comptoir."
+  },
+  {
+   "id": "f.por.pres.ponho",
+   "fr": "je mets (pôr)",
+   "pt": "ponho",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "pôr"
+   ],
+   "ex": {
+    "pt": "Onde é que ponho isto?",
+    "fr": "Où est-ce que je mets ça ?"
+   },
+   "cloze": "ponho",
+   "verb": "pôr",
+   "tense": "présent",
+   "requires": [
+    "v.por"
+   ]
+  },
+  {
+   "id": "f.por.pres.pões",
+   "fr": "tu mets (pôr)",
+   "pt": "Pões",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "pôr"
+   ],
+   "ex": {
+    "pt": "Pões a mesa, por favor?",
+    "fr": "Tu mets la table, s’il te plaît ?"
+   },
+   "cloze": "Pões",
+   "verb": "pôr",
+   "tense": "présent",
+   "requires": [
+    "v.por"
+   ]
+  },
+  {
+   "id": "f.por.perf.pus",
+   "fr": "j’ai mis (pôr)",
+   "pt": "Pus",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "pôr"
+   ],
+   "ex": {
+    "pt": "Pus o leite no frigorífico.",
+    "fr": "J’ai mis le lait au frigo."
+   },
+   "cloze": "Pus",
+   "verb": "pôr",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.por"
+   ]
+  },
+  {
+   "id": "f.por.perf.pôs",
+   "fr": "il / elle a mis (pôr)",
+   "pt": "pôs",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "pôr"
+   ],
+   "ex": {
+    "pt": "Quem pôs o meu livro aqui?",
+    "fr": "Qui a mis mon livre ici ?"
+   },
+   "cloze": "pôs",
+   "verb": "pôr",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.por"
+   ],
+   "note": "Pôs (passé) avec accent, pos sans accent n’existe pas."
+  },
+  {
+   "id": "f.por.imp.põe",
+   "fr": "mets (pôr)",
+   "pt": "Põe",
+   "kind": "forme",
+   "rank": 406,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "pôr"
+   ],
+   "ex": {
+    "pt": "Põe música!",
+    "fr": "Mets de la musique !"
+   },
+   "cloze": "Põe",
+   "verb": "pôr",
+   "tense": "impératif",
+   "requires": [
+    "v.por"
+   ],
+   "distractors": [
+    "Pões"
+   ]
+  },
+  {
+   "id": "f.dar.pres.dou",
+   "fr": "je donne / je te ramène (dar)",
+   "pt": "Dou",
+   "kind": "forme",
+   "rank": 336,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "dar"
+   ],
+   "ex": {
+    "pt": "Dou-te boleia até casa.",
+    "fr": "Je te ramène à la maison."
+   },
+   "cloze": "Dou",
+   "verb": "dar",
+   "tense": "présent",
+   "requires": [
+    "v.dar"
+   ]
+  },
+  {
+   "id": "f.dar.pres.dá",
+   "fr": "c’est possible (dar)",
+   "pt": "Dá",
+   "kind": "forme",
+   "rank": 381,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "dar"
+   ],
+   "ex": {
+    "pt": "Dá para ir a pé?",
+    "fr": "On peut y aller à pied ?"
+   },
+   "cloze": "Dá",
+   "verb": "dar",
+   "tense": "présent",
+   "requires": [
+    "v.dar"
+   ],
+   "note": "« Dá para… » = c’est possible de…"
+  },
+  {
+   "id": "f.dar.perf.dei",
+   "fr": "j’ai donné (dar)",
+   "pt": "Dei",
+   "kind": "forme",
+   "rank": 426,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "dar"
+   ],
+   "ex": {
+    "pt": "Dei-lhe os parabéns.",
+    "fr": "Je l’ai félicité."
+   },
+   "cloze": "Dei",
+   "verb": "dar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.dar"
+   ],
+   "note": "« Dar os parabéns » = féliciter / souhaiter bon anniversaire."
+  },
+  {
+   "id": "f.dar.perf.deu",
+   "fr": "ça n’a pas été possible (dar)",
+   "pt": "deu",
+   "kind": "forme",
+   "rank": 471,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "dar"
+   ],
+   "ex": {
+    "pt": "Desculpa, não deu para ir.",
+    "fr": "Désolé, je n’ai pas pu y aller."
+   },
+   "cloze": "deu",
+   "verb": "dar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.dar"
+   ]
+  },
+  {
+   "id": "f.ver.pres.vejo",
+   "fr": "je (te) vois (ver)",
+   "pt": "Vejo",
+   "kind": "forme",
+   "rank": 346,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ver"
+   ],
+   "ex": {
+    "pt": "Vejo-te amanhã!",
+    "fr": "À demain !"
+   },
+   "cloze": "Vejo",
+   "verb": "ver",
+   "tense": "présent",
+   "requires": [
+    "v.ver"
+   ],
+   "note": "Littéralement « je te vois demain »."
+  },
+  {
+   "id": "f.ver.pres.vês",
+   "fr": "tu vois (ver)",
+   "pt": "Vês",
+   "kind": "forme",
+   "rank": 391,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ver"
+   ],
+   "ex": {
+    "pt": "Vês aquele prédio amarelo?",
+    "fr": "Tu vois cet immeuble jaune ?"
+   },
+   "cloze": "Vês",
+   "verb": "ver",
+   "tense": "présent",
+   "requires": [
+    "v.ver"
+   ]
+  },
+  {
+   "id": "f.ver.perf.vi",
+   "fr": "j’ai vu (ver)",
+   "pt": "Vi",
+   "kind": "forme",
+   "rank": 436,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ver"
+   ],
+   "ex": {
+    "pt": "Vi um filme ótimo ontem.",
+    "fr": "J’ai vu un super film hier."
+   },
+   "cloze": "Vi",
+   "verb": "ver",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ver"
+   ]
+  },
+  {
+   "id": "f.ver.perf.viu",
+   "fr": "quelqu’un a vu (ver)",
+   "pt": "viu",
+   "kind": "forme",
+   "rank": 481,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ver"
+   ],
+   "ex": {
+    "pt": "Alguém viu o meu telemóvel?",
+    "fr": "Quelqu’un a vu mon portable ?"
+   },
+   "cloze": "viu",
+   "verb": "ver",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ver"
+   ]
+  },
+  {
+   "id": "f.ver.imp.vê",
+   "fr": "fais attention / fais en sorte (ver)",
+   "pt": "Vê",
+   "kind": "forme",
+   "rank": 526,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ver"
+   ],
+   "ex": {
+    "pt": "Vê lá se chegas a horas!",
+    "fr": "Fais en sorte d’arriver à l’heure !"
+   },
+   "cloze": "Vê",
+   "verb": "ver",
+   "tense": "impératif",
+   "requires": [
+    "v.ver"
+   ],
+   "distractors": [
+    "Vês"
+   ],
+   "note": "« Vê lá » = fais attention, fais en sorte."
+  },
+  {
+   "id": "f.ficar.pres.fico",
+   "fr": "je reste (ficar)",
+   "pt": "fico",
+   "kind": "forme",
+   "rank": 356,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "Hoje fico em casa.",
+    "fr": "Aujourd’hui je reste à la maison."
+   },
+   "cloze": "fico",
+   "verb": "ficar",
+   "tense": "présent",
+   "requires": [
+    "v.ficar"
+   ]
+  },
+  {
+   "id": "f.ficar.pres.ficas",
+   "fr": "tu restes (ficar)",
+   "pt": "Ficas",
+   "kind": "forme",
+   "rank": 401,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "Ficas para jantar?",
+    "fr": "Tu restes dîner ?"
+   },
+   "cloze": "Ficas",
+   "verb": "ficar",
+   "tense": "présent",
+   "requires": [
+    "v.ficar"
+   ]
+  },
+  {
+   "id": "f.ficar.pres.fica",
+   "fr": "se trouve (ficar)",
+   "pt": "fica",
+   "kind": "forme",
+   "rank": 446,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "O museu fica perto daqui.",
+    "fr": "Le musée se trouve près d’ici."
+   },
+   "cloze": "fica",
+   "verb": "ficar",
+   "tense": "présent",
+   "requires": [
+    "v.ficar"
+   ],
+   "distractors": [
+    "fico",
+    "ficou",
+    "ficas"
+   ]
+  },
+  {
+   "id": "f.ficar.perf.fiquei",
+   "fr": "j’ai été (devenu) (ficar)",
+   "pt": "Fiquei",
+   "kind": "forme",
+   "rank": 491,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "Fiquei muito contente com a notícia.",
+    "fr": "J’ai été très content de la nouvelle."
+   },
+   "cloze": "Fiquei",
+   "verb": "ficar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ficar"
+   ],
+   "distractors": [
+    "Ficava"
+   ]
+  },
+  {
+   "id": "f.ficar.perf.ficámos",
+   "fr": "nous sommes restés (ficar)",
+   "pt": "Ficámos",
+   "kind": "forme",
+   "rank": 536,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "Ficámos num hotel no centro.",
+    "fr": "On est restés dans un hôtel du centre."
+   },
+   "cloze": "Ficámos",
+   "verb": "ficar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.ficar"
+   ],
+   "distractors": [
+    "Ficamos"
+   ],
+   "note": "Au Portugal, le passé de nós prend un accent : ficámos (présent : ficamos)."
+  },
+  {
+   "id": "f.ficar.imp.fica",
+   "fr": "fais comme chez toi (ficar)",
+   "pt": "Fica",
+   "kind": "forme",
+   "rank": 581,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "ficar"
+   ],
+   "ex": {
+    "pt": "Fica à vontade.",
+    "fr": "Fais comme chez toi."
+   },
+   "cloze": "Fica",
+   "verb": "ficar",
+   "tense": "impératif",
+   "requires": [
+    "v.ficar"
+   ],
+   "distractors": [
+    "Ficas"
+   ]
+  },
+  {
+   "id": "f.precisar.pres.precisas",
+   "fr": "tu as besoin (precisar)",
+   "pt": "Precisas",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "precisar"
+   ],
+   "ex": {
+    "pt": "Precisas de alguma coisa?",
+    "fr": "Tu as besoin de quelque chose ?"
+   },
+   "cloze": "Precisas",
+   "verb": "precisar",
+   "tense": "présent",
+   "requires": [
+    "v.precisarde"
+   ]
+  },
+  {
+   "id": "f.precisar.pres.precisa",
+   "fr": "il / elle a besoin (precisar)",
+   "pt": "precisa",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "precisar"
+   ],
+   "ex": {
+    "pt": "Ele precisa de descansar.",
+    "fr": "Il a besoin de se reposer."
+   },
+   "cloze": "precisa",
+   "verb": "precisar",
+   "tense": "présent",
+   "requires": [
+    "v.precisarde"
+   ]
+  },
+  {
+   "id": "f.precisar.perf.precisei",
+   "fr": "j’ai eu besoin (precisar)",
+   "pt": "Precisei",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "precisar"
+   ],
+   "ex": {
+    "pt": "Precisei de ajuda para a mudança.",
+    "fr": "J’ai eu besoin d’aide pour le déménagement."
+   },
+   "cloze": "Precisei",
+   "verb": "precisar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.precisarde"
+   ]
+  },
+  {
+   "id": "f.precisar.pol.precisava",
+   "fr": "j’aurais besoin (precisar)",
+   "pt": "Precisava",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "precisar"
+   ],
+   "ex": {
+    "pt": "Precisava de falar contigo.",
+    "fr": "J’aurais besoin de te parler."
+   },
+   "cloze": "Precisava",
+   "verb": "precisar",
+   "tense": "imparfait de politesse",
+   "requires": [
+    "v.precisarde"
+   ],
+   "distractors": [
+    "Preciso",
+    "Precisei"
+   ]
+  },
+  {
+   "id": "f.achar.pres.achas",
+   "fr": "tu penses (achar)",
+   "pt": "achas",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "achar"
+   ],
+   "ex": {
+    "pt": "O que é que achas?",
+    "fr": "Qu’en penses-tu ?"
+   },
+   "cloze": "achas",
+   "verb": "achar",
+   "tense": "présent",
+   "requires": [
+    "v.acharque"
+   ]
+  },
+  {
+   "id": "f.achar.pres.acha",
+   "fr": "il / elle trouve (achar)",
+   "pt": "acha",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "achar"
+   ],
+   "ex": {
+    "pt": "Ela acha que é tarde demais.",
+    "fr": "Elle trouve qu’il est trop tard."
+   },
+   "cloze": "acha",
+   "verb": "achar",
+   "tense": "présent",
+   "requires": [
+    "v.acharque"
+   ]
+  },
+  {
+   "id": "f.achar.perf.achei",
+   "fr": "j’ai trouvé (avis) (achar)",
+   "pt": "Achei",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "achar"
+   ],
+   "ex": {
+    "pt": "Achei o filme muito chato.",
+    "fr": "J’ai trouvé le film très ennuyeux."
+   },
+   "cloze": "Achei",
+   "verb": "achar",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.acharque"
+   ],
+   "distractors": [
+    "Achava"
+   ]
+  },
+  {
+   "id": "f.achar.impf.achava",
+   "fr": "je pensais (achar)",
+   "pt": "achava",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "achar"
+   ],
+   "ex": {
+    "pt": "Eu achava que ele era espanhol.",
+    "fr": "Je pensais qu’il était espagnol."
+   },
+   "cloze": "achava",
+   "verb": "achar",
+   "tense": "imparfait",
+   "requires": [
+    "v.acharque"
+   ],
+   "distractors": [
+    "achei"
+   ]
+  },
+  {
+   "id": "f.conseguir.pres.consegues",
+   "fr": "tu arrives à (conseguir)",
+   "pt": "Consegues",
+   "kind": "forme",
+   "rank": 226,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "conseguir"
+   ],
+   "ex": {
+    "pt": "Consegues ver o palco daí?",
+    "fr": "Tu arrives à voir la scène de là ?"
+   },
+   "cloze": "Consegues",
+   "verb": "conseguir",
+   "tense": "présent",
+   "requires": [
+    "v.conseguir"
+   ]
+  },
+  {
+   "id": "f.conseguir.pres.consegue",
+   "fr": "il / elle arrive à (conseguir)",
+   "pt": "consegue",
+   "kind": "forme",
+   "rank": 271,
+   "level": "A1",
+   "themes": [
+    "conjugaison",
+    "conseguir"
+   ],
+   "ex": {
+    "pt": "Ela consegue sempre o que quer.",
+    "fr": "Elle obtient toujours ce qu’elle veut."
+   },
+   "cloze": "consegue",
+   "verb": "conseguir",
+   "tense": "présent",
+   "requires": [
+    "v.conseguir"
+   ]
+  },
+  {
+   "id": "f.conseguir.perf.consegui",
+   "fr": "j’ai réussi (conseguir)",
+   "pt": "consegui",
+   "kind": "forme",
+   "rank": 316,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "conseguir"
+   ],
+   "ex": {
+    "pt": "Finalmente consegui o emprego!",
+    "fr": "J’ai enfin décroché le poste !"
+   },
+   "cloze": "consegui",
+   "verb": "conseguir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.conseguir"
+   ],
+   "distractors": [
+    "conseguia"
+   ]
+  },
+  {
+   "id": "f.conseguir.perf.conseguiste",
+   "fr": "tu as réussi à (conseguir)",
+   "pt": "Conseguiste",
+   "kind": "forme",
+   "rank": 361,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "conseguir"
+   ],
+   "ex": {
+    "pt": "Conseguiste dormir?",
+    "fr": "Tu as réussi à dormir ?"
+   },
+   "cloze": "Conseguiste",
+   "verb": "conseguir",
+   "tense": "passé simple (pretérito perfeito)",
+   "requires": [
+    "v.conseguir"
+   ]
+  },
+  {
+   "id": "f.conseguir.impf.conseguia",
+   "fr": "je n’arrivais pas (conseguir)",
+   "pt": "conseguia",
+   "kind": "forme",
+   "rank": 406,
+   "level": "A2",
+   "themes": [
+    "conjugaison",
+    "conseguir"
+   ],
+   "ex": {
+    "pt": "Antes não conseguia perceber nada.",
+    "fr": "Avant, je n’arrivais à rien comprendre."
+   },
+   "cloze": "conseguia",
+   "verb": "conseguir",
+   "tense": "imparfait",
+   "requires": [
+    "v.conseguir"
+   ],
+   "distractors": [
+    "consegui"
+   ]
+  }
+ ]
+}
