@@ -1,3 +1,5 @@
+import { acquireMic, releaseMic } from './mic'
+
 // Reconnaissance vocale (Web Speech API). Sur iPhone elle passe par la dictée
 // d'Apple et peut échouer en silence : on impose un délai maximum et on
 // propose toujours l'enregistrement comme solution de repli.
@@ -92,7 +94,6 @@ export function listenOnce(opts: number | ListenOptions = 10000): Promise<SttOut
       clearTimeout(silence)
       active = null
       finishNow = null
-      setAudioSession('playback')
       resolve(o)
     }
     const withHeard = (otherwise: SttOutcome): SttOutcome =>
@@ -157,10 +158,20 @@ export function listenOnce(opts: number | ListenOptions = 10000): Promise<SttOut
       }
       setTimeout(() => finish(withHeard({ kind: 'timeout' })), 800)
     }, timeoutMs)
-    try {
-      rec.start()
-    } catch (err) {
-      finish({ kind: 'error', message: String(err) })
-    }
+    // On ouvre d'abord le micro partagé (déjà autorisé, gardé ouvert) : sur iPhone, ça évite que
+    // Safari redemande la permission à chaque écoute. Puis on le remet en sourdine pour laisser
+    // la reconnaissance vocale l'utiliser.
+    void acquireMic()
+      .then(() => releaseMic())
+      .catch(() => undefined)
+      .then(() => {
+        if (settled) return
+        setAudioSession('play-and-record')
+        try {
+          rec.start()
+        } catch (err) {
+          finish({ kind: 'error', message: String(err) })
+        }
+      })
   })
 }
