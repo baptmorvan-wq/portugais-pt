@@ -73,14 +73,32 @@ export function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
-export async function askTutor(key: string, context: string, history: ChatMsg[], onText: (t: string) => void = () => undefined): Promise<string> {
+type Part = { text: string } | { inlineData: { mimeType: string; data: string } }
+interface GenMsg {
+  role: 'user' | 'model'
+  parts: Part[]
+}
+
+/**
+ * Appel à Gemini avec bascule automatique d'un modèle à l'autre (surcharge, quota, réglage refusé).
+ * `retryParts` : si Google refuse la requête (400), on peut proposer une variante (ex. autre type audio).
+ */
+async function generate(
+  key: string,
+  system: string,
+  contents: GenMsg[],
+  opts: { temperature: number; maxOutputTokens: number },
+  onText: (t: string) => void,
+  retryContents?: GenMsg[][],
+): Promise<string> {
   if (isOffline()) throw new Error('Pas de connexion : le robot a besoin d’internet. Le reste de l’app marche hors ligne.')
-  const contents = history.map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+  const variants = [contents, ...(retryContents ?? [])]
+  let variant = 0
   const makeBody = (model: string, noThinking: boolean) =>
     JSON.stringify({
-      systemInstruction: { parts: [{ text: `${SYSTEM}\n\nCe que l'élève a sous les yeux en ce moment :\n${context || '(page générale de l’application)'}` }] },
-      contents,
-      generationConfig: { temperature: 0.4, maxOutputTokens: 800, ...(noThinking ? { thinkingConfig: fastThinking(model) } : {}) },
+      systemInstruction: { parts: [{ text: system }] },
+      contents: variants[variant],
+      generationConfig: { ...opts, ...(noThinking ? { thinkingConfig: fastThinking(model) } : {}) },
     })
   const order = lastModel ? [lastModel, ...MODELS.filter((m) => m !== lastModel)] : MODELS
   let lastErr = ''
@@ -88,7 +106,7 @@ export async function askTutor(key: string, context: string, history: ChatMsg[],
   // Si un modèle est surchargé (503) ou à court de quota gratuit (429), on essaie le suivant.
   for (const model of [...order, order[0]]) {
     let noThinking = true
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 2 + variants.length; attempt++) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -101,13 +119,17 @@ export async function askTutor(key: string, context: string, history: ChatMsg[],
       if (res.ok) {
         lastModel = model
         lastOk = model
-        const text = await readStream(res, onText)
-        return text.trim() || 'Je n’ai pas de réponse, reformule ta question.'
+        return await readStream(res, onText)
       }
       const err = await res.json().catch(() => ({}))
       lastErr = err?.error?.message ?? `HTTP ${res.status}`
       if (res.status === 400 && /API key/i.test(lastErr)) throw new Error('Clé invalide. Vérifie-la dans Réglages.')
       if (res.status === 403) throw new Error('Clé refusée par Google. Vérifie-la dans Réglages.')
+      // Type de fichier audio refusé : on essaie la variante suivante (autre type déclaré).
+      if (res.status === 400 && /mime|audio|unsupported|format/i.test(lastErr) && variant < variants.length - 1) {
+        variant++
+        continue
+      }
       // « Invalid argument » : le plus souvent le réglage de réflexion, que Google change d'une
       // génération de modèles à l'autre. On réessaie sans ce réglage, puis avec le modèle suivant.
       if (res.status === 400 && noThinking) {
@@ -123,6 +145,45 @@ export async function askTutor(key: string, context: string, history: ChatMsg[],
   if (limited) throw new Error('Limite gratuite de Google atteinte pour l’instant : réessaie dans une minute.')
   if (/invalid argument|not found|not supported/i.test(lastErr)) throw new Error(`Le robot n’a pas pu répondre : aucun modèle Gemini n’a accepté la demande (${lastErr}).`)
   throw new Error(`Les serveurs de Google sont surchargés en ce moment, réessaie dans un instant. (${lastErr})`)
+}
+
+export async function askTutor(key: string, context: string, history: ChatMsg[], onText: (t: string) => void = () => undefined): Promise<string> {
+  const contents: GenMsg[] = history.map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+  const system = `${SYSTEM}\n\nCe que l'élève a sous les yeux en ce moment :\n${context || '(page générale de l’application)'}`
+  const text = await generate(key, system, contents, { temperature: 0.4, maxOutputTokens: 800 }, onText)
+  return text.trim() || 'Je n’ai pas de réponse, reformule ta question.'
+}
+
+// ---------- Dictée : Gemini écoute l'audio et le transcrit (français + portugais mélangés) ----------
+export const TRANSCRIBE_PROMPT = `Tu es un transcripteur. L'audio est un élève francophone qui pose une question à son tuteur de portugais européen.
+Il mélange librement le français et le portugais du Portugal (pt-PT) dans la même phrase.
+Transcris exactement ce qu'il dit :
+- chaque mot dans sa langue d'origine, sans rien traduire ;
+- orthographe correcte : accents français, et orthographe du Portugal pour les mots portugais (ex. « facto », « autocarro », « estou a falar ») ;
+- si l'élève prononce mal un mot portugais, écris le mot portugais qu'il a visiblement voulu dire ;
+- s'il épelle ou cite un mot portugais, garde-le tel quel ;
+- ponctuation naturelle, point d'interrogation pour les questions ;
+- ne réponds PAS à la question, n'ajoute ni commentaire ni guillemets.
+Si l'audio est vide ou inaudible, renvoie exactement : (rien)`
+
+/** Type déclaré à Google selon ce que le téléphone a enregistré (iPhone : mp4/AAC, Chrome : webm/Opus). */
+export function audioMimeVariants(recorded: string): string[] {
+  const t = (recorded || '').split(';')[0].trim().toLowerCase()
+  if (t.includes('webm')) return ['audio/webm', 'audio/ogg']
+  if (t.includes('ogg')) return ['audio/ogg']
+  if (t.includes('wav')) return ['audio/wav']
+  if (t.includes('mpeg') || t.includes('mp3')) return ['audio/mp3']
+  // iPhone (Safari) : conteneur MP4 contenant de l'AAC.
+  return ['audio/mp4', 'audio/m4a', 'audio/aac']
+}
+
+export async function transcribeAudio(key: string, audioBase64: string, recordedType: string, context = ''): Promise<string> {
+  const hint = context ? `\n\nPour t'aider à reconnaître les mots portugais, voici ce que l'élève a à l'écran :\n${context.slice(0, 1500)}` : ''
+  const variants = audioMimeVariants(recordedType).map((mimeType): GenMsg[] => [
+    { role: 'user', parts: [{ inlineData: { mimeType, data: audioBase64 } }, { text: 'Transcris cet audio.' }] },
+  ])
+  const text = (await generate(key, TRANSCRIBE_PROMPT + hint, variants[0], { temperature: 0, maxOutputTokens: 600 }, () => undefined, variants.slice(1))).trim()
+  return text === '(rien)' ? '' : text.replace(/^["«]\s*|\s*["»]$/g, '')
 }
 
 // ---------- Ouverture du robot et contexte de la page ----------

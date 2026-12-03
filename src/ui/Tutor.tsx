@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { askTutor, closeTutor, getAiKey, getTutorState, lastWorkingModel, openTutor, setAiKey, subscribeTutor, type ChatMsg } from '../platform/ai'
+import { askTutor, closeTutor, getAiKey, getTutorState, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
+import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
+import { IconMic } from './icons'
 
 /** Petit bouton robot à placer à côté d'un mot, d'une phrase ou d'un exercice. */
 export function TutorButton({ context, label }: { context: string; label?: string }) {
@@ -27,6 +29,8 @@ function Rich({ text }: { text: string }) {
   )
 }
 
+const MAX_DICTATION_S = 60
+
 const SUGGESTIONS = ['Explique-moi ce mot', 'Donne-moi d’autres exemples', 'Comment le retenir ?', 'Explique la grammaire de la phrase']
 
 export function TutorSheet() {
@@ -38,14 +42,81 @@ export function TutorSheet() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const end = useRef<HTMLDivElement>(null)
+  // Dictée : « idle » → « rec » (on enregistre) → « stt » (Gemini transcrit) → texte dans la case.
+  const [voice, setVoice] = useState<'idle' | 'rec' | 'stt'>('idle')
+  const [elapsed, setElapsed] = useState(0)
+  const dict = useRef<Dictation | null>(null)
 
   useEffect(() => {
     setMsgs([])
     setErr(null)
   }, [st.context])
+  // Fermeture du robot pendant l'enregistrement : on coupe le micro.
+  useEffect(() => {
+    if (!st.open && dict.current) {
+      dict.current.cancel()
+      dict.current = null
+      setVoice('idle')
+    }
+  }, [st.open])
+  useEffect(() => {
+    if (voice !== 'rec') return
+    const t0 = Date.now()
+    const id = setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000)
+      setElapsed(s)
+      if (s >= MAX_DICTATION_S) void stopDictation()
+    }, 250)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voice])
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [msgs, busy])
+
+  async function beginDictation() {
+    if (busy || voice !== 'idle') return
+    setErr(null)
+    setElapsed(0)
+    try {
+      dict.current = await startDictation()
+      setVoice('rec')
+    } catch (e) {
+      const name = (e as { name?: string })?.name
+      setErr(
+        name === 'NotAllowedError'
+          ? 'Micro refusé. Sur iPhone : Réglages > Safari > Micro > Autoriser (ou « Demander »), puis réessaie.'
+          : `Impossible d’ouvrir le micro (${(e as Error)?.message ?? e}).`,
+      )
+    }
+  }
+
+  async function stopDictation() {
+    const d = dict.current
+    if (!d) return
+    dict.current = null
+    setVoice('stt')
+    try {
+      const { base64, type, seconds } = await d.finish()
+      if (seconds < 0.6) {
+        setVoice('idle')
+        return
+      }
+      const text = await transcribeAudio(key, base64, type, st.context)
+      if (!text) setErr('Je n’ai rien entendu. Rapproche-toi du micro et réessaie.')
+      else setInput((cur) => (cur.trim() ? `${cur.trim()} ${text}` : text))
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e))
+    } finally {
+      setVoice('idle')
+    }
+  }
+
+  function cancelDictation() {
+    dict.current?.cancel()
+    dict.current = null
+    setVoice('idle')
+  }
 
   if (!st.open) return null
 
@@ -131,18 +202,54 @@ export function TutorSheet() {
                 ))}
               </div>
             )}
-            <form
-              className="tutor-input"
-              onSubmit={(e) => {
-                e.preventDefault()
-                void send(input)
-              }}
-            >
-              <input className="text-input" placeholder="Ta question…" value={input} onChange={(e) => setInput(e.target.value)} enterKeyHint="send" />
-              <button className="btn" disabled={busy || !input.trim()}>
-                Envoyer
-              </button>
-            </form>
+            {voice === 'rec' ? (
+              <div className="tutor-input tutor-rec" role="status" aria-live="polite">
+                <button type="button" className="btn ghost" onClick={cancelDictation} aria-label="Annuler la dictée">
+                  ✕
+                </button>
+                <div className="tutor-rec-info">
+                  <span className="rec-line">
+                    <span className="rec-dot" aria-hidden />
+                    Je t’écoute… {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}
+                  </span>
+                  <span className="small muted">Français et portugais mélangés, c’est permis.</span>
+                </div>
+                <button type="button" className="btn" onClick={() => void stopDictation()}>
+                  Terminé
+                </button>
+              </div>
+            ) : (
+              <form
+                className="tutor-input"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void send(input)
+                }}
+              >
+                {recorderSupported() && (
+                  <button
+                    type="button"
+                    className={`btn ghost tutor-mic${voice === 'stt' ? ' wait' : ''}`}
+                    onClick={() => void beginDictation()}
+                    disabled={busy || voice !== 'idle'}
+                    aria-label="Dicter ma question"
+                  >
+                    <IconMic width={20} height={20} />
+                  </button>
+                )}
+                <input
+                  className="text-input"
+                  placeholder={voice === 'stt' ? 'Robô écrit ce que tu as dit…' : 'Écris ou dicte…'}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  enterKeyHint="send"
+                  disabled={voice === 'stt'}
+                />
+                <button className="btn" disabled={busy || voice !== 'idle' || !input.trim()}>
+                  Envoyer
+                </button>
+              </form>
+            )}
           </>
         )}
       </div>
