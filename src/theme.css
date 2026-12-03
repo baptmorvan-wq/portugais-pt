@@ -848,3 +848,14 @@ strong {
 .tense-ex { margin-top: 3px; font-weight: 700; color: var(--blue); }
 .tense-ex-fr { opacity: .65; font-style: italic; }
 .card .tense-hint { font-size: 14px; }
+
+/* Dictée au robot */
+.tutor-mic { flex: none; padding-left: 12px; padding-right: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.tutor-mic.wait { animation: micWait 900ms ease-in-out infinite alternate; }
+.tutor-rec { align-items: center; }
+.tutor-rec-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-weight: 700; line-height: 1.25; }
+.rec-line { display: inline-flex; align-items: center; gap: 6px; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); animation: recBlink 1s ease-in-out infinite; }
+@keyframes recBlink { 50% { opacity: .25; } }
+@keyframes micWait { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot, .tutor-mic.wait { animation: none; } }
