@@ -124,7 +124,7 @@ BASE = [
 ('m.depois', 'Après / ensuite', 'depois', M, 'A1', ['temps', 'liaison'], 'Primeiro jantamos e depois vamos ao cinema.', 'D’abord on dîne et ensuite on va au cinéma.', 'depois', [], None),
 ('m.cedo', 'Tôt', 'cedo', M, 'A1', ['temps'], 'Amanhã tenho de acordar cedo.', 'Demain je dois me lever tôt.', 'cedo', [], 'Le contraire : tarde.'),
 ('m.tarde', 'Tard', 'tarde', M, 'A1', ['temps'], 'Já é tarde, vou para casa.', 'Il est déjà tard, je rentre.', 'tarde', [], '« À tarde » = l’après-midi. « Boa tarde » = bonjour (l’après-midi).'),
-('e.fimdesemana', 'Le week-end', 'o fim de semana', N, 'A1', ['temps', 'sorties'], 'O que é que fizeste no fim de semana?', 'Qu’est-ce que tu as fait ce week-end ?', 'fim de semana', ['fim-de-semana'], None),
+('e.fimdesemana', 'Le week-end', 'o fim de semana', N, 'A1', ['temps', 'sorties'], 'O que é que fizeste no fim de semana?', 'Qu’est-ce que tu as fait ce week-end ?', 'fim de semana', [], None),
 ('v.comecar', 'Commencer', 'começar', V, 'A1', ['verbes essentiels'], 'A aula começa às nove.', 'Le cours commence à neuf heures.', 'começa', [], None),
 ('v.acabar', 'Finir / terminer', 'acabar', V, 'A1', ['verbes essentiels'], 'Ainda não acabei o trabalho.', 'Je n’ai pas encore fini le travail.', 'acabei', ['terminar'], None),
 ('v.pensar', 'Penser / réfléchir', 'pensar', V, 'A1', ['verbes essentiels'], 'Estou a pensar em mudar de casa.', 'Je pense à déménager.', 'pensar', [], 'Pensar em = penser à.'),

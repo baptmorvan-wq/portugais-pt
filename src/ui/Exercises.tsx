@@ -245,7 +245,7 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
   }, [ex])
   const check = () => {
     if (!value.trim()) return
-    const m = matchAnswer(value, ex.accepted)
+    const m = matchAnswer(value, ex.accepted, ex.others)
     setDone(true)
     onResult({ correct: m.ok, given: value, quality: m.quality })
   }
@@ -564,8 +564,12 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
-        {ok && result.quality === 'accents' && <div>Attention aux accents : <b lang="pt-PT">{ex.answer}</b></div>}
-        {ok && result.quality === 'typo' && <div>Petite faute de frappe : <b lang="pt-PT">{ex.answer}</b></div>}
+        {ok && (result.quality === 'accents' || result.quality === 'typo') && (
+          <div>
+            {result.quality === 'accents' ? 'Compté juste, attention aux accents' : 'Compté juste, petite faute'} : <b lang="pt-PT">{ex.answer}</b>
+            {result.given && <div className="small">Tu as écrit : {result.given}</div>}
+          </div>
+        )}
         {result.speech && (
           <div style={{ marginBottom: 4 }}>
             <div className="small">J’ai compris : « {result.given} »</div>

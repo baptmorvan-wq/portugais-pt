@@ -167,7 +167,7 @@ D = [
     ('Achei-o um bocado longo, mas gostei do final.', 'Je l’ai trouvé un peu long, mais j’ai aimé la fin.', OK),
     ('Achei as minhas chaves.', 'J’ai trouvé mes clés.', NO, '« Achar » ici = penser, trouver (avis).'),
     ('Acho que vou ver amanhã.', 'Je pense que je vais le voir demain.', NO, 'Vous venez de le voir.')),
-  T('A sério? Eu achei uma seca do princípio ao fim.', 'Sérieux ? Moi j’ai trouvé ça barbant du début à la fin.',
+  T('A sério? Eu achei-o uma seca do princípio ao fim.', 'Sérieux ? Moi j’ai trouvé ça barbant du début à la fin.',
     ('Percebo, mas na minha opinião a história era interessante.', 'Je comprends, mais à mon avis l’histoire était intéressante.', OK),
     ('Seca? Mas está a chover!', 'Sec ? Mais il pleut !', NO, '« Uma seca » = quelque chose d’ennuyeux.'),
     ('Também adorei!', 'Moi aussi j’ai adoré !', NO, 'Elle n’a pas aimé.')),
