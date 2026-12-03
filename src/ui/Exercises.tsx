@@ -12,6 +12,8 @@ import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
 import { HapticTap } from './Haptic'
 import { Lottie } from './Lottie'
+import { useApp } from './context'
+import { sfx } from '../platform/feedback'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -469,6 +471,21 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
   const [gone, setGone] = useState<Set<string>>(new Set())
   const [wrong, setWrong] = useState<string | null>(null)
   const errors = useRef(new Map<string, number>())
+  const { settings } = useApp()
+  // Le son part dans le toucher lui-même (iPhone refuse de jouer un son plus tard).
+  const pairSound = (l: string | null, r: string | null) => {
+    if (settings.sound && l && r && l === r) sfx.pair()
+  }
+  const tapL = (id: string) => {
+    if (wrong) return
+    pairSound(id, selR)
+    setSelL(id)
+  }
+  const tapR = (id: string) => {
+    if (wrong) return
+    pairSound(selL, id)
+    setSelR(id)
+  }
 
   useEffect(() => {
     if (!selL || !selR) return
@@ -504,8 +521,8 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
       <div className="match-grid">
         <div className="stack">
           {left.map((i) => (
-            <HapticTap key={i.id} onTap={() => !wrong && setSelL(i.id)} disabled={gone.has(i.id)}>
-              <button className={cls(i.id, 'l')} onClick={() => !wrong && setSelL(i.id)} lang="pt-PT" style={{ width: '100%' }}>
+            <HapticTap key={i.id} onTap={() => tapL(i.id)} disabled={gone.has(i.id)}>
+              <button className={cls(i.id, 'l')} onClick={() => tapL(i.id)} lang="pt-PT" style={{ width: '100%' }}>
                 {i.pt}
               </button>
             </HapticTap>
@@ -513,8 +530,8 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
         </div>
         <div className="stack">
           {right.map((i) => (
-            <HapticTap key={i.id} onTap={() => !wrong && setSelR(i.id)} disabled={gone.has(i.id)}>
-              <button className={cls(i.id, 'r')} onClick={() => !wrong && setSelR(i.id)} style={{ width: '100%' }}>
+            <HapticTap key={i.id} onTap={() => tapR(i.id)} disabled={gone.has(i.id)}>
+              <button className={cls(i.id, 'r')} onClick={() => tapR(i.id)} style={{ width: '100%' }}>
                 {i.fr}
               </button>
             </HapticTap>
