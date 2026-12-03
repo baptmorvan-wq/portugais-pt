@@ -5,7 +5,7 @@ import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
-import { sfx } from './platform/feedback'
+import { setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
@@ -48,6 +48,10 @@ export default function App() {
     evts.forEach((e) => window.addEventListener(e, unlock, { passive: true }))
     return () => evts.forEach((e) => window.removeEventListener(e, unlock))
   }, [reloadCatalog])
+
+  useEffect(() => {
+    setSoundChoices({ success: settings.successSound, pair: settings.pairSound })
+  }, [settings.successSound, settings.pairSound])
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => {

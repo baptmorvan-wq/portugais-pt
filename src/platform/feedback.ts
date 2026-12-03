@@ -56,77 +56,101 @@ function toneNow(c: AudioContext, freq: number, start: number, dur: number, type
   o.stop(t0 + dur + 0.02)
 }
 
-// Sons enregistrés par des sound designers (kit gratuit snd.dev), lus via Web Audio
-// pour une latence minimale. Repli sur des sons générés si un fichier manque.
-type SampleName = 'correct' | 'wrong' | 'tap' | 'combo' | 'complete' | 'pair'
-const buffers = new Map<SampleName, AudioBuffer | null>()
-const loading = new Map<SampleName, Promise<void>>()
+// Sons d'interface : fichiers MP3 (kit SND, licence MIT, et sons de synthèse maison, voir
+// scripts/gen_sfx.py), décodés à l'avance et joués via Web Audio : c'est le seul moyen d'avoir
+// un son exactement au moment du toucher. Un lecteur audio classique sert de secours tant que
+// l'iPhone n'a pas encore autorisé Web Audio (il ajoute ~0,1 à 0,3 s de délai).
 
-function loadSample(name: SampleName): Promise<void> {
-  const c = audio()
-  if (!c) return Promise.resolve()
-  if (!loading.has(name)) {
-    loading.set(
-      name,
-      fetch(`${import.meta.env.BASE_URL}sfx/${name}.mp3`)
-        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
-        .then((b) => c.decodeAudioData(b))
-        .then((buf) => void buffers.set(name, buf))
-        .catch(() => void buffers.set(name, null)),
-    )
-  }
-  return loading.get(name)!
+/** Sons de réussite proposés dans Réglages › Sons. */
+export const SUCCESS_SOUNDS = [
+  { id: 'snd-notif', label: 'Notification' },
+  { id: 'snd-select', label: 'Sélection douce' },
+  { id: 'snd-chime', label: 'Carillon' },
+  { id: 'snd-pop', label: 'Pop' },
+  { id: 'cloche', label: 'Cloche, deux notes' },
+  { id: 'marimba', label: 'Marimba' },
+] as const
+/** Petits sons « paire trouvée » (exercice Associer), proposés dans Réglages › Sons. */
+export const PAIR_SOUNDS = [
+  { id: 'snd-toggle', label: 'Clic doux' },
+  { id: 'snd-tap', label: 'Tap' },
+  { id: 'snd-bulle', label: 'Bulle' },
+  { id: 'goutte', label: 'Goutte' },
+  { id: 'clochette', label: 'Clochette' },
+] as const
+
+let choice = { success: 'snd-notif', pair: 'snd-toggle' }
+export function setSoundChoices(c: { success?: string; pair?: string }) {
+  choice = { success: c.success ?? choice.success, pair: c.pair ?? choice.pair }
+  preload()
 }
 
-/**
- * iPhone / iPad : on joue les sons avec un lecteur audio classique, comme les enregistrements
- * de mots (que Baptiste entend). Web Audio y est trop capricieux : coupé par le bouton
- * silencieux, interrompu après un enregistrement, bloqué tant qu'un toucher ne l'a pas débloqué.
- */
-const IOS =
-  typeof navigator !== 'undefined' &&
-  (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+const buffers = new Map<string, AudioBuffer | null>()
+const loading = new Map<string, Promise<void>>()
+const url = (file: string) => `${import.meta.env.BASE_URL}sfx/${file}.mp3`
 
-function sample(name: SampleName, fallback: () => void, gain = 0.8, rate = 1) {
-  if (IOS) return playElement(name, gain, rate)
+function loadSample(file: string): Promise<void> {
   const c = audio()
-  const buf = buffers.get(name)
-  if (!c) return
-  if (buf === undefined) {
-    void loadSample(name)
-    // Pas encore chargé : le fichier joué par un lecteur classique plutôt qu'un bip de secours.
-    return c.state === 'running' ? fallback() : playElement(name, gain, rate)
+  if (!c) return Promise.resolve()
+  if (!loading.has(file)) {
+    loading.set(
+      file,
+      fetch(url(file))
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+        .then((b) => c.decodeAudioData(b))
+        .then((buf) => void buffers.set(file, buf))
+        .catch(() => void buffers.set(file, null)),
+    )
   }
-  if (buf === null) return fallback()
-  // iPhone : si le contexte Web Audio n'est pas (encore) actif, on joue le même fichier avec un
-  // lecteur audio classique, comme les enregistrements de mots, qui eux fonctionnent toujours.
-  if (c.state !== 'running') {
-    void c.resume().catch(() => undefined)
-    playElement(name, gain, rate)
-    return
-  }
-  whenRunning(c, () => {
+  return loading.get(file)!
+}
+
+/** Précharge tous les sons proposés (écran Réglages), pour des aperçus sans délai. */
+export function preloadAllSounds() {
+  SUCCESS_SOUNDS.forEach((s) => void loadSample('success-' + s.id))
+  PAIR_SOUNDS.forEach((s) => void loadSample('pair-' + s.id))
+}
+
+const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'combo', 'complete', 'tap']
+function preload() {
+  files().forEach((f) => void loadSample(f))
+}
+
+let lastPath: 'webaudio' | 'element' | 'tone' | null = null
+
+function sample(file: string, fallback: () => void, gain = 0.8, rate = 1) {
+  const c = audio()
+  if (!c) return playElement(file, gain, rate)
+  const buf = buffers.get(file)
+  if (c.state === 'running' && buf) {
     const src = c.createBufferSource()
     const g = c.createGain()
     src.buffer = buf
     src.playbackRate.value = rate
     g.gain.value = gain
     src.connect(g).connect(c.destination)
-    src.start()
+    src.start(0)
     lastPath = 'webaudio'
-  })
+    return
+  }
+  if (buf === undefined) void loadSample(file)
+  if (buf === null) {
+    lastPath = 'tone'
+    return fallback()
+  }
+  // Web Audio pas encore prêt (iPhone avant le premier toucher autorisé) : lecteur classique.
+  void c.resume().catch(() => undefined)
+  playElement(file, gain, rate)
 }
 
-const elements = new Map<SampleName, HTMLAudioElement>()
-let lastPath: 'webaudio' | 'element' | 'tone' | null = null
-
-function playElement(name: SampleName, gain: number, rate: number) {
+const elements = new Map<string, HTMLAudioElement>()
+function playElement(file: string, gain: number, rate: number) {
   try {
-    let el = elements.get(name)
+    let el = elements.get(file)
     if (!el) {
-      el = new Audio(`${import.meta.env.BASE_URL}sfx/${name}.mp3`)
+      el = new Audio(url(file))
       el.preload = 'auto'
-      elements.set(name, el)
+      elements.set(file, el)
     }
     el.volume = Math.min(1, gain)
     el.playbackRate = rate
@@ -154,9 +178,8 @@ function silentKick(c: AudioContext) {
 /** État de l'audio, pour le bouton « Tester les sons » des Réglages. */
 export function soundDiagnostics() {
   return {
-    mode: IOS ? 'lecteur audio (iPhone)' : 'Web Audio',
     context: ctx?.state ?? 'absent',
-    correctLoaded: buffers.get('correct') ? 'oui' : buffers.get('correct') === null ? 'échec' : 'pas encore',
+    loaded: files().filter((f) => buffers.get(f)).length + '/' + files().length,
     lastPath,
   }
 }
@@ -172,10 +195,17 @@ export const sfx = {
   /** Réussite ; le son monte très légèrement avec la série de bonnes réponses. */
   correct(combo = 1) {
     const rate = Math.pow(2, Math.min(Math.max(combo - 1, 0), 4) / 24)
-    sample('correct', () => {
+    sample('success-' + choice.success, () => {
       tone(784, 0, 0.12, 'triangle')
       tone(1175, 0.08, 0.2, 'triangle')
     }, 0.8, rate)
+  },
+  /** Aperçu d'un son de réussite (Réglages). */
+  previewSuccess(id: string) {
+    sample('success-' + id, () => undefined, 0.8)
+  },
+  previewPair(id: string) {
+    sample('pair-' + id, () => undefined, 0.7)
   },
   wrong() {
     sample('wrong', () => {
@@ -184,13 +214,12 @@ export const sfx = {
     }, 0.7)
   },
   tap() {
-    // iPhone : un lecteur audio de plus couperait l'enregistrement en cours ; pas de tic sonore.
-    if (IOS) return
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)
   },
-  /** Petite paire trouvée (exercice d'association) : discret, pas le son de réussite complet. */
-  pair() {
-    sample('pair', () => tone(988, 0, 0.08, 'sine', 0.08), 0.6)
+  /** Paire trouvée (Associer) : petit son discret qui monte d'un ton à chaque paire. */
+  pair(index = 0) {
+    const rate = Math.pow(2, (Math.min(index, 4) * 2) / 12)
+    sample('pair-' + choice.pair, () => tone(988, 0, 0.08, 'sine', 0.08), 0.7, rate)
   },
   /** Série de bonnes réponses (3, 5, 10… d'affilée). */
   combo() {
@@ -199,23 +228,12 @@ export const sfx = {
   complete() {
     sample('complete', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.14)), 0.85)
   },
-  /** À appeler lors d'un premier toucher pour débloquer l'audio sur iOS ; précharge les sons. */
+  /** À appeler à chaque toucher tant que l'audio n'est pas actif : débloque iOS et précharge. */
   unlock() {
-    if (IOS) {
-      // Précharge les lecteurs pour que le premier son parte sans délai.
-      ;(['correct', 'wrong', 'combo', 'complete', 'pair'] as SampleName[]).forEach((n) => {
-        if (!elements.has(n)) {
-          const el = new Audio(`${import.meta.env.BASE_URL}sfx/${n}.mp3`)
-          el.preload = 'auto'
-          elements.set(n, el)
-        }
-      })
-      return
-    }
     const c = audio()
     if (!c) return
     if (c.state !== 'running') silentKick(c)
-    ;(['correct', 'wrong', 'tap', 'combo', 'complete', 'pair'] as SampleName[]).forEach((n) => void loadSample(n))
+    preload()
   },
 }
 
