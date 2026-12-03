@@ -29,6 +29,8 @@ export interface CardRecord {
   /** Résultat de la dernière tentative. */
   lastCorrect?: boolean
   lastSeen?: Date
+  /** « Trop facile » : le mot n'est plus proposé (ni révision, ni apprentissage). Réversible. */
+  easy?: boolean
 }
 
 export function newCardRecord(id: string, now: Date): CardRecord {

@@ -6,32 +6,50 @@ import type { Settings as S } from '../data/repo'
 import { audioStatus, ptVoices, speak } from '../platform/tts'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
-import { sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
+import { PAIR_SOUNDS, SUCCESS_SOUNDS, preloadAllSounds, sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 
-function SoundTest() {
+function SoundChooser() {
+  const { settings, updateSettings } = useApp()
   const [info, setInfo] = useState<string | null>(null)
-  return (
-    <div className="setting">
-      <div>
-        <div style={{ fontWeight: 700 }}>Tester les sons</div>
-        <div className="small muted">{info ?? 'Joue le son de bonne réponse. Monte le volume ; vérifie aussi le bouton silencieux.'}</div>
+  useEffect(() => preloadAllSounds(), [])
+  const row = (label: string, opts: readonly { id: string; label: string }[], value: string, key: 'successSound' | 'pairSound', play: (id: string) => void) => (
+    <div className="setting" style={{ display: 'block' }}>
+      <div style={{ fontWeight: 700, marginBottom: 8 }}>{label}</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {opts.map((o) => (
+          <button
+            key={o.id}
+            className={`btn small ${value === o.id ? '' : 'ghost'}`}
+            aria-pressed={value === o.id}
+            onClick={() => {
+              play(o.id)
+              updateSettings({ [key]: o.id })
+              setTimeout(() => {
+                const d = soundDiagnostics()
+                setInfo(`Contexte : ${d.context} · sons prêts : ${d.loaded} · dernier son : ${d.lastPath ?? 'aucun'}`)
+              }, 300)
+            }}
+          >
+            {value === o.id ? '✓ ' : '▶ '}
+            {o.label}
+          </button>
+        ))}
       </div>
-      <button
-        className="btn ghost small"
-        onClick={() => {
-          sfx.correct()
-          setTimeout(() => {
-            const d = soundDiagnostics()
-            setInfo(`Mode : ${d.mode} · contexte : ${d.context} · dernier son : ${d.lastPath ?? 'aucun'}`)
-          }, 400)
-        }}
-      >
-        Écouter
-      </button>
     </div>
+  )
+  return (
+    <>
+      {row('Son de bonne réponse', SUCCESS_SOUNDS, settings.successSound, 'successSound', sfx.previewSuccess)}
+      {row('Son « paire trouvée » (Associer)', PAIR_SOUNDS, settings.pairSound, 'pairSound', sfx.previewPair)}
+      <div className="setting">
+        <div className="small muted">
+          Touche un son pour l’écouter et le choisir. Rien ? Monte le volume et vérifie le bouton silencieux. {info}
+        </div>
+      </div>
+    </>
   )
 }
 
@@ -181,7 +199,7 @@ export function SettingsScreen() {
       <h2>Expérience</h2>
       <div className="list-card">
         <Toggle label="Sons" desc="Petits sons de réussite et d’erreur" value={settings.sound} onChange={(v) => set({ sound: v })} />
-        <SoundTest />
+        {settings.sound && <SoundChooser />}
         <Toggle
           label="Vibrations"
           desc={vibrationSupported() ? 'Courte vibration à chaque réponse' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
