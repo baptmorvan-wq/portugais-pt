@@ -5,6 +5,8 @@ let ctx: AudioContext | null = null
 
 function audio(): AudioContext | null {
   try {
+    // iOS peut fermer le contexte audio (rare) : on en recrée un.
+    if (ctx && (ctx.state as string) === 'closed') ctx = null
     if (!ctx) {
       const nav = navigator as unknown as { audioSession?: { type: string } }
       // iOS 17+ : évite que le bouton silencieux coupe les sons de l'app.
@@ -12,16 +14,35 @@ function audio(): AudioContext | null {
       const C = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
       ctx = new C()
     }
-    if (ctx.state === 'suspended') void ctx.resume()
+    // iOS met le contexte en pause (« suspended ») ou l'« interrompt » (« interrupted ») après la
+    // lecture d'un enregistrement, un appel ou un passage en arrière-plan : on le relance à chaque fois.
+    if (ctx.state !== 'running') void ctx.resume().catch(() => undefined)
     return ctx
   } catch {
     return null
   }
 }
 
+/** Joue `play` dès que le contexte audio tourne (iOS peut mettre un instant à le relancer). */
+function whenRunning(c: AudioContext, play: () => void) {
+  if (c.state === 'running') return play()
+  let done = false
+  const go = () => {
+    if (done) return
+    done = true
+    play()
+  }
+  c.resume().then(go, go)
+  setTimeout(go, 250)
+}
+
 function tone(freq: number, start: number, dur: number, type: OscillatorType = 'sine', gain = 0.18) {
   const c = audio()
   if (!c) return
+  whenRunning(c, () => toneNow(c, freq, start, dur, type, gain))
+}
+
+function toneNow(c: AudioContext, freq: number, start: number, dur: number, type: OscillatorType, gain: number) {
   const t0 = c.currentTime + start
   const o = c.createOscillator()
   const g = c.createGain()
@@ -66,13 +87,22 @@ function sample(name: SampleName, fallback: () => void, gain = 0.8, rate = 1) {
     return fallback()
   }
   if (buf === null) return fallback()
-  const src = c.createBufferSource()
-  const g = c.createGain()
-  src.buffer = buf
-  src.playbackRate.value = rate
-  g.gain.value = gain
-  src.connect(g).connect(c.destination)
-  src.start()
+  whenRunning(c, () => {
+    const src = c.createBufferSource()
+    const g = c.createGain()
+    src.buffer = buf
+    src.playbackRate.value = rate
+    g.gain.value = gain
+    src.connect(g).connect(c.destination)
+    src.start()
+  })
+}
+
+// Retour au premier plan : on relance le contexte audio pour le prochain son.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined)
+  })
 }
 
 export const sfx = {
