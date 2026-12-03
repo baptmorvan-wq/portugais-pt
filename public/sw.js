@@ -62,6 +62,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('message', (e) => {
   if (e.data === 'precache') e.waitUntil(precache().catch(() => undefined))
+  if (e.data === 'version') e.source?.postMessage({ build: BUILD })
 })
 
 function timeout(ms) {
