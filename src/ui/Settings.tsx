@@ -8,6 +8,77 @@ import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
+import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, type OfflineStatus, type Progress } from '../platform/offline'
+import { useOnline } from './useOnline'
+
+function OfflineSetting() {
+  const online = useOnline()
+  const [st, setSt] = useState<OfflineStatus | null>(null)
+  const [prog, setProg] = useState<Progress | null>(null)
+  const [err, setErr] = useState<string | null>(null)
+  const refresh = () => offlineStatus().then(setSt).catch(() => undefined)
+  useEffect(() => {
+    refresh()
+  }, [])
+  if (!offlineSupported()) return <div className="small muted">Ce navigateur ne permet pas le mode hors ligne.</div>
+  const busy = !!prog && prog.done < prog.total
+  const ready = !!st && st.app && st.audioTotal > 0 && st.audioCached >= st.audioTotal
+  const mb = st ? Math.max(1, Math.round((st.audioTotal * 14) / 1024)) : 17
+  const run = async () => {
+    setErr(null)
+    try {
+      const p = await downloadOffline(setProg)
+      if (p.failed) setErr(`${p.failed} fichier(s) n’ont pas pu être téléchargés. Relance le téléchargement pour les récupérer.`)
+    } catch (e) {
+      setErr((e as Error).message)
+    }
+    setProg(null)
+    refresh()
+  }
+  return (
+    <>
+      <div className="small">
+        {ready ? (
+          <>✅ Prête hors ligne : l’app et ses {st?.audioTotal} enregistrements sont sur ce téléphone.</>
+        ) : st ? (
+          <>
+            L’app {st.app ? 'est enregistrée' : 'n’est pas encore enregistrée'} sur ce téléphone · audio : {st.audioCached} / {st.audioTotal}.
+          </>
+        ) : (
+          'Vérification…'
+        )}
+        <br />
+        <span className="muted">
+          Hors ligne, tout marche (révisions, apprentissage, conversations, audio) sauf le robot 🤖 et la dictée vocale, qui ont besoin d’internet. Ta
+          progression, elle, est toujours enregistrée sur le téléphone.
+        </span>
+      </div>
+      {busy && prog && (
+        <div className="stack" style={{ gap: 4 }}>
+          <progress max={prog.total} value={prog.done} style={{ width: '100%' }} />
+          <div className="small muted">
+            {prog.done} / {prog.total} fichiers
+          </div>
+        </div>
+      )}
+      {err && <div className="notice err small">{err}</div>}
+      <button className="btn small" disabled={busy || !online} onClick={run}>
+        {!online ? 'Connecte-toi pour télécharger' : ready ? 'Mettre à jour le hors ligne' : `Télécharger pour le hors ligne (≈ ${mb} Mo)`}
+      </button>
+      {st && st.audioCached > 0 && !busy && (
+        <button
+          className="btn ghost small"
+          onClick={async () => {
+            await clearOfflineAudio()
+            refresh()
+          }}
+        >
+          Supprimer l’audio téléchargé
+        </button>
+      )}
+    </>
+  )
+}
 
 async function saveFile(name: string, content: string, type: string) {
   const file = new File([content], name, { type })
@@ -148,6 +219,11 @@ export function SettingsScreen() {
           Reconnaissance vocale : {sttSupported() ? 'disponible (dictée de l’appareil)' : 'non disponible'} · Enregistrement :{' '}
           {recorderSupported() ? 'disponible' : 'non disponible'}. La reconnaissance vérifie les mots prononcés, pas l’accent.
         </div>
+      </div>
+
+      <h2>Hors ligne</h2>
+      <div className="card stack">
+        <OfflineSetting />
       </div>
 
       <h2>Robot tuteur</h2>

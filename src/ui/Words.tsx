@@ -1,6 +1,6 @@
 import { PtText } from './PtText'
 import { TutorButton } from './Tutor'
-import { itemContext } from './Exercises'
+import { isFalseFriend, itemContext } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
 import { getCards } from '../data/repo'
@@ -97,7 +97,7 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
                   <div className="row" style={{ gap: 8 }}><AudioPair text={it.ex.pt} /><TutorButton context={itemContext(it, 'Liste de vocabulaire')} label="Une question ?" /></div>
                   <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
-                  {it.note && <p className="small notice info">{it.note}</p>}
+                  {it.note && <p className={`small notice ${isFalseFriend(it.note) ? 'faux-ami' : 'info'}`}>{it.note}</p>}
                   <p className="small muted">
                     {it.level} · {it.themes.join(', ')}
                     {c?.learnedAt && (

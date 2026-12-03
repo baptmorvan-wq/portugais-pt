@@ -80,6 +80,23 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
 
 const key = (s: string) => stripAccents(normalize(s))
 
+/**
+ * Difficulté des mauvaises réponses selon la solidité du mot :
+ * - « facile » (mot nouveau ou fragile) : on évite les mots du même thème, qui se confondent
+ *   entre eux quand on les apprend ensemble (Nakata & Suzuki 2019) ;
+ * - « difficile » (mot bien ancré, stabilité ≥ 21 j) : au contraire, des mots du même thème,
+ *   pour obliger à bien les distinguer.
+ */
+export type DistractorLevel = 'easy' | 'normal' | 'hard'
+
+export function distractorLevel(isNew: boolean, stability: number): DistractorLevel {
+  if (isNew || stability < 4) return 'easy'
+  if (stability >= 21) return 'hard'
+  return 'normal'
+}
+
+const shareTheme = (a: Item, b: Item) => a.themes.some((t) => b.themes.includes(t))
+
 /** Choisit des mauvaises réponses plausibles, jamais synonymes de la bonne. */
 export function distractors(
   item: Item,
@@ -88,6 +105,7 @@ export function distractors(
   n: number,
   rng: Rng,
   preferIds: Set<string> = new Set(),
+  level: DistractorLevel = 'normal',
 ): string[] {
   const value = (i: Item) => (field === 'cloze' ? i.cloze ?? '' : i[field])
   const forbidden = new Set([key(value(item)), ...(item.alt ?? []).map(key), key(item.pt)])
@@ -102,8 +120,14 @@ export function distractors(
   }
   if (field !== 'fr') for (const d of item.distractors ?? []) add(d)
   const candidates = pool.filter((p) => p.id !== item.id && !(p.alt ?? []).some((a) => key(a) === key(item.pt)))
-  const sameKind = shuffle(candidates.filter((p) => p.kind === item.kind), rng)
-  const preferred = sameKind.filter((p) => preferIds.has(p.id))
+  let sameKind = shuffle(candidates.filter((p) => p.kind === item.kind), rng)
+  if (level !== 'normal') {
+    const near = sameKind.filter((p) => shareTheme(p, item))
+    const far = sameKind.filter((p) => !shareTheme(p, item))
+    sameKind = level === 'hard' ? [...near, ...far] : [...far, ...near]
+  }
+  // En mode « facile », un mot connu du même thème ne doit pas passer devant les autres.
+  const preferred = sameKind.filter((p) => preferIds.has(p.id) && (level !== 'easy' || !shareTheme(p, item)))
   const others = shuffle(candidates.filter((p) => p.kind !== item.kind), rng)
   // Formes conjuguées : d'abord d'autres formes du même verbe, sinon « (dar) » trahit la réponse.
   const sameVerb = item.kind === 'forme' && item.verb ? sameKind.filter((p) => p.verb === item.verb) : []
@@ -154,16 +178,17 @@ export function buildExercise(
   rng: Rng,
   paradigms: Record<string, string[]> = {},
   preferIds: Set<string> = new Set(),
+  level: DistractorLevel = 'normal',
 ): Exercise {
   const accepted = acceptedAnswers(item)
   const base = { type, item, prompt: PROMPTS[type], accepted }
   switch (type) {
     case 'pt2fr':
-      return { ...base, answer: item.fr, choices: shuffle([item.fr, ...distractors(item, pool, 'fr', 3, rng, preferIds)], rng) }
+      return { ...base, answer: item.fr, choices: shuffle([item.fr, ...distractors(item, pool, 'fr', 3, rng, preferIds, level)], rng) }
     case 'fr2pt':
-      return { ...base, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds)], rng) }
+      return { ...base, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds, level)], rng) }
     case 'listen':
-      return { ...base, audio: item.pt, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds)], rng) }
+      return { ...base, audio: item.pt, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds, level)], rng) }
     case 'cloze':
     case 'conj': {
       const gap = item.cloze ?? item.pt
@@ -172,7 +197,7 @@ export function buildExercise(
       const choices =
         type === 'conj'
           ? conjugationChoices(item, paradigms, rng)
-          : shuffle([gap, ...distractors(item, pool.filter((p) => p.cloze), 'cloze', 3, rng, preferIds)], rng)
+          : shuffle([gap, ...distractors(item, pool.filter((p) => p.cloze), 'cloze', 3, rng, preferIds, level)], rng)
       return { ...base, sentence, answer: gap, choices, accepted: [gap] }
     }
     case 'order': {

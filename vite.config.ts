@@ -1,10 +1,37 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { readdirSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
+
+/** Liste des fichiers de l'app à garder pour le hors ligne (sans l'audio, téléchargé à part). */
+function precacheList(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'fala-precache',
+    apply: 'build',
+    configResolved(c) {
+      outDir = c.build.outDir
+    },
+    closeBundle() {
+      const files: string[] = []
+      const walk = (dir: string) => {
+        for (const name of readdirSync(dir)) {
+          const p = join(dir, name)
+          if (statSync(p).isDirectory()) walk(p)
+          else files.push(relative(outDir, p).split('\\').join('/'))
+        }
+      }
+      walk(outDir)
+      const keep = files.filter((f) => !(f.startsWith('audio/') && f.endsWith('.mp3')) && f !== 'sw.js' && f !== 'precache.json').sort()
+      writeFileSync(join(outDir, 'precache.json'), JSON.stringify({ builtAt: new Date().toISOString(), files: keep }))
+    },
+  }
+}
 
 // BASE_PATH est fourni par la publication GitHub Pages (/portugais-pt/).
 export default defineConfig({
   base: process.env.BASE_PATH ?? './',
-  plugins: [react()],
+  plugins: [react(), precacheList()],
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.ts'],

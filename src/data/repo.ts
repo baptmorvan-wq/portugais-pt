@@ -107,18 +107,53 @@ export interface NewWordFilter {
 
 /** Prochains mots à apprendre, par priorité (fréquence), en respectant les prérequis. */
 export function nextNewIds(cards: Map<string, CardRecord>, catalog: Catalog, n: number, filter: NewWordFilter = {}, exclude: Set<string> = new Set()): string[] {
-  const out: string[] = []
+  const eligible: Item[] = []
   const planned = new Set<string>()
   const known = (id: string) => cards.has(id) || planned.has(id) || exclude.has(id)
+  // On prend un peu plus de candidats que nécessaire pour pouvoir mélanger les thèmes.
+  const want = filter.theme ? n : n + LOOKAHEAD
   for (const it of catalog.items) {
-    if (out.length >= n) break
+    if (eligible.length >= want) break
     if (known(it.id)) continue
     if (filter.theme && !it.themes.includes(filter.theme)) continue
     if (filter.level && it.level !== filter.level) continue
     if (filter.kind && it.kind !== filter.kind) continue
     if ((it.requires ?? []).some((r) => catalog.byId.has(r) && !known(r))) continue
-    out.push(it.id)
+    eligible.push(it)
     planned.add(it.id)
+  }
+  if (filter.theme) return eligible.slice(0, n).map((i) => i.id)
+  return interleaveThemes(eligible, n, (id) => cards.has(id) || exclude.has(id) || !catalog.byId.has(id)).map((i) => i.id)
+}
+
+/**
+ * Catégories grammaticales ou personnelles : elles ne regroupent pas des mots de sens voisin,
+ * donc pas besoin de les séparer.
+ */
+export const NON_SEMANTIC_THEMES = new Set(['ma liste', 'verbes essentiels', 'adjectifs', 'mots outils', 'faux amis'])
+const semanticThemes = (it: Item) => it.themes.filter((t) => !NON_SEMANTIC_THEMES.has(t))
+
+/** Nombre de mots qu'on accepte de « sauter » pour éviter deux mots du même thème d'affilée. */
+const LOOKAHEAD = 6
+
+/**
+ * Évite d'apprendre d'affilée des mots du même thème (ex. trois fruits) : ils se confondent
+ * entre eux (interférence sémantique, Nakata & Suzuki 2019). On garde l'ordre de fréquence,
+ * en ne regardant que quelques mots plus loin.
+ */
+export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (id: string) => boolean = () => false): Item[] {
+  const rest = [...candidates]
+  const out: Item[] = []
+  const taken = new Set<string>()
+  const ready = (it: Item) => (it.requires ?? []).every((r) => taken.has(r) || alreadyKnown(r))
+  while (out.length < n && rest.length) {
+    const recent = out.slice(-2)
+    const clash = (it: Item) => recent.some((r) => semanticThemes(r).some((t) => semanticThemes(it).includes(t)))
+    const window = rest.slice(0, LOOKAHEAD + 1)
+    const pickIdx = rest.indexOf(window.find((it) => ready(it) && !clash(it)) ?? window.find(ready) ?? rest[0])
+    const [it] = rest.splice(pickIdx, 1)
+    out.push(it)
+    taken.add(it.id)
   }
   return out
 }
