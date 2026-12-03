@@ -90,7 +90,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           </div>
           <SentenceVerbs text={item.ex.pt} prefer={verbOf(item)} />
         </div>
-        {item.note && <div className="note">💡 {item.note}</div>}
+        {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami">⚠️ {item.note}</div> : <div className="note">💡 {item.note}</div>)}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         <button className="btn block" onClick={onNext} ref={nextBtn}>
@@ -671,4 +671,9 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
       )}
     </>
   )
+}
+
+/** Les notes « Faux ami » sont affichées en avertissement. */
+export function isFalseFriend(note?: string): boolean {
+  return !!note && /^faux ami/i.test(note)
 }

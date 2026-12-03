@@ -4,6 +4,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from vocab_base import BASE
 from vocab_base2 import BASE2
+from vocab_fauxamis import FAUX
 from conjugaisons import F, PARADIGMS, VERB_ITEM
 from dialogues import D
 
@@ -14,6 +15,8 @@ items = []
 rank_of = {}
 # Le pack de base s'intercale après les 20 premiers mots : un mot de base tous les deux mots.
 ALL = [(e, (i + 1) * 10) for i, e in enumerate(BASE)] + [(e, 205 + j * 20) for j, e in enumerate(BASE2)]
+# Faux amis : un toutes les ~6 places à partir du 30e mot, pour ne pas tous les voir d'un coup.
+ALL += [(e, 305 + k * 60) for k, e in enumerate(FAUX)]
 for (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note), r in ALL:
     rank_of[id_] = r
     it = {'id': id_, 'fr': fr, 'pt': pt, 'kind': kind, 'rank': r, 'level': level, 'themes': themes,

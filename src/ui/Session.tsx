@@ -11,7 +11,7 @@ import {
   type SessionState,
   type Step,
 } from '../core/session'
-import { buildExercise, chooseType, type Exercise } from '../core/exercises'
+import { buildExercise, chooseType, distractorLevel, type Exercise } from '../core/exercises'
 import { mulberry32 } from '../core/rng'
 import type { ExerciseType } from '../core/types'
 import type { CardRecord } from '../core/srs'
@@ -94,7 +94,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
     const stability = cards.get(item.id)?.fsrs.stability ?? 0
     const type = forced ?? chooseType(item, si, stability, caps, rng)
     const learned = new Set([...cards.values()].filter((c) => c.learnedAt).map((c) => c.id))
-    return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned)
+    return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned, distractorLevel(si.isNew, stability))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, forced, catalog])
 
@@ -157,9 +157,11 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   // Avance automatiquement après une bonne réponse (réglage).
   useEffect(() => {
     if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed) return
+    // Jamais quand il y a quelque chose à lire : remarque (accents, faute de frappe), phrase complète ou note.
+    if (result.quality === 'accents' || result.quality === 'typo' || exercise?.item.note || ['cloze', 'conj', 'order'].includes(exercise?.type ?? '')) return
     const t = setTimeout(next, 1100)
     return () => clearTimeout(t)
-  }, [result, pending, settings.autoAdvance, next])
+  }, [result, pending, settings.autoAdvance, next, exercise])
 
   const onIntro = async (id: string) => {
     stopAudio()

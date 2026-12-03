@@ -4,6 +4,7 @@ import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
 import { Lottie } from './Lottie'
+import { useOnline } from './useOnline'
 
 interface Props {
   onReview: () => void
@@ -17,6 +18,7 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
   const [unfinished, setUnfinished] = useState(0)
+  const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
@@ -51,6 +53,12 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
           {stats.streak}
         </span>
       </div>
+
+      {!online && (
+        <div className="notice info small" role="status" style={{ marginTop: 12 }}>
+          Hors ligne : tu peux réviser et apprendre normalement. Le robot 🤖 reviendra avec le réseau.
+        </div>
+      )}
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">

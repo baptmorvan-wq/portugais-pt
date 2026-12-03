@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { askTutor, closeTutor, getAiKey, getTutorState, openTutor, setAiKey, subscribeTutor, type ChatMsg } from '../platform/ai'
+import { askTutor, closeTutor, getAiKey, getTutorState, lastWorkingModel, openTutor, setAiKey, subscribeTutor, type ChatMsg } from '../platform/ai'
 
 /** Petit bouton robot à placer à côté d'un mot, d'une phrase ou d'un exercice. */
 export function TutorButton({ context, label }: { context: string; label?: string }) {
@@ -153,22 +153,49 @@ export function TutorSheet() {
 /** Réglages : changer ou effacer la clé. */
 export function TutorKeySetting() {
   const [has, setHas] = useState(!!getAiKey())
+  const [test, setTest] = useState<{ text: string; err?: boolean; busy?: boolean } | null>(null)
+  const run = async () => {
+    setTest({ text: 'Test en cours…', busy: true })
+    const t0 = performance.now()
+    try {
+      const reply = await askTutor(getAiKey(), '(test depuis les Réglages)', [
+        { role: 'user', text: 'Test de connexion : réponds seulement « Olá! Estou pronto. » suivi de sa traduction française.' },
+      ])
+      const s = ((performance.now() - t0) / 1000).toFixed(1)
+      setTest({ text: `✅ Le robot répond (${lastWorkingModel() ?? 'Gemini'}, ${s} s) : ${reply.replace(/\*\*/g, '').slice(0, 120)}` })
+    } catch (e) {
+      setTest({ text: `❌ ${(e as Error).message}`, err: true })
+    }
+  }
   return (
-    <div className="row spread" style={{ gap: 8 }}>
-      <div>
-        <b>Robot tuteur (Gemini)</b>
-        <div className="small muted">{has ? 'Clé enregistrée sur cet appareil.' : 'Pas encore de clé : touche 🤖 sur une fiche pour l’ajouter.'}</div>
+    <div className="stack">
+      <div className="row spread" style={{ gap: 8 }}>
+        <div>
+          <b>Robot tuteur (Gemini)</b>
+          <div className="small muted">{has ? 'Clé enregistrée sur cet appareil.' : 'Pas encore de clé : touche 🤖 sur une fiche pour l’ajouter.'}</div>
+        </div>
+        {has && (
+          <button
+            className="btn ghost small"
+            onClick={() => {
+              setAiKey('')
+              setHas(false)
+              setTest(null)
+            }}
+          >
+            Effacer la clé
+          </button>
+        )}
       </div>
       {has && (
-        <button
-          className="btn ghost small"
-          onClick={() => {
-            setAiKey('')
-            setHas(false)
-          }}
-        >
-          Effacer la clé
+        <button className="btn ghost small" disabled={test?.busy} onClick={run}>
+          Tester le robot
         </button>
+      )}
+      {test && (
+        <div className={`small ${test.err ? 'notice err' : 'muted'}`} role="status">
+          {test.text}
+        </div>
       )}
     </div>
   )

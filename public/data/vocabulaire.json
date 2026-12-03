@@ -7724,6 +7724,318 @@
     "fr": "Un café sans sucre, s’il vous plaît."
    },
    "cloze": "sem"
+  },
+  {
+   "id": "fa.puxar",
+   "fr": "Tirer (vers soi)",
+   "pt": "puxar",
+   "kind": "verbe",
+   "rank": 305,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Para abrir, puxa a porta.",
+    "fr": "Pour ouvrir, tire la porte."
+   },
+   "cloze": "puxa",
+   "note": "Faux ami : « puxar » veut dire TIRER, pas pousser. Sur les portes : « Puxe » = tirez."
+  },
+  {
+   "id": "fa.empurrar",
+   "fr": "Pousser",
+   "pt": "empurrar",
+   "kind": "verbe",
+   "rank": 365,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Empurra a porta com força.",
+    "fr": "Pousse fort la porte."
+   },
+   "cloze": "Empurra",
+   "note": "Faux ami (piège inverse) : pousser = empurrar. Sur les portes : « Empurre » = poussez."
+  },
+  {
+   "id": "fa.esquisito",
+   "fr": "Bizarre",
+   "pt": "esquisito",
+   "kind": "adjectif",
+   "rank": 425,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "adjectifs"
+   ],
+   "ex": {
+    "pt": "Este queijo tem um sabor esquisito.",
+    "fr": "Ce fromage a un goût bizarre."
+   },
+   "cloze": "esquisito",
+   "alt": [
+    "estranho"
+   ],
+   "note": "Faux ami : « esquisito » = bizarre, pas exquis (exquis = delicioso)."
+  },
+  {
+   "id": "fa.apelido",
+   "fr": "Le nom de famille",
+   "pt": "o apelido",
+   "kind": "nom",
+   "rank": 485,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "famille"
+   ],
+   "ex": {
+    "pt": "Qual é o teu apelido?",
+    "fr": "Quel est ton nom de famille ?"
+   },
+   "cloze": "apelido",
+   "note": "Faux ami : au Portugal, « apelido » = nom de famille. Un surnom = uma alcunha."
+  },
+  {
+   "id": "fa.atender",
+   "fr": "Répondre (au téléphone), servir (un client)",
+   "pt": "atender",
+   "kind": "verbe",
+   "rank": 545,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Podes atender o telefone?",
+    "fr": "Tu peux répondre au téléphone ?"
+   },
+   "cloze": "atender",
+   "note": "Faux ami : « atender » = répondre / servir. Attendre = esperar."
+  },
+  {
+   "id": "fa.balcao",
+   "fr": "Le comptoir, le guichet",
+   "pt": "o balcão",
+   "kind": "nom",
+   "rank": 605,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Paga-se ao balcão.",
+    "fr": "On paie au comptoir."
+   },
+   "cloze": "balcão",
+   "note": "Faux ami : « balcão » = comptoir. Un balcon = uma varanda."
+  },
+  {
+   "id": "fa.talho",
+   "fr": "La boucherie",
+   "pt": "o talho",
+   "kind": "nom",
+   "rank": 665,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Comprei carne no talho.",
+    "fr": "J’ai acheté de la viande à la boucherie."
+   },
+   "cloze": "talho",
+   "note": "Faux ami : « talho » = boucherie (au Portugal). La taille = o tamanho."
+  },
+  {
+   "id": "fa.presunto",
+   "fr": "Le jambon cru",
+   "pt": "o presunto",
+   "kind": "nom",
+   "rank": 725,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Uma sandes de presunto, se faz favor.",
+    "fr": "Un sandwich au jambon cru, s’il vous plaît."
+   },
+   "cloze": "presunto",
+   "note": "Faux ami : « presunto » = jambon cru, rien à voir avec « présumé ». Jambon cuit = fiambre."
+  },
+  {
+   "id": "fa.salsa",
+   "fr": "Le persil",
+   "pt": "a salsa",
+   "kind": "nom",
+   "rank": 785,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Põe um pouco de salsa na sopa.",
+    "fr": "Mets un peu de persil dans la soupe."
+   },
+   "cloze": "salsa",
+   "note": "Faux ami : « salsa » = persil. La sauce = o molho."
+  },
+  {
+   "id": "fa.garrafa",
+   "fr": "La bouteille",
+   "pt": "a garrafa",
+   "kind": "nom",
+   "rank": 845,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "nourriture"
+   ],
+   "ex": {
+    "pt": "Uma garrafa de água, se faz favor.",
+    "fr": "Une bouteille d’eau, s’il vous plaît."
+   },
+   "cloze": "garrafa",
+   "note": "Faux ami : « garrafa » = bouteille. Une carafe = um jarro."
+  },
+  {
+   "id": "fa.vaga",
+   "fr": "La place libre",
+   "pt": "a vaga",
+   "kind": "nom",
+   "rank": 905,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "voyage"
+   ],
+   "ex": {
+    "pt": "Ainda há vagas no hotel?",
+    "fr": "Il reste des chambres libres à l’hôtel ?"
+   },
+   "cloze": "vagas",
+   "note": "Faux ami : « vaga » = place libre (poste, chambre, parking). Une vague = uma onda."
+  },
+  {
+   "id": "fa.carta",
+   "fr": "La lettre (courrier)",
+   "pt": "a carta",
+   "kind": "nom",
+   "rank": 965,
+   "level": "A1",
+   "themes": [
+    "faux amis",
+    "ville"
+   ],
+   "ex": {
+    "pt": "Recebi uma carta do banco.",
+    "fr": "J’ai reçu une lettre de la banque."
+   },
+   "cloze": "carta",
+   "note": "Faux ami : « carta » = lettre. Une carte = um cartão (bancaire), um mapa (géographique), a ementa (au restaurant)."
+  },
+  {
+   "id": "fa.pasta",
+   "fr": "Le cartable, le dossier",
+   "pt": "a pasta",
+   "kind": "nom",
+   "rank": 1025,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "travail"
+   ],
+   "ex": {
+    "pt": "Pus os papéis na pasta.",
+    "fr": "J’ai mis les papiers dans le dossier."
+   },
+   "cloze": "pasta",
+   "note": "Faux ami : « pasta » = cartable, porte-documents ou dossier (aussi sur l’ordinateur). Les pâtes = a massa."
+  },
+  {
+   "id": "fa.ordenado",
+   "fr": "Le salaire",
+   "pt": "o ordenado",
+   "kind": "nom",
+   "rank": 1085,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "travail"
+   ],
+   "ex": {
+    "pt": "Recebo o ordenado no fim do mês.",
+    "fr": "Je touche mon salaire à la fin du mois."
+   },
+   "cloze": "ordenado",
+   "alt": [
+    "o salário"
+   ],
+   "note": "Faux ami : au Portugal, « o ordenado » = le salaire (synonyme : o salário)."
+  },
+  {
+   "id": "fa.reparar",
+   "fr": "Remarquer",
+   "pt": "reparar em",
+   "kind": "verbe",
+   "rank": 1145,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "verbes essentiels"
+   ],
+   "ex": {
+    "pt": "Reparaste no café novo?",
+    "fr": "Tu as remarqué le nouveau café ?"
+   },
+   "cloze": "Reparaste",
+   "note": "Faux ami : « reparar em » = remarquer. Réparer = arranjar."
+  },
+  {
+   "id": "fa.fato",
+   "fr": "Le costume (vêtement)",
+   "pt": "o fato",
+   "kind": "nom",
+   "rank": 1205,
+   "level": "A2",
+   "themes": [
+    "faux amis",
+    "vêtements"
+   ],
+   "ex": {
+    "pt": "Ele levou um fato ao casamento.",
+    "fr": "Il a mis un costume pour le mariage."
+   },
+   "cloze": "fato",
+   "note": "Faux ami : au Portugal, « fato » = costume. En fait = de facto. Maillot de bain = fato de banho."
+  },
+  {
+   "id": "fa.propina",
+   "fr": "Les frais de scolarité",
+   "pt": "a propina",
+   "kind": "nom",
+   "rank": 1265,
+   "level": "B1",
+   "themes": [
+    "faux amis",
+    "travail"
+   ],
+   "ex": {
+    "pt": "A propina da faculdade é cara.",
+    "fr": "Les frais d’inscription de la fac sont chers."
+   },
+   "cloze": "propina",
+   "note": "Faux ami : au Portugal, « propina » = frais d’inscription. Un pourboire = uma gorjeta."
   }
  ]
 }

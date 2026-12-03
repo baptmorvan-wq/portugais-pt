@@ -590,6 +590,14 @@ strong {
   background: var(--blue-soft);
 }
 
+/* Faux ami : avertissement jaune tram */
+.learn-card .note.faux-ami,
+.notice.faux-ami {
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  font-weight: 600;
+}
+
 /* Feuille de résultat */
 .sheet {
   border-radius: 28px 28px 0 0;

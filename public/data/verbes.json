@@ -4751,6 +4751,190 @@
      "procurariam"
     ]
    }
+  },
+  "puxar": {
+   "inf": "puxar",
+   "label": "puxar",
+   "fr": "Tirer (vers soi)",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "puxo",
+     "puxas",
+     "puxa",
+     "puxamos",
+     "puxam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "puxei",
+     "puxaste",
+     "puxou",
+     "puxámos",
+     "puxaram"
+    ],
+    "Imparfait": [
+     "puxava",
+     "puxavas",
+     "puxava",
+     "puxávamos",
+     "puxavam"
+    ],
+    "Futur": [
+     "puxarei",
+     "puxarás",
+     "puxará",
+     "puxaremos",
+     "puxarão"
+    ],
+    "Conditionnel": [
+     "puxaria",
+     "puxarias",
+     "puxaria",
+     "puxaríamos",
+     "puxariam"
+    ]
+   }
+  },
+  "empurrar": {
+   "inf": "empurrar",
+   "label": "empurrar",
+   "fr": "Pousser",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "empurro",
+     "empurras",
+     "empurra",
+     "empurramos",
+     "empurram"
+    ],
+    "Passé (pretérito perfeito)": [
+     "empurrei",
+     "empurraste",
+     "empurrou",
+     "empurrámos",
+     "empurraram"
+    ],
+    "Imparfait": [
+     "empurrava",
+     "empurravas",
+     "empurrava",
+     "empurrávamos",
+     "empurravam"
+    ],
+    "Futur": [
+     "empurrarei",
+     "empurrarás",
+     "empurrará",
+     "empurraremos",
+     "empurrarão"
+    ],
+    "Conditionnel": [
+     "empurraria",
+     "empurrarias",
+     "empurraria",
+     "empurraríamos",
+     "empurrariam"
+    ]
+   }
+  },
+  "atender": {
+   "inf": "atender",
+   "label": "atender",
+   "fr": "Répondre (au téléphone), servir (un client)",
+   "kind": "régulier",
+   "group": "-er",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "atendo",
+     "atendes",
+     "atende",
+     "atendemos",
+     "atendem"
+    ],
+    "Passé (pretérito perfeito)": [
+     "atendi",
+     "atendeste",
+     "atendeu",
+     "atendemos",
+     "atenderam"
+    ],
+    "Imparfait": [
+     "atendia",
+     "atendias",
+     "atendia",
+     "atendíamos",
+     "atendiam"
+    ],
+    "Futur": [
+     "atenderei",
+     "atenderás",
+     "atenderá",
+     "atenderemos",
+     "atenderão"
+    ],
+    "Conditionnel": [
+     "atenderia",
+     "atenderias",
+     "atenderia",
+     "atenderíamos",
+     "atenderiam"
+    ]
+   }
+  },
+  "reparar": {
+   "inf": "reparar",
+   "label": "reparar em",
+   "fr": "Remarquer",
+   "kind": "régulier",
+   "group": "-ar",
+   "refl": false,
+   "note": null,
+   "tenses": {
+    "Présent": [
+     "reparo",
+     "reparas",
+     "repara",
+     "reparamos",
+     "reparam"
+    ],
+    "Passé (pretérito perfeito)": [
+     "reparei",
+     "reparaste",
+     "reparou",
+     "reparámos",
+     "repararam"
+    ],
+    "Imparfait": [
+     "reparava",
+     "reparavas",
+     "reparava",
+     "reparávamos",
+     "reparavam"
+    ],
+    "Futur": [
+     "repararei",
+     "repararás",
+     "reparará",
+     "repararemos",
+     "repararão"
+    ],
+    "Conditionnel": [
+     "repararia",
+     "repararias",
+     "repararia",
+     "repararíamos",
+     "reparariam"
+    ]
+   }
   }
  }
 }
