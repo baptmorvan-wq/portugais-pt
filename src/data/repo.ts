@@ -255,6 +255,8 @@ export interface Settings {
   speechExercises: boolean
   typingExercises: boolean
   autoAdvance: boolean
+  /** Migration : « Continuer » manuel par défaut depuis le 3/12/2026 (retour de Baptiste). */
+  manualContinue?: boolean
   slowRate: number
   voiceURI?: string
 }
@@ -266,13 +268,21 @@ export const DEFAULT_SETTINGS: Settings = {
   animations: true,
   speechExercises: true,
   typingExercises: true,
-  autoAdvance: true,
+  // Baptiste préfère appuyer lui-même sur « Continuer » pour avoir le temps de lire.
+  autoAdvance: false,
+  manualContinue: true,
   slowRate: 0.7,
 }
 
 export async function getSettings(): Promise<Settings> {
   const row = await db.settings.get('settings')
-  return { ...DEFAULT_SETTINGS, ...((row?.value as Partial<Settings>) ?? {}) }
+  const saved = { ...((row?.value as Partial<Settings>) ?? {}) }
+  // Anciennes installations : l'avance automatique était activée par défaut ; on la coupe une fois.
+  if (row && !saved.manualContinue) {
+    saved.autoAdvance = false
+    saved.manualContinue = true
+  }
+  return { ...DEFAULT_SETTINGS, ...saved }
 }
 
 export async function saveSettings(s: Settings): Promise<void> {

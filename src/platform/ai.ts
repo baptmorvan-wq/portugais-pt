@@ -106,20 +106,22 @@ export async function askTutor(key: string, context: string, history: ChatMsg[],
       }
       const err = await res.json().catch(() => ({}))
       lastErr = err?.error?.message ?? `HTTP ${res.status}`
-      // Certains modèles refusent de désactiver la réflexion : on réessaie sans ce réglage.
-      if (res.status === 400 && /think/i.test(lastErr) && noThinking) {
+      if (res.status === 400 && /API key/i.test(lastErr)) throw new Error('Clé invalide. Vérifie-la dans Réglages.')
+      if (res.status === 403) throw new Error('Clé refusée par Google. Vérifie-la dans Réglages.')
+      // « Invalid argument » : le plus souvent le réglage de réflexion, que Google change d'une
+      // génération de modèles à l'autre. On réessaie sans ce réglage, puis avec le modèle suivant.
+      if (res.status === 400 && noThinking) {
         noThinking = false
         continue
       }
-      if (res.status === 400 && /API key/i.test(lastErr)) throw new Error('Clé invalide. Vérifie-la dans Réglages.')
-      if (res.status === 403) throw new Error('Clé refusée par Google. Vérifie-la dans Réglages.')
       if (res.status === 429) limited = true
       if (res.status >= 500 || res.status === 429) await new Promise((r) => setTimeout(r, 400))
-      else if (res.status !== 404) throw new Error(`Le robot n’a pas pu répondre (${lastErr}).`)
+      else if (res.status !== 404 && res.status !== 400) throw new Error(`Le robot n’a pas pu répondre (${lastErr}).`)
       break
     }
   }
   if (limited) throw new Error('Limite gratuite de Google atteinte pour l’instant : réessaie dans une minute.')
+  if (/invalid argument|not found|not supported/i.test(lastErr)) throw new Error(`Le robot n’a pas pu répondre : aucun modèle Gemini n’a accepté la demande (${lastErr}).`)
   throw new Error(`Les serveurs de Google sont surchargés en ce moment, réessaie dans un instant. (${lastErr})`)
 }
 

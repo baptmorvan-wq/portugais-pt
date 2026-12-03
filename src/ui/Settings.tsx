@@ -172,7 +172,7 @@ export function SettingsScreen() {
           />
         )}
         <Toggle label="Animations" desc="Confettis, transitions, secousses" value={settings.animations} onChange={(v) => set({ animations: v })} />
-        <Toggle label="Avancer automatiquement" desc="Passe à la suite après une bonne réponse" value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
+        <Toggle label="Avancer automatiquement" desc="Passe tout seul à la suite après une bonne réponse simple (jamais quand il y a une explication à lire). Désactivé : tu appuies sur Continuer." value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
         <Toggle label="Exercices à l’oral" desc="Prononcer des mots (micro)" value={settings.speechExercises} onChange={(v) => set({ speechExercises: v })} />
         <Toggle label="Exercices au clavier" desc="Rares, seulement pour les mots bien connus" value={settings.typingExercises} onChange={(v) => set({ typingExercises: v })} />
       </div>
