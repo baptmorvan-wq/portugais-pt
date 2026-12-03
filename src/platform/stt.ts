@@ -32,6 +32,7 @@ export type SttOutcome =
   | { kind: 'timeout' } // la reconnaissance n'a rien renvoyé (bug iOS connu)
   | { kind: 'denied' } // micro ou dictée refusés
   | { kind: 'unsupported' }
+  | { kind: 'offline' } // la reconnaissance a besoin du réseau (pas de dictée sur l'appareil)
   | { kind: 'error'; message: string }
 
 let active: SR | null = null
@@ -138,6 +139,7 @@ export function listenOnce(opts: number | ListenOptions = 10000): Promise<SttOut
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') finish(withHeard({ kind: 'denied' }))
       else if (e.error === 'no-speech' || e.error === 'aborted') finish(withHeard({ kind: 'nothing' }))
+      else if (e.error === 'network' || (e.error === 'language-not-supported' && navigator.onLine === false)) finish(withHeard({ kind: 'offline' }))
       else finish(withHeard({ kind: 'error', message: e.error }))
     }
     // Petit délai : sur iOS le résultat arrive parfois juste après la fin.
@@ -156,7 +158,7 @@ export function listenOnce(opts: number | ListenOptions = 10000): Promise<SttOut
       } catch {
         /* rien */
       }
-      setTimeout(() => finish(withHeard({ kind: 'timeout' })), 800)
+      setTimeout(() => finish(withHeard(navigator.onLine === false ? { kind: 'offline' } : { kind: 'timeout' })), 800)
     }, timeoutMs)
     // On ouvre d'abord le micro partagé (déjà autorisé, gardé ouvert) : sur iPhone, ça évite que
     // Safari redemande la permission à chaque écoute. Puis on le remet en sourdine pour laisser

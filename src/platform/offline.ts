@@ -68,11 +68,37 @@ export async function downloadOffline(onProgress: (p: Progress) => void, signal?
   const p: Progress = { done: list.length - todo.length, total, failed: 0 }
   onProgress({ ...p })
 
-  const one = async (url: string, cache: Cache) => {
+  // La coquille d'abord, en tout ou rien : une page neuve sans ses fichiers casserait le hors ligne.
+  const got: [string, Response][] = []
+  let shellOk = true
+  const shellQueue = [...shell]
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      for (let f = shellQueue.shift(); f !== undefined; f = shellQueue.shift()) {
+        if (signal?.aborted) return
+        try {
+          const r = await fetch(base() + f, { cache: 'reload' })
+          if (r.ok) got.push([base() + f, r])
+          else shellOk = false
+        } catch {
+          shellOk = false
+        }
+        p.done++
+        onProgress({ ...p })
+      }
+    }),
+  )
+  if (shellOk && !signal?.aborted) {
+    for (const [u, r] of got) await app.put(u, r)
+    await app.put(base() + 'precache.json', pre)
+  } else p.failed += shell.length - got.length || 1
+
+  // Puis l'audio, fichier par fichier (ce qui est téléchargé reste, même si on coupe en route).
+  const one = async (url: string) => {
     if (signal?.aborted) return
     try {
       const r = await fetch(url, { cache: 'reload' })
-      if (r.ok) await cache.put(url, r)
+      if (r.ok) await audio.put(url, r)
       else p.failed++
     } catch {
       p.failed++
@@ -81,26 +107,108 @@ export async function downloadOffline(onProgress: (p: Progress) => void, signal?
     onProgress({ ...p })
   }
   // Quelques téléchargements en parallèle, pas plus, pour rester gentil avec le téléphone.
-  const queue: [string, Cache][] = [...shell.map((f) => [base() + f, app] as [string, Cache]), ...todo.map((u) => [u, audio] as [string, Cache])]
+  const queue = [...todo]
   const workers = Array.from({ length: 6 }, async () => {
-    for (let job = queue.shift(); job; job = queue.shift()) {
+    for (let u = queue.shift(); u; u = queue.shift()) {
       if (signal?.aborted) break
-      await one(job[0], job[1])
+      await one(u)
     }
   })
   await Promise.all(workers)
-  if (!signal?.aborted) await app.put(base() + 'precache.json', pre)
   try {
-    localStorage.setItem('fala.offlineAt', new Date().toISOString())
+    localStorage.setItem(WANTED, new Date().toISOString())
   } catch {
     /* rien */
   }
   return p
 }
 
-/** Libère la place prise par l'audio téléchargé. */
+/** Libère la place prise par l'audio téléchargé (et arrête la mise à jour automatique). */
 export async function clearOfflineAudio(): Promise<void> {
+  try {
+    localStorage.removeItem(WANTED)
+  } catch {
+    /* rien */
+  }
   if (offlineSupported()) await caches.delete(AUDIO)
+}
+
+// ---------- Hors ligne « toujours prêt » ----------
+// Une fois le hors ligne téléchargé, l'app le garde complet toute seule : à chaque ouverture
+// avec du réseau, à chaque retour du réseau et après chaque nouvelle version, elle récupère en
+// silence ce qui manque (nouveaux mots, nouveaux fichiers de l'app).
+const WANTED = 'fala.offlineAt'
+
+export function offlineWanted(): boolean {
+  try {
+    return !!localStorage.getItem(WANTED)
+  } catch {
+    return false
+  }
+}
+
+let refreshing: Promise<Progress | null> | null = null
+const subs = new Set<() => void>()
+export function subscribeOffline(f: () => void) {
+  subs.add(f)
+  return () => {
+    subs.delete(f)
+  }
+}
+let lastAuto: { at: string; fetched: number; failed: number } | null = null
+export function lastAutoRefresh() {
+  return lastAuto
+}
+
+/** Complète le hors ligne si besoin. Ne fait rien si l'utilisateur ne l'a jamais téléchargé. */
+export function keepOfflineFresh(): Promise<Progress | null> {
+  if (!offlineSupported() || !offlineWanted() || navigator.onLine === false) return Promise.resolve(null)
+  if (!refreshing)
+    refreshing = (async () => {
+      const st = await offlineStatus()
+      // Liste audio injoignable (réseau fantôme) : on réessaiera plus tard.
+      if (st.audioTotal === 0) return null
+      const built = await currentBuild()
+      if (st.app && st.audioCached >= st.audioTotal && built.cached && built.cached === built.online) return null
+      const p = await downloadOffline(() => undefined)
+      lastAuto = { at: new Date().toISOString(), fetched: p.total, failed: p.failed }
+      return p
+    })()
+      .catch(() => null)
+      .finally(() => {
+        refreshing = null
+        subs.forEach((f) => f())
+      })
+  return refreshing
+}
+
+/** Date de la version en cache et de celle en ligne (pour savoir si l'app a changé). */
+async function currentBuild(): Promise<{ cached: string | null; online: string | null }> {
+  const read = async (r: Response | undefined | null) => {
+    try {
+      return r && r.ok ? (((await r.json()) as { builtAt?: string }).builtAt ?? null) : null
+    } catch {
+      return null
+    }
+  }
+  const app = await caches.open(APP)
+  const cached = await read(await app.match(base() + 'precache.json'))
+  const online = await read(await fetch(base() + 'precache.json', { cache: 'no-store' }).catch(() => null))
+  return { cached, online }
+}
+
+let started = false
+/** À appeler une fois au démarrage de l'app. */
+export function startOfflineKeeper() {
+  if (started || !offlineSupported()) return
+  started = true
+  const run = () => void keepOfflineFresh()
+  setTimeout(run, 4000)
+  window.addEventListener('online', () => setTimeout(run, 2000))
+  navigator.serviceWorker?.addEventListener?.('controllerchange', () => setTimeout(run, 2000))
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') setTimeout(run, 1500)
+  })
 }
 
 /** Taille approximative occupée par l'app sur l'appareil (si le navigateur la donne). */

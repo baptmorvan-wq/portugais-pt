@@ -5,6 +5,7 @@ import { useApp } from './context'
 import { IconFlame } from './icons'
 import { Lottie } from './Lottie'
 import { useOnline } from './useOnline'
+import { QueueHomeCard } from './TutorQueue'
 
 interface Props {
   onReview: () => void
@@ -58,9 +59,10 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }
 
       {!online && (
         <div className="notice info small" role="status" style={{ marginTop: 12 }}>
-          Hors ligne : tu peux réviser et apprendre normalement. Le robot 🤖 reviendra avec le réseau.
+          Hors ligne : tu peux réviser et apprendre normalement. Pose quand même tes questions au robot 🤖 : il y répondra quand tu auras du réseau.
         </div>
       )}
+      <QueueHomeCard />
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">

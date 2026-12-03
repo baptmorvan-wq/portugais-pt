@@ -27,6 +27,31 @@ export interface KV {
   value: unknown
 }
 
+/** Question au robot posée sans réseau : envoyée plus tard, quand on touche « Envoyer ». */
+export interface QueuedQuestion {
+  id?: number
+  /** Une conversation = une ouverture du robot sur un écran donné. */
+  conv: string
+  createdAt: Date
+  /** Ce que l'élève avait à l'écran. */
+  context: string
+  /** Messages déjà échangés (en ligne) avant cette question. */
+  history: { role: 'user' | 'model'; text: string }[]
+  /** Question écrite (peut être vide pour une question seulement vocale). */
+  text: string
+  /** Question dictée : audio en base64, transcrit par Gemini au moment de l'envoi. */
+  audio?: string
+  audioType?: string
+  seconds?: number
+  transcript?: string
+  status: 'pending' | 'answered' | 'failed'
+  answer?: string
+  error?: string
+  answeredAt?: Date
+  /** Réponse déjà lue. */
+  seen?: boolean
+}
+
 export class AppDB extends Dexie {
   cards!: Table<CardRecord, string>
   logs!: Table<AnswerLog, number>
@@ -35,6 +60,7 @@ export class AppDB extends Dexie {
   meta!: Table<KV, string>
   custom!: Table<Item, string>
   dialogues!: Table<{ id: string; completedAt: Date; score: number; best: number }, string>
+  tutorQueue!: Table<QueuedQuestion, number>
 
   constructor(name = 'portugais-pt') {
     super(name)
@@ -47,6 +73,8 @@ export class AppDB extends Dexie {
       custom: 'id',
       dialogues: 'id',
     })
+    // Version 2 : file d'attente des questions au robot (hors ligne).
+    this.version(2).stores({ tutorQueue: '++id, status, conv' })
   }
 }
 

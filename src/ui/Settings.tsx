@@ -8,7 +8,7 @@ import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { PAIR_SOUNDS, SUCCESS_SOUNDS, preloadAllSounds, sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
-import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, type OfflineStatus, type Progress } from '../platform/offline'
+import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 
 function SoundChooser() {
@@ -61,6 +61,7 @@ function OfflineSetting() {
   const refresh = () => offlineStatus().then(setSt).catch(() => undefined)
   useEffect(() => {
     refresh()
+    return subscribeOffline(refresh)
   }, [])
   if (!offlineSupported()) return <div className="small muted">Ce navigateur ne permet pas le mode hors ligne.</div>
   const busy = !!prog && prog.done < prog.total
@@ -81,18 +82,23 @@ function OfflineSetting() {
     <>
       <div className="small">
         {ready ? (
-          <>✅ Prête hors ligne : l’app et ses {st?.audioTotal} enregistrements sont sur ce téléphone.</>
+          <>
+            ✅ Prête hors ligne : l’app et ses {st?.audioTotal} enregistrements sont sur ce téléphone. Ils y restent quand tu fermes l’app, et se
+            complètent tout seuls dès que tu as du réseau (nouveaux mots, nouvelle version).
+          </>
         ) : st ? (
           <>
             L’app {st.app ? 'est enregistrée' : 'n’est pas encore enregistrée'} sur ce téléphone · audio : {st.audioCached} / {st.audioTotal}.
+            {offlineWanted() && online && ' Le complément se télécharge tout seul.'}
           </>
         ) : (
           'Vérification…'
         )}
         <br />
         <span className="muted">
-          Hors ligne, tout marche (révisions, apprentissage, conversations, audio) sauf le robot 🤖 et la dictée vocale, qui ont besoin d’internet. Ta
-          progression, elle, est toujours enregistrée sur le téléphone.
+          Hors ligne, tout marche : révisions, apprentissage, conversations, audio. Le robot 🤖 garde tes questions (écrites ou au micro) et y
+          répond quand le réseau revient. Pour les exercices oraux, si la reconnaissance vocale de l’iPhone ne répond pas sans réseau,
+          l’enregistrement prend le relais. Ta progression est toujours enregistrée sur le téléphone.
         </span>
       </div>
       {busy && prog && (

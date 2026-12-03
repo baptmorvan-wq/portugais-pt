@@ -20,24 +20,24 @@ const rel = (url) => {
 async function precacheList() {
   const res = await fetch(BASE + 'precache.json', { cache: 'reload' })
   if (!res.ok) throw new Error('precache.json ' + res.status)
-  const list = await res.json()
+  const list = await res.clone().json()
   return { res, files: ['', ...list.files] }
 }
 
 async function precache() {
   const { res, files } = await precacheList()
   const cache = await caches.open(APP)
-  // Un fichier qui échoue ne doit pas bloquer les autres.
-  await Promise.all(
+  // Tout ou rien : on télécharge d'abord tous les fichiers de la nouvelle version. S'il en manque
+  // un (réseau coupé en route), on garde l'ancienne version complète, qui marche hors ligne,
+  // et l'installation sera retentée à la prochaine ouverture.
+  const got = await Promise.all(
     files.map(async (f) => {
-      try {
-        const r = await fetch(BASE + f, { cache: 'reload' })
-        if (r.ok) await cache.put(BASE + f, r)
-      } catch {
-        /* réseau capricieux : on réessaiera à la prochaine installation */
-      }
+      const r = await fetch(BASE + f, { cache: 'reload' })
+      if (!r.ok) throw new Error(f + ' ' + r.status)
+      return [BASE + f, r]
     }),
   )
+  for (const [url, r] of got) await cache.put(url, r)
   await cache.put(BASE + 'precache.json', res)
   // Nettoyage des anciens fichiers versionnés qui ne servent plus.
   const keep = new Set(files.map((f) => BASE + f))
@@ -48,7 +48,8 @@ async function precache() {
 }
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(precache().catch(() => undefined).then(() => self.skipWaiting()))
+  // Si le téléchargement échoue, l'installation échoue : l'ancienne version reste en place.
+  e.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (e) => {
@@ -69,11 +70,11 @@ function timeout(ms) {
   return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
 }
 
-async function networkFirst(req, key) {
+async function networkFirst(req, key, store = true) {
   const cache = await caches.open(APP)
   try {
     const res = await Promise.race([fetch(req), timeout(3000)])
-    if (res.ok) await cache.put(key, res.clone())
+    if (store && res.ok) await cache.put(key, res.clone())
     return res
   } catch {
     const hit = await cache.match(key)
@@ -136,15 +137,21 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return
   const path = rel(req.url)
 
+  // La page et la liste des fichiers ne sont mises en cache qu'avec toute leur version (precache),
+  // jamais seules : une page neuve qui pointerait vers des fichiers absents casserait le hors ligne.
   if (req.mode === 'navigate') {
-    e.respondWith(networkFirst(req, BASE))
+    e.respondWith(networkFirst(req, BASE, false))
+    return
+  }
+  if (path === 'precache.json' || path === '' || path === 'index.html') {
+    e.respondWith(networkFirst(req, BASE + path, false))
     return
   }
   if (path.startsWith('audio/') && path.endsWith('.mp3')) {
     e.respondWith(audioFirst(req).catch(() => Response.error()))
     return
   }
-  if (path.startsWith('data/') || path === 'audio/index.json' || path === 'precache.json' || path === 'manifest.webmanifest') {
+  if (path.startsWith('data/') || path === 'audio/index.json' || path === 'manifest.webmanifest') {
     e.respondWith(networkFirst(req, BASE + path))
     return
   }

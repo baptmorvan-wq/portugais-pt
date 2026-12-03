@@ -887,6 +887,15 @@ strong {
 @keyframes micWait { to { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .rec-dot, .tutor-mic.wait { animation: none; } }
 
+/* ---------- Robot : questions gardées hors ligne ---------- */
+.tutor-msg.queued { opacity: .85; border: 2px dashed rgba(255, 255, 255, .55); }
+.tutor-queued-tag { font-size: 12px; font-weight: 700; margin-top: 4px; opacity: .9; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.queue-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--surface-2); }
+.queue-conv { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.queue-conv:last-child { border-bottom: 0; }
+.queue-audio { display: block; width: 100%; max-width: 240px; height: 32px; margin-top: 6px; }
+
 /* ---------- Verbes : une couleur par personne, la même dans tous les temps ---------- */
 .pm { border-radius: 4px; padding: 0 1px; }
 .pm-1 { color: var(--violet); background: var(--violet-soft); }

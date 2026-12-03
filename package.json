@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "contenu": "python3 content/build.py",
-    "audio": "python3 scripts/gen_audio.py"
+    "audio": "python3 scripts/gen_audio.py",
+    "build:pages": "BASE_PATH=/portugais-pt/ vite build --outDir dist-pages",
+    "test:offline": "npm run build:pages && playwright test tests/e2e/hors-ligne.spec.ts --trace off"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.0",

@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { askTutor, closeTutor, getAiKey, getTutorState, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
+import { askTutor, closeTutor, getAiKey, getTutorState, isNetworkError, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
+import { enqueueQuestion } from '../platform/tutorQueue'
 import { IconMic } from './icons'
+import { useOnline } from './useOnline'
+import { openQueuePanel, QueueStrip } from './TutorQueue'
+import { Rich } from './Rich'
+
+/** Message affiché dans le robot ; `queued` : gardé dans la file, réponse au retour du réseau. */
+type Msg = ChatMsg & { queued?: boolean; voice?: number }
 
 /** Petit bouton robot à placer à côté d'un mot, d'une phrase ou d'un exercice. */
 export function TutorButton({ context, label }: { context: string; label?: string }) {
@@ -13,22 +20,6 @@ export function TutorButton({ context, label }: { context: string; label?: strin
   )
 }
 
-/** Mise en forme minimale : **gras** et retours à la ligne. */
-function Rich({ text }: { text: string }) {
-  return (
-    <>
-      {text.split('\n').map((line, i) => (
-        <p key={i} style={{ margin: '0 0 6px' }}>
-          {line
-            .replace(/^\s*[*-]\s+/, '• ')
-            .split(/(\*\*[^*]+\*\*)/)
-            .map((part, j) => (part.startsWith('**') && part.endsWith('**') ? <b key={j}>{part.slice(2, -2)}</b> : <span key={j}>{part.replace(/\*/g, '')}</span>))}
-        </p>
-      ))}
-    </>
-  )
-}
-
 const MAX_DICTATION_S = 60
 
 const SUGGESTIONS = ['Explique-moi ce mot', 'Donne-moi d’autres exemples', 'Comment le retenir ?', 'Explique la grammaire de la phrase']
@@ -37,7 +28,10 @@ export function TutorSheet() {
   const st = useSyncExternalStore(subscribeTutor, getTutorState)
   const [key, setKey] = useState(getAiKey())
   const [draftKey, setDraftKey] = useState('')
-  const [msgs, setMsgs] = useState<ChatMsg[]>([])
+  const [msgs, setMsgs] = useState<Msg[]>([])
+  const online = useOnline()
+  // Une conversation par ouverture du robot sur un écran : sert à regrouper les questions en attente.
+  const conv = useRef('')
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -48,9 +42,25 @@ export function TutorSheet() {
   const dict = useRef<Dictation | null>(null)
 
   useEffect(() => {
-    setMsgs([])
+    setMsgs(st.initial ?? [])
     setErr(null)
-  }, [st.context])
+    conv.current = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+  }, [st.context, st.initial])
+
+  /** Messages réellement échangés avec le robot (sans les questions en attente). */
+  const history = (list: Msg[]): ChatMsg[] => list.filter((m) => !m.queued).map(({ role, text }) => ({ role, text }))
+
+  /** Sans réseau : la question est gardée sur le téléphone. */
+  async function queue(text: string, audio?: { base64: string; type: string; seconds: number }) {
+    await enqueueQuestion({
+      conv: conv.current,
+      context: st.context,
+      history: history(msgs),
+      text,
+      ...(audio ? { audio: audio.base64, audioType: audio.type, seconds: audio.seconds } : {}),
+    })
+    setMsgs((cur) => [...cur, { role: 'user', text: text || '🎤 Question vocale', queued: true, voice: audio ? Math.round(audio.seconds) : undefined }])
+  }
   // Fermeture du robot pendant l'enregistrement : on coupe le micro.
   useEffect(() => {
     if (!st.open && dict.current) {
@@ -102,9 +112,21 @@ export function TutorSheet() {
         setVoice('idle')
         return
       }
-      const text = await transcribeAudio(key, base64, type, st.context)
-      if (!text) setErr('Je n’ai rien entendu. Rapproche-toi du micro et réessaie.')
-      else setInput((cur) => (cur.trim() ? `${cur.trim()} ${text}` : text))
+      // Pas de réseau (ou pas encore de clé) : l'enregistrement part dans la file, avec ce qui est déjà écrit.
+      if (!online || !key) {
+        await queue(input.trim(), { base64, type, seconds })
+        setInput('')
+        return
+      }
+      try {
+        const text = await transcribeAudio(key, base64, type, st.context)
+        if (!text) setErr('Je n’ai rien entendu. Rapproche-toi du micro et réessaie.')
+        else setInput((cur) => (cur.trim() ? `${cur.trim()} ${text}` : text))
+      } catch (e) {
+        if (!isNetworkError(e)) throw e
+        await queue(input.trim(), { base64, type, seconds })
+        setInput('')
+      }
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e))
     } finally {
@@ -122,21 +144,33 @@ export function TutorSheet() {
 
   const send = async (q: string) => {
     if (!q.trim() || busy) return
-    const next: ChatMsg[] = [...msgs, { role: 'user', text: q.trim() }]
+    setErr(null)
+    if (!online || !key) {
+      setInput('')
+      await queue(q.trim()).catch((e) => setErr(String(e)))
+      return
+    }
+    const next: Msg[] = [...msgs, { role: 'user', text: q.trim() }]
     setMsgs(next)
     setInput('')
     setBusy(true)
-    setErr(null)
     try {
-      const a = await askTutor(key, st.context, next, (partial) => setMsgs([...next, { role: 'model', text: partial }]))
+      const a = await askTutor(key, st.context, history(next), (partial) => setMsgs([...next, { role: 'model', text: partial }]))
       setMsgs([...next, { role: 'model', text: a }])
     } catch (e) {
-      setMsgs(next)
-      setErr(e instanceof Error ? e.message : String(e))
+      if (isNetworkError(e)) {
+        // Le réseau a lâché en route : la question est gardée pour plus tard.
+        setMsgs(msgs)
+        await queue(q.trim())
+      } else {
+        setMsgs(next)
+        setErr(e instanceof Error ? e.message : String(e))
+      }
     } finally {
       setBusy(false)
     }
   }
+  const queuedCount = msgs.filter((m) => m.queued).length
 
   return (
     <div className="tutor-backdrop" onClick={closeTutor}>
@@ -147,7 +181,7 @@ export function TutorSheet() {
             ✕
           </button>
         </div>
-        {!key ? (
+        {!key && online ? (
           <div className="stack" style={{ marginTop: 8 }}>
             <p className="small" style={{ margin: 0 }}>
               Le robot utilise Gemini, l’IA gratuite de Google. Il faut une clé (gratuite) une seule fois :
@@ -181,14 +215,36 @@ export function TutorSheet() {
         ) : (
           <>
             <div className="tutor-msgs">
+              {!online && (
+                <div className="notice info small" role="status">
+                  📴 Pas de réseau : pose quand même tes questions, à l’écrit ou au micro. Elles sont gardées sur le téléphone ; dès que tu as du réseau,
+                  touche « Envoyer mes questions » sur l’accueil pour voir les réponses.
+                </div>
+              )}
+              {online && !key && (
+                <div className="notice info small" role="status">
+                  Ajoute ta clé Gemini (Réglages) pour que Robô réponde. En attendant, tes questions sont gardées.
+                </div>
+              )}
               {msgs.length === 0 && (
                 <div className="small muted">Pose ta question sur ce que tu as à l’écran : un mot, une phrase, une conjugaison, une différence…</div>
               )}
               {msgs.map((m, i) => (
-                <div key={i} className={`tutor-msg ${m.role}`}>
+                <div key={i} className={`tutor-msg ${m.role}${m.queued ? ' queued' : ''}`}>
                   {m.role === 'model' ? <Rich text={m.text} /> : m.text}
+                  {m.voice !== undefined && <span className="small"> ({m.voice} s)</span>}
+                  {m.queued && <div className="tutor-queued-tag">⏳ En attente du réseau</div>}
                 </div>
               ))}
+              {queuedCount > 0 && (
+                <div className="small muted" role="status">
+                  {queuedCount === 1 ? 'Question gardée.' : `${queuedCount} questions gardées.`} Robô répondra quand tu auras du réseau.{' '}
+                  <button type="button" className="link-btn" onClick={() => openQueuePanel()}>
+                    Voir la file
+                  </button>
+                </div>
+              )}
+              {online && <QueueStrip />}
               {busy && msgs[msgs.length - 1]?.role !== 'model' && <div className="tutor-msg model typing">Robô réfléchit…</div>}
               {err && <div className="notice small">{err}</div>}
               <div ref={end} />
@@ -232,21 +288,21 @@ export function TutorSheet() {
                     className={`btn ghost tutor-mic${voice === 'stt' ? ' wait' : ''}`}
                     onClick={() => void beginDictation()}
                     disabled={busy || voice !== 'idle'}
-                    aria-label="Dicter ma question"
+                    aria-label={online ? 'Dicter ma question' : 'Enregistrer ma question (envoyée plus tard)'}
                   >
                     <IconMic width={20} height={20} />
                   </button>
                 )}
                 <input
                   className="text-input"
-                  placeholder={voice === 'stt' ? 'Robô écrit ce que tu as dit…' : 'Écris ou dicte…'}
+                  placeholder={voice === 'stt' ? (online ? 'Robô écrit ce que tu as dit…' : 'Je garde ton enregistrement…') : online ? 'Écris ou dicte…' : 'Écris ou dicte (envoi plus tard)…'}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   enterKeyHint="send"
                   disabled={voice === 'stt'}
                 />
                 <button className="btn" disabled={busy || voice !== 'idle' || !input.trim()}>
-                  Envoyer
+                  {online && key ? 'Envoyer' : 'Garder'}
                 </button>
               </form>
             )}

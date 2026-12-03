@@ -346,6 +346,8 @@ export function SpeakExercise({
     if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie en parlant juste après avoir touché le micro, ou enregistre-toi ci-dessous.')
     else if (out.kind === 'timeout')
       setFallback('La reconnaissance vocale de l’iPhone n’a rien renvoyé (problème connu d’iOS). Utilise l’enregistrement ci-dessous.')
+    else if (out.kind === 'offline')
+      setFallback('Sans réseau, la reconnaissance vocale de l’iPhone ne répond pas ici. Enregistre-toi ci-dessous : tu réécoutes ta voix puis le modèle, et tu juges.')
     else if (out.kind === 'denied')
       setFallback('Micro ou dictée refusés. Active la dictée (Réglages > Général > Clavier) et autorise le micro, ou utilise l’enregistrement.')
     else setFallback('La reconnaissance vocale n’est pas disponible ici. Utilise l’enregistrement ci-dessous.')

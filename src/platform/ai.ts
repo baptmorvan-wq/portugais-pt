@@ -73,6 +73,17 @@ export function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
+/** Pas de réseau (mode avion, ou réseau « fantôme » qui ne répond pas) : la question peut attendre dans la file. */
+export class NetworkError extends Error {
+  constructor() {
+    super('Pas de connexion : le robot a besoin d’internet.')
+    this.name = 'NetworkError'
+  }
+}
+export function isNetworkError(e: unknown): boolean {
+  return e instanceof NetworkError || (e as { name?: string })?.name === 'NetworkError'
+}
+
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } }
 interface GenMsg {
   role: 'user' | 'model'
@@ -91,7 +102,7 @@ async function generate(
   onText: (t: string) => void,
   retryContents?: GenMsg[][],
 ): Promise<string> {
-  if (isOffline()) throw new Error('Pas de connexion : le robot a besoin d’internet. Le reste de l’app marche hors ligne.')
+  if (isOffline()) throw new NetworkError()
   const variants = [contents, ...(retryContents ?? [])]
   let variant = 0
   const makeBody = (model: string, noThinking: boolean) =>
@@ -107,15 +118,18 @@ async function generate(
   for (const model of [...order, order[0]]) {
     let noThinking = true
     for (let attempt = 0; attempt < 2 + variants.length; attempt++) {
+      // Réseau « fantôme » (une barre, wifi sans internet) : on n'attend pas indéfiniment.
+      const ctl = new AbortController()
+      const timer = setTimeout(() => ctl.abort(), 20000)
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: makeBody(model, noThinking),
+        signal: ctl.signal,
       }).catch(() => null)
-      if (!res) {
-        lastErr = 'pas de connexion'
-        break
-      }
+      clearTimeout(timer)
+      // Google injoignable : inutile d'essayer les autres modèles.
+      if (!res) throw new NetworkError()
       if (res.ok) {
         lastModel = model
         lastOk = model
@@ -187,10 +201,16 @@ export async function transcribeAudio(key: string, audioBase64: string, recorded
 }
 
 // ---------- Ouverture du robot et contexte de la page ----------
-let state: { open: boolean; context: string } = { open: false, context: '' }
+let state: { open: boolean; context: string; initial?: ChatMsg[]; seq: number } = { open: false, context: '', seq: 0 }
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
-export function openTutor(context: string) {
+/** Ouvre le robot ; `initial` reprend une conversation (ex. réponses reçues après un envoi différé). */
+export function openTutor(context: string, initial?: ChatMsg[]) {
+  if (initial) {
+    state = { open: true, context, initial, seq: state.seq + 1 }
+    emit()
+    return
+  }
   // « Capture » de l'écran : tout le texte visible au moment du clic, en plus de la fiche.
   let screen = ''
   try {
@@ -199,7 +219,7 @@ export function openTutor(context: string) {
   } catch {
     /* rien */
   }
-  state = { open: true, context: screen ? `${context}\n\nTexte affiché à l’écran :\n${screen}` : context }
+  state = { open: true, context: screen ? `${context}\n\nTexte affiché à l’écran :\n${screen}` : context, seq: state.seq + 1 }
   emit()
 }
 export function closeTutor() {
