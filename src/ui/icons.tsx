@@ -71,3 +71,10 @@ export const IconBack = (p: SVGProps<SVGSVGElement>) => (
     <path d="M15 5l-7 7 7 7" />
   </svg>
 )
+/** Verbes : deux maillons reliés (relier les formes). */
+export const IconLink = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" />
+    <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
+  </svg>
+)

@@ -11,6 +11,7 @@ import {
   newCardRecord,
   reviewPriority,
   type CardRecord,
+  type Grade,
 } from '../core/srs'
 import type { SessionState, SItem } from '../core/session'
 import { analyse, type Attempt, type Difficulty } from '../core/difficult'
@@ -352,4 +353,16 @@ export async function getDialogueResults() {
 
 export async function getCustomItems(): Promise<Item[]> {
   return db.custom.toArray()
+}
+
+// ---------- Section Verbes ----------
+
+/** Enregistre une forme travaillée dans la section Verbes (cartes « vb: » / « vp: », hors catalogue). */
+export async function recordVerbCard(id: string, grade: Grade, ok: boolean, now = new Date()): Promise<CardRecord> {
+  return db.transaction('rw', db.cards, async () => {
+    const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
+    const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now }, grade, now)
+    await db.cards.put(next)
+    return next
+  })
 }

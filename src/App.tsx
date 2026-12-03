@@ -13,9 +13,10 @@ import { TutorSheet } from './ui/Tutor'
 import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
-import { IconBook, IconChat, IconGear, IconHome } from './ui/icons'
+import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
+import { VerbsScreen } from './ui/VerbsScreen'
 
-type Tab = 'home' | 'words' | 'talk' | 'settings'
+type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -135,6 +136,7 @@ export default function App() {
                   onPracticeHard={() => void startHard()}
                 />
               )}
+              {tab === 'verbs' && <VerbsScreen />}
               {tab === 'talk' && <TalkList onOpen={setDialogue} />}
               {tab === 'settings' && <SettingsScreen />}
             </main>
@@ -144,6 +146,7 @@ export default function App() {
                   [
                     ['home', 'Accueil', IconHome],
                     ['words', 'Mots', IconBook],
+                    ['verbs', 'Verbes', IconLink],
                     ['talk', 'Parler', IconChat],
                     ['settings', 'Réglages', IconGear],
                   ] as const

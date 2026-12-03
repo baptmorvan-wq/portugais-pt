@@ -16,25 +16,7 @@ VERB_ITEM = {
     'conseguir': 'v.conseguir',
 }
 
-PARADIGMS = {
-    'ser': 'sou és é somos são fui foste foi fomos foram era eras era éramos eram',
-    'estar': 'estou estás está estamos estão estive estiveste esteve estivemos estiveram estava estavas estava estávamos estavam',
-    'ter': 'tenho tens tem temos têm tive tiveste teve tivemos tiveram tinha tinhas tinha tínhamos tinham',
-    'fazer': 'faço fazes faz fazemos fazem fiz fizeste fez fizemos fizeram fazia fazias fazia fazíamos faziam',
-    'ir': 'vou vais vai vamos vão fui foste foi fomos foram ia ias ia íamos iam',
-    'vir': 'venho vens vem vimos vêm vim vieste veio viemos vieram vinha vinhas vinha vínhamos vinham',
-    'querer': 'quero queres quer queremos querem quis quiseste quis quisemos quiseram queria querias queria queríamos queriam',
-    'poder': 'posso podes pode podemos podem pude pudeste pôde pudemos puderam podia podias podia podíamos podiam',
-    'saber': 'sei sabes sabe sabemos sabem soube soubeste soube soubemos souberam sabia sabias sabia sabíamos sabiam',
-    'dizer': 'digo dizes diz dizemos dizem disse disseste disse dissemos disseram dizia dizias dizia dizíamos diziam',
-    'pôr': 'ponho pões põe pomos põem pus puseste pôs pusemos puseram punha punhas punha púnhamos punham',
-    'dar': 'dou dás dá damos dão dei deste deu demos deram dava davas dava dávamos davam',
-    'ver': 'vejo vês vê vemos veem vi viste viu vimos viram via vias via víamos viam',
-    'ficar': 'fico ficas fica ficamos ficam fiquei ficaste ficou ficámos ficaram ficava ficavas ficava ficávamos ficavam',
-    'precisar': 'preciso precisas precisa precisamos precisam precisei precisaste precisou precisámos precisaram precisava precisavas precisava precisávamos precisavam',
-    'achar': 'acho achas acha achamos acham achei achaste achou achámos acharam achava achavas achava achávamos achavam',
-    'conseguir': 'consigo consegues consegue conseguimos conseguem consegui conseguiste conseguiu conseguimos conseguiram conseguia conseguias conseguia conseguíamos conseguiam',
-}
+# Les tables complètes (et les distracteurs) viennent de verbes.py.
 
 F = [
 # ser
