@@ -1,7 +1,9 @@
 // Export / import : sauvegarde complète (JSON) et vocabulaire (CSV).
 import { db } from './db'
 import type { Catalog } from './catalog'
-import { MASTERY_LABEL, mastery, type CardRecord } from '../core/srs'
+import { MASTERY_LABEL, type CardRecord } from '../core/srs'
+import { dayKey, getProgress } from './repo'
+import { effectiveDue } from '../core/memory'
 import type { Item } from '../core/types'
 
 const FORMAT = 'portugais-pt-backup'
@@ -71,7 +73,7 @@ function csvCell(v: unknown): string {
 }
 
 export async function exportCSV(catalog: Catalog): Promise<string> {
-  const cards = new Map((await db.cards.toArray()).map((c) => [c.id, c]))
+  const { cards, memory } = await getProgress()
   const header = ['id', 'francais', 'portugais', 'exemple_pt', 'exemple_fr', 'niveau', 'themes', 'statut', 'reussites', 'erreurs', 'prochaine_revision']
   const rows = catalog.items
     .filter((it) => cards.get(it.id)?.learnedAt)
@@ -85,10 +87,10 @@ export async function exportCSV(catalog: Catalog): Promise<string> {
         it.ex.fr,
         it.level,
         it.themes.join(', '),
-        MASTERY_LABEL[mastery(c)],
+        MASTERY_LABEL[memory.get(c.id)?.level ?? 'court'],
         c.correct,
         c.wrong,
-        new Date(c.fsrs.due).toISOString().slice(0, 10),
+        dayKey(effectiveDue(c.fsrs.due, memory.get(c.id))),
       ]
     })
   return '﻿' + [header, ...rows].map((r) => r.map(csvCell).join(';')).join('\n')

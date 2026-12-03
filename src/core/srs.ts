@@ -95,15 +95,11 @@ export function isDue(rec: CardRecord, now: Date): boolean {
 
 export type Mastery = 'nouveau' | 'court' | 'long' | 'maitrise'
 
-/** Quatre niveaux simples, calculés à partir de la stabilité FSRS (en jours). */
-export function mastery(rec: CardRecord | undefined): Mastery {
-  if (!rec || !rec.learnedAt) return 'nouveau'
-  const s = rec.fsrs.stability
-  if (s >= 21) return 'maitrise'
-  if (s >= 5) return 'long'
-  return 'court'
-}
-
+/**
+ * Quatre niveaux. Le niveau d'un mot appris est calculé dans `core/memory.ts` à partir
+ * des rappels réellement réussis (jours différents, écarts croissants), et non de la seule
+ * stabilité prédite par FSRS : après un jour, FSRS prédit déjà 7 jours de stabilité.
+ */
 export const MASTERY_LABEL: Record<Mastery, string> = {
   nouveau: 'Nouveau',
   court: 'Court terme',
