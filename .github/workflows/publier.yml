@@ -56,6 +56,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || true
           pip install piper-tts
           python scripts/gen_audio.py --piper
 
