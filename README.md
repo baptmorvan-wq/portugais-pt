@@ -69,4 +69,4 @@ pip install edge-tts && npm run audio   # audio (nécessite Internet)
 
 ## Crédits
 
-FSRS (ts-fsrs, MIT). Ordre du vocabulaire vérifié avec FrequencyWords (Hermit Dave, CC BY-SA 4.0). Voix : Microsoft Edge TTS.
+FSRS (ts-fsrs, MIT). Ordre du vocabulaire vérifié avec FrequencyWords (Hermit Dave, CC BY-SA 4.0). Voix : Microsoft Edge TTS. Police : Fredoka (OFL). Animations : Noto Emoji Animation, Google (CC BY 4.0). Sons d’interface : kit SND (snd.dev, Ayako Taniguchi et INDUSTRIAL JP), utilisation gratuite.
