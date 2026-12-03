@@ -15,7 +15,7 @@ import { buildExercise, chooseType, distractorLevel, type Exercise } from '../co
 import { mulberry32 } from '../core/rng'
 import type { ExerciseType } from '../core/types'
 import type { CardRecord } from '../core/srs'
-import { getCards, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
+import { getCards, getDifficulties, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
@@ -49,8 +49,12 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   const [xp, setXp] = useState(0)
   const [comboShow, setComboShow] = useState<{ n: number; key: number } | null>(null)
 
+  // Mots difficiles au début de la séance, pour annoncer à la fin ceux qui en sont sortis.
+  const hardBefore = useRef<Set<string> | null>(null)
+
   useEffect(() => {
     getCards().then(setCards)
+    getDifficulties().then((d) => (hardBefore.current = new Set([...d].filter(([, x]) => x.hard).map(([id]) => id))))
     preloadAnim('star', 'fire', 'trophy', 'party')
   }, [])
 
@@ -182,7 +186,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   }
 
   if (step.kind === 'done') {
-    return <DoneScreen state={state} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
+    return <DoneScreen state={state} hardBefore={hardBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
   }
 
   const p = progress(state)
@@ -270,23 +274,41 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
 
 function DoneScreen({
   state,
+  hardBefore,
   stats,
   minutes,
   onExit,
   onStartLearn,
 }: {
   state: SessionState
+  hardBefore: Set<string> | null
   stats: { correct: number; wrong: number; learned: number; reviewed: number; xp: number; bestCombo: number }
   minutes: number
   onExit: () => void
   onStartLearn: (target: number) => void
 }) {
-  const { settings } = useApp()
+  const { settings, catalog } = useApp()
+  const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
   useEffect(() => {
     if (settings.sound) sfx.complete()
     saveSession(null)
+    if (hardBefore) {
+      const ids = new Set(state.items.map((i) => i.id))
+      getDifficulties().then((d) => {
+        const now = (id: string) => !!d.get(id)?.hard
+        setHardChange({
+          cleared: [...ids].filter((id) => hardBefore.has(id) && !now(id)),
+          added: [...ids].filter((id) => !hardBefore.has(id) && now(id)),
+        })
+      })
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  const words = (ids: string[]) =>
+    ids
+      .map((id) => catalog.byId.get(id)?.pt)
+      .filter(Boolean)
+      .join(', ')
   const total = stats.correct + stats.wrong
   const rate = total ? Math.round((stats.correct / total) * 100) : 100
   return (
@@ -318,6 +340,16 @@ function DoneScreen({
             <div>{Math.max(1, Math.round(minutes))} min</div>
           </div>
         </div>
+        {hardChange.cleared.length > 0 && (
+          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+            <b>Tu les connais maintenant :</b> <span lang="pt-PT">{words(hardChange.cleared)}</span>. {hardChange.cleared.length > 1 ? 'Ils sortent' : 'Il sort'} des mots difficiles.
+          </div>
+        )}
+        {hardChange.added.length > 0 && (
+          <div className="notice info small" style={{ textAlign: 'left', marginTop: 12 }}>
+            <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>. {hardChange.added.length > 1 ? 'Ils reviendront' : 'Il reviendra'} chaque jour jusqu’à ce que tu {hardChange.added.length > 1 ? 'les' : 'le'} réussisses.
+          </div>
+        )}
         <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
           <b>{state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
           <p className="small muted" style={{ marginTop: 4 }}>

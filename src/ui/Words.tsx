@@ -3,25 +3,37 @@ import { TutorButton } from './Tutor'
 import { isFalseFriend, itemContext } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
-import { getCards } from '../data/repo'
+import { getCards, getDifficulties } from '../data/repo'
+import { ENTRY_RULE, EXIT_RULE, exitHint, exitProgress, type Difficulty } from '../core/difficult'
 import { MASTERY_LABEL, mastery, type CardRecord } from '../core/srs'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, AudioPair } from './Audio'
 
-type Filter = 'tous' | 'appris' | 'nouveaux'
+export type Filter = 'tous' | 'appris' | 'nouveaux' | 'difficiles'
 
-export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void }) {
+interface Props {
+  onLearnTheme: (theme: string) => void
+  onPracticeHard: () => void
+  initialFilter?: Filter
+}
+
+export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: Props) {
   const { catalog } = useApp()
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
+  const [diff, setDiff] = useState<Map<string, Difficulty>>(new Map())
   const [q, setQ] = useState('')
-  const [filter, setFilter] = useState<Filter>('tous')
+  const [filter, setFilter] = useState<Filter>(initialFilter)
   const [theme, setTheme] = useState('')
   const [open, setOpen] = useState<string | null>(null)
 
   useEffect(() => {
     getCards().then(setCards)
+    getDifficulties().then(setDiff)
   }, [])
+
+  const isHard = (id: string) => !!diff.get(id)?.hard && !!cards.get(id)?.learnedAt
+  const hardCount = useMemo(() => catalog.items.filter((it) => isHard(it.id)).length, [catalog, diff, cards]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const themes = useMemo(() => {
     const count = new Map<string, number>()
@@ -31,27 +43,48 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
 
   const list = useMemo(() => {
     const needle = stripAccents(q.toLowerCase().trim())
-    return catalog.items.filter((it) => {
+    const out = catalog.items.filter((it) => {
       const learned = !!cards.get(it.id)?.learnedAt
       if (filter === 'appris' && !learned) return false
       if (filter === 'nouveaux' && learned) return false
+      if (filter === 'difficiles' && !isHard(it.id)) return false
       if (theme && !it.themes.includes(theme)) return false
       if (needle && !stripAccents(`${it.pt} ${it.fr} ${(it.alt ?? []).join(' ')}`.toLowerCase()).includes(needle)) return false
       return true
     })
-  }, [catalog, cards, q, filter, theme])
+    // Les moins bien réussis en premier.
+    if (filter === 'difficiles') out.sort((a, b) => (diff.get(a.id)?.rate ?? 0) - (diff.get(b.id)?.rate ?? 0))
+    return out
+  }, [catalog, cards, diff, q, filter, theme]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="page">
       <h1>Vocabulaire</h1>
       <input className="search" type="search" placeholder="Chercher en français ou en portugais" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Chercher un mot" />
       <div className="chips" style={{ marginTop: 10 }}>
-        {(['tous', 'appris', 'nouveaux'] as Filter[]).map((f) => (
+        {(['tous', 'appris', 'nouveaux', 'difficiles'] as Filter[]).map((f) => (
           <button key={f} className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-            {f === 'tous' ? 'Tous' : f === 'appris' ? 'Appris' : 'À découvrir'}
+            {f === 'tous' ? 'Tous' : f === 'appris' ? 'Appris' : f === 'nouveaux' ? 'À découvrir' : `Difficiles (${hardCount})`}
           </button>
         ))}
       </div>
+      {filter === 'difficiles' && (
+        <div className="card hard-card" style={{ marginTop: 10 }}>
+          <p className="small" style={{ marginTop: 0 }}>
+            {ENTRY_RULE} Il revient alors chaque jour dans tes révisions, surtout en exercices où tu dois le retrouver toi-même, et tu dois le réussir 2 fois par séance.
+          </p>
+          <p className="small" style={{ fontWeight: 700 }}>{EXIT_RULE}</p>
+          {hardCount > 0 ? (
+            <button className="btn coral block" onClick={onPracticeHard}>
+              Les retravailler maintenant
+            </button>
+          ) : (
+            <p className="small muted" style={{ marginBottom: 0 }}>
+              Aucun mot difficile pour l’instant. Bravo !
+            </p>
+          )}
+        </div>
+      )}
       <select className="search" style={{ marginTop: 10 }} value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Thème">
         <option value="">Tous les thèmes</option>
         {themes.map(([t, n]) => (
@@ -70,6 +103,8 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
         {list.slice(0, 300).map((it) => {
           const c = cards.get(it.id)
           const m = mastery(c)
+          const d = diff.get(it.id)
+          const hard = isHard(it.id)
           const isOpen = open === it.id
           return (
             <div key={it.id}>
@@ -79,7 +114,13 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
                     {it.pt}
                   </div>
                   <div className="fr">{it.fr}</div>
+                  {hard && d && (
+                    <div className="hard-progress" role="progressbar" aria-label="Avancement pour sortir des mots difficiles" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(exitProgress(d) * 100)}>
+                      <div style={{ width: `${Math.round(exitProgress(d) * 100)}%` }} />
+                    </div>
+                  )}
                 </div>
+                {hard && <span className="badge hard">Difficile</span>}
                 <span className={`badge ${m === 'nouveau' ? 'soft' : 'mastery-' + m}`}>{m === 'nouveau' ? it.level : MASTERY_LABEL[m]}</span>
               </button>
               {isOpen && (
@@ -104,6 +145,12 @@ export function Words({ onLearnTheme }: { onLearnTheme: (theme: string) => void 
                       <>
                         <br />
                         {c.correct} réussite(s), {c.wrong} erreur(s) · prochaine révision le {new Date(c.fsrs.due).toLocaleDateString('fr-FR')}
+                      </>
+                    )}
+                    {hard && d && (
+                      <>
+                        <br />
+                        <b>Mot difficile</b> : {exitHint(d)}
                       </>
                     )}
                   </p>

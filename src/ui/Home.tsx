@@ -11,9 +11,11 @@ interface Props {
   onLearn: (target: number) => void
   onResume: (s: SessionState) => void
   onTalk: () => void
+  onHard: () => void
+  onShowHard: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
+export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -130,6 +132,36 @@ export function Home({ onReview, onLearn, onResume, onTalk }: Props) {
             Apprendre quand même 5 mots
           </button>
         </p>
+      )}
+
+      {stats.hard.length > 0 && (
+        <>
+          <h2>Mots difficiles</h2>
+          <div className="card hard-card">
+            <div className="row spread" style={{ alignItems: 'baseline' }}>
+              <b style={{ fontSize: 18 }}>
+                {stats.hard.length} mot{stats.hard.length > 1 ? 's' : ''} à retravailler
+              </b>
+              <button className="btn ghost small" onClick={onShowHard}>
+                Voir la liste
+              </button>
+            </div>
+            <p className="small muted" style={{ margin: '6px 0 10px' }} lang="pt-PT">
+              {stats.hard
+                .slice(0, 5)
+                .map((id) => catalog.byId.get(id)?.pt)
+                .filter(Boolean)
+                .join(' · ')}
+              {stats.hard.length > 5 ? ' …' : ''}
+            </p>
+            <p className="small" style={{ marginTop: 0 }}>
+              Ils reviennent chaque jour dans tes révisions, et tu dois les réussir 2 fois. Tu peux aussi les travailler maintenant.
+            </p>
+            <button className="btn coral block" onClick={onHard}>
+              Retravailler mes mots difficiles
+            </button>
+          </div>
+        </>
       )}
 
       <h2>Tes 14 derniers jours</h2>

@@ -842,6 +842,33 @@ strong {
   }
 }
 
+/* Mots difficiles */
+.hard-card {
+  border: 2px solid color-mix(in srgb, var(--coral) 35%, var(--line));
+}
+.badge.hard {
+  background: var(--coral);
+  color: #fff;
+  margin-right: 6px;
+}
+.hard-progress {
+  margin-top: 6px;
+  height: 6px;
+  max-width: 160px;
+  border-radius: 6px;
+  background: var(--coral-soft);
+  overflow: hidden;
+}
+.hard-progress > div {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--coral);
+  transition: width 0.4s ease;
+}
+.notice.ok {
+  background: var(--mint-soft);
+  color: color-mix(in srgb, var(--mint) 55%, var(--ink));
+}
 /* Quand utiliser chaque temps (sous les conjugaisons) */
 .tense-hint { margin-top: 6px; padding-top: 6px; border-top: 1px dashed color-mix(in srgb, currentColor 18%, transparent); font-size: 12.5px; line-height: 1.35; text-align: left; }
 .tense-when { opacity: .8; }
