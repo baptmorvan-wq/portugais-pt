@@ -134,7 +134,7 @@ BASE2 = [
 ('b.escola', 'École', 'a escola', N, 'A1', [VI], 'Os miúdos estão na escola.', 'Les enfants sont à l’école.', 'escola', [], None),
 ('b.hospital', 'Hôpital', 'o hospital', N, 'A1', [VI], 'Ele está no hospital.', 'Il est à l’hôpital.', 'hospital', [], None),
 ('b.mar', 'Mer', 'o mar', N, 'A1', [VI], 'A água do mar está fria.', 'L’eau de la mer est froide.', 'mar', [], None),
-('b.rio', 'Fleuve / rivière', 'o rio', N, 'A1', [VI], 'Lisboa fica no rio Tejo.', 'Lisbonne est au bord du Tage.', 'rio', [], None),
+('b.rio', 'Fleuve / rivière', 'o rio', N, 'A1', [VI], 'Lisboa fica junto ao rio Tejo.', 'Lisbonne est au bord du Tage.', 'rio', [], None),
 ('b.aldeia', 'Village', 'a aldeia', N, 'A2', [VI], 'Os meus avós vivem numa aldeia.', 'Mes grands-parents vivent dans un village.', 'aldeia', [], None),
 ('b.pais', 'Pays', 'o país', N, 'A1', [VI], 'Portugal é um país pequeno.', 'Le Portugal est un petit pays.', 'país', [], 'País (pays) ≠ pais (parents).'),
 ('b.aviao', 'Avion', 'o avião', N, 'A1', [VI], 'O avião sai às seis da manhã.', 'L’avion part à six heures du matin.', 'avião', [], None),

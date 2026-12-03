@@ -15,6 +15,28 @@ describe('comparaison des réponses', () => {
     expect(matchAnswer('cansdo', ['cansado']).quality).toBe('typo')
     expect(matchAnswer('por', ['ter']).ok).toBe(false)
   })
+  it('compte juste les accents oubliés ou en trop sur une phrase (à = a + a)', () => {
+    const r = matchAnswer('vamos a praia hoje', ['Vamos à praia hoje'])
+    expect(r.ok).toBe(true)
+    expect(r.quality).toBe('accents')
+    expect(matchAnswer('Vamos à praia hoje', ['vamos a praia hoje']).ok).toBe(true)
+  })
+  it('tolère tirets, espaces et lettres inversées', () => {
+    expect(matchAnswer('lembrar se', ['lembrar-se']).ok).toBe(true)
+    expect(matchAnswer('fim-de-semana', ['fim de semana']).ok).toBe(true)
+    expect(matchAnswer('porblema', ['problema']).quality).toBe('typo')
+  })
+  it('tolère plus de petites fautes sur une longue réponse', () => {
+    expect(matchAnswer('nao tenho a certesa', ['não tenho a certeza']).ok).toBe(true)
+    expect(matchAnswer('nao tnho a certesa', ['não tenho a certeza']).ok).toBe(true)
+    expect(matchAnswer('não tenho dinheiro', ['não tenho a certeza']).ok).toBe(false)
+  })
+  it('un autre mot du cours tapé tel quel reste une erreur', () => {
+    expect(matchAnswer('a avó', ['o avô', 'avô'], ['a avó', 'avó']).ok).toBe(false)
+    expect(matchAnswer('avo', ['o avô', 'avô'], ['a avó', 'avó']).ok).toBe(true)
+    expect(matchAnswer('bonito', ['bonita'], ['bonito']).ok).toBe(false)
+    expect(matchAnswer('bonitta', ['bonita'], ['bonito']).ok).toBe(true)
+  })
   it('refuse une mauvaise réponse', () => {
     expect(matchAnswer('levar', ['trazer']).ok).toBe(false)
   })

@@ -2091,10 +2091,7 @@
     "pt": "O que é que fizeste no fim de semana?",
     "fr": "Qu’est-ce que tu as fait ce week-end ?"
    },
-   "cloze": "fim de semana",
-   "alt": [
-    "fim-de-semana"
-   ]
+   "cloze": "fim de semana"
   },
   {
    "id": "v.comecar",
@@ -6332,7 +6329,7 @@
     "ville"
    ],
    "ex": {
-    "pt": "Lisboa fica no rio Tejo.",
+    "pt": "Lisboa fica junto ao rio Tejo.",
     "fr": "Lisbonne est au bord du Tage."
    },
    "cloze": "rio"
