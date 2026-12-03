@@ -14,6 +14,7 @@ import { HapticTap } from './Haptic'
 import { Lottie } from './Lottie'
 import { useApp } from './context'
 import { sfx } from '../platform/feedback'
+import { setEasy } from '../data/repo'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -476,7 +477,7 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
   const { settings } = useApp()
   // Le son part dans le toucher lui-même (iPhone refuse de jouer un son plus tard).
   const pairSound = (l: string | null, r: string | null) => {
-    if (settings.sound && l && r && l === r) sfx.pair()
+    if (settings.sound && l && r && l === r) sfx.pair(gone.size)
   }
   const tapL = (id: string) => {
     if (wrong) return
@@ -555,6 +556,11 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
     btn.current?.focus()
   }, [])
   const ok = result.correct
+  const [easy, setEasyState] = useState(false)
+  const toggleEasy = () => {
+    void setEasy(ex.item.id, !easy)
+    setEasyState(!easy)
+  }
   const showPt = ex.type === 'pt2fr' ? ex.item.pt : ex.type === 'cloze' || ex.type === 'conj' || ex.type === 'order' ? ex.item.ex.pt : ex.item.pt
   return (
     <div className={`sheet ${ok ? 'ok' : 'ko'}`} role="status" aria-live="assertive">
@@ -602,6 +608,11 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
             {showPt !== ex.item.pt && <SentenceVerbs text={showPt} prefer={verbOf(ex.item)} />}
           </div>
         </div>
+        {ok && (
+          <button className="linkish small" onClick={toggleEasy}>
+            {easy ? 'Écarté : il ne reviendra plus (annuler)' : 'Trop facile ? Ne plus me proposer ce mot'}
+          </button>
+        )}
         <button ref={btn} className={`btn block ${ok ? 'mint' : 'coral'}`} onClick={onNext}>
           Continuer
         </button>

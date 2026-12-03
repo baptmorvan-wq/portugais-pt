@@ -895,3 +895,39 @@ strong {
 .queue-conv { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .queue-conv:last-child { border-bottom: 0; }
 .queue-audio { display: block; width: 100%; max-width: 240px; height: 32px; margin-top: 6px; }
+
+/* ---------- Verbes : une couleur par personne, la même dans tous les temps ---------- */
+.pm { border-radius: 4px; padding: 0 1px; }
+.pm-1 { color: var(--violet); background: var(--violet-soft); }
+.pm-3 { color: var(--mint-ink); background: var(--mint-soft); }
+.pm-4 { color: var(--coral-deep); background: var(--coral-soft); }
+.pm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; align-items: center; }
+.conj-row.irr b { text-decoration: underline wavy color-mix(in srgb, var(--sun-deep) 70%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.bridge-rule { margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--blue); }
+details.derived { margin-top: 10px; }
+details.derived > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink-2); list-style: none; }
+details.derived > summary::before { content: '▸ '; }
+details.derived[open] > summary::before { content: '▾ '; }
+details.derived > summary::-webkit-details-marker { display: none; }
+
+.verb-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.verb-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line); font: inherit; color: inherit; cursor: pointer; }
+.verb-item:active { transform: scale(0.98); }
+.verb-item .inf { font-weight: 800; font-size: 17px; }
+.verb-item .fr { color: var(--ink-2); font-size: 14px; flex: 1; }
+.verb-item[aria-disabled='true'] { opacity: .55; }
+.bridges { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.bridge { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; border-left: 3px solid var(--blue-soft); }
+.bridge .from { font-weight: 800; font-size: 17px; color: var(--blue); }
+.drill-prompt { text-align: center; margin: 12px 0; }
+.drill-prompt .who { font-size: 30px; font-weight: 800; }
+.drill-prompt .what { font-size: 18px; color: var(--ink-2); margin-top: 4px; }
+.drill-answer { font-size: 30px; font-weight: 800; text-align: center; }
+.drill-hint { margin-top: 10px; }
+.mini-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 10px; font-size: 15px; }
+.mini-row .cell { padding: 2px 6px; border-radius: 8px; }
+.mini-row .cell.target { background: var(--sun-soft); outline: 2px solid var(--sun); }
+.progress-dots { display: flex; gap: 4px; justify-content: center; margin: 4px 0 8px; }
+.progress-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.progress-dots span.done { background: var(--mint); }
+.progress-dots span.miss { background: var(--coral); }

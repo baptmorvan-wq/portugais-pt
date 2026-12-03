@@ -146,7 +146,7 @@ select {
 
 .tabbar nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   width: 100%;
   max-width: 560px;
 }
@@ -1114,3 +1114,18 @@ select {
 .tutor-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tutor-input { display: flex; gap: 8px; }
 .tutor-input .text-input { flex: 1; min-width: 0; }
+
+/* Petit lien discret (ex. « Trop facile ? ») sous la correction. */
+.linkish {
+  display: block;
+  margin: 6px auto 0;
+  padding: 6px 8px;
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.75;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  cursor: pointer;
+}

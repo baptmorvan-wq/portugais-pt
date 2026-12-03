@@ -1,5 +1,5 @@
 import type { Item } from '../core/types'
-import { findVerbs, verbData, type VerbHit } from '../core/verbs'
+import { findVerbs, INDICATIVE, isIrregularCell, personMarker, verbData, type VerbEntry, type VerbHit } from '../core/verbs'
 import { tenseInfo } from '../core/tenses'
 
 /** Quand utiliser ce temps, avec un exemple pt-PT et sa traduction. */
@@ -16,6 +16,9 @@ export function TenseHint({ tense }: { tense?: string }) {
 }
 
 const SHORT: Record<string, string> = {
+  'Subjonctif présent': 'subjonctif présent',
+  'Subjonctif imparfait': 'subjonctif imparfait',
+  'Subjonctif futur': 'subjonctif futur',
   'Présent': 'présent',
   'Passé (pretérito perfeito)': 'passé',
   'Imparfait': 'imparfait',
@@ -36,34 +39,94 @@ function describe(h: VerbHit, text: string): string {
   return `${SHORT[t] ?? t}, ${persons[p]}`
 }
 
-export function VerbTable({ hit }: { hit: VerbHit }) {
-  const { tenses, persons } = verbData()
+/** Une forme avec sa marque de personne en couleur (la même couleur dans tous les temps). */
+export function ConjForm({ form, person }: { form: string; person: number }) {
+  const [head, mark] = personMarker(form, person)
+  return (
+    <b lang="pt-PT">
+      {head}
+      {mark && <span className={`pm pm-${person}`}>{mark}</span>}
+    </b>
+  )
+}
+
+function TenseBox({ v, t, used }: { v: VerbEntry; t: string; used: (t: string, p: number) => boolean }) {
+  const { persons, bridges } = verbData()
+  const bridge = bridges?.[t]
+  return (
+    <div className="tense">
+      <div className="tense-name">{t}</div>
+      {v.tenses[t]?.map((f, p) =>
+        f ? (
+          <div key={p} className={`conj-row${used(t, p) ? ' used' : ''}${isIrregularCell(v, t, p) ? ' irr' : ''}`}>
+            <span className="pers">{persons[p].split(' / ')[0]}</span> <ConjForm form={f} person={p} />
+          </div>
+        ) : null,
+      )}
+      {bridge && <div className="bridge-rule">↪ {bridge.rule}</div>}
+      <TenseHint tense={t} />
+    </div>
+  )
+}
+
+export function VerbTable({ hit, compact = false }: { hit: VerbHit; compact?: boolean }) {
+  const { tenses } = verbData()
   const v = hit.verb
   const used = (t: string, p: number) => hit.cells.some(([ct, cp]) => ct === t && cp === p)
+  const main = tenses.filter((t) => INDICATIVE.includes(t))
+  const derived = tenses.filter((t) => !INDICATIVE.includes(t))
+  const derivedUsed = hit.cells.some(([t]) => derived.includes(t))
   return (
     <div className="verb-table">
       <div className="verb-meta">
         <span className={`badge ${v.kind === 'irrégulier' ? 'mastery-court' : 'mastery-maitrise'}`}>{v.kind}</span>
         <span className="small muted">groupe {v.group}</span>
+        {v.family && <span className="badge soft">famille : {v.family}</span>}
       </div>
       {v.note && <div className="small muted" style={{ marginTop: 4 }}>{v.note}</div>}
       {v.refl && <div className="small muted" style={{ marginTop: 4 }}>Verbe pronominal : levanto-me, levantas-te, levanta-se…</div>}
+      {!compact && <PersonLegend />}
       <div className="tense-grid">
-        {tenses.map((t) => (
-          <div key={t} className="tense">
-            <div className="tense-name">{t}</div>
-            {v.tenses[t]?.map((f, p) => (
-              <div key={p} className={`conj-row${used(t, p) ? ' used' : ''}`}>
-                <span className="pers">{persons[p].split(' / ')[0]}</span> <b lang="pt-PT">{f}</b>
-              </div>
-            ))}
-            <TenseHint tense={t} />
-          </div>
+        {main.map((t) => (
+          <TenseBox key={t} v={v} t={t} used={used} />
         ))}
       </div>
+      {derived.some((t) => v.tenses[t]) && (
+        <details className="derived" open={derivedUsed}>
+          <summary>Subjonctifs et impératif (B1) : ils se déduisent des formes ci-dessus</summary>
+          <div className="tense-grid">
+            {derived.map((t) => (
+              <TenseBox key={t} v={v} t={t} used={used} />
+            ))}
+          </div>
+        </details>
+      )}
       <div className="small muted" style={{ marginTop: 6 }}>
+        {v.participle && (
+          <>
+            Participe : <b lang="pt-PT">{v.participle}</b> (tenho {v.participle}). {' '}
+          </>
+        )}
         À l’oral, le futur se dit surtout avec ir + infinitif : vou {v.inf}, vais {v.inf}…
       </div>
+    </div>
+  )
+}
+
+/** Légende des couleurs : une couleur par personne, identique dans tous les temps. */
+export function PersonLegend() {
+  return (
+    <div className="pm-legend small">
+      <span>
+        tu <span className="pm pm-1">-s</span>
+      </span>
+      <span>
+        nós <span className="pm pm-3">-mos</span>
+      </span>
+      <span>
+        eles <span className="pm pm-4">-m</span>
+      </span>
+      <span className="muted">· surligné = irrégulier</span>
     </div>
   )
 }

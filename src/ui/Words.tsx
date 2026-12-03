@@ -3,9 +3,10 @@ import { TutorButton } from './Tutor'
 import { isFalseFriend, itemContext } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
-import { getCards, getDifficulties } from '../data/repo'
+import { getCards, getProgress, setEasy } from '../data/repo'
 import { ENTRY_RULE, EXIT_RULE, exitHint, exitProgress, type Difficulty } from '../core/difficult'
-import { MASTERY_LABEL, mastery, type CardRecord } from '../core/srs'
+import { MASTERY_LABEL, type CardRecord } from '../core/srs'
+import { effectiveDue, LONG_RULE, MASTER_RULE, nextStepHint, type MemoryState } from '../core/memory'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, AudioPair } from './Audio'
@@ -22,14 +23,18 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
   const { catalog } = useApp()
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
   const [diff, setDiff] = useState<Map<string, Difficulty>>(new Map())
+  const [memory, setMemory] = useState<Map<string, MemoryState>>(new Map())
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>(initialFilter)
   const [theme, setTheme] = useState('')
   const [open, setOpen] = useState<string | null>(null)
 
   useEffect(() => {
-    getCards().then(setCards)
-    getDifficulties().then(setDiff)
+    getProgress().then((p) => {
+      setCards(p.cards)
+      setDiff(p.diff)
+      setMemory(p.memory)
+    })
   }, [])
 
   const isHard = (id: string) => !!diff.get(id)?.hard && !!cards.get(id)?.learnedAt
@@ -85,6 +90,13 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
           )}
         </div>
       )}
+      {filter === 'appris' && (
+        <div className="card" style={{ marginTop: 10 }}>
+          <p className="small" style={{ margin: 0 }}>
+            {LONG_RULE} {MASTER_RULE} Avant ça, le mot revient au plus tard 1, 3 puis 7 jours après chaque réussite.
+          </p>
+        </div>
+      )}
       <select className="search" style={{ marginTop: 10 }} value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Thème">
         <option value="">Tous les thèmes</option>
         {themes.map(([t, n]) => (
@@ -102,7 +114,8 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
       <div className="list-card">
         {list.slice(0, 300).map((it) => {
           const c = cards.get(it.id)
-          const m = mastery(c)
+          const mem = memory.get(it.id)
+          const m = c?.learnedAt ? (mem?.level ?? 'court') : 'nouveau'
           const d = diff.get(it.id)
           const hard = isHard(it.id)
           const isOpen = open === it.id
@@ -120,7 +133,8 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                     </div>
                   )}
                 </div>
-                {hard && <span className="badge hard">Difficile</span>}
+                {c?.easy && <span className="badge soft">Écarté</span>}
+                {hard && !c?.easy && <span className="badge hard">Difficile</span>}
                 <span className={`badge ${m === 'nouveau' ? 'soft' : 'mastery-' + m}`}>{m === 'nouveau' ? it.level : MASTERY_LABEL[m]}</span>
               </button>
               {isOpen && (
@@ -139,12 +153,27 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                   <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
                   {it.note && <p className={`small notice ${isFalseFriend(it.note) ? 'faux-ami' : 'info'}`}>{it.note}</p>}
+                  <button
+                    className="btn ghost small"
+                    onClick={async () => {
+                      await setEasy(it.id, !c?.easy)
+                      setCards(await getCards())
+                    }}
+                  >
+                    {c?.easy ? 'Remettre ce mot dans mes séances' : 'Trop facile : ne plus me le proposer'}
+                  </button>
                   <p className="small muted">
                     {it.level} · {it.themes.join(', ')}
                     {c?.learnedAt && (
                       <>
                         <br />
-                        {c.correct} réussite(s), {c.wrong} erreur(s) · prochaine révision le {new Date(c.fsrs.due).toLocaleDateString('fr-FR')}
+                        {c.correct} réussite(s), {c.wrong} erreur(s) · prochaine révision le {effectiveDue(c.fsrs.due, mem).toLocaleDateString('fr-FR')}
+                      </>
+                    )}
+                    {c?.learnedAt && mem && !hard && (
+                      <>
+                        <br />
+                        {nextStepHint(mem)}
                       </>
                     )}
                     {hard && d && (

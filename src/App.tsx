@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
+<<<<<<< HEAD
 import { startOfflineKeeper } from './platform/offline'
 import { sfx } from './platform/feedback'
+=======
+import { setSoundChoices, sfx } from './platform/feedback'
+>>>>>>> origin/main
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
@@ -15,9 +19,10 @@ import { QueuePanel } from './ui/TutorQueue'
 import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
-import { IconBook, IconChat, IconGear, IconHome } from './ui/icons'
+import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
+import { VerbsScreen } from './ui/VerbsScreen'
 
-type Tab = 'home' | 'words' | 'talk' | 'settings'
+type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -53,6 +58,10 @@ export default function App() {
     return () => evts.forEach((e) => window.removeEventListener(e, unlock))
   }, [reloadCatalog])
 
+  useEffect(() => {
+    setSoundChoices({ success: settings.successSound, pair: settings.pairSound })
+  }, [settings.successSound, settings.pairSound])
+
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => {
       const next = { ...s, ...patch }
@@ -76,9 +85,9 @@ export default function App() {
   if (!catalog) return <div className="app" aria-busy="true" />
 
   const startReview = async () => {
-    const cards = await getCards()
-    const hard = new Set(hardIds(await getDifficulties(), cards, catalog))
-    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard), unfinishedIds(cards, catalog), Date.now(), hard))
+    const { cards, diff, memory } = await getProgress()
+    const hard = new Set(hardIds(diff, cards, catalog))
+    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard, memory), unfinishedIds(cards, catalog), Date.now(), hard))
   }
   /** Séance dédiée aux mots difficiles, même s'ils ne sont pas encore à réviser. */
   const startHard = async () => {
@@ -139,6 +148,7 @@ export default function App() {
                   onPracticeHard={() => void startHard()}
                 />
               )}
+              {tab === 'verbs' && <VerbsScreen />}
               {tab === 'talk' && <TalkList onOpen={setDialogue} />}
               {tab === 'settings' && <SettingsScreen />}
             </main>
@@ -148,6 +158,7 @@ export default function App() {
                   [
                     ['home', 'Accueil', IconHome],
                     ['words', 'Mots', IconBook],
+                    ['verbs', 'Verbes', IconLink],
                     ['talk', 'Parler', IconChat],
                     ['settings', 'Réglages', IconGear],
                   ] as const
