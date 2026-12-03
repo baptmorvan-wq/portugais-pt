@@ -7,14 +7,14 @@ import {
   gradeFromOutcome,
   tomorrowMorning,
   isDue,
-  mastery,
   newCardRecord,
   reviewPriority,
   type CardRecord,
   type Grade,
 } from '../core/srs'
 import type { SessionState, SItem } from '../core/session'
-import { analyse, type Attempt, type Difficulty } from '../core/difficult'
+import { analyse, type Difficulty } from '../core/difficult'
+import { effectiveDue, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
 export function dayKey(d: Date): string {
   const y = d.getFullYear()
@@ -110,17 +110,40 @@ async function isHard(id: string): Promise<boolean> {
   return analyse(logs).hard
 }
 
-/** État « difficile » de chaque mot ayant au moins une réponse. */
-export async function getDifficulties(): Promise<Map<string, Difficulty>> {
-  const byItem = new Map<string, Attempt[]>()
+async function attemptsByItem(): Promise<Map<string, LoggedAttempt[]>> {
+  const byItem = new Map<string, LoggedAttempt[]>()
   await db.logs.each((l) => {
     const list = byItem.get(l.itemId)
     if (list) list.push(l)
     else byItem.set(l.itemId, [l])
   })
+  return byItem
+}
+
+function difficultiesFrom(byItem: Map<string, LoggedAttempt[]>): Map<string, Difficulty> {
   const out = new Map<string, Difficulty>()
   for (const [id, list] of byItem) out.set(id, analyse(list))
   return out
+}
+
+/** État « difficile » de chaque mot ayant au moins une réponse. */
+export async function getDifficulties(): Promise<Map<string, Difficulty>> {
+  return difficultiesFrom(await attemptsByItem())
+}
+
+/** Tout l'état d'apprentissage : planning FSRS, mots difficiles et niveau de mémoire prouvé. */
+export interface Progress {
+  cards: Map<string, CardRecord>
+  diff: Map<string, Difficulty>
+  memory: Map<string, MemoryState>
+}
+
+export async function getProgress(): Promise<Progress> {
+  const [cards, byItem] = await Promise.all([getCards(), attemptsByItem()])
+  const diff = difficultiesFrom(byItem)
+  const memory = new Map<string, MemoryState>()
+  for (const c of cards.values()) memory.set(c.id, memoryState(c.learnedAt, byItem.get(c.id) ?? [], !!diff.get(c.id)?.hard))
+  return { cards, diff, memory }
 }
 
 /** Mots difficiles du catalogue, les moins bien réussis d'abord. */
@@ -136,10 +159,22 @@ function hardDue(c: CardRecord, now: Date): boolean {
   return !c.lastSeen || dayKey(new Date(c.lastSeen)) !== dayKey(now)
 }
 
-/** Mots à réviser, les plus problématiques d'abord. Les mots difficiles reviennent chaque jour. */
-export function dueIds(cards: Map<string, CardRecord>, catalog: Catalog, now = new Date(), hard: Set<string> = new Set()): string[] {
+/**
+ * Mots à réviser, les plus problématiques d'abord. Les mots difficiles reviennent chaque jour.
+ * `memory` : un mot pas encore « long terme » revient au plus tard après 1, 3 puis 7 jours,
+ * même si FSRS prévoit plus loin (voir core/memory.ts).
+ */
+export function dueIds(
+  cards: Map<string, CardRecord>,
+  catalog: Catalog,
+  now = new Date(),
+  hard: Set<string> = new Set(),
+  memory: Map<string, MemoryState> = new Map(),
+): string[] {
+  const due = (c: CardRecord) =>
+    isDue(c, now) || (!!c.learnedAt && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() <= now.getTime())
   return [...cards.values()]
-    .filter((c) => catalog.byId.has(c.id) && !c.easy && (isDue(c, now) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
+    .filter((c) => catalog.byId.has(c.id) && !c.easy && (due(c) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
     .sort((a, b) => reviewPriority(b, now) + (hard.has(b.id) ? 5 : 0) - reviewPriority(a, now) - (hard.has(a.id) ? 5 : 0))
     .map((c) => c.id)
 }
@@ -225,14 +260,17 @@ export interface Stats {
 }
 
 export async function getStats(catalog: Catalog, now = new Date()): Promise<Stats> {
-  const cards = await getCards()
+  const { cards, diff, memory } = await getProgress()
   const days = await db.days.toArray()
-  const hard = hardIds(await getDifficulties(), cards, catalog)
+  const hard = hardIds(diff, cards, catalog)
   const dayMap = new Map(days.map((d) => [d.day, d]))
   const valid = [...cards.values()].filter((c) => catalog.byId.has(c.id))
   const learnedCards = valid.filter((c) => c.learnedAt)
   const byMastery: Record<string, number> = { court: 0, long: 0, maitrise: 0 }
-  for (const c of learnedCards) byMastery[mastery(c)] = (byMastery[mastery(c)] ?? 0) + 1
+  for (const c of learnedCards) {
+    const level = memory.get(c.id)?.level ?? 'court'
+    byMastery[level] = (byMastery[level] ?? 0) + 1
+  }
 
   const empty = (day: string): DayStat => ({ day, learned: 0, reviewed: 0, correct: 0, wrong: 0 })
   const recent: DayStat[] = []
@@ -268,7 +306,7 @@ export async function getStats(catalog: Catalog, now = new Date()): Promise<Stat
     learned: learnedCards.length,
     mastered: byMastery.maitrise,
     learning: learnedCards.length - byMastery.maitrise,
-    due: dueIds(cards, catalog, now, new Set(hard)).length,
+    due: dueIds(cards, catalog, now, new Set(hard), memory).length,
     remaining: catalog.items.length - valid.length,
     streak,
     today: dayMap.get(dayKey(now)) ?? empty(dayKey(now)),

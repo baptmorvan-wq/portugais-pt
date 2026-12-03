@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyGrade, gradeFromOutcome, isDue, mastery, newCardRecord, Rating, reviewPriority, tomorrowMorning } from '../../src/core/srs'
+import { applyGrade, gradeFromOutcome, isDue, newCardRecord, Rating, reviewPriority, tomorrowMorning } from '../../src/core/srs'
 
 const day = 86400000
 
@@ -39,7 +39,7 @@ describe('FSRS adapté', () => {
       t = new Date(new Date(rec.fsrs.due).getTime() + 1000)
       rec = applyGrade(rec, Rating.Easy, t)
     }
-    expect(mastery(rec)).toBe('maitrise')
+    expect(rec.fsrs.stability).toBeGreaterThan(21)
     expect(new Date(rec.fsrs.due).getTime() - t.getTime()).toBeLessThanOrEqual(366 * day)
   })
 

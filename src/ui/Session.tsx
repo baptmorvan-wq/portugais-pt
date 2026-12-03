@@ -14,8 +14,8 @@ import {
 import { buildExercise, chooseType, distractorLevel, type Exercise } from '../core/exercises'
 import { mulberry32 } from '../core/rng'
 import type { ExerciseType } from '../core/types'
-import type { CardRecord } from '../core/srs'
-import { getCards, getDifficulties, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
+import type { CardRecord, Mastery } from '../core/srs'
+import { getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
@@ -51,10 +51,15 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
 
   // Mots difficiles au début de la séance, pour annoncer à la fin ceux qui en sont sortis.
   const hardBefore = useRef<Set<string> | null>(null)
+  // Niveau de mémoire au début, pour annoncer les mots passés en long terme.
+  const levelBefore = useRef<Map<string, Mastery> | null>(null)
 
   useEffect(() => {
     getCards().then(setCards)
-    getDifficulties().then((d) => (hardBefore.current = new Set([...d].filter(([, x]) => x.hard).map(([id]) => id))))
+    getProgress().then((p) => {
+      hardBefore.current = new Set([...p.diff].filter(([, x]) => x.hard).map(([id]) => id))
+      levelBefore.current = new Map([...p.memory].map(([id, m]) => [id, m.level]))
+    })
     preloadAnim('star', 'fire', 'trophy', 'party')
   }, [])
 
@@ -186,7 +191,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   }
 
   if (step.kind === 'done') {
-    return <DoneScreen state={state} hardBefore={hardBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
+    return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
   }
 
   const p = progress(state)
@@ -275,6 +280,7 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
 function DoneScreen({
   state,
   hardBefore,
+  levelBefore,
   stats,
   minutes,
   onExit,
@@ -282,6 +288,7 @@ function DoneScreen({
 }: {
   state: SessionState
   hardBefore: Set<string> | null
+  levelBefore: Map<string, Mastery> | null
   stats: { correct: number; wrong: number; learned: number; reviewed: number; xp: number; bestCombo: number }
   minutes: number
   onExit: () => void
@@ -289,11 +296,18 @@ function DoneScreen({
 }) {
   const { settings, catalog } = useApp()
   const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
+  const [promoted, setPromoted] = useState<{ long: string[]; maitrise: string[] }>({ long: [], maitrise: [] })
   useEffect(() => {
     if (settings.sound) sfx.complete()
     saveSession(null)
+    const ids = new Set(state.items.map((i) => i.id))
+    if (levelBefore) {
+      getProgress().then((p) => {
+        const went = (to: Mastery) => [...ids].filter((id) => p.memory.get(id)?.level === to && levelBefore.get(id) !== to)
+        setPromoted({ long: went('long'), maitrise: went('maitrise') })
+      })
+    }
     if (hardBefore) {
-      const ids = new Set(state.items.map((i) => i.id))
       getDifficulties().then((d) => {
         const now = (id: string) => !!d.get(id)?.hard
         setHardChange({
@@ -340,6 +354,16 @@ function DoneScreen({
             <div>{Math.max(1, Math.round(minutes))} min</div>
           </div>
         </div>
+        {promoted.maitrise.length > 0 && (
+          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+            <b>Maîtrisé{promoted.maitrise.length > 1 ? 's' : ''} :</b> <span lang="pt-PT">{words(promoted.maitrise)}</span>. Retrouvé{promoted.maitrise.length > 1 ? 's' : ''} sans erreur après plus de 3 semaines.
+          </div>
+        )}
+        {promoted.long.length > 0 && (
+          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+            <b>Passé{promoted.long.length > 1 ? 's' : ''} en long terme :</b> <span lang="pt-PT">{words(promoted.long)}</span>. Retrouvé{promoted.long.length > 1 ? 's' : ''} du premier coup 3 jours différents, même après une semaine sans {promoted.long.length > 1 ? 'les' : 'le'} voir.
+          </div>
+        )}
         {hardChange.cleared.length > 0 && (
           <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
             <b>Tu les connais maintenant :</b> <span lang="pt-PT">{words(hardChange.cleared)}</span>. {hardChange.cleared.length > 1 ? 'Ils sortent' : 'Il sort'} des mots difficiles.

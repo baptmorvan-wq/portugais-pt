@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
@@ -77,9 +77,9 @@ export default function App() {
   if (!catalog) return <div className="app" aria-busy="true" />
 
   const startReview = async () => {
-    const cards = await getCards()
-    const hard = new Set(hardIds(await getDifficulties(), cards, catalog))
-    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard), unfinishedIds(cards, catalog), Date.now(), hard))
+    const { cards, diff, memory } = await getProgress()
+    const hard = new Set(hardIds(diff, cards, catalog))
+    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard, memory), unfinishedIds(cards, catalog), Date.now(), hard))
   }
   /** Séance dédiée aux mots difficiles, même s'ils ne sont pas encore à réviser. */
   const startHard = async () => {
