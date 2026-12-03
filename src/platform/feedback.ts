@@ -78,15 +78,33 @@ function loadSample(name: SampleName): Promise<void> {
   return loading.get(name)!
 }
 
+/**
+ * iPhone / iPad : on joue les sons avec un lecteur audio classique, comme les enregistrements
+ * de mots (que Baptiste entend). Web Audio y est trop capricieux : coupé par le bouton
+ * silencieux, interrompu après un enregistrement, bloqué tant qu'un toucher ne l'a pas débloqué.
+ */
+const IOS =
+  typeof navigator !== 'undefined' &&
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+
 function sample(name: SampleName, fallback: () => void, gain = 0.8, rate = 1) {
+  if (IOS) return playElement(name, gain, rate)
   const c = audio()
   const buf = buffers.get(name)
   if (!c) return
   if (buf === undefined) {
     void loadSample(name)
-    return fallback()
+    // Pas encore chargé : le fichier joué par un lecteur classique plutôt qu'un bip de secours.
+    return c.state === 'running' ? fallback() : playElement(name, gain, rate)
   }
   if (buf === null) return fallback()
+  // iPhone : si le contexte Web Audio n'est pas (encore) actif, on joue le même fichier avec un
+  // lecteur audio classique, comme les enregistrements de mots, qui eux fonctionnent toujours.
+  if (c.state !== 'running') {
+    void c.resume().catch(() => undefined)
+    playElement(name, gain, rate)
+    return
+  }
   whenRunning(c, () => {
     const src = c.createBufferSource()
     const g = c.createGain()
@@ -95,7 +113,52 @@ function sample(name: SampleName, fallback: () => void, gain = 0.8, rate = 1) {
     g.gain.value = gain
     src.connect(g).connect(c.destination)
     src.start()
+    lastPath = 'webaudio'
   })
+}
+
+const elements = new Map<SampleName, HTMLAudioElement>()
+let lastPath: 'webaudio' | 'element' | 'tone' | null = null
+
+function playElement(name: SampleName, gain: number, rate: number) {
+  try {
+    let el = elements.get(name)
+    if (!el) {
+      el = new Audio(`${import.meta.env.BASE_URL}sfx/${name}.mp3`)
+      el.preload = 'auto'
+      elements.set(name, el)
+    }
+    el.volume = Math.min(1, gain)
+    el.playbackRate = rate
+    el.currentTime = 0
+    lastPath = 'element'
+    void el.play().catch(() => undefined)
+  } catch {
+    /* rien */
+  }
+}
+
+/** Joue un buffer vide : astuce classique pour « débloquer » l'audio d'iOS pendant un toucher. */
+function silentKick(c: AudioContext) {
+  try {
+    const b = c.createBuffer(1, 1, 22050)
+    const src = c.createBufferSource()
+    src.buffer = b
+    src.connect(c.destination)
+    src.start(0)
+  } catch {
+    /* rien */
+  }
+}
+
+/** État de l'audio, pour le bouton « Tester les sons » des Réglages. */
+export function soundDiagnostics() {
+  return {
+    mode: IOS ? 'lecteur audio (iPhone)' : 'Web Audio',
+    context: ctx?.state ?? 'absent',
+    correctLoaded: buffers.get('correct') ? 'oui' : buffers.get('correct') === null ? 'échec' : 'pas encore',
+    lastPath,
+  }
 }
 
 // Retour au premier plan : on relance le contexte audio pour le prochain son.
@@ -121,6 +184,8 @@ export const sfx = {
     }, 0.7)
   },
   tap() {
+    // iPhone : un lecteur audio de plus couperait l'enregistrement en cours ; pas de tic sonore.
+    if (IOS) return
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)
   },
   /** Série de bonnes réponses (3, 5, 10… d'affilée). */
@@ -132,7 +197,20 @@ export const sfx = {
   },
   /** À appeler lors d'un premier toucher pour débloquer l'audio sur iOS ; précharge les sons. */
   unlock() {
-    if (!audio()) return
+    if (IOS) {
+      // Précharge les lecteurs pour que le premier son parte sans délai.
+      ;(['correct', 'wrong', 'combo', 'complete'] as SampleName[]).forEach((n) => {
+        if (!elements.has(n)) {
+          const el = new Audio(`${import.meta.env.BASE_URL}sfx/${n}.mp3`)
+          el.preload = 'auto'
+          elements.set(n, el)
+        }
+      })
+      return
+    }
+    const c = audio()
+    if (!c) return
+    if (c.state !== 'running') silentKick(c)
     ;(['correct', 'wrong', 'tap', 'combo', 'complete'] as SampleName[]).forEach((n) => void loadSample(n))
   },
 }

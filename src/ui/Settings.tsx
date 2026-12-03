@@ -6,10 +6,34 @@ import type { Settings as S } from '../data/repo'
 import { audioStatus, ptVoices, speak } from '../platform/tts'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
-import { vibrationSupported } from '../platform/feedback'
+import { sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
+
+function SoundTest() {
+  const [info, setInfo] = useState<string | null>(null)
+  return (
+    <div className="setting">
+      <div>
+        <div style={{ fontWeight: 700 }}>Tester les sons</div>
+        <div className="small muted">{info ?? 'Joue le son de bonne réponse. Monte le volume ; vérifie aussi le bouton silencieux.'}</div>
+      </div>
+      <button
+        className="btn ghost small"
+        onClick={() => {
+          sfx.correct()
+          setTimeout(() => {
+            const d = soundDiagnostics()
+            setInfo(`Mode : ${d.mode} · contexte : ${d.context} · dernier son : ${d.lastPath ?? 'aucun'}`)
+          }, 400)
+        }}
+      >
+        Écouter
+      </button>
+    </div>
+  )
+}
 
 function OfflineSetting() {
   const online = useOnline()
@@ -157,6 +181,7 @@ export function SettingsScreen() {
       <h2>Expérience</h2>
       <div className="list-card">
         <Toggle label="Sons" desc="Petits sons de réussite et d’erreur" value={settings.sound} onChange={(v) => set({ sound: v })} />
+        <SoundTest />
         <Toggle
           label="Vibrations"
           desc={vibrationSupported() ? 'Courte vibration à chaque réponse' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
