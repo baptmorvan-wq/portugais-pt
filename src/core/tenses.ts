@@ -46,6 +46,21 @@ const INFO: Record<string, TenseInfo> = {
     pt: 'Tenho dormido mal esta semana.',
     fr: 'Je dors mal cette semaine.',
   },
+  'subjonctif présent': {
+    when: 'Après un souhait, un conseil ou un doute : « espero que… », « talvez… », « é melhor que… ».',
+    pt: 'Espero que faças boa viagem.',
+    fr: 'J’espère que tu feras bon voyage.',
+  },
+  'subjonctif imparfait': {
+    when: 'Avec « se » pour une hypothèse (si j’avais…), ou après un souhait au passé.',
+    pt: 'Se tivesse tempo, ia contigo.',
+    fr: 'Si j’avais le temps, j’irais avec toi.',
+  },
+  'subjonctif futur': {
+    when: 'Après « quando », « se », « logo que » pour un futur : très courant au Portugal, sans équivalent en français.',
+    pt: 'Quando puderes, liga-me.',
+    fr: 'Quand tu pourras, appelle-moi.',
+  },
   'imparfait de politesse': {
     when: 'Pour demander poliment, comme « je voudrais ». Très courant au Portugal, à la place du conditionnel.',
     pt: 'Queria um café, se faz favor.',

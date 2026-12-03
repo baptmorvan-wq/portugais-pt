@@ -10,11 +10,59 @@ export interface VerbEntry {
   refl: boolean
   note: string | null
   tenses: Record<string, string[]>
+  /** Participe passé (forme courte pt-PT quand elle existe : pago, ganho, aceite). */
+  participle?: string
+  /** Famille d'irréguliers (« prétérit fort », « e → i (sinto) »…). */
+  family?: string
+  /** Cases qui s'écartent du modèle régulier ou de leur pont : [temps, personne]. */
+  irr?: [string, number][]
+}
+export interface Bridge {
+  /** Case d'où se déduit le temps : [temps ou « infinitif », personne]. */
+  from: [string, number]
+  rule: string
 }
 export interface VerbData {
   tenses: string[]
   persons: string[]
   verbs: Record<string, VerbEntry>
+  bridges?: Record<string, Bridge>
+  families?: Record<string, string>
+  /** Temps travaillés dans l'exercice oral. */
+  practice?: string[]
+  /** Pronoms dits avec la forme (eu, tu, ele, nós, eles). */
+  sayPronouns?: string[]
+}
+
+/** Temps de l'indicatif : ceux qu'on repère dans les phrases avant les temps dérivés. */
+export const INDICATIVE = ['Présent', 'Passé (pretérito perfeito)', 'Imparfait', 'Futur', 'Conditionnel']
+
+/** Libellé court d'un temps (« Passé (pretérito perfeito) » → « passé »). */
+export function shortTense(t: string): string {
+  return t.split(' (')[0].toLowerCase()
+}
+
+/**
+ * Marque de personne en fin de forme, identique dans presque tous les temps :
+ * tu → -s (-ste au passé), nós → -mos, eles → -m / -ão. Renvoie [début, marque].
+ */
+export function personMarker(form: string, person: number): [string, string] {
+  const cut = (n: number): [string, string] => [form.slice(0, form.length - n), form.slice(form.length - n)]
+  if (!form) return ['', '']
+  if (person === 1) {
+    if (/ste$/.test(form)) return cut(3)
+    if (/s$/.test(form)) return cut(1)
+  }
+  if (person === 3 && /mos$/.test(form)) return cut(3)
+  if (person === 4) {
+    if (/ão$/.test(form)) return cut(2)
+    if (/m$/.test(form)) return cut(1)
+  }
+  return [form, '']
+}
+
+export function isIrregularCell(v: VerbEntry, tense: string, person: number): boolean {
+  return !!v.irr?.some(([t, p]) => t === tense && p === person)
 }
 export interface VerbHit {
   verb: VerbEntry
@@ -38,7 +86,8 @@ export function setVerbs(d: VerbData) {
   }
   for (const v of Object.values(d.verbs)) {
     add(v.inf, { inf: v.inf, tense: null, person: -1 })
-    for (const [t, forms] of Object.entries(v.tenses)) forms.forEach((f, p) => add(f, { inf: v.inf, tense: t, person: p }))
+    // L'impératif est repéré à part (verbe en tête de phrase), il partage ses formes avec d'autres temps.
+    for (const [t, forms] of Object.entries(v.tenses)) if (t !== 'Impératif') forms.forEach((f, p) => f && add(f, { inf: v.inf, tense: t, person: p }))
   }
 }
 
@@ -70,6 +119,11 @@ export function findVerbs(text: string, prefer?: string): VerbHit[] {
       if (f.tense) h.cells.push([f.tense, f.person])
       hits.set(f.inf, h)
     }
+  }
+  // « vai » est d'abord un présent : on ne garde les subjonctifs que s'il n'y a pas d'indicatif.
+  for (const h of hits.values()) {
+    const ind = h.cells.filter(([t]) => INDICATIVE.includes(t))
+    if (ind.length) h.cells = ind
   }
   return [...hits.values()]
 }
