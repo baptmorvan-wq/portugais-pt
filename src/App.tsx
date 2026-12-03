@@ -5,11 +5,13 @@ import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
+import { startOfflineKeeper } from './platform/offline'
 import { sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
 import { TutorSheet } from './ui/Tutor'
+import { QueuePanel } from './ui/TutorQueue'
 import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
@@ -41,6 +43,8 @@ export default function App() {
   useEffect(() => {
     Promise.all([reloadCatalog(), getSettings().then(setSettings)]).catch((e) => setError(String(e?.message ?? e)))
     void requestPersistence()
+    // Hors ligne déjà téléchargé : on le garde complet tout seul (nouveaux mots, nouvelle version).
+    startOfflineKeeper()
     // iOS n'autorise l'audio qu'à la fin d'un toucher (touchend / click), pas au pointerdown :
     // on relance à chaque toucher tant que le son n'est pas actif (il peut être interrompu plus tard).
     const unlock = () => sfx.unlock()
@@ -161,6 +165,7 @@ export default function App() {
           </div>
         )}
         <TutorSheet />
+        <QueuePanel />
       </div>
     </AppContext.Provider>
   )

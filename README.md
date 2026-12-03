@@ -12,6 +12,8 @@ Application web installable (PWA) pour apprendre le **portugais du Portugal (pt-
 - **Conversations** de difficulté croissante (A1 → B1), réponses à choisir ou à dire.
 - **Progression simple** : mots appris, maîtrisés, en cours, à réviser, série de jours, courbe sur 30 jours.
 - **Données sur le téléphone** (IndexedDB), export/import JSON, export CSV, ajout de mots perso par CSV.
+- **Hors ligne complet** : Réglages › Hors ligne › Télécharger. Tout reste sur le téléphone après fermeture et se complète tout seul dès qu'il y a du réseau (nouveaux mots, nouvelle version, publiée en « tout ou rien »).
+- **Robot sans réseau** : les questions (écrites ou dictées) sont gardées dans une file ; au retour du réseau, « Envoyer mes questions » sur l'accueil transcrit, envoie et range les réponses.
 
 ## Architecture
 
@@ -51,6 +53,7 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # tests unitaires
 npm run build && npm run test:e2e   # parcours complets
+npm run test:offline                # bot hors ligne : télécharge, coupe le réseau, ferme/relance 5 fois
 pip install edge-tts && npm run audio   # audio (nécessite Internet)
 ```
 
@@ -65,6 +68,7 @@ pip install edge-tts && npm run audio   # audio (nécessite Internet)
 - **Vibrations** : Safari sur iPhone ne permet pas de faire vibrer depuis une app web (l'astuce connue a été bloquée en iOS 26.5). Rien n'est simulé ; le réglage fonctionne sur Android.
 - **Reconnaissance vocale** : elle passe par la dictée d'Apple et peut ne rien renvoyer (bug WebKit connu, surtout après une lecture audio). L'app impose un délai de 8 s puis propose l'enregistrement : tu réécoutes ta voix et le modèle, et tu juges toi-même. La reconnaissance vérifie les mots, pas l'accent.
 - **Voix** : fichiers MP3 générés avec les voix neuronales pt-PT de Microsoft (Raquel, Duarte) via `edge-tts`, gratuit mais non officiel. Si un fichier manque, l'app utilise la voix pt-PT de l'iPhone (Réglages › Accessibilité › Contenu énoncé › Voix › Portugais (Portugal)).
+- **Hors ligne** : l'app installée sur l'écran d'accueil garde ses fichiers (iOS n'applique pas aux apps installées l'effacement des données au bout de 7 jours). iOS peut tout de même vider ce cache si le téléphone manque de place, ou si on supprime l'app de l'écran d'accueil : il suffit alors de retélécharger. Le robot (Gemini) a besoin du réseau : sans réseau ses questions attendent dans la file. La reconnaissance vocale des exercices passe par la dictée d'Apple : sans réseau elle peut ne pas répondre, l'enregistrement prend alors le relais.
 - **Synchronisation entre appareils** : pas encore ; utiliser l'export/import (par ex. via iCloud Drive).
 
 ## Crédits

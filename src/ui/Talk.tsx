@@ -117,6 +117,8 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       setSpeechMsg(
         out.kind === 'denied'
           ? 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
+          : out.kind === 'offline'
+          ? 'Sans réseau, la reconnaissance vocale ne répond pas. Dis ta réponse à voix haute puis touche-la ci-dessous.'
           : out.kind === 'timeout' || out.kind === 'unsupported'
           ? 'La reconnaissance vocale n’a rien renvoyé. Dis ta réponse à voix haute puis touche-la ci-dessous.'
           : 'Je n’ai rien entendu. Réessaie ou touche ta réponse.',
