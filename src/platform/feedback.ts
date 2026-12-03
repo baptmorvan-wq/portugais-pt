@@ -58,7 +58,7 @@ function toneNow(c: AudioContext, freq: number, start: number, dur: number, type
 
 // Sons enregistrés par des sound designers (kit gratuit snd.dev), lus via Web Audio
 // pour une latence minimale. Repli sur des sons générés si un fichier manque.
-type SampleName = 'correct' | 'wrong' | 'tap' | 'combo' | 'complete'
+type SampleName = 'correct' | 'wrong' | 'tap' | 'combo' | 'complete' | 'pair'
 const buffers = new Map<SampleName, AudioBuffer | null>()
 const loading = new Map<SampleName, Promise<void>>()
 
@@ -188,6 +188,10 @@ export const sfx = {
     if (IOS) return
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)
   },
+  /** Petite paire trouvée (exercice d'association) : discret, pas le son de réussite complet. */
+  pair() {
+    sample('pair', () => tone(988, 0, 0.08, 'sine', 0.08), 0.6)
+  },
   /** Série de bonnes réponses (3, 5, 10… d'affilée). */
   combo() {
     sample('combo', () => [659, 784, 988, 1319].forEach((f, i) => tone(f, i * 0.06, 0.16, 'triangle', 0.13)), 0.8)
@@ -199,7 +203,7 @@ export const sfx = {
   unlock() {
     if (IOS) {
       // Précharge les lecteurs pour que le premier son parte sans délai.
-      ;(['correct', 'wrong', 'combo', 'complete'] as SampleName[]).forEach((n) => {
+      ;(['correct', 'wrong', 'combo', 'complete', 'pair'] as SampleName[]).forEach((n) => {
         if (!elements.has(n)) {
           const el = new Audio(`${import.meta.env.BASE_URL}sfx/${n}.mp3`)
           el.preload = 'auto'
@@ -211,7 +215,7 @@ export const sfx = {
     const c = audio()
     if (!c) return
     if (c.state !== 'running') silentKick(c)
-    ;(['correct', 'wrong', 'tap', 'combo', 'complete'] as SampleName[]).forEach((n) => void loadSample(n))
+    ;(['correct', 'wrong', 'tap', 'combo', 'complete', 'pair'] as SampleName[]).forEach((n) => void loadSample(n))
   },
 }
 

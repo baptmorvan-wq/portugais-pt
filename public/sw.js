@@ -5,6 +5,8 @@
 // - Page et données : réseau d'abord (3 s max), cache en secours, pour avoir le contenu à jour.
 // - Audio : cache d'abord dans un cache à part, conservé d'une version à l'autre ;
 //   rempli au fil de l'écoute ou d'un coup par le bouton « Télécharger pour le hors ligne ».
+// Remplacé à chaque publication : un service worker différent force la remise à jour du cache.
+const BUILD = '__BUILD__'
 const APP = 'fala-app'
 const AUDIO = 'fala-audio'
 const KEEP = [APP, AUDIO]
@@ -60,6 +62,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('message', (e) => {
   if (e.data === 'precache') e.waitUntil(precache().catch(() => undefined))
+  if (e.data === 'version') e.source?.postMessage({ build: BUILD })
 })
 
 function timeout(ms) {
