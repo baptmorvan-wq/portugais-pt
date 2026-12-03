@@ -22,6 +22,8 @@ export interface SItem {
   /** Une fiche de rappel doit précéder le prochain exercice. */
   remind: boolean
   lastEx?: string
+  /** Mot difficile : il doit être réussi 2 fois, sous des formes différentes. */
+  hard?: boolean
 }
 
 export interface SessionState {
@@ -49,12 +51,14 @@ export const NEW_REPS = 3 // un nouveau mot doit être réussi 3 fois, sous des 
 export const REVIEW_REPS = 1
 export const COOLDOWN_OK = 2
 export const COOLDOWN_KO = 2
+export const HARD_REPS = 2
 
-function sitem(id: string, isNew: boolean): SItem {
+function sitem(id: string, isNew: boolean, hard = false): SItem {
   return {
     id,
     isNew,
-    needed: isNew ? NEW_REPS : REVIEW_REPS,
+    ...(hard && !isNew ? { hard: true } : {}),
+    needed: isNew ? NEW_REPS : hard ? HARD_REPS : REVIEW_REPS,
     correct: 0,
     errors: 0,
     cooldown: 0,
@@ -67,11 +71,12 @@ function sitem(id: string, isNew: boolean): SItem {
 /**
  * Session de révision. `resumeNew` : mots découverts lors d'une session
  * interrompue mais pas encore validés — on les revoit (avec leur fiche).
+ * `hard` : mots difficiles, qui doivent être réussis 2 fois au lieu d'une.
  */
-export function createReviewSession(dueIds: string[], resumeNew: string[] = [], now = Date.now()): SessionState {
+export function createReviewSession(dueIds: string[], resumeNew: string[] = [], now = Date.now(), hard: Set<string> = new Set()): SessionState {
   const items = [
     ...resumeNew.map((id) => ({ ...sitem(id, true), introduced: false })),
-    ...dueIds.filter((id) => !resumeNew.includes(id)).map((id) => sitem(id, false)),
+    ...dueIds.filter((id) => !resumeNew.includes(id)).map((id) => sitem(id, false, hard.has(id))),
   ]
   return { mode: 'review', createdAt: now, items, pending: [], target: 0, step: 0, maxActive: 3, lastMatchStep: 0 }
 }
@@ -197,7 +202,7 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
     } else {
       u.errors += 1
       // Un mot raté revient vite et doit être réussi plusieurs fois.
-      u.needed = Math.min(u.needed + 1, u.isNew ? NEW_REPS + 1 : 2)
+      u.needed = Math.min(u.needed + 1, u.isNew ? NEW_REPS + 1 : u.hard ? HARD_REPS + 1 : 2)
       u.cooldown = COOLDOWN_KO
       u.remind = u.errors >= 2
     }
@@ -216,7 +221,7 @@ export function isFinished(s: SessionState): boolean {
 
 export function progress(s: SessionState): { done: number; total: number } {
   const totalItems = s.mode === 'learn' ? Math.min(s.target, s.items.length + s.pending.length) : s.items.length
-  const units = (i: SItem) => (i.isNew ? NEW_REPS : REVIEW_REPS)
+  const units = (i: SItem) => (i.isNew ? NEW_REPS : i.hard ? HARD_REPS : REVIEW_REPS)
   const total = s.items.reduce((n, i) => n + units(i) + i.errors, 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
   const done = s.items.reduce((n, i) => n + i.correct, 0)
   return { done: Math.min(done, total), total: Math.max(total, 1) }

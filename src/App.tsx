@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
@@ -30,6 +30,7 @@ export default function App() {
   }
   const [dialogue, setDialogue] = useState<Dialogue | null>(null)
   const [homeKey, setHomeKey] = useState(0)
+  const [wordsHard, setWordsHard] = useState(false)
 
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(await getCustomItems())
@@ -69,7 +70,14 @@ export default function App() {
 
   const startReview = async () => {
     const cards = await getCards()
-    setSession(createReviewSession(dueIds(cards, catalog), unfinishedIds(cards, catalog)))
+    const hard = new Set(hardIds(await getDifficulties(), cards, catalog))
+    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard), unfinishedIds(cards, catalog), Date.now(), hard))
+  }
+  /** Séance dédiée aux mots difficiles, même s'ils ne sont pas encore à réviser. */
+  const startHard = async () => {
+    const cards = await getCards()
+    const ids = hardIds(await getDifficulties(), cards, catalog)
+    if (ids.length) setSession(createReviewSession(ids, [], Date.now(), new Set(ids)))
   }
   const startLearn = async (target: number, theme?: string) => {
     const cards = await getCards()
@@ -108,13 +116,20 @@ export default function App() {
                   onLearn={(n) => void startLearn(n)}
                   onResume={(s) => setSession(s)}
                   onTalk={() => setTab('talk')}
+                  onHard={() => void startHard()}
+                  onShowHard={() => {
+                    setWordsHard(true)
+                    setTab('words')
+                  }}
                 />
               )}
               {tab === 'words' && (
                 <Words
+                  initialFilter={wordsHard ? 'difficiles' : 'tous'}
                   onLearnTheme={(t) => {
                     void startLearn(5, t)
                   }}
+                  onPracticeHard={() => void startHard()}
                 />
               )}
               {tab === 'talk' && <TalkList onOpen={setDialogue} />}
@@ -130,7 +145,10 @@ export default function App() {
                     ['settings', 'Réglages', IconGear],
                   ] as const
                 ).map(([id, label, Icon]) => (
-                  <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+                  <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined} onClick={() => {
+                    setWordsHard(false)
+                    setTab(id)
+                  }}>
                     <Icon />
                     {label}
                   </button>

@@ -70,6 +70,9 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
     return pick(opts(['fr2pt', 'say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
   }
 
+  // Mot difficile : surtout de la production (le retrouver soi-même), pas un simple QCM.
+  if (si.hard) return pick(opts(['say', 'fr2pt', canCloze(item) && 'cloze', caps.typing && 'type', caps.audio && 'listen']), rng)
+
   // Révisions : le rappel actif « Dis-le, puis vérifie » est l'exercice principal.
   if (stability < 4) return pick(opts(['say', 'say', 'pt2fr', 'fr2pt', caps.audio && 'listen', canCloze(item) && 'cloze']), rng)
   if (stability < 21) {
