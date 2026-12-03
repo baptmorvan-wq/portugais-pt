@@ -10,6 +10,7 @@ import {
   newCardRecord,
   reviewPriority,
   type CardRecord,
+  type Grade,
 } from '../core/srs'
 import type { SessionState, SItem } from '../core/session'
 import { analyse, type Difficulty } from '../core/difficult'
@@ -94,6 +95,14 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
   })
 }
 
+/** Marque (ou démarque) un mot comme « trop facile » : il ne revient plus dans les séances. */
+export async function setEasy(id: string, easy: boolean, now = new Date()): Promise<void> {
+  await db.transaction('rw', db.cards, async () => {
+    const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
+    await db.cards.put({ ...rec, easy: easy || undefined })
+  })
+}
+
 // ---------- Mots difficiles ----------
 
 async function isHard(id: string): Promise<boolean> {
@@ -140,7 +149,7 @@ export async function getProgress(): Promise<Progress> {
 /** Mots difficiles du catalogue, les moins bien réussis d'abord. */
 export function hardIds(diff: Map<string, Difficulty>, cards: Map<string, CardRecord>, catalog: Catalog): string[] {
   return [...diff.entries()]
-    .filter(([id, d]) => d.hard && catalog.byId.has(id) && !!cards.get(id)?.learnedAt)
+    .filter(([id, d]) => d.hard && catalog.byId.has(id) && !!cards.get(id)?.learnedAt && !cards.get(id)?.easy)
     .sort((a, b) => a[1].rate - b[1].rate || b[1].since!.getTime() - a[1].since!.getTime())
     .map(([id]) => id)
 }
@@ -165,14 +174,14 @@ export function dueIds(
   const due = (c: CardRecord) =>
     isDue(c, now) || (!!c.learnedAt && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() <= now.getTime())
   return [...cards.values()]
-    .filter((c) => catalog.byId.has(c.id) && (due(c) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
+    .filter((c) => catalog.byId.has(c.id) && !c.easy && (due(c) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
     .sort((a, b) => reviewPriority(b, now) + (hard.has(b.id) ? 5 : 0) - reviewPriority(a, now) - (hard.has(a.id) ? 5 : 0))
     .map((c) => c.id)
 }
 
 /** Mots découverts lors d'une session interrompue, jamais validés. */
 export function unfinishedIds(cards: Map<string, CardRecord>, catalog: Catalog): string[] {
-  return [...cards.values()].filter((c) => !c.learnedAt && catalog.byId.has(c.id)).map((c) => c.id)
+  return [...cards.values()].filter((c) => !c.learnedAt && !c.easy && catalog.byId.has(c.id)).map((c) => c.id)
 }
 
 export interface NewWordFilter {
@@ -342,6 +351,10 @@ export interface Settings {
   manualContinue?: boolean
   slowRate: number
   voiceURI?: string
+  /** Son de bonne réponse choisi dans Réglages › Sons (voir SUCCESS_SOUNDS). */
+  successSound: string
+  /** Petit son « paire trouvée » (exercice Associer). */
+  pairSound: string
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -355,6 +368,8 @@ export const DEFAULT_SETTINGS: Settings = {
   autoAdvance: false,
   manualContinue: true,
   slowRate: 0.7,
+  successSound: 'snd-notif',
+  pairSound: 'snd-toggle',
 }
 
 export async function getSettings(): Promise<Settings> {
@@ -390,4 +405,16 @@ export async function getDialogueResults() {
 
 export async function getCustomItems(): Promise<Item[]> {
   return db.custom.toArray()
+}
+
+// ---------- Section Verbes ----------
+
+/** Enregistre une forme travaillée dans la section Verbes (cartes « vb: » / « vp: », hors catalogue). */
+export async function recordVerbCard(id: string, grade: Grade, ok: boolean, now = new Date()): Promise<CardRecord> {
+  return db.transaction('rw', db.cards, async () => {
+    const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
+    const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now }, grade, now)
+    await db.cards.put(next)
+    return next
+  })
 }

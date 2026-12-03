@@ -1,0 +1,171 @@
+// Section Verbes : choix des formes à travailler et corrigé qui diagnostique l'erreur.
+//
+// Deux sortes de cartes de répétition espacée (FSRS) :
+// - « forme » pour une case irrégulière d'un verbe (fazer, passé, eu → fiz) : elle s'apprend telle quelle ;
+// - « motif » pour une case régulière (verbes en -ar, passé, nós → -ámos) : à chaque révision,
+//   un verbe différent du même groupe, pour que la règle se généralise.
+import { isIrregularCell, personMarker, shortTense, type VerbData, type VerbEntry } from './verbs'
+import { isDue, type CardRecord } from './srs'
+import { shuffle, type Rng } from './rng'
+import { stripAccents } from './text'
+
+export interface DrillItem {
+  inf: string
+  tense: string
+  person: number
+  answer: string
+  cardId: string
+  kind: 'forme' | 'motif'
+}
+
+export const PERSONS_FR = ['je', 'tu', 'il / elle', 'nous', 'ils / elles']
+
+/** Identifiant de carte : rangé avec les cartes de mots, mais jamais dans le catalogue. */
+export function cardIdFor(v: VerbEntry, tense: string, person: number, data: VerbData): { id: string; kind: DrillItem['kind'] } {
+  const t = data.tenses.indexOf(tense)
+  if (isIrregularCell(v, tense, person)) return { id: `vb:${v.inf}:${t}:${person}`, kind: 'forme' }
+  return { id: `vp:${v.group}:${t}:${person}`, kind: 'motif' }
+}
+
+export function isVerbCardId(id: string): boolean {
+  return id.startsWith('vb:') || id.startsWith('vp:')
+}
+
+/**
+ * Choisit `n` formes parmi les verbes connus et les temps demandés :
+ * d'abord les cartes dues, puis les nouvelles, puis les moins bien sues.
+ * L'ordre final est mélangé : les temps alternent (plus efficace que par blocs, une fois chaque temps vu seul).
+ */
+export function pickDrill(
+  data: VerbData,
+  infs: string[],
+  tenses: string[],
+  cards: Map<string, CardRecord>,
+  n: number,
+  rng: Rng,
+  now = new Date(),
+): DrillItem[] {
+  const byCard = new Map<string, DrillItem[]>()
+  for (const inf of infs) {
+    const v = data.verbs[inf]
+    if (!v) continue
+    for (const tense of tenses) {
+      v.tenses[tense]?.forEach((answer, person) => {
+        if (!answer) return
+        const { id, kind } = cardIdFor(v, tense, person, data)
+        const l = byCard.get(id) ?? []
+        l.push({ inf, tense, person, answer, cardId: id, kind })
+        byCard.set(id, l)
+      })
+    }
+  }
+  const ids = shuffle([...byCard.keys()], rng)
+  const score = (id: string) => {
+    const c = cards.get(id)
+    if (!c) return 1 // nouvelle
+    if (isDue(c, now)) return 0 // à revoir
+    return 2 + c.fsrs.stability / 100
+  }
+  const chosen = ids.sort((a, b) => score(a) - score(b)).slice(0, n)
+  return shuffle(
+    chosen.map((id) => {
+      const opts = byCard.get(id)!
+      return opts[Math.floor(rng() * opts.length)]
+    }),
+    rng,
+  )
+}
+
+/** Nombre de cartes de verbes à revoir aujourd'hui. */
+export function dueVerbCards(cards: Map<string, CardRecord>, now = new Date()): number {
+  let n = 0
+  for (const c of cards.values()) if (isVerbCardId(c.id) && isDue(c, now)) n++
+  return n
+}
+
+// --- Corrigé -----------------------------------------------------------------
+
+const END: Record<string, Record<string, string[]>> = {
+  ar: {
+    'Présent': ['o', 'as', 'a', 'amos', 'am'],
+    'Passé (pretérito perfeito)': ['ei', 'aste', 'ou', 'ámos', 'aram'],
+    'Imparfait': ['ava', 'avas', 'ava', 'ávamos', 'avam'],
+  },
+  er: {
+    'Présent': ['o', 'es', 'e', 'emos', 'em'],
+    'Passé (pretérito perfeito)': ['i', 'este', 'eu', 'emos', 'eram'],
+    'Imparfait': ['ia', 'ias', 'ia', 'íamos', 'iam'],
+  },
+  ir: {
+    'Présent': ['o', 'es', 'e', 'imos', 'em'],
+    'Passé (pretérito perfeito)': ['i', 'iste', 'iu', 'imos', 'iram'],
+    'Imparfait': ['ia', 'ias', 'ia', 'íamos', 'iam'],
+  },
+}
+const FUT = ['ei', 'ás', 'á', 'emos', 'ão']
+const COND = ['ia', 'ias', 'ia', 'íamos', 'iam']
+
+/** Ce que donnerait la règle régulière (pour reconnaître « fazi » au lieu de « fiz »). */
+export function regularGuess(inf: string, tense: string, person: number): string | undefined {
+  const g = inf.slice(-2)
+  if (tense === 'Futur') return inf + FUT[person]
+  if (tense === 'Conditionnel') return inf + COND[person]
+  const e = END[g]?.[tense]
+  return e ? inf.slice(0, -2) + e[person] : undefined
+}
+
+export type DiagKind = 'personne' | 'temps' | 'accent' | 'regulier' | 'autre'
+export type Diagnosis = { ok: true } | { ok: false; kind: DiagKind; hint: string }
+
+const MARK_HINT = ['', 'la marque de « tu » est -s (-ste au passé)', '', 'la marque de « nós » est -mos', 'la marque de « eles » est -m (ou -ão)']
+
+function clean(s: string, pronoun: string): string {
+  let w = s.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ')
+  // « nós fizemos » est accepté : on enlève le pronom.
+  for (const p of [pronoun, 'eu', 'tu', 'ele', 'ela', 'você', 'nós', 'eles', 'elas', 'vocês']) if (w.startsWith(p + ' ')) w = w.slice(p.length + 1)
+  return w
+}
+
+/**
+ * Compare la réponse tapée à la forme attendue et explique l'erreur sans donner la réponse,
+ * pour laisser une deuxième chance (se corriger soi-même retient mieux que lire la correction).
+ */
+export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: VerbData): Diagnosis {
+  const w = clean(given, data.sayPronouns?.[item.person] ?? '')
+  if (w === item.answer) return { ok: true }
+  if (!w) return { ok: false, kind: 'autre', hint: 'Écris la forme, même si tu n’es pas sûr : se tromper puis corriger fait retenir.' }
+  const tName = shortTense(item.tense)
+  // La forme existe ailleurs dans la conjugaison du verbe ?
+  const same: [string, number][] = []
+  for (const [t, forms] of Object.entries(v.tenses)) if (t !== 'Impératif') forms.forEach((f, p) => f === w && same.push([t, p]))
+  if (same.length) {
+    const samePerson = same.find(([, p]) => p === item.person)
+    const sameTense = same.find(([t]) => t === item.tense)
+    if (samePerson) {
+      const [t] = samePerson
+      if (item.tense.startsWith('Passé') && t === 'Présent' && item.person === 3 && v.group === '-ar')
+        return { ok: false, kind: 'temps', hint: `« ${w} », c’est le présent. Au passé, « nós » des verbes en -ar prend un accent : -ámos.` }
+      return { ok: false, kind: 'temps', hint: `« ${w} » est bien la forme de « ${data.persons[item.person].split(' / ')[0]} », mais au ${shortTense(t)}. Ici, on veut le ${tName}.` }
+    }
+    if (sameTense) {
+      const [, p] = sameTense
+      const mark = MARK_HINT[item.person]
+      return {
+        ok: false,
+        kind: 'personne',
+        hint: `Bon temps ! Mais « ${w} » est la forme de « ${data.persons[p].split(' / ')[0]} ». Il faut celle de « ${data.persons[item.person].split(' / ')[0]} »${mark ? ` : ${mark}` : ''}.`,
+      }
+    }
+    const [t, p] = same[0]
+    return { ok: false, kind: 'temps', hint: `« ${w} » existe, mais c’est ${shortTense(t)}, « ${data.persons[p].split(' / ')[0]} ». Ici : ${tName}, « ${data.persons[item.person].split(' / ')[0]} ».` }
+  }
+  if (stripAccents(w) === stripAccents(item.answer)) return { ok: false, kind: 'accent', hint: 'Presque ! Seul un accent ne va pas. Regarde bien les voyelles.' }
+  const reg = regularGuess(v.inf, item.tense, item.person)
+  if (reg && w === reg && isIrregularCell(v, item.tense, item.person)) {
+    const fam = v.family ? ` (famille « ${v.family} »)` : ''
+    return { ok: false, kind: 'regulier', hint: `Bonne logique : c’est ce que donnerait la règle. Mais ${v.inf} est irrégulier ici${fam}.` }
+  }
+  const [, wantMark] = personMarker(item.answer, item.person)
+  if (wantMark && !w.endsWith(wantMark)) return { ok: false, kind: 'personne', hint: `Regarde la fin du mot : ${MARK_HINT[item.person]}.` }
+  return { ok: false, kind: 'autre', hint: `Pas tout à fait. Indice : la forme commence par « ${item.answer.slice(0, 2)}… ».` }
+}

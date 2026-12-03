@@ -4,7 +4,11 @@
   "Passé (pretérito perfeito)",
   "Imparfait",
   "Futur",
-  "Conditionnel"
+  "Conditionnel",
+  "Subjonctif présent",
+  "Subjonctif imparfait",
+  "Subjonctif futur",
+  "Impératif"
  ],
  "persons": [
   "eu",
@@ -12,6 +16,72 @@
   "ele / ela / você",
   "nós",
   "eles / elas / vocês"
+ ],
+ "bridges": {
+  "Subjonctif présent": {
+   "from": [
+    "Présent",
+    0
+   ],
+   "rule": "Forme « eu » du présent sans le -o, puis -e (verbes en -ar) ou -a (en -er/-ir) : faço → faça, fico → fique."
+  },
+  "Subjonctif imparfait": {
+   "from": [
+    "Passé (pretérito perfeito)",
+    4
+   ],
+   "rule": "Forme « eles » du passé sans -ram, puis -sse : fizeram → fizesse."
+  },
+  "Subjonctif futur": {
+   "from": [
+    "Passé (pretérito perfeito)",
+    4
+   ],
+   "rule": "Forme « eles » du passé sans -am : fizeram → fizer (quando fizeres, se puderes)."
+  },
+  "Impératif": {
+   "from": [
+    "Présent",
+    1
+   ],
+   "rule": "Tu : forme « tu » du présent sans le -s (falas → fala). Você, nós, vocês : le subjonctif présent."
+  },
+  "Futur": {
+   "from": [
+    "infinitif",
+    -1
+   ],
+   "rule": "L’infinitif entier + -ei, -ás, -á, -emos, -ão (sauf fazer → far-, dizer → dir-, trazer → trar-)."
+  },
+  "Conditionnel": {
+   "from": [
+    "infinitif",
+    -1
+   ],
+   "rule": "L’infinitif entier + -ia, -ias, -ia, -íamos, -iam (mêmes exceptions que le futur)."
+  }
+ },
+ "families": {
+  "prétérit fort": "Au passé, le radical change et « eu » ne finit pas par -i : fiz, disse, trouxe, quis, pude, soube, pus, tive, estive, vim. Ce radical sert ensuite aux subjonctifs imparfait et futur (fizesse, fizer).",
+  "peço / ouço": "Seule la forme « eu » du présent change (peço, ouço), et donc tout le subjonctif présent (peça, ouça).",
+  "o → u (durmo)": "Le o devient u à la forme « eu » du présent (durmo), et donc au subjonctif présent (durma).",
+  "e → i (sinto)": "Le e devient i à la forme « eu » du présent (sinto, visto, prefiro, consigo), et donc au subjonctif présent (sinta).",
+  "u → o (sobe)": "Le u devient o ouvert à tu, ele et eles au présent : sobes, sobe, sobem (mais subo, subimos).",
+  "-air (saio)": "Un i apparaît à « eu » (saio, caio) et un accent sur í au passé et à l’imparfait : saí, saía.",
+  "ser / ir": "Ser et ir ont exactement le même passé : fui, foste, foi, fomos, foram. C’est le contexte qui tranche.",
+  "ver / ler / dar": "Verbes très courts : vê, lê, dá ; au pluriel veem, leem, dão (sans accent depuis la réforme de 1990)."
+ },
+ "practice": [
+  "Présent",
+  "Passé (pretérito perfeito)",
+  "Imparfait"
+ ],
+ "sayPronouns": [
+  "eu",
+  "tu",
+  "ele",
+  "nós",
+  "eles"
  ],
  "verbs": {
   "pôr": {
@@ -22,6 +92,7 @@
    "group": "-er (ancien)",
    "refl": false,
    "note": null,
+   "participle": "posto",
    "tenses": {
     "Présent": [
      "ponho",
@@ -57,8 +128,139 @@
      "poria",
      "poríamos",
      "poriam"
+    ],
+    "Subjonctif présent": [
+     "ponha",
+     "ponhas",
+     "ponha",
+     "ponhamos",
+     "ponham"
+    ],
+    "Subjonctif imparfait": [
+     "pusesse",
+     "pusesses",
+     "pusesse",
+     "puséssemos",
+     "pusessem"
+    ],
+    "Subjonctif futur": [
+     "puser",
+     "puseres",
+     "puser",
+     "pusermos",
+     "puserem"
+    ],
+    "Impératif": [
+     "",
+     "põe",
+     "ponha",
+     "ponhamos",
+     "ponham"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     3
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     3
+    ],
+    [
+     "Imparfait",
+     4
+    ],
+    [
+     "Futur",
+     0
+    ],
+    [
+     "Futur",
+     1
+    ],
+    [
+     "Futur",
+     2
+    ],
+    [
+     "Futur",
+     3
+    ],
+    [
+     "Futur",
+     4
+    ],
+    [
+     "Conditionnel",
+     0
+    ],
+    [
+     "Conditionnel",
+     1
+    ],
+    [
+     "Conditionnel",
+     2
+    ],
+    [
+     "Conditionnel",
+     3
+    ],
+    [
+     "Conditionnel",
+     4
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "fazer": {
    "inf": "fazer",
@@ -68,6 +270,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "feito",
    "tenses": {
     "Présent": [
      "faço",
@@ -103,8 +306,111 @@
      "faria",
      "faríamos",
      "fariam"
+    ],
+    "Subjonctif présent": [
+     "faça",
+     "faças",
+     "faça",
+     "façamos",
+     "façam"
+    ],
+    "Subjonctif imparfait": [
+     "fizesse",
+     "fizesses",
+     "fizesse",
+     "fizéssemos",
+     "fizessem"
+    ],
+    "Subjonctif futur": [
+     "fizer",
+     "fizeres",
+     "fizer",
+     "fizermos",
+     "fizerem"
+    ],
+    "Impératif": [
+     "",
+     "faz",
+     "faça",
+     "façamos",
+     "façam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Futur",
+     0
+    ],
+    [
+     "Futur",
+     1
+    ],
+    [
+     "Futur",
+     2
+    ],
+    [
+     "Futur",
+     3
+    ],
+    [
+     "Futur",
+     4
+    ],
+    [
+     "Conditionnel",
+     0
+    ],
+    [
+     "Conditionnel",
+     1
+    ],
+    [
+     "Conditionnel",
+     2
+    ],
+    [
+     "Conditionnel",
+     3
+    ],
+    [
+     "Conditionnel",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "querer": {
    "inf": "querer",
@@ -114,6 +420,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "querido",
    "tenses": {
     "Présent": [
      "quero",
@@ -149,8 +456,99 @@
      "quereria",
      "quereríamos",
      "quereriam"
+    ],
+    "Subjonctif présent": [
+     "queira",
+     "queiras",
+     "queira",
+     "queiramos",
+     "queiram"
+    ],
+    "Subjonctif imparfait": [
+     "quisesse",
+     "quisesses",
+     "quisesse",
+     "quiséssemos",
+     "quisessem"
+    ],
+    "Subjonctif futur": [
+     "quiser",
+     "quiseres",
+     "quiser",
+     "quisermos",
+     "quiserem"
+    ],
+    "Impératif": [
+     "",
+     "quer",
+     "queira",
+     "queiramos",
+     "queiram"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "poder": {
    "inf": "poder",
@@ -160,6 +558,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "podido",
    "tenses": {
     "Présent": [
      "posso",
@@ -195,8 +594,63 @@
      "poderia",
      "poderíamos",
      "poderiam"
+    ],
+    "Subjonctif présent": [
+     "possa",
+     "possas",
+     "possa",
+     "possamos",
+     "possam"
+    ],
+    "Subjonctif imparfait": [
+     "pudesse",
+     "pudesses",
+     "pudesse",
+     "pudéssemos",
+     "pudessem"
+    ],
+    "Subjonctif futur": [
+     "puder",
+     "puderes",
+     "puder",
+     "pudermos",
+     "puderem"
+    ],
+    "Impératif": [
+     "",
+     "pode",
+     "possa",
+     "possamos",
+     "possam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "ter": {
    "inf": "ter",
@@ -206,6 +660,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "tido",
    "tenses": {
     "Présent": [
      "tenho",
@@ -241,8 +696,99 @@
      "teria",
      "teríamos",
      "teriam"
+    ],
+    "Subjonctif présent": [
+     "tenha",
+     "tenhas",
+     "tenha",
+     "tenhamos",
+     "tenham"
+    ],
+    "Subjonctif imparfait": [
+     "tivesse",
+     "tivesses",
+     "tivesse",
+     "tivéssemos",
+     "tivessem"
+    ],
+    "Subjonctif futur": [
+     "tiver",
+     "tiveres",
+     "tiver",
+     "tivermos",
+     "tiverem"
+    ],
+    "Impératif": [
+     "",
+     "tem",
+     "tenha",
+     "tenhamos",
+     "tenham"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     3
+    ],
+    [
+     "Imparfait",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "precisar": {
    "inf": "precisar",
@@ -252,6 +798,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "precisado",
    "tenses": {
     "Présent": [
      "preciso",
@@ -287,8 +834,37 @@
      "precisaria",
      "precisaríamos",
      "precisariam"
+    ],
+    "Subjonctif présent": [
+     "precise",
+     "precises",
+     "precise",
+     "precisemos",
+     "precisem"
+    ],
+    "Subjonctif imparfait": [
+     "precisasse",
+     "precisasses",
+     "precisasse",
+     "precisássemos",
+     "precisassem"
+    ],
+    "Subjonctif futur": [
+     "precisar",
+     "precisares",
+     "precisar",
+     "precisarmos",
+     "precisarem"
+    ],
+    "Impératif": [
+     "",
+     "precisa",
+     "precise",
+     "precisemos",
+     "precisem"
     ]
-   }
+   },
+   "irr": []
   },
   "tentar": {
    "inf": "tentar",
@@ -298,6 +874,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "tentado",
    "tenses": {
     "Présent": [
      "tento",
@@ -333,8 +910,37 @@
      "tentaria",
      "tentaríamos",
      "tentariam"
+    ],
+    "Subjonctif présent": [
+     "tente",
+     "tentes",
+     "tente",
+     "tentemos",
+     "tentem"
+    ],
+    "Subjonctif imparfait": [
+     "tentasse",
+     "tentasses",
+     "tentasse",
+     "tentássemos",
+     "tentassem"
+    ],
+    "Subjonctif futur": [
+     "tentar",
+     "tentares",
+     "tentar",
+     "tentarmos",
+     "tentarem"
+    ],
+    "Impératif": [
+     "",
+     "tenta",
+     "tente",
+     "tentemos",
+     "tentem"
     ]
-   }
+   },
+   "irr": []
   },
   "conseguir": {
    "inf": "conseguir",
@@ -344,6 +950,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "conseguido",
    "tenses": {
     "Présent": [
      "consigo",
@@ -379,8 +986,43 @@
      "conseguiria",
      "conseguiríamos",
      "conseguiriam"
+    ],
+    "Subjonctif présent": [
+     "consiga",
+     "consigas",
+     "consiga",
+     "consigamos",
+     "consigam"
+    ],
+    "Subjonctif imparfait": [
+     "conseguisse",
+     "conseguisses",
+     "conseguisse",
+     "conseguíssemos",
+     "conseguissem"
+    ],
+    "Subjonctif futur": [
+     "conseguir",
+     "conseguires",
+     "conseguir",
+     "conseguirmos",
+     "conseguirem"
+    ],
+    "Impératif": [
+     "",
+     "consegue",
+     "consiga",
+     "consigamos",
+     "consigam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "e → i (sinto)"
   },
   "achar": {
    "inf": "achar",
@@ -390,6 +1032,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "achado",
    "tenses": {
     "Présent": [
      "acho",
@@ -425,8 +1068,37 @@
      "acharia",
      "acharíamos",
      "achariam"
+    ],
+    "Subjonctif présent": [
+     "ache",
+     "aches",
+     "ache",
+     "achemos",
+     "achem"
+    ],
+    "Subjonctif imparfait": [
+     "achasse",
+     "achasses",
+     "achasse",
+     "achássemos",
+     "achassem"
+    ],
+    "Subjonctif futur": [
+     "achar",
+     "achares",
+     "achar",
+     "acharmos",
+     "acharem"
+    ],
+    "Impératif": [
+     "",
+     "acha",
+     "ache",
+     "achemos",
+     "achem"
     ]
-   }
+   },
+   "irr": []
   },
   "esperar": {
    "inf": "esperar",
@@ -436,6 +1108,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "esperado",
    "tenses": {
     "Présent": [
      "espero",
@@ -471,8 +1144,37 @@
      "esperaria",
      "esperaríamos",
      "esperariam"
+    ],
+    "Subjonctif présent": [
+     "espere",
+     "esperes",
+     "espere",
+     "esperemos",
+     "esperem"
+    ],
+    "Subjonctif imparfait": [
+     "esperasse",
+     "esperasses",
+     "esperasse",
+     "esperássemos",
+     "esperassem"
+    ],
+    "Subjonctif futur": [
+     "esperar",
+     "esperares",
+     "esperar",
+     "esperarmos",
+     "esperarem"
+    ],
+    "Impératif": [
+     "",
+     "espera",
+     "espere",
+     "esperemos",
+     "esperem"
     ]
-   }
+   },
+   "irr": []
   },
   "trazer": {
    "inf": "trazer",
@@ -482,6 +1184,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "trazido",
    "tenses": {
     "Présent": [
      "trago",
@@ -517,8 +1220,111 @@
      "traria",
      "traríamos",
      "trariam"
+    ],
+    "Subjonctif présent": [
+     "traga",
+     "tragas",
+     "traga",
+     "tragamos",
+     "tragam"
+    ],
+    "Subjonctif imparfait": [
+     "trouxesse",
+     "trouxesses",
+     "trouxesse",
+     "trouxéssemos",
+     "trouxessem"
+    ],
+    "Subjonctif futur": [
+     "trouxer",
+     "trouxeres",
+     "trouxer",
+     "trouxermos",
+     "trouxerem"
+    ],
+    "Impératif": [
+     "",
+     "traz",
+     "traga",
+     "tragamos",
+     "tragam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Futur",
+     0
+    ],
+    [
+     "Futur",
+     1
+    ],
+    [
+     "Futur",
+     2
+    ],
+    [
+     "Futur",
+     3
+    ],
+    [
+     "Futur",
+     4
+    ],
+    [
+     "Conditionnel",
+     0
+    ],
+    [
+     "Conditionnel",
+     1
+    ],
+    [
+     "Conditionnel",
+     2
+    ],
+    [
+     "Conditionnel",
+     3
+    ],
+    [
+     "Conditionnel",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "levar": {
    "inf": "levar",
@@ -528,6 +1334,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "levado",
    "tenses": {
     "Présent": [
      "levo",
@@ -563,8 +1370,37 @@
      "levaria",
      "levaríamos",
      "levariam"
+    ],
+    "Subjonctif présent": [
+     "leve",
+     "leves",
+     "leve",
+     "levemos",
+     "levem"
+    ],
+    "Subjonctif imparfait": [
+     "levasse",
+     "levasses",
+     "levasse",
+     "levássemos",
+     "levassem"
+    ],
+    "Subjonctif futur": [
+     "levar",
+     "levares",
+     "levar",
+     "levarmos",
+     "levarem"
+    ],
+    "Impératif": [
+     "",
+     "leva",
+     "leve",
+     "levemos",
+     "levem"
     ]
-   }
+   },
+   "irr": []
   },
   "tirar": {
    "inf": "tirar",
@@ -574,6 +1410,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "tirado",
    "tenses": {
     "Présent": [
      "tiro",
@@ -609,8 +1446,37 @@
      "tiraria",
      "tiraríamos",
      "tirariam"
+    ],
+    "Subjonctif présent": [
+     "tire",
+     "tires",
+     "tire",
+     "tiremos",
+     "tirem"
+    ],
+    "Subjonctif imparfait": [
+     "tirasse",
+     "tirasses",
+     "tirasse",
+     "tirássemos",
+     "tirassem"
+    ],
+    "Subjonctif futur": [
+     "tirar",
+     "tirares",
+     "tirar",
+     "tirarmos",
+     "tirarem"
+    ],
+    "Impératif": [
+     "",
+     "tira",
+     "tire",
+     "tiremos",
+     "tirem"
     ]
-   }
+   },
+   "irr": []
   },
   "deixar": {
    "inf": "deixar",
@@ -620,6 +1486,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "deixado",
    "tenses": {
     "Présent": [
      "deixo",
@@ -655,8 +1522,37 @@
      "deixaria",
      "deixaríamos",
      "deixariam"
+    ],
+    "Subjonctif présent": [
+     "deixe",
+     "deixes",
+     "deixe",
+     "deixemos",
+     "deixem"
+    ],
+    "Subjonctif imparfait": [
+     "deixasse",
+     "deixasses",
+     "deixasse",
+     "deixássemos",
+     "deixassem"
+    ],
+    "Subjonctif futur": [
+     "deixar",
+     "deixares",
+     "deixar",
+     "deixarmos",
+     "deixarem"
+    ],
+    "Impératif": [
+     "",
+     "deixa",
+     "deixe",
+     "deixemos",
+     "deixem"
     ]
-   }
+   },
+   "irr": []
   },
   "lembrar": {
    "inf": "lembrar",
@@ -666,6 +1562,7 @@
    "group": "-ar",
    "refl": true,
    "note": null,
+   "participle": "lembrado",
    "tenses": {
     "Présent": [
      "lembro",
@@ -701,8 +1598,37 @@
      "lembraria",
      "lembraríamos",
      "lembrariam"
+    ],
+    "Subjonctif présent": [
+     "lembre",
+     "lembres",
+     "lembre",
+     "lembremos",
+     "lembrem"
+    ],
+    "Subjonctif imparfait": [
+     "lembrasse",
+     "lembrasses",
+     "lembrasse",
+     "lembrássemos",
+     "lembrassem"
+    ],
+    "Subjonctif futur": [
+     "lembrar",
+     "lembrares",
+     "lembrar",
+     "lembrarmos",
+     "lembrarem"
+    ],
+    "Impératif": [
+     "",
+     "lembra",
+     "lembre",
+     "lembremos",
+     "lembrem"
     ]
-   }
+   },
+   "irr": []
   },
   "esquecer": {
    "inf": "esquecer",
@@ -712,6 +1638,7 @@
    "group": "-er",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "esquecido",
    "tenses": {
     "Présent": [
      "esqueço",
@@ -747,8 +1674,37 @@
      "esqueceria",
      "esqueceríamos",
      "esqueceriam"
+    ],
+    "Subjonctif présent": [
+     "esqueça",
+     "esqueças",
+     "esqueça",
+     "esqueçamos",
+     "esqueçam"
+    ],
+    "Subjonctif imparfait": [
+     "esquecesse",
+     "esquecesses",
+     "esquecesse",
+     "esquecêssemos",
+     "esquecessem"
+    ],
+    "Subjonctif futur": [
+     "esquecer",
+     "esqueceres",
+     "esquecer",
+     "esquecermos",
+     "esquecerem"
+    ],
+    "Impératif": [
+     "",
+     "esquece",
+     "esqueça",
+     "esqueçamos",
+     "esqueçam"
     ]
-   }
+   },
+   "irr": []
   },
   "ser": {
    "inf": "ser",
@@ -758,6 +1714,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "sido",
    "tenses": {
     "Présent": [
      "sou",
@@ -793,8 +1750,135 @@
      "seria",
      "seríamos",
      "seriam"
+    ],
+    "Subjonctif présent": [
+     "seja",
+     "sejas",
+     "seja",
+     "sejamos",
+     "sejam"
+    ],
+    "Subjonctif imparfait": [
+     "fosse",
+     "fosses",
+     "fosse",
+     "fôssemos",
+     "fossem"
+    ],
+    "Subjonctif futur": [
+     "for",
+     "fores",
+     "for",
+     "formos",
+     "forem"
+    ],
+    "Impératif": [
+     "",
+     "sê",
+     "seja",
+     "sejamos",
+     "sejam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     3
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     3
+    ],
+    [
+     "Imparfait",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "ser / ir"
   },
   "estar": {
    "inf": "estar",
@@ -804,6 +1888,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "estado",
    "tenses": {
     "Présent": [
      "estou",
@@ -839,8 +1924,107 @@
      "estaria",
      "estaríamos",
      "estariam"
+    ],
+    "Subjonctif présent": [
+     "esteja",
+     "estejas",
+     "esteja",
+     "estejamos",
+     "estejam"
+    ],
+    "Subjonctif imparfait": [
+     "estivesse",
+     "estivesses",
+     "estivesse",
+     "estivéssemos",
+     "estivessem"
+    ],
+    "Subjonctif futur": [
+     "estiver",
+     "estiveres",
+     "estiver",
+     "estivermos",
+     "estiverem"
+    ],
+    "Impératif": [
+     "",
+     "está",
+     "esteja",
+     "estejamos",
+     "estejam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "ir": {
    "inf": "ir",
@@ -850,6 +2034,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "ido",
    "tenses": {
     "Présent": [
      "vou",
@@ -885,8 +2070,111 @@
      "iria",
      "iríamos",
      "iriam"
+    ],
+    "Subjonctif présent": [
+     "vá",
+     "vás",
+     "vá",
+     "vamos",
+     "vão"
+    ],
+    "Subjonctif imparfait": [
+     "fosse",
+     "fosses",
+     "fosse",
+     "fôssemos",
+     "fossem"
+    ],
+    "Subjonctif futur": [
+     "for",
+     "fores",
+     "for",
+     "formos",
+     "forem"
+    ],
+    "Impératif": [
+     "",
+     "vai",
+     "vá",
+     "vamos",
+     "vão"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     3
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "ser / ir"
   },
   "vir": {
    "inf": "vir",
@@ -896,6 +2184,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "vindo",
    "tenses": {
     "Présent": [
      "venho",
@@ -931,8 +2220,99 @@
      "viria",
      "viríamos",
      "viriam"
+    ],
+    "Subjonctif présent": [
+     "venha",
+     "venhas",
+     "venha",
+     "venhamos",
+     "venham"
+    ],
+    "Subjonctif imparfait": [
+     "viesse",
+     "viesses",
+     "viesse",
+     "viéssemos",
+     "viessem"
+    ],
+    "Subjonctif futur": [
+     "vier",
+     "vieres",
+     "vier",
+     "viermos",
+     "vierem"
+    ],
+    "Impératif": [
+     "",
+     "vem",
+     "venha",
+     "venhamos",
+     "venham"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     3
+    ],
+    [
+     "Imparfait",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "saber": {
    "inf": "saber",
@@ -942,6 +2322,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "sabido",
    "tenses": {
     "Présent": [
      "sei",
@@ -977,8 +2358,95 @@
      "saberia",
      "saberíamos",
      "saberiam"
+    ],
+    "Subjonctif présent": [
+     "saiba",
+     "saibas",
+     "saiba",
+     "saibamos",
+     "saibam"
+    ],
+    "Subjonctif imparfait": [
+     "soubesse",
+     "soubesses",
+     "soubesse",
+     "soubéssemos",
+     "soubessem"
+    ],
+    "Subjonctif futur": [
+     "souber",
+     "souberes",
+     "souber",
+     "soubermos",
+     "souberem"
+    ],
+    "Impératif": [
+     "",
+     "sabe",
+     "saiba",
+     "saibamos",
+     "saibam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "dizer": {
    "inf": "dizer",
@@ -988,6 +2456,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "dito",
    "tenses": {
     "Présent": [
      "digo",
@@ -1023,8 +2492,111 @@
      "diria",
      "diríamos",
      "diriam"
+    ],
+    "Subjonctif présent": [
+     "diga",
+     "digas",
+     "diga",
+     "digamos",
+     "digam"
+    ],
+    "Subjonctif imparfait": [
+     "dissesse",
+     "dissesses",
+     "dissesse",
+     "disséssemos",
+     "dissessem"
+    ],
+    "Subjonctif futur": [
+     "disser",
+     "disseres",
+     "disser",
+     "dissermos",
+     "disserem"
+    ],
+    "Impératif": [
+     "",
+     "diz",
+     "diga",
+     "digamos",
+     "digam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Futur",
+     0
+    ],
+    [
+     "Futur",
+     1
+    ],
+    [
+     "Futur",
+     2
+    ],
+    [
+     "Futur",
+     3
+    ],
+    [
+     "Futur",
+     4
+    ],
+    [
+     "Conditionnel",
+     0
+    ],
+    [
+     "Conditionnel",
+     1
+    ],
+    [
+     "Conditionnel",
+     2
+    ],
+    [
+     "Conditionnel",
+     3
+    ],
+    [
+     "Conditionnel",
+     4
+    ],
+    [
+     "Impératif",
+     1
+    ]
+   ],
+   "family": "prétérit fort"
   },
   "falar": {
    "inf": "falar",
@@ -1034,6 +2606,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "falado",
    "tenses": {
     "Présent": [
      "falo",
@@ -1069,8 +2642,37 @@
      "falaria",
      "falaríamos",
      "falariam"
+    ],
+    "Subjonctif présent": [
+     "fale",
+     "fales",
+     "fale",
+     "falemos",
+     "falem"
+    ],
+    "Subjonctif imparfait": [
+     "falasse",
+     "falasses",
+     "falasse",
+     "falássemos",
+     "falassem"
+    ],
+    "Subjonctif futur": [
+     "falar",
+     "falares",
+     "falar",
+     "falarmos",
+     "falarem"
+    ],
+    "Impératif": [
+     "",
+     "fala",
+     "fale",
+     "falemos",
+     "falem"
     ]
-   }
+   },
+   "irr": []
   },
   "gostar": {
    "inf": "gostar",
@@ -1080,6 +2682,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "gostado",
    "tenses": {
     "Présent": [
      "gosto",
@@ -1115,8 +2718,37 @@
      "gostaria",
      "gostaríamos",
      "gostariam"
+    ],
+    "Subjonctif présent": [
+     "goste",
+     "gostes",
+     "goste",
+     "gostemos",
+     "gostem"
+    ],
+    "Subjonctif imparfait": [
+     "gostasse",
+     "gostasses",
+     "gostasse",
+     "gostássemos",
+     "gostassem"
+    ],
+    "Subjonctif futur": [
+     "gostar",
+     "gostares",
+     "gostar",
+     "gostarmos",
+     "gostarem"
+    ],
+    "Impératif": [
+     "",
+     "gosta",
+     "goste",
+     "gostemos",
+     "gostem"
     ]
-   }
+   },
+   "irr": []
   },
   "perceber": {
    "inf": "perceber",
@@ -1126,6 +2758,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "percebido",
    "tenses": {
     "Présent": [
      "percebo",
@@ -1161,8 +2794,37 @@
      "perceberia",
      "perceberíamos",
      "perceberiam"
+    ],
+    "Subjonctif présent": [
+     "perceba",
+     "percebas",
+     "perceba",
+     "percebamos",
+     "percebam"
+    ],
+    "Subjonctif imparfait": [
+     "percebesse",
+     "percebesses",
+     "percebesse",
+     "percebêssemos",
+     "percebessem"
+    ],
+    "Subjonctif futur": [
+     "perceber",
+     "perceberes",
+     "perceber",
+     "percebermos",
+     "perceberem"
+    ],
+    "Impératif": [
+     "",
+     "percebe",
+     "perceba",
+     "percebamos",
+     "percebam"
     ]
-   }
+   },
+   "irr": []
   },
   "dar": {
    "inf": "dar",
@@ -1172,6 +2834,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "dado",
    "tenses": {
     "Présent": [
      "dou",
@@ -1207,8 +2870,103 @@
      "daria",
      "daríamos",
      "dariam"
+    ],
+    "Subjonctif présent": [
+     "dê",
+     "dês",
+     "dê",
+     "demos",
+     "deem"
+    ],
+    "Subjonctif imparfait": [
+     "desse",
+     "desses",
+     "desse",
+     "déssemos",
+     "dessem"
+    ],
+    "Subjonctif futur": [
+     "der",
+     "deres",
+     "der",
+     "dermos",
+     "derem"
+    ],
+    "Impératif": [
+     "",
+     "dá",
+     "dê",
+     "demos",
+     "deem"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Subjonctif présent",
+     0
+    ],
+    [
+     "Subjonctif présent",
+     1
+    ],
+    [
+     "Subjonctif présent",
+     2
+    ],
+    [
+     "Subjonctif présent",
+     3
+    ],
+    [
+     "Subjonctif présent",
+     4
+    ],
+    [
+     "Impératif",
+     2
+    ],
+    [
+     "Impératif",
+     3
+    ],
+    [
+     "Impératif",
+     4
+    ]
+   ],
+   "family": "ver / ler / dar"
   },
   "ver": {
    "inf": "ver",
@@ -1218,6 +2976,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "visto",
    "tenses": {
     "Présent": [
      "vejo",
@@ -1253,8 +3012,71 @@
      "veria",
      "veríamos",
      "veriam"
+    ],
+    "Subjonctif présent": [
+     "veja",
+     "vejas",
+     "veja",
+     "vejamos",
+     "vejam"
+    ],
+    "Subjonctif imparfait": [
+     "visse",
+     "visses",
+     "visse",
+     "víssemos",
+     "vissem"
+    ],
+    "Subjonctif futur": [
+     "vir",
+     "vires",
+     "vir",
+     "virmos",
+     "virem"
+    ],
+    "Impératif": [
+     "",
+     "vê",
+     "veja",
+     "vejamos",
+     "vejam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     2
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ]
+   ],
+   "family": "ver / ler / dar"
   },
   "ficar": {
    "inf": "ficar",
@@ -1264,6 +3086,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "ficado",
    "tenses": {
     "Présent": [
      "fico",
@@ -1299,8 +3122,37 @@
      "ficaria",
      "ficaríamos",
      "ficariam"
+    ],
+    "Subjonctif présent": [
+     "fique",
+     "fiques",
+     "fique",
+     "fiquemos",
+     "fiquem"
+    ],
+    "Subjonctif imparfait": [
+     "ficasse",
+     "ficasses",
+     "ficasse",
+     "ficássemos",
+     "ficassem"
+    ],
+    "Subjonctif futur": [
+     "ficar",
+     "ficares",
+     "ficar",
+     "ficarmos",
+     "ficarem"
+    ],
+    "Impératif": [
+     "",
+     "fica",
+     "fique",
+     "fiquemos",
+     "fiquem"
     ]
-   }
+   },
+   "irr": []
   },
   "sair": {
    "inf": "sair",
@@ -1310,6 +3162,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "saído",
    "tenses": {
     "Présent": [
      "saio",
@@ -1345,8 +3198,87 @@
      "sairia",
      "sairíamos",
      "sairiam"
+    ],
+    "Subjonctif présent": [
+     "saia",
+     "saias",
+     "saia",
+     "saiamos",
+     "saiam"
+    ],
+    "Subjonctif imparfait": [
+     "saísse",
+     "saísses",
+     "saísse",
+     "saíssemos",
+     "saíssem"
+    ],
+    "Subjonctif futur": [
+     "sair",
+     "saíres",
+     "sair",
+     "sairmos",
+     "saírem"
+    ],
+    "Impératif": [
+     "",
+     "sai",
+     "saia",
+     "saiamos",
+     "saiam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     4
+    ]
+   ],
+   "family": "-air (saio)"
   },
   "chegar": {
    "inf": "chegar",
@@ -1356,6 +3288,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "chegado",
    "tenses": {
     "Présent": [
      "chego",
@@ -1391,8 +3324,37 @@
      "chegaria",
      "chegaríamos",
      "chegariam"
+    ],
+    "Subjonctif présent": [
+     "chegue",
+     "chegues",
+     "chegue",
+     "cheguemos",
+     "cheguem"
+    ],
+    "Subjonctif imparfait": [
+     "chegasse",
+     "chegasses",
+     "chegasse",
+     "chegássemos",
+     "chegassem"
+    ],
+    "Subjonctif futur": [
+     "chegar",
+     "chegares",
+     "chegar",
+     "chegarmos",
+     "chegarem"
+    ],
+    "Impératif": [
+     "",
+     "chega",
+     "chegue",
+     "cheguemos",
+     "cheguem"
     ]
-   }
+   },
+   "irr": []
   },
   "voltar": {
    "inf": "voltar",
@@ -1402,6 +3364,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "voltado",
    "tenses": {
     "Présent": [
      "volto",
@@ -1437,8 +3400,37 @@
      "voltaria",
      "voltaríamos",
      "voltariam"
+    ],
+    "Subjonctif présent": [
+     "volte",
+     "voltes",
+     "volte",
+     "voltemos",
+     "voltem"
+    ],
+    "Subjonctif imparfait": [
+     "voltasse",
+     "voltasses",
+     "voltasse",
+     "voltássemos",
+     "voltassem"
+    ],
+    "Subjonctif futur": [
+     "voltar",
+     "voltares",
+     "voltar",
+     "voltarmos",
+     "voltarem"
+    ],
+    "Impératif": [
+     "",
+     "volta",
+     "volte",
+     "voltemos",
+     "voltem"
     ]
-   }
+   },
+   "irr": []
   },
   "começar": {
    "inf": "começar",
@@ -1448,6 +3440,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "começado",
    "tenses": {
     "Présent": [
      "começo",
@@ -1483,8 +3476,37 @@
      "começaria",
      "começaríamos",
      "começariam"
+    ],
+    "Subjonctif présent": [
+     "comece",
+     "comeces",
+     "comece",
+     "comecemos",
+     "comecem"
+    ],
+    "Subjonctif imparfait": [
+     "começasse",
+     "começasses",
+     "começasse",
+     "começássemos",
+     "começassem"
+    ],
+    "Subjonctif futur": [
+     "começar",
+     "começares",
+     "começar",
+     "começarmos",
+     "começarem"
+    ],
+    "Impératif": [
+     "",
+     "começa",
+     "comece",
+     "comecemos",
+     "comecem"
     ]
-   }
+   },
+   "irr": []
   },
   "acabar": {
    "inf": "acabar",
@@ -1494,6 +3516,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "acabado",
    "tenses": {
     "Présent": [
      "acabo",
@@ -1529,8 +3552,37 @@
      "acabaria",
      "acabaríamos",
      "acabariam"
+    ],
+    "Subjonctif présent": [
+     "acabe",
+     "acabes",
+     "acabe",
+     "acabemos",
+     "acabem"
+    ],
+    "Subjonctif imparfait": [
+     "acabasse",
+     "acabasses",
+     "acabasse",
+     "acabássemos",
+     "acabassem"
+    ],
+    "Subjonctif futur": [
+     "acabar",
+     "acabares",
+     "acabar",
+     "acabarmos",
+     "acabarem"
+    ],
+    "Impératif": [
+     "",
+     "acaba",
+     "acabe",
+     "acabemos",
+     "acabem"
     ]
-   }
+   },
+   "irr": []
   },
   "pensar": {
    "inf": "pensar",
@@ -1540,6 +3592,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "pensado",
    "tenses": {
     "Présent": [
      "penso",
@@ -1575,8 +3628,37 @@
      "pensaria",
      "pensaríamos",
      "pensariam"
+    ],
+    "Subjonctif présent": [
+     "pense",
+     "penses",
+     "pense",
+     "pensemos",
+     "pensem"
+    ],
+    "Subjonctif imparfait": [
+     "pensasse",
+     "pensasses",
+     "pensasse",
+     "pensássemos",
+     "pensassem"
+    ],
+    "Subjonctif futur": [
+     "pensar",
+     "pensares",
+     "pensar",
+     "pensarmos",
+     "pensarem"
+    ],
+    "Impératif": [
+     "",
+     "pensa",
+     "pense",
+     "pensemos",
+     "pensem"
     ]
-   }
+   },
+   "irr": []
   },
   "ouvir": {
    "inf": "ouvir",
@@ -1586,6 +3668,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "ouvido",
    "tenses": {
     "Présent": [
      "ouço",
@@ -1621,8 +3704,43 @@
      "ouviria",
      "ouviríamos",
      "ouviriam"
+    ],
+    "Subjonctif présent": [
+     "ouça",
+     "ouças",
+     "ouça",
+     "ouçamos",
+     "ouçam"
+    ],
+    "Subjonctif imparfait": [
+     "ouvisse",
+     "ouvisses",
+     "ouvisse",
+     "ouvíssemos",
+     "ouvissem"
+    ],
+    "Subjonctif futur": [
+     "ouvir",
+     "ouvires",
+     "ouvir",
+     "ouvirmos",
+     "ouvirem"
+    ],
+    "Impératif": [
+     "",
+     "ouve",
+     "ouça",
+     "ouçamos",
+     "ouçam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "peço / ouço"
   },
   "sentir": {
    "inf": "sentir",
@@ -1632,6 +3750,7 @@
    "group": "-ir",
    "refl": true,
    "note": null,
+   "participle": "sentido",
    "tenses": {
     "Présent": [
      "sinto",
@@ -1667,8 +3786,43 @@
      "sentiria",
      "sentiríamos",
      "sentiriam"
+    ],
+    "Subjonctif présent": [
+     "sinta",
+     "sintas",
+     "sinta",
+     "sintamos",
+     "sintam"
+    ],
+    "Subjonctif imparfait": [
+     "sentisse",
+     "sentisses",
+     "sentisse",
+     "sentíssemos",
+     "sentissem"
+    ],
+    "Subjonctif futur": [
+     "sentir",
+     "sentires",
+     "sentir",
+     "sentirmos",
+     "sentirem"
+    ],
+    "Impératif": [
+     "",
+     "sente",
+     "sinta",
+     "sintamos",
+     "sintam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "e → i (sinto)"
   },
   "encontrar": {
    "inf": "encontrar",
@@ -1678,6 +3832,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "encontrado",
    "tenses": {
     "Présent": [
      "encontro",
@@ -1713,8 +3868,37 @@
      "encontraria",
      "encontraríamos",
      "encontrariam"
+    ],
+    "Subjonctif présent": [
+     "encontre",
+     "encontres",
+     "encontre",
+     "encontremos",
+     "encontrem"
+    ],
+    "Subjonctif imparfait": [
+     "encontrasse",
+     "encontrasses",
+     "encontrasse",
+     "encontrássemos",
+     "encontrassem"
+    ],
+    "Subjonctif futur": [
+     "encontrar",
+     "encontrares",
+     "encontrar",
+     "encontrarmos",
+     "encontrarem"
+    ],
+    "Impératif": [
+     "",
+     "encontra",
+     "encontre",
+     "encontremos",
+     "encontrem"
     ]
-   }
+   },
+   "irr": []
   },
   "pedir": {
    "inf": "pedir",
@@ -1724,6 +3908,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "pedido",
    "tenses": {
     "Présent": [
      "peço",
@@ -1759,8 +3944,43 @@
      "pediria",
      "pediríamos",
      "pediriam"
+    ],
+    "Subjonctif présent": [
+     "peça",
+     "peças",
+     "peça",
+     "peçamos",
+     "peçam"
+    ],
+    "Subjonctif imparfait": [
+     "pedisse",
+     "pedisses",
+     "pedisse",
+     "pedíssemos",
+     "pedissem"
+    ],
+    "Subjonctif futur": [
+     "pedir",
+     "pedires",
+     "pedir",
+     "pedirmos",
+     "pedirem"
+    ],
+    "Impératif": [
+     "",
+     "pede",
+     "peça",
+     "peçamos",
+     "peçam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "peço / ouço"
   },
   "perguntar": {
    "inf": "perguntar",
@@ -1770,6 +3990,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "perguntado",
    "tenses": {
     "Présent": [
      "pergunto",
@@ -1805,8 +4026,37 @@
      "perguntaria",
      "perguntaríamos",
      "perguntariam"
+    ],
+    "Subjonctif présent": [
+     "pergunte",
+     "perguntes",
+     "pergunte",
+     "perguntemos",
+     "perguntem"
+    ],
+    "Subjonctif imparfait": [
+     "perguntasse",
+     "perguntasses",
+     "perguntasse",
+     "perguntássemos",
+     "perguntassem"
+    ],
+    "Subjonctif futur": [
+     "perguntar",
+     "perguntares",
+     "perguntar",
+     "perguntarmos",
+     "perguntarem"
+    ],
+    "Impératif": [
+     "",
+     "pergunta",
+     "pergunte",
+     "perguntemos",
+     "perguntem"
     ]
-   }
+   },
+   "irr": []
   },
   "pagar": {
    "inf": "pagar",
@@ -1816,6 +4066,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "pago",
    "tenses": {
     "Présent": [
      "pago",
@@ -1851,8 +4102,37 @@
      "pagaria",
      "pagaríamos",
      "pagariam"
+    ],
+    "Subjonctif présent": [
+     "pague",
+     "pagues",
+     "pague",
+     "paguemos",
+     "paguem"
+    ],
+    "Subjonctif imparfait": [
+     "pagasse",
+     "pagasses",
+     "pagasse",
+     "pagássemos",
+     "pagassem"
+    ],
+    "Subjonctif futur": [
+     "pagar",
+     "pagares",
+     "pagar",
+     "pagarmos",
+     "pagarem"
+    ],
+    "Impératif": [
+     "",
+     "paga",
+     "pague",
+     "paguemos",
+     "paguem"
     ]
-   }
+   },
+   "irr": []
   },
   "comprar": {
    "inf": "comprar",
@@ -1862,6 +4142,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "comprado",
    "tenses": {
     "Présent": [
      "compro",
@@ -1897,8 +4178,37 @@
      "compraria",
      "compraríamos",
      "comprariam"
+    ],
+    "Subjonctif présent": [
+     "compre",
+     "compres",
+     "compre",
+     "compremos",
+     "comprem"
+    ],
+    "Subjonctif imparfait": [
+     "comprasse",
+     "comprasses",
+     "comprasse",
+     "comprássemos",
+     "comprassem"
+    ],
+    "Subjonctif futur": [
+     "comprar",
+     "comprares",
+     "comprar",
+     "comprarmos",
+     "comprarem"
+    ],
+    "Impératif": [
+     "",
+     "compra",
+     "compre",
+     "compremos",
+     "comprem"
     ]
-   }
+   },
+   "irr": []
   },
   "trabalhar": {
    "inf": "trabalhar",
@@ -1908,6 +4218,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "trabalhado",
    "tenses": {
     "Présent": [
      "trabalho",
@@ -1943,8 +4254,37 @@
      "trabalharia",
      "trabalharíamos",
      "trabalhariam"
+    ],
+    "Subjonctif présent": [
+     "trabalhe",
+     "trabalhes",
+     "trabalhe",
+     "trabalhemos",
+     "trabalhem"
+    ],
+    "Subjonctif imparfait": [
+     "trabalhasse",
+     "trabalhasses",
+     "trabalhasse",
+     "trabalhássemos",
+     "trabalhassem"
+    ],
+    "Subjonctif futur": [
+     "trabalhar",
+     "trabalhares",
+     "trabalhar",
+     "trabalharmos",
+     "trabalharem"
+    ],
+    "Impératif": [
+     "",
+     "trabalha",
+     "trabalhe",
+     "trabalhemos",
+     "trabalhem"
     ]
-   }
+   },
+   "irr": []
   },
   "estudar": {
    "inf": "estudar",
@@ -1954,6 +4294,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "estudado",
    "tenses": {
     "Présent": [
      "estudo",
@@ -1989,8 +4330,37 @@
      "estudaria",
      "estudaríamos",
      "estudariam"
+    ],
+    "Subjonctif présent": [
+     "estude",
+     "estudes",
+     "estude",
+     "estudemos",
+     "estudem"
+    ],
+    "Subjonctif imparfait": [
+     "estudasse",
+     "estudasses",
+     "estudasse",
+     "estudássemos",
+     "estudassem"
+    ],
+    "Subjonctif futur": [
+     "estudar",
+     "estudares",
+     "estudar",
+     "estudarmos",
+     "estudarem"
+    ],
+    "Impératif": [
+     "",
+     "estuda",
+     "estude",
+     "estudemos",
+     "estudem"
     ]
-   }
+   },
+   "irr": []
   },
   "morar": {
    "inf": "morar",
@@ -2000,6 +4370,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "morado",
    "tenses": {
     "Présent": [
      "moro",
@@ -2035,8 +4406,37 @@
      "moraria",
      "moraríamos",
      "morariam"
+    ],
+    "Subjonctif présent": [
+     "more",
+     "mores",
+     "more",
+     "moremos",
+     "morem"
+    ],
+    "Subjonctif imparfait": [
+     "morasse",
+     "morasses",
+     "morasse",
+     "morássemos",
+     "morassem"
+    ],
+    "Subjonctif futur": [
+     "morar",
+     "morares",
+     "morar",
+     "morarmos",
+     "morarem"
+    ],
+    "Impératif": [
+     "",
+     "mora",
+     "more",
+     "moremos",
+     "morem"
     ]
-   }
+   },
+   "irr": []
   },
   "conhecer": {
    "inf": "conhecer",
@@ -2046,6 +4446,7 @@
    "group": "-er",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "conhecido",
    "tenses": {
     "Présent": [
      "conheço",
@@ -2081,8 +4482,37 @@
      "conheceria",
      "conheceríamos",
      "conheceriam"
+    ],
+    "Subjonctif présent": [
+     "conheça",
+     "conheças",
+     "conheça",
+     "conheçamos",
+     "conheçam"
+    ],
+    "Subjonctif imparfait": [
+     "conhecesse",
+     "conhecesses",
+     "conhecesse",
+     "conhecêssemos",
+     "conhecessem"
+    ],
+    "Subjonctif futur": [
+     "conhecer",
+     "conheceres",
+     "conhecer",
+     "conhecermos",
+     "conhecerem"
+    ],
+    "Impératif": [
+     "",
+     "conhece",
+     "conheça",
+     "conheçamos",
+     "conheçam"
     ]
-   }
+   },
+   "irr": []
   },
   "parecer": {
    "inf": "parecer",
@@ -2092,6 +4522,7 @@
    "group": "-er",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "parecido",
    "tenses": {
     "Présent": [
      "pareço",
@@ -2127,8 +4558,37 @@
      "pareceria",
      "pareceríamos",
      "pareceriam"
+    ],
+    "Subjonctif présent": [
+     "pareça",
+     "pareças",
+     "pareça",
+     "pareçamos",
+     "pareçam"
+    ],
+    "Subjonctif imparfait": [
+     "parecesse",
+     "parecesses",
+     "parecesse",
+     "parecêssemos",
+     "parecessem"
+    ],
+    "Subjonctif futur": [
+     "parecer",
+     "pareceres",
+     "parecer",
+     "parecermos",
+     "parecerem"
+    ],
+    "Impératif": [
+     "",
+     "parece",
+     "pareça",
+     "pareçamos",
+     "pareçam"
     ]
-   }
+   },
+   "irr": []
   },
   "ajudar": {
    "inf": "ajudar",
@@ -2138,6 +4598,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "ajudado",
    "tenses": {
     "Présent": [
      "ajudo",
@@ -2173,8 +4634,37 @@
      "ajudaria",
      "ajudaríamos",
      "ajudariam"
+    ],
+    "Subjonctif présent": [
+     "ajude",
+     "ajudes",
+     "ajude",
+     "ajudemos",
+     "ajudem"
+    ],
+    "Subjonctif imparfait": [
+     "ajudasse",
+     "ajudasses",
+     "ajudasse",
+     "ajudássemos",
+     "ajudassem"
+    ],
+    "Subjonctif futur": [
+     "ajudar",
+     "ajudares",
+     "ajudar",
+     "ajudarmos",
+     "ajudarem"
+    ],
+    "Impératif": [
+     "",
+     "ajuda",
+     "ajude",
+     "ajudemos",
+     "ajudem"
     ]
-   }
+   },
+   "irr": []
   },
   "ligar": {
    "inf": "ligar",
@@ -2184,6 +4674,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "ligado",
    "tenses": {
     "Présent": [
      "ligo",
@@ -2219,8 +4710,37 @@
      "ligaria",
      "ligaríamos",
      "ligariam"
+    ],
+    "Subjonctif présent": [
+     "ligue",
+     "ligues",
+     "ligue",
+     "liguemos",
+     "liguem"
+    ],
+    "Subjonctif imparfait": [
+     "ligasse",
+     "ligasses",
+     "ligasse",
+     "ligássemos",
+     "ligassem"
+    ],
+    "Subjonctif futur": [
+     "ligar",
+     "ligares",
+     "ligar",
+     "ligarmos",
+     "ligarem"
+    ],
+    "Impératif": [
+     "",
+     "liga",
+     "ligue",
+     "liguemos",
+     "liguem"
     ]
-   }
+   },
+   "irr": []
   },
   "apanhar": {
    "inf": "apanhar",
@@ -2230,6 +4750,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "apanhado",
    "tenses": {
     "Présent": [
      "apanho",
@@ -2265,8 +4786,37 @@
      "apanharia",
      "apanharíamos",
      "apanhariam"
+    ],
+    "Subjonctif présent": [
+     "apanhe",
+     "apanhes",
+     "apanhe",
+     "apanhemos",
+     "apanhem"
+    ],
+    "Subjonctif imparfait": [
+     "apanhasse",
+     "apanhasses",
+     "apanhasse",
+     "apanhássemos",
+     "apanhassem"
+    ],
+    "Subjonctif futur": [
+     "apanhar",
+     "apanhares",
+     "apanhar",
+     "apanharmos",
+     "apanharem"
+    ],
+    "Impératif": [
+     "",
+     "apanha",
+     "apanhe",
+     "apanhemos",
+     "apanhem"
     ]
-   }
+   },
+   "irr": []
   },
   "passar": {
    "inf": "passar",
@@ -2276,6 +4826,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "passado",
    "tenses": {
     "Présent": [
      "passo",
@@ -2311,8 +4862,37 @@
      "passaria",
      "passaríamos",
      "passariam"
+    ],
+    "Subjonctif présent": [
+     "passe",
+     "passes",
+     "passe",
+     "passemos",
+     "passem"
+    ],
+    "Subjonctif imparfait": [
+     "passasse",
+     "passasses",
+     "passasse",
+     "passássemos",
+     "passassem"
+    ],
+    "Subjonctif futur": [
+     "passar",
+     "passares",
+     "passar",
+     "passarmos",
+     "passarem"
+    ],
+    "Impératif": [
+     "",
+     "passa",
+     "passe",
+     "passemos",
+     "passem"
     ]
-   }
+   },
+   "irr": []
   },
   "perder": {
    "inf": "perder",
@@ -2322,6 +4902,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "perdido",
    "tenses": {
     "Présent": [
      "perco",
@@ -2357,8 +4938,42 @@
      "perderia",
      "perderíamos",
      "perderiam"
+    ],
+    "Subjonctif présent": [
+     "perca",
+     "percas",
+     "perca",
+     "percamos",
+     "percam"
+    ],
+    "Subjonctif imparfait": [
+     "perdesse",
+     "perdesses",
+     "perdesse",
+     "perdêssemos",
+     "perdessem"
+    ],
+    "Subjonctif futur": [
+     "perder",
+     "perderes",
+     "perder",
+     "perdermos",
+     "perderem"
+    ],
+    "Impératif": [
+     "",
+     "perde",
+     "perca",
+     "percamos",
+     "percam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ]
   },
   "jantar": {
    "inf": "jantar",
@@ -2368,6 +4983,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "jantado",
    "tenses": {
     "Présent": [
      "janto",
@@ -2403,8 +5019,37 @@
      "jantaria",
      "jantaríamos",
      "jantariam"
+    ],
+    "Subjonctif présent": [
+     "jante",
+     "jantes",
+     "jante",
+     "jantemos",
+     "jantem"
+    ],
+    "Subjonctif imparfait": [
+     "jantasse",
+     "jantasses",
+     "jantasse",
+     "jantássemos",
+     "jantassem"
+    ],
+    "Subjonctif futur": [
+     "jantar",
+     "jantares",
+     "jantar",
+     "jantarmos",
+     "jantarem"
+    ],
+    "Impératif": [
+     "",
+     "janta",
+     "jante",
+     "jantemos",
+     "jantem"
     ]
-   }
+   },
+   "irr": []
   },
   "almoçar": {
    "inf": "almoçar",
@@ -2414,6 +5059,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "almoçado",
    "tenses": {
     "Présent": [
      "almoço",
@@ -2449,8 +5095,37 @@
      "almoçaria",
      "almoçaríamos",
      "almoçariam"
+    ],
+    "Subjonctif présent": [
+     "almoce",
+     "almoces",
+     "almoce",
+     "almocemos",
+     "almocem"
+    ],
+    "Subjonctif imparfait": [
+     "almoçasse",
+     "almoçasses",
+     "almoçasse",
+     "almoçássemos",
+     "almoçassem"
+    ],
+    "Subjonctif futur": [
+     "almoçar",
+     "almoçares",
+     "almoçar",
+     "almoçarmos",
+     "almoçarem"
+    ],
+    "Impératif": [
+     "",
+     "almoça",
+     "almoce",
+     "almocemos",
+     "almocem"
     ]
-   }
+   },
+   "irr": []
   },
   "beber": {
    "inf": "beber",
@@ -2460,6 +5135,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "bebido",
    "tenses": {
     "Présent": [
      "bebo",
@@ -2495,8 +5171,37 @@
      "beberia",
      "beberíamos",
      "beberiam"
+    ],
+    "Subjonctif présent": [
+     "beba",
+     "bebas",
+     "beba",
+     "bebamos",
+     "bebam"
+    ],
+    "Subjonctif imparfait": [
+     "bebesse",
+     "bebesses",
+     "bebesse",
+     "bebêssemos",
+     "bebessem"
+    ],
+    "Subjonctif futur": [
+     "beber",
+     "beberes",
+     "beber",
+     "bebermos",
+     "beberem"
+    ],
+    "Impératif": [
+     "",
+     "bebe",
+     "beba",
+     "bebamos",
+     "bebam"
     ]
-   }
+   },
+   "irr": []
   },
   "comer": {
    "inf": "comer",
@@ -2506,6 +5211,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "comido",
    "tenses": {
     "Présent": [
      "como",
@@ -2541,8 +5247,37 @@
      "comeria",
      "comeríamos",
      "comeriam"
+    ],
+    "Subjonctif présent": [
+     "coma",
+     "comas",
+     "coma",
+     "comamos",
+     "comam"
+    ],
+    "Subjonctif imparfait": [
+     "comesse",
+     "comesses",
+     "comesse",
+     "comêssemos",
+     "comessem"
+    ],
+    "Subjonctif futur": [
+     "comer",
+     "comeres",
+     "comer",
+     "comermos",
+     "comerem"
+    ],
+    "Impératif": [
+     "",
+     "come",
+     "coma",
+     "comamos",
+     "comam"
     ]
-   }
+   },
+   "irr": []
   },
   "dormir": {
    "inf": "dormir",
@@ -2552,6 +5287,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "dormido",
    "tenses": {
     "Présent": [
      "durmo",
@@ -2587,8 +5323,43 @@
      "dormiria",
      "dormiríamos",
      "dormiriam"
+    ],
+    "Subjonctif présent": [
+     "durma",
+     "durmas",
+     "durma",
+     "durmamos",
+     "durmam"
+    ],
+    "Subjonctif imparfait": [
+     "dormisse",
+     "dormisses",
+     "dormisse",
+     "dormíssemos",
+     "dormissem"
+    ],
+    "Subjonctif futur": [
+     "dormir",
+     "dormires",
+     "dormir",
+     "dormirmos",
+     "dormirem"
+    ],
+    "Impératif": [
+     "",
+     "dorme",
+     "durma",
+     "durmamos",
+     "durmam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "o → u (durmo)"
   },
   "acordar": {
    "inf": "acordar",
@@ -2598,6 +5369,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "acordado",
    "tenses": {
     "Présent": [
      "acordo",
@@ -2633,8 +5405,37 @@
      "acordaria",
      "acordaríamos",
      "acordariam"
+    ],
+    "Subjonctif présent": [
+     "acorde",
+     "acordes",
+     "acorde",
+     "acordemos",
+     "acordem"
+    ],
+    "Subjonctif imparfait": [
+     "acordasse",
+     "acordasses",
+     "acordasse",
+     "acordássemos",
+     "acordassem"
+    ],
+    "Subjonctif futur": [
+     "acordar",
+     "acordares",
+     "acordar",
+     "acordarmos",
+     "acordarem"
+    ],
+    "Impératif": [
+     "",
+     "acorda",
+     "acorde",
+     "acordemos",
+     "acordem"
     ]
-   }
+   },
+   "irr": []
   },
   "levantar": {
    "inf": "levantar",
@@ -2644,6 +5445,7 @@
    "group": "-ar",
    "refl": true,
    "note": null,
+   "participle": "levantado",
    "tenses": {
     "Présent": [
      "levanto",
@@ -2679,8 +5481,37 @@
      "levantaria",
      "levantaríamos",
      "levantariam"
+    ],
+    "Subjonctif présent": [
+     "levante",
+     "levantes",
+     "levante",
+     "levantemos",
+     "levantem"
+    ],
+    "Subjonctif imparfait": [
+     "levantasse",
+     "levantasses",
+     "levantasse",
+     "levantássemos",
+     "levantassem"
+    ],
+    "Subjonctif futur": [
+     "levantar",
+     "levantares",
+     "levantar",
+     "levantarmos",
+     "levantarem"
+    ],
+    "Impératif": [
+     "",
+     "levanta",
+     "levante",
+     "levantemos",
+     "levantem"
     ]
-   }
+   },
+   "irr": []
   },
   "abrir": {
    "inf": "abrir",
@@ -2690,6 +5521,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "aberto",
    "tenses": {
     "Présent": [
      "abro",
@@ -2725,8 +5557,37 @@
      "abriria",
      "abriríamos",
      "abririam"
+    ],
+    "Subjonctif présent": [
+     "abra",
+     "abras",
+     "abra",
+     "abramos",
+     "abram"
+    ],
+    "Subjonctif imparfait": [
+     "abrisse",
+     "abrisses",
+     "abrisse",
+     "abríssemos",
+     "abrissem"
+    ],
+    "Subjonctif futur": [
+     "abrir",
+     "abrires",
+     "abrir",
+     "abrirmos",
+     "abrirem"
+    ],
+    "Impératif": [
+     "",
+     "abre",
+     "abra",
+     "abramos",
+     "abram"
     ]
-   }
+   },
+   "irr": []
   },
   "fechar": {
    "inf": "fechar",
@@ -2736,6 +5597,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "fechado",
    "tenses": {
     "Présent": [
      "fecho",
@@ -2771,8 +5633,37 @@
      "fecharia",
      "fecharíamos",
      "fechariam"
+    ],
+    "Subjonctif présent": [
+     "feche",
+     "feches",
+     "feche",
+     "fechemos",
+     "fechem"
+    ],
+    "Subjonctif imparfait": [
+     "fechasse",
+     "fechasses",
+     "fechasse",
+     "fechássemos",
+     "fechassem"
+    ],
+    "Subjonctif futur": [
+     "fechar",
+     "fechares",
+     "fechar",
+     "fecharmos",
+     "fecharem"
+    ],
+    "Impératif": [
+     "",
+     "fecha",
+     "feche",
+     "fechemos",
+     "fechem"
     ]
-   }
+   },
+   "irr": []
   },
   "conduzir": {
    "inf": "conduzir",
@@ -2782,6 +5673,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "conduzido",
    "tenses": {
     "Présent": [
      "conduzo",
@@ -2817,8 +5709,42 @@
      "conduziria",
      "conduziríamos",
      "conduziriam"
+    ],
+    "Subjonctif présent": [
+     "conduza",
+     "conduzas",
+     "conduza",
+     "conduzamos",
+     "conduzam"
+    ],
+    "Subjonctif imparfait": [
+     "conduzisse",
+     "conduzisses",
+     "conduzisse",
+     "conduzíssemos",
+     "conduzissem"
+    ],
+    "Subjonctif futur": [
+     "conduzir",
+     "conduzires",
+     "conduzir",
+     "conduzirmos",
+     "conduzirem"
+    ],
+    "Impératif": [
+     "",
+     "conduz",
+     "conduza",
+     "conduzamos",
+     "conduzam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     2
+    ]
+   ]
   },
   "arranjar": {
    "inf": "arranjar",
@@ -2828,6 +5754,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "arranjado",
    "tenses": {
     "Présent": [
      "arranjo",
@@ -2863,8 +5790,37 @@
      "arranjaria",
      "arranjaríamos",
      "arranjariam"
+    ],
+    "Subjonctif présent": [
+     "arranje",
+     "arranjes",
+     "arranje",
+     "arranjemos",
+     "arranjem"
+    ],
+    "Subjonctif imparfait": [
+     "arranjasse",
+     "arranjasses",
+     "arranjasse",
+     "arranjássemos",
+     "arranjassem"
+    ],
+    "Subjonctif futur": [
+     "arranjar",
+     "arranjares",
+     "arranjar",
+     "arranjarmos",
+     "arranjarem"
+    ],
+    "Impératif": [
+     "",
+     "arranja",
+     "arranje",
+     "arranjemos",
+     "arranjem"
     ]
-   }
+   },
+   "irr": []
   },
   "marcar": {
    "inf": "marcar",
@@ -2874,6 +5830,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "marcado",
    "tenses": {
     "Présent": [
      "marco",
@@ -2909,8 +5866,37 @@
      "marcaria",
      "marcaríamos",
      "marcariam"
+    ],
+    "Subjonctif présent": [
+     "marque",
+     "marques",
+     "marque",
+     "marquemos",
+     "marquem"
+    ],
+    "Subjonctif imparfait": [
+     "marcasse",
+     "marcasses",
+     "marcasse",
+     "marcássemos",
+     "marcassem"
+    ],
+    "Subjonctif futur": [
+     "marcar",
+     "marcares",
+     "marcar",
+     "marcarmos",
+     "marcarem"
+    ],
+    "Impératif": [
+     "",
+     "marca",
+     "marque",
+     "marquemos",
+     "marquem"
     ]
-   }
+   },
+   "irr": []
   },
   "combinar": {
    "inf": "combinar",
@@ -2920,6 +5906,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "combinado",
    "tenses": {
     "Présent": [
      "combino",
@@ -2955,8 +5942,37 @@
      "combinaria",
      "combinaríamos",
      "combinariam"
+    ],
+    "Subjonctif présent": [
+     "combine",
+     "combines",
+     "combine",
+     "combinemos",
+     "combinem"
+    ],
+    "Subjonctif imparfait": [
+     "combinasse",
+     "combinasses",
+     "combinasse",
+     "combinássemos",
+     "combinassem"
+    ],
+    "Subjonctif futur": [
+     "combinar",
+     "combinares",
+     "combinar",
+     "combinarmos",
+     "combinarem"
+    ],
+    "Impératif": [
+     "",
+     "combina",
+     "combine",
+     "combinemos",
+     "combinem"
     ]
-   }
+   },
+   "irr": []
   },
   "aproveitar": {
    "inf": "aproveitar",
@@ -2966,6 +5982,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "aproveitado",
    "tenses": {
     "Présent": [
      "aproveito",
@@ -3001,8 +6018,37 @@
      "aproveitaria",
      "aproveitaríamos",
      "aproveitariam"
+    ],
+    "Subjonctif présent": [
+     "aproveite",
+     "aproveites",
+     "aproveite",
+     "aproveitemos",
+     "aproveitem"
+    ],
+    "Subjonctif imparfait": [
+     "aproveitasse",
+     "aproveitasses",
+     "aproveitasse",
+     "aproveitássemos",
+     "aproveitassem"
+    ],
+    "Subjonctif futur": [
+     "aproveitar",
+     "aproveitares",
+     "aproveitar",
+     "aproveitarmos",
+     "aproveitarem"
+    ],
+    "Impératif": [
+     "",
+     "aproveita",
+     "aproveite",
+     "aproveitemos",
+     "aproveitem"
     ]
-   }
+   },
+   "irr": []
   },
   "mudar": {
    "inf": "mudar",
@@ -3012,6 +6058,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "mudado",
    "tenses": {
     "Présent": [
      "mudo",
@@ -3047,8 +6094,37 @@
      "mudaria",
      "mudaríamos",
      "mudariam"
+    ],
+    "Subjonctif présent": [
+     "mude",
+     "mudes",
+     "mude",
+     "mudemos",
+     "mudem"
+    ],
+    "Subjonctif imparfait": [
+     "mudasse",
+     "mudasses",
+     "mudasse",
+     "mudássemos",
+     "mudassem"
+    ],
+    "Subjonctif futur": [
+     "mudar",
+     "mudares",
+     "mudar",
+     "mudarmos",
+     "mudarem"
+    ],
+    "Impératif": [
+     "",
+     "muda",
+     "mude",
+     "mudemos",
+     "mudem"
     ]
-   }
+   },
+   "irr": []
   },
   "preocupar": {
    "inf": "preocupar",
@@ -3058,6 +6134,7 @@
    "group": "-ar",
    "refl": true,
    "note": null,
+   "participle": "preocupado",
    "tenses": {
     "Présent": [
      "preocupo",
@@ -3093,8 +6170,37 @@
      "preocuparia",
      "preocuparíamos",
      "preocupariam"
+    ],
+    "Subjonctif présent": [
+     "preocupe",
+     "preocupes",
+     "preocupe",
+     "preocupemos",
+     "preocupem"
+    ],
+    "Subjonctif imparfait": [
+     "preocupasse",
+     "preocupasses",
+     "preocupasse",
+     "preocupássemos",
+     "preocupassem"
+    ],
+    "Subjonctif futur": [
+     "preocupar",
+     "preocupares",
+     "preocupar",
+     "preocuparmos",
+     "preocuparem"
+    ],
+    "Impératif": [
+     "",
+     "preocupa",
+     "preocupe",
+     "preocupemos",
+     "preocupem"
     ]
-   }
+   },
+   "irr": []
   },
   "divertir": {
    "inf": "divertir",
@@ -3104,6 +6210,7 @@
    "group": "-ir",
    "refl": true,
    "note": null,
+   "participle": "divertido",
    "tenses": {
     "Présent": [
      "divirto",
@@ -3139,8 +6246,43 @@
      "divertiria",
      "divertiríamos",
      "divertiriam"
+    ],
+    "Subjonctif présent": [
+     "divirta",
+     "divirtas",
+     "divirta",
+     "divirtamos",
+     "divirtam"
+    ],
+    "Subjonctif imparfait": [
+     "divertisse",
+     "divertisses",
+     "divertisse",
+     "divertíssemos",
+     "divertissem"
+    ],
+    "Subjonctif futur": [
+     "divertir",
+     "divertires",
+     "divertir",
+     "divertirmos",
+     "divertirem"
+    ],
+    "Impératif": [
+     "",
+     "diverte",
+     "divirta",
+     "divirtamos",
+     "divirtam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "e → i (sinto)"
   },
   "ler": {
    "inf": "ler",
@@ -3150,6 +6292,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "lido",
    "tenses": {
     "Présent": [
      "leio",
@@ -3185,8 +6328,55 @@
      "leria",
      "leríamos",
      "leriam"
+    ],
+    "Subjonctif présent": [
+     "leia",
+     "leias",
+     "leia",
+     "leiamos",
+     "leiam"
+    ],
+    "Subjonctif imparfait": [
+     "lesse",
+     "lesses",
+     "lesse",
+     "lêssemos",
+     "lessem"
+    ],
+    "Subjonctif futur": [
+     "ler",
+     "leres",
+     "ler",
+     "lermos",
+     "lerem"
+    ],
+    "Impératif": [
+     "",
+     "lê",
+     "leia",
+     "leiamos",
+     "leiam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ]
+   ],
+   "family": "ver / ler / dar"
   },
   "escrever": {
    "inf": "escrever",
@@ -3196,6 +6386,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "escrito",
    "tenses": {
     "Présent": [
      "escrevo",
@@ -3231,8 +6422,37 @@
      "escreveria",
      "escreveríamos",
      "escreveriam"
+    ],
+    "Subjonctif présent": [
+     "escreva",
+     "escrevas",
+     "escreva",
+     "escrevamos",
+     "escrevam"
+    ],
+    "Subjonctif imparfait": [
+     "escrevesse",
+     "escrevesses",
+     "escrevesse",
+     "escrevêssemos",
+     "escrevessem"
+    ],
+    "Subjonctif futur": [
+     "escrever",
+     "escreveres",
+     "escrever",
+     "escrevermos",
+     "escreverem"
+    ],
+    "Impératif": [
+     "",
+     "escreve",
+     "escreva",
+     "escrevamos",
+     "escrevam"
     ]
-   }
+   },
+   "irr": []
   },
   "jogar": {
    "inf": "jogar",
@@ -3242,6 +6462,7 @@
    "group": "-ar",
    "refl": false,
    "note": "Régulier, avec un petit changement d’orthographe pour garder le son (ex. fiquei, cheguei, comecei, conheço).",
+   "participle": "jogado",
    "tenses": {
     "Présent": [
      "jogo",
@@ -3277,8 +6498,37 @@
      "jogaria",
      "jogaríamos",
      "jogariam"
+    ],
+    "Subjonctif présent": [
+     "jogue",
+     "jogues",
+     "jogue",
+     "joguemos",
+     "joguem"
+    ],
+    "Subjonctif imparfait": [
+     "jogasse",
+     "jogasses",
+     "jogasse",
+     "jogássemos",
+     "jogassem"
+    ],
+    "Subjonctif futur": [
+     "jogar",
+     "jogares",
+     "jogar",
+     "jogarmos",
+     "jogarem"
+    ],
+    "Impératif": [
+     "",
+     "joga",
+     "jogue",
+     "joguemos",
+     "joguem"
     ]
-   }
+   },
+   "irr": []
   },
   "alugar": {
    "inf": "alugar",
@@ -3288,6 +6538,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "alugado",
    "tenses": {
     "Présent": [
      "alugo",
@@ -3323,8 +6574,37 @@
      "alugaria",
      "alugaríamos",
      "alugariam"
+    ],
+    "Subjonctif présent": [
+     "alugue",
+     "alugues",
+     "alugue",
+     "aluguemos",
+     "aluguem"
+    ],
+    "Subjonctif imparfait": [
+     "alugasse",
+     "alugasses",
+     "alugasse",
+     "alugássemos",
+     "alugassem"
+    ],
+    "Subjonctif futur": [
+     "alugar",
+     "alugares",
+     "alugar",
+     "alugarmos",
+     "alugarem"
+    ],
+    "Impératif": [
+     "",
+     "aluga",
+     "alugue",
+     "aluguemos",
+     "aluguem"
     ]
-   }
+   },
+   "irr": []
   },
   "ganhar": {
    "inf": "ganhar",
@@ -3334,6 +6614,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "ganho",
    "tenses": {
     "Présent": [
      "ganho",
@@ -3369,8 +6650,37 @@
      "ganharia",
      "ganharíamos",
      "ganhariam"
+    ],
+    "Subjonctif présent": [
+     "ganhe",
+     "ganhes",
+     "ganhe",
+     "ganhemos",
+     "ganhem"
+    ],
+    "Subjonctif imparfait": [
+     "ganhasse",
+     "ganhasses",
+     "ganhasse",
+     "ganhássemos",
+     "ganhassem"
+    ],
+    "Subjonctif futur": [
+     "ganhar",
+     "ganhares",
+     "ganhar",
+     "ganharmos",
+     "ganharem"
+    ],
+    "Impératif": [
+     "",
+     "ganha",
+     "ganhe",
+     "ganhemos",
+     "ganhem"
     ]
-   }
+   },
+   "irr": []
   },
   "alinhar": {
    "inf": "alinhar",
@@ -3380,6 +6690,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "alinhado",
    "tenses": {
     "Présent": [
      "alinho",
@@ -3415,8 +6726,37 @@
      "alinharia",
      "alinharíamos",
      "alinhariam"
+    ],
+    "Subjonctif présent": [
+     "alinhe",
+     "alinhes",
+     "alinhe",
+     "alinhemos",
+     "alinhem"
+    ],
+    "Subjonctif imparfait": [
+     "alinhasse",
+     "alinhasses",
+     "alinhasse",
+     "alinhássemos",
+     "alinhassem"
+    ],
+    "Subjonctif futur": [
+     "alinhar",
+     "alinhares",
+     "alinhar",
+     "alinharmos",
+     "alinharem"
+    ],
+    "Impératif": [
+     "",
+     "alinha",
+     "alinhe",
+     "alinhemos",
+     "alinhem"
     ]
-   }
+   },
+   "irr": []
   },
   "andar": {
    "inf": "andar",
@@ -3426,6 +6766,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "andado",
    "tenses": {
     "Présent": [
      "ando",
@@ -3461,8 +6802,37 @@
      "andaria",
      "andaríamos",
      "andariam"
+    ],
+    "Subjonctif présent": [
+     "ande",
+     "andes",
+     "ande",
+     "andemos",
+     "andem"
+    ],
+    "Subjonctif imparfait": [
+     "andasse",
+     "andasses",
+     "andasse",
+     "andássemos",
+     "andassem"
+    ],
+    "Subjonctif futur": [
+     "andar",
+     "andares",
+     "andar",
+     "andarmos",
+     "andarem"
+    ],
+    "Impératif": [
+     "",
+     "anda",
+     "ande",
+     "andemos",
+     "andem"
     ]
-   }
+   },
+   "irr": []
   },
   "tomar": {
    "inf": "tomar",
@@ -3472,6 +6842,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "tomado",
    "tenses": {
     "Présent": [
      "tomo",
@@ -3507,8 +6878,37 @@
      "tomaria",
      "tomaríamos",
      "tomariam"
+    ],
+    "Subjonctif présent": [
+     "tome",
+     "tomes",
+     "tome",
+     "tomemos",
+     "tomem"
+    ],
+    "Subjonctif imparfait": [
+     "tomasse",
+     "tomasses",
+     "tomasse",
+     "tomássemos",
+     "tomassem"
+    ],
+    "Subjonctif futur": [
+     "tomar",
+     "tomares",
+     "tomar",
+     "tomarmos",
+     "tomarem"
+    ],
+    "Impératif": [
+     "",
+     "toma",
+     "tome",
+     "tomemos",
+     "tomem"
     ]
-   }
+   },
+   "irr": []
   },
   "chamar": {
    "inf": "chamar",
@@ -3518,6 +6918,7 @@
    "group": "-ar",
    "refl": true,
    "note": null,
+   "participle": "chamado",
    "tenses": {
     "Présent": [
      "chamo",
@@ -3553,8 +6954,37 @@
      "chamaria",
      "chamaríamos",
      "chamariam"
+    ],
+    "Subjonctif présent": [
+     "chame",
+     "chames",
+     "chame",
+     "chamemos",
+     "chamem"
+    ],
+    "Subjonctif imparfait": [
+     "chamasse",
+     "chamasses",
+     "chamasse",
+     "chamássemos",
+     "chamassem"
+    ],
+    "Subjonctif futur": [
+     "chamar",
+     "chamares",
+     "chamar",
+     "chamarmos",
+     "chamarem"
+    ],
+    "Impératif": [
+     "",
+     "chama",
+     "chame",
+     "chamemos",
+     "chamem"
     ]
-   }
+   },
+   "irr": []
   },
   "vender": {
    "inf": "vender",
@@ -3564,6 +6994,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "vendido",
    "tenses": {
     "Présent": [
      "vendo",
@@ -3599,8 +7030,37 @@
      "venderia",
      "venderíamos",
      "venderiam"
+    ],
+    "Subjonctif présent": [
+     "venda",
+     "vendas",
+     "venda",
+     "vendamos",
+     "vendam"
+    ],
+    "Subjonctif imparfait": [
+     "vendesse",
+     "vendesses",
+     "vendesse",
+     "vendêssemos",
+     "vendessem"
+    ],
+    "Subjonctif futur": [
+     "vender",
+     "venderes",
+     "vender",
+     "vendermos",
+     "venderem"
+    ],
+    "Impératif": [
+     "",
+     "vende",
+     "venda",
+     "vendamos",
+     "vendam"
     ]
-   }
+   },
+   "irr": []
   },
   "lavar": {
    "inf": "lavar",
@@ -3610,6 +7070,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "lavado",
    "tenses": {
     "Présent": [
      "lavo",
@@ -3645,8 +7106,37 @@
      "lavaria",
      "lavaríamos",
      "lavariam"
+    ],
+    "Subjonctif présent": [
+     "lave",
+     "laves",
+     "lave",
+     "lavemos",
+     "lavem"
+    ],
+    "Subjonctif imparfait": [
+     "lavasse",
+     "lavasses",
+     "lavasse",
+     "lavássemos",
+     "lavassem"
+    ],
+    "Subjonctif futur": [
+     "lavar",
+     "lavares",
+     "lavar",
+     "lavarmos",
+     "lavarem"
+    ],
+    "Impératif": [
+     "",
+     "lava",
+     "lave",
+     "lavemos",
+     "lavem"
     ]
-   }
+   },
+   "irr": []
   },
   "cozinhar": {
    "inf": "cozinhar",
@@ -3656,6 +7146,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "cozinhado",
    "tenses": {
     "Présent": [
      "cozinho",
@@ -3691,8 +7182,37 @@
      "cozinharia",
      "cozinharíamos",
      "cozinhariam"
+    ],
+    "Subjonctif présent": [
+     "cozinhe",
+     "cozinhes",
+     "cozinhe",
+     "cozinhemos",
+     "cozinhem"
+    ],
+    "Subjonctif imparfait": [
+     "cozinhasse",
+     "cozinhasses",
+     "cozinhasse",
+     "cozinhássemos",
+     "cozinhassem"
+    ],
+    "Subjonctif futur": [
+     "cozinhar",
+     "cozinhares",
+     "cozinhar",
+     "cozinharmos",
+     "cozinharem"
+    ],
+    "Impératif": [
+     "",
+     "cozinha",
+     "cozinhe",
+     "cozinhemos",
+     "cozinhem"
     ]
-   }
+   },
+   "irr": []
   },
   "limpar": {
    "inf": "limpar",
@@ -3702,6 +7222,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "limpado",
    "tenses": {
     "Présent": [
      "limpo",
@@ -3737,8 +7258,37 @@
      "limparia",
      "limparíamos",
      "limpariam"
+    ],
+    "Subjonctif présent": [
+     "limpe",
+     "limpes",
+     "limpe",
+     "limpemos",
+     "limpem"
+    ],
+    "Subjonctif imparfait": [
+     "limpasse",
+     "limpasses",
+     "limpasse",
+     "limpássemos",
+     "limpassem"
+    ],
+    "Subjonctif futur": [
+     "limpar",
+     "limpares",
+     "limpar",
+     "limparmos",
+     "limparem"
+    ],
+    "Impératif": [
+     "",
+     "limpa",
+     "limpe",
+     "limpemos",
+     "limpem"
     ]
-   }
+   },
+   "irr": []
   },
   "entrar": {
    "inf": "entrar",
@@ -3748,6 +7298,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "entrado",
    "tenses": {
     "Présent": [
      "entro",
@@ -3783,8 +7334,37 @@
      "entraria",
      "entraríamos",
      "entrariam"
+    ],
+    "Subjonctif présent": [
+     "entre",
+     "entres",
+     "entre",
+     "entremos",
+     "entrem"
+    ],
+    "Subjonctif imparfait": [
+     "entrasse",
+     "entrasses",
+     "entrasse",
+     "entrássemos",
+     "entrassem"
+    ],
+    "Subjonctif futur": [
+     "entrar",
+     "entrares",
+     "entrar",
+     "entrarmos",
+     "entrarem"
+    ],
+    "Impératif": [
+     "",
+     "entra",
+     "entre",
+     "entremos",
+     "entrem"
     ]
-   }
+   },
+   "irr": []
   },
   "subir": {
    "inf": "subir",
@@ -3794,6 +7374,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "subido",
    "tenses": {
     "Présent": [
      "subo",
@@ -3829,8 +7410,51 @@
      "subiria",
      "subiríamos",
      "subiriam"
+    ],
+    "Subjonctif présent": [
+     "suba",
+     "subas",
+     "suba",
+     "subamos",
+     "subam"
+    ],
+    "Subjonctif imparfait": [
+     "subisse",
+     "subisses",
+     "subisse",
+     "subíssemos",
+     "subissem"
+    ],
+    "Subjonctif futur": [
+     "subir",
+     "subires",
+     "subir",
+     "subirmos",
+     "subirem"
+    ],
+    "Impératif": [
+     "",
+     "sobe",
+     "suba",
+     "subamos",
+     "subam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     4
+    ]
+   ],
+   "family": "u → o (sobe)"
   },
   "descer": {
    "inf": "descer",
@@ -3840,6 +7464,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "descido",
    "tenses": {
     "Présent": [
      "desço",
@@ -3875,8 +7500,37 @@
      "desceria",
      "desceríamos",
      "desceriam"
+    ],
+    "Subjonctif présent": [
+     "desça",
+     "desças",
+     "desça",
+     "desçamos",
+     "desçam"
+    ],
+    "Subjonctif imparfait": [
+     "descesse",
+     "descesses",
+     "descesse",
+     "descêssemos",
+     "descessem"
+    ],
+    "Subjonctif futur": [
+     "descer",
+     "desceres",
+     "descer",
+     "descermos",
+     "descerem"
+    ],
+    "Impératif": [
+     "",
+     "desce",
+     "desça",
+     "desçamos",
+     "desçam"
     ]
-   }
+   },
+   "irr": []
   },
   "mostrar": {
    "inf": "mostrar",
@@ -3886,6 +7540,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "mostrado",
    "tenses": {
     "Présent": [
      "mostro",
@@ -3921,8 +7576,37 @@
      "mostraria",
      "mostraríamos",
      "mostrariam"
+    ],
+    "Subjonctif présent": [
+     "mostre",
+     "mostres",
+     "mostre",
+     "mostremos",
+     "mostrem"
+    ],
+    "Subjonctif imparfait": [
+     "mostrasse",
+     "mostrasses",
+     "mostrasse",
+     "mostrássemos",
+     "mostrassem"
+    ],
+    "Subjonctif futur": [
+     "mostrar",
+     "mostrares",
+     "mostrar",
+     "mostrarmos",
+     "mostrarem"
+    ],
+    "Impératif": [
+     "",
+     "mostra",
+     "mostre",
+     "mostremos",
+     "mostrem"
     ]
-   }
+   },
+   "irr": []
   },
   "usar": {
    "inf": "usar",
@@ -3932,6 +7616,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "usado",
    "tenses": {
     "Présent": [
      "uso",
@@ -3967,8 +7652,37 @@
      "usaria",
      "usaríamos",
      "usariam"
+    ],
+    "Subjonctif présent": [
+     "use",
+     "uses",
+     "use",
+     "usemos",
+     "usem"
+    ],
+    "Subjonctif imparfait": [
+     "usasse",
+     "usasses",
+     "usasse",
+     "usássemos",
+     "usassem"
+    ],
+    "Subjonctif futur": [
+     "usar",
+     "usares",
+     "usar",
+     "usarmos",
+     "usarem"
+    ],
+    "Impératif": [
+     "",
+     "usa",
+     "use",
+     "usemos",
+     "usem"
     ]
-   }
+   },
+   "irr": []
   },
   "vestir": {
    "inf": "vestir",
@@ -3978,6 +7692,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "vestido",
    "tenses": {
     "Présent": [
      "visto",
@@ -4013,8 +7728,43 @@
      "vestiria",
      "vestiríamos",
      "vestiriam"
+    ],
+    "Subjonctif présent": [
+     "vista",
+     "vistas",
+     "vista",
+     "vistamos",
+     "vistam"
+    ],
+    "Subjonctif imparfait": [
+     "vestisse",
+     "vestisses",
+     "vestisse",
+     "vestíssemos",
+     "vestissem"
+    ],
+    "Subjonctif futur": [
+     "vestir",
+     "vestires",
+     "vestir",
+     "vestirmos",
+     "vestirem"
+    ],
+    "Impératif": [
+     "",
+     "veste",
+     "vista",
+     "vistamos",
+     "vistam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "e → i (sinto)"
   },
   "nadar": {
    "inf": "nadar",
@@ -4024,6 +7774,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "nadado",
    "tenses": {
     "Présent": [
      "nado",
@@ -4059,8 +7810,37 @@
      "nadaria",
      "nadaríamos",
      "nadariam"
+    ],
+    "Subjonctif présent": [
+     "nade",
+     "nades",
+     "nade",
+     "nademos",
+     "nadem"
+    ],
+    "Subjonctif imparfait": [
+     "nadasse",
+     "nadasses",
+     "nadasse",
+     "nadássemos",
+     "nadassem"
+    ],
+    "Subjonctif futur": [
+     "nadar",
+     "nadares",
+     "nadar",
+     "nadarmos",
+     "nadarem"
+    ],
+    "Impératif": [
+     "",
+     "nada",
+     "nade",
+     "nademos",
+     "nadem"
     ]
-   }
+   },
+   "irr": []
   },
   "cantar": {
    "inf": "cantar",
@@ -4070,6 +7850,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "cantado",
    "tenses": {
     "Présent": [
      "canto",
@@ -4105,8 +7886,37 @@
      "cantaria",
      "cantaríamos",
      "cantariam"
+    ],
+    "Subjonctif présent": [
+     "cante",
+     "cantes",
+     "cante",
+     "cantemos",
+     "cantem"
+    ],
+    "Subjonctif imparfait": [
+     "cantasse",
+     "cantasses",
+     "cantasse",
+     "cantássemos",
+     "cantassem"
+    ],
+    "Subjonctif futur": [
+     "cantar",
+     "cantares",
+     "cantar",
+     "cantarmos",
+     "cantarem"
+    ],
+    "Impératif": [
+     "",
+     "canta",
+     "cante",
+     "cantemos",
+     "cantem"
     ]
-   }
+   },
+   "irr": []
   },
   "dançar": {
    "inf": "dançar",
@@ -4116,6 +7926,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "dançado",
    "tenses": {
     "Présent": [
      "danço",
@@ -4151,8 +7962,37 @@
      "dançaria",
      "dançaríamos",
      "dançariam"
+    ],
+    "Subjonctif présent": [
+     "dance",
+     "dances",
+     "dance",
+     "dancemos",
+     "dancem"
+    ],
+    "Subjonctif imparfait": [
+     "dançasse",
+     "dançasses",
+     "dançasse",
+     "dançássemos",
+     "dançassem"
+    ],
+    "Subjonctif futur": [
+     "dançar",
+     "dançares",
+     "dançar",
+     "dançarmos",
+     "dançarem"
+    ],
+    "Impératif": [
+     "",
+     "dança",
+     "dance",
+     "dancemos",
+     "dancem"
     ]
-   }
+   },
+   "irr": []
   },
   "viajar": {
    "inf": "viajar",
@@ -4162,6 +8002,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "viajado",
    "tenses": {
     "Présent": [
      "viajo",
@@ -4197,8 +8038,37 @@
      "viajaria",
      "viajaríamos",
      "viajariam"
+    ],
+    "Subjonctif présent": [
+     "viaje",
+     "viajes",
+     "viaje",
+     "viajemos",
+     "viajem"
+    ],
+    "Subjonctif imparfait": [
+     "viajasse",
+     "viajasses",
+     "viajasse",
+     "viajássemos",
+     "viajassem"
+    ],
+    "Subjonctif futur": [
+     "viajar",
+     "viajares",
+     "viajar",
+     "viajarmos",
+     "viajarem"
+    ],
+    "Impératif": [
+     "",
+     "viaja",
+     "viaje",
+     "viajemos",
+     "viajem"
     ]
-   }
+   },
+   "irr": []
   },
   "explicar": {
    "inf": "explicar",
@@ -4208,6 +8078,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "explicado",
    "tenses": {
     "Présent": [
      "explico",
@@ -4243,8 +8114,37 @@
      "explicaria",
      "explicaríamos",
      "explicariam"
+    ],
+    "Subjonctif présent": [
+     "explique",
+     "expliques",
+     "explique",
+     "expliquemos",
+     "expliquem"
+    ],
+    "Subjonctif imparfait": [
+     "explicasse",
+     "explicasses",
+     "explicasse",
+     "explicássemos",
+     "explicassem"
+    ],
+    "Subjonctif futur": [
+     "explicar",
+     "explicares",
+     "explicar",
+     "explicarmos",
+     "explicarem"
+    ],
+    "Impératif": [
+     "",
+     "explica",
+     "explique",
+     "expliquemos",
+     "expliquem"
     ]
-   }
+   },
+   "irr": []
   },
   "aprender": {
    "inf": "aprender",
@@ -4254,6 +8154,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "aprendido",
    "tenses": {
     "Présent": [
      "aprendo",
@@ -4289,8 +8190,37 @@
      "aprenderia",
      "aprenderíamos",
      "aprenderiam"
+    ],
+    "Subjonctif présent": [
+     "aprenda",
+     "aprendas",
+     "aprenda",
+     "aprendamos",
+     "aprendam"
+    ],
+    "Subjonctif imparfait": [
+     "aprendesse",
+     "aprendesses",
+     "aprendesse",
+     "aprendêssemos",
+     "aprendessem"
+    ],
+    "Subjonctif futur": [
+     "aprender",
+     "aprenderes",
+     "aprender",
+     "aprendermos",
+     "aprenderem"
+    ],
+    "Impératif": [
+     "",
+     "aprende",
+     "aprenda",
+     "aprendamos",
+     "aprendam"
     ]
-   }
+   },
+   "irr": []
   },
   "ensinar": {
    "inf": "ensinar",
@@ -4300,6 +8230,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "ensinado",
    "tenses": {
     "Présent": [
      "ensino",
@@ -4335,8 +8266,37 @@
      "ensinaria",
      "ensinaríamos",
      "ensinariam"
+    ],
+    "Subjonctif présent": [
+     "ensine",
+     "ensines",
+     "ensine",
+     "ensinemos",
+     "ensinem"
+    ],
+    "Subjonctif imparfait": [
+     "ensinasse",
+     "ensinasses",
+     "ensinasse",
+     "ensinássemos",
+     "ensinassem"
+    ],
+    "Subjonctif futur": [
+     "ensinar",
+     "ensinares",
+     "ensinar",
+     "ensinarmos",
+     "ensinarem"
+    ],
+    "Impératif": [
+     "",
+     "ensina",
+     "ensine",
+     "ensinemos",
+     "ensinem"
     ]
-   }
+   },
+   "irr": []
   },
   "responder": {
    "inf": "responder",
@@ -4346,6 +8306,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "respondido",
    "tenses": {
     "Présent": [
      "respondo",
@@ -4381,8 +8342,37 @@
      "responderia",
      "responderíamos",
      "responderiam"
+    ],
+    "Subjonctif présent": [
+     "responda",
+     "respondas",
+     "responda",
+     "respondamos",
+     "respondam"
+    ],
+    "Subjonctif imparfait": [
+     "respondesse",
+     "respondesses",
+     "respondesse",
+     "respondêssemos",
+     "respondessem"
+    ],
+    "Subjonctif futur": [
+     "responder",
+     "responderes",
+     "responder",
+     "respondermos",
+     "responderem"
+    ],
+    "Impératif": [
+     "",
+     "responde",
+     "responda",
+     "respondamos",
+     "respondam"
     ]
-   }
+   },
+   "irr": []
   },
   "receber": {
    "inf": "receber",
@@ -4392,6 +8382,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "recebido",
    "tenses": {
     "Présent": [
      "recebo",
@@ -4427,8 +8418,37 @@
      "receberia",
      "receberíamos",
      "receberiam"
+    ],
+    "Subjonctif présent": [
+     "receba",
+     "recebas",
+     "receba",
+     "recebamos",
+     "recebam"
+    ],
+    "Subjonctif imparfait": [
+     "recebesse",
+     "recebesses",
+     "recebesse",
+     "recebêssemos",
+     "recebessem"
+    ],
+    "Subjonctif futur": [
+     "receber",
+     "receberes",
+     "receber",
+     "recebermos",
+     "receberem"
+    ],
+    "Impératif": [
+     "",
+     "recebe",
+     "receba",
+     "recebamos",
+     "recebam"
     ]
-   }
+   },
+   "irr": []
   },
   "acontecer": {
    "inf": "acontecer",
@@ -4438,6 +8458,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "acontecido",
    "tenses": {
     "Présent": [
      "aconteço",
@@ -4473,8 +8494,37 @@
      "aconteceria",
      "aconteceríamos",
      "aconteceriam"
+    ],
+    "Subjonctif présent": [
+     "aconteça",
+     "aconteças",
+     "aconteça",
+     "aconteçamos",
+     "aconteçam"
+    ],
+    "Subjonctif imparfait": [
+     "acontecesse",
+     "acontecesses",
+     "acontecesse",
+     "acontecêssemos",
+     "acontecessem"
+    ],
+    "Subjonctif futur": [
+     "acontecer",
+     "aconteceres",
+     "acontecer",
+     "acontecermos",
+     "acontecerem"
+    ],
+    "Impératif": [
+     "",
+     "acontece",
+     "aconteça",
+     "aconteçamos",
+     "aconteçam"
     ]
-   }
+   },
+   "irr": []
   },
   "cair": {
    "inf": "cair",
@@ -4484,6 +8534,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "caído",
    "tenses": {
     "Présent": [
      "caio",
@@ -4519,8 +8570,87 @@
      "cairia",
      "cairíamos",
      "cairiam"
+    ],
+    "Subjonctif présent": [
+     "caia",
+     "caias",
+     "caia",
+     "caiamos",
+     "caiam"
+    ],
+    "Subjonctif imparfait": [
+     "caísse",
+     "caísses",
+     "caísse",
+     "caíssemos",
+     "caíssem"
+    ],
+    "Subjonctif futur": [
+     "cair",
+     "caíres",
+     "cair",
+     "cairmos",
+     "caírem"
+    ],
+    "Impératif": [
+     "",
+     "cai",
+     "caia",
+     "caiamos",
+     "caiam"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ],
+    [
+     "Présent",
+     1
+    ],
+    [
+     "Présent",
+     2
+    ],
+    [
+     "Présent",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     0
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     1
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     3
+    ],
+    [
+     "Passé (pretérito perfeito)",
+     4
+    ],
+    [
+     "Imparfait",
+     0
+    ],
+    [
+     "Imparfait",
+     1
+    ],
+    [
+     "Imparfait",
+     2
+    ],
+    [
+     "Imparfait",
+     4
+    ]
+   ],
+   "family": "-air (caio)"
   },
   "partir": {
    "inf": "partir",
@@ -4530,6 +8660,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "partido",
    "tenses": {
     "Présent": [
      "parto",
@@ -4565,8 +8696,37 @@
      "partiria",
      "partiríamos",
      "partiriam"
+    ],
+    "Subjonctif présent": [
+     "parta",
+     "partas",
+     "parta",
+     "partamos",
+     "partam"
+    ],
+    "Subjonctif imparfait": [
+     "partisse",
+     "partisses",
+     "partisse",
+     "partíssemos",
+     "partissem"
+    ],
+    "Subjonctif futur": [
+     "partir",
+     "partires",
+     "partir",
+     "partirmos",
+     "partirem"
+    ],
+    "Impératif": [
+     "",
+     "parte",
+     "parta",
+     "partamos",
+     "partam"
     ]
-   }
+   },
+   "irr": []
   },
   "mandar": {
    "inf": "mandar",
@@ -4576,6 +8736,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "mandado",
    "tenses": {
     "Présent": [
      "mando",
@@ -4611,8 +8772,37 @@
      "mandaria",
      "mandaríamos",
      "mandariam"
+    ],
+    "Subjonctif présent": [
+     "mande",
+     "mandes",
+     "mande",
+     "mandemos",
+     "mandem"
+    ],
+    "Subjonctif imparfait": [
+     "mandasse",
+     "mandasses",
+     "mandasse",
+     "mandássemos",
+     "mandassem"
+    ],
+    "Subjonctif futur": [
+     "mandar",
+     "mandares",
+     "mandar",
+     "mandarmos",
+     "mandarem"
+    ],
+    "Impératif": [
+     "",
+     "manda",
+     "mande",
+     "mandemos",
+     "mandem"
     ]
-   }
+   },
+   "irr": []
   },
   "chover": {
    "inf": "chover",
@@ -4622,6 +8812,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "chovido",
    "tenses": {
     "Présent": [
      "chovo",
@@ -4657,8 +8848,37 @@
      "choveria",
      "choveríamos",
      "choveriam"
+    ],
+    "Subjonctif présent": [
+     "chova",
+     "chovas",
+     "chova",
+     "chovamos",
+     "chovam"
+    ],
+    "Subjonctif imparfait": [
+     "chovesse",
+     "chovesses",
+     "chovesse",
+     "chovêssemos",
+     "chovessem"
+    ],
+    "Subjonctif futur": [
+     "chover",
+     "choveres",
+     "chover",
+     "chovermos",
+     "choverem"
+    ],
+    "Impératif": [
+     "",
+     "chove",
+     "chova",
+     "chovamos",
+     "chovam"
     ]
-   }
+   },
+   "irr": []
   },
   "preferir": {
    "inf": "preferir",
@@ -4668,6 +8888,7 @@
    "group": "-ir",
    "refl": false,
    "note": null,
+   "participle": "preferido",
    "tenses": {
     "Présent": [
      "prefiro",
@@ -4703,8 +8924,43 @@
      "preferiria",
      "preferiríamos",
      "prefeririam"
+    ],
+    "Subjonctif présent": [
+     "prefira",
+     "prefiras",
+     "prefira",
+     "prefiramos",
+     "prefiram"
+    ],
+    "Subjonctif imparfait": [
+     "preferisse",
+     "preferisses",
+     "preferisse",
+     "preferíssemos",
+     "preferissem"
+    ],
+    "Subjonctif futur": [
+     "preferir",
+     "preferires",
+     "preferir",
+     "preferirmos",
+     "preferirem"
+    ],
+    "Impératif": [
+     "",
+     "prefere",
+     "prefira",
+     "prefiramos",
+     "prefiram"
     ]
-   }
+   },
+   "irr": [
+    [
+     "Présent",
+     0
+    ]
+   ],
+   "family": "e → i (sinto)"
   },
   "procurar": {
    "inf": "procurar",
@@ -4714,6 +8970,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "procurado",
    "tenses": {
     "Présent": [
      "procuro",
@@ -4749,8 +9006,37 @@
      "procuraria",
      "procuraríamos",
      "procurariam"
+    ],
+    "Subjonctif présent": [
+     "procure",
+     "procures",
+     "procure",
+     "procuremos",
+     "procurem"
+    ],
+    "Subjonctif imparfait": [
+     "procurasse",
+     "procurasses",
+     "procurasse",
+     "procurássemos",
+     "procurassem"
+    ],
+    "Subjonctif futur": [
+     "procurar",
+     "procurares",
+     "procurar",
+     "procurarmos",
+     "procurarem"
+    ],
+    "Impératif": [
+     "",
+     "procura",
+     "procure",
+     "procuremos",
+     "procurem"
     ]
-   }
+   },
+   "irr": []
   },
   "puxar": {
    "inf": "puxar",
@@ -4760,6 +9046,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "puxado",
    "tenses": {
     "Présent": [
      "puxo",
@@ -4795,8 +9082,37 @@
      "puxaria",
      "puxaríamos",
      "puxariam"
+    ],
+    "Subjonctif présent": [
+     "puxe",
+     "puxes",
+     "puxe",
+     "puxemos",
+     "puxem"
+    ],
+    "Subjonctif imparfait": [
+     "puxasse",
+     "puxasses",
+     "puxasse",
+     "puxássemos",
+     "puxassem"
+    ],
+    "Subjonctif futur": [
+     "puxar",
+     "puxares",
+     "puxar",
+     "puxarmos",
+     "puxarem"
+    ],
+    "Impératif": [
+     "",
+     "puxa",
+     "puxe",
+     "puxemos",
+     "puxem"
     ]
-   }
+   },
+   "irr": []
   },
   "empurrar": {
    "inf": "empurrar",
@@ -4806,6 +9122,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "empurrado",
    "tenses": {
     "Présent": [
      "empurro",
@@ -4841,8 +9158,37 @@
      "empurraria",
      "empurraríamos",
      "empurrariam"
+    ],
+    "Subjonctif présent": [
+     "empurre",
+     "empurres",
+     "empurre",
+     "empurremos",
+     "empurrem"
+    ],
+    "Subjonctif imparfait": [
+     "empurrasse",
+     "empurrasses",
+     "empurrasse",
+     "empurrássemos",
+     "empurrassem"
+    ],
+    "Subjonctif futur": [
+     "empurrar",
+     "empurrares",
+     "empurrar",
+     "empurrarmos",
+     "empurrarem"
+    ],
+    "Impératif": [
+     "",
+     "empurra",
+     "empurre",
+     "empurremos",
+     "empurrem"
     ]
-   }
+   },
+   "irr": []
   },
   "atender": {
    "inf": "atender",
@@ -4852,6 +9198,7 @@
    "group": "-er",
    "refl": false,
    "note": null,
+   "participle": "atendido",
    "tenses": {
     "Présent": [
      "atendo",
@@ -4887,8 +9234,37 @@
      "atenderia",
      "atenderíamos",
      "atenderiam"
+    ],
+    "Subjonctif présent": [
+     "atenda",
+     "atendas",
+     "atenda",
+     "atendamos",
+     "atendam"
+    ],
+    "Subjonctif imparfait": [
+     "atendesse",
+     "atendesses",
+     "atendesse",
+     "atendêssemos",
+     "atendessem"
+    ],
+    "Subjonctif futur": [
+     "atender",
+     "atenderes",
+     "atender",
+     "atendermos",
+     "atenderem"
+    ],
+    "Impératif": [
+     "",
+     "atende",
+     "atenda",
+     "atendamos",
+     "atendam"
     ]
-   }
+   },
+   "irr": []
   },
   "reparar": {
    "inf": "reparar",
@@ -4898,6 +9274,7 @@
    "group": "-ar",
    "refl": false,
    "note": null,
+   "participle": "reparado",
    "tenses": {
     "Présent": [
      "reparo",
@@ -4933,8 +9310,37 @@
      "repararia",
      "repararíamos",
      "reparariam"
+    ],
+    "Subjonctif présent": [
+     "repare",
+     "repares",
+     "repare",
+     "reparemos",
+     "reparem"
+    ],
+    "Subjonctif imparfait": [
+     "reparasse",
+     "reparasses",
+     "reparasse",
+     "reparássemos",
+     "reparassem"
+    ],
+    "Subjonctif futur": [
+     "reparar",
+     "reparares",
+     "reparar",
+     "repararmos",
+     "repararem"
+    ],
+    "Impératif": [
+     "",
+     "repara",
+     "repare",
+     "reparemos",
+     "reparem"
     ]
-   }
+   },
+   "irr": []
   }
  }
 }

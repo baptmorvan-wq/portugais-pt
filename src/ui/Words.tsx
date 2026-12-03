@@ -3,7 +3,7 @@ import { TutorButton } from './Tutor'
 import { isFalseFriend, itemContext } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
-import { getProgress } from '../data/repo'
+import { getCards, getProgress, setEasy } from '../data/repo'
 import { ENTRY_RULE, EXIT_RULE, exitHint, exitProgress, type Difficulty } from '../core/difficult'
 import { MASTERY_LABEL, type CardRecord } from '../core/srs'
 import { effectiveDue, LONG_RULE, MASTER_RULE, nextStepHint, type MemoryState } from '../core/memory'
@@ -133,7 +133,8 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                     </div>
                   )}
                 </div>
-                {hard && <span className="badge hard">Difficile</span>}
+                {c?.easy && <span className="badge soft">Écarté</span>}
+                {hard && !c?.easy && <span className="badge hard">Difficile</span>}
                 <span className={`badge ${m === 'nouveau' ? 'soft' : 'mastery-' + m}`}>{m === 'nouveau' ? it.level : MASTERY_LABEL[m]}</span>
               </button>
               {isOpen && (
@@ -152,6 +153,15 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                   <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
                   {it.note && <p className={`small notice ${isFalseFriend(it.note) ? 'faux-ami' : 'info'}`}>{it.note}</p>}
+                  <button
+                    className="btn ghost small"
+                    onClick={async () => {
+                      await setEasy(it.id, !c?.easy)
+                      setCards(await getCards())
+                    }}
+                  >
+                    {c?.easy ? 'Remettre ce mot dans mes séances' : 'Trop facile : ne plus me le proposer'}
+                  </button>
                   <p className="small muted">
                     {it.level} · {it.themes.join(', ')}
                     {c?.learnedAt && (

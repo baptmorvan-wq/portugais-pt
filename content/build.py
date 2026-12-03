@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from vocab_base import BASE
 from vocab_base2 import BASE2
 from vocab_fauxamis import FAUX
-from conjugaisons import F, PARADIGMS, VERB_ITEM
+from conjugaisons import F, VERB_ITEM
 from dialogues import D
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
@@ -46,7 +46,6 @@ for (verb, tense, form, fr, ex_pt, ex_fr, distr, note) in F:
     if note: it['note'] = note
     forms.append(it)
 
-paradigms = {v: sorted(set(s.split())) for v, s in PARADIGMS.items()}
 dialogues = [dict(d, order=i + 1) for i, d in enumerate(D)]
 
 def dump(name, obj):
@@ -55,7 +54,6 @@ def dump(name, obj):
 
 dump('vocabulaire.json', {'items': items})
 dump('conjugaisons.json', {'items': forms})
-dump('paradigmes.json', paradigms)
 dump('dialogues.json', {'dialogues': dialogues})
 gloss = {}
 with open(os.path.join(os.path.dirname(__file__), 'glossaire.txt'), encoding='utf-8') as f:
@@ -65,13 +63,20 @@ with open(os.path.join(os.path.dirname(__file__), 'glossaire.txt'), encoding='ut
             k, v = line.split('|', 1)
             gloss[k.strip().lower()] = v.strip()
 dump('glossaire.json', gloss)
-from verbes import build as build_verbs, TENSES, PERSONS
+from verbes import build as build_verbs, TENSES, PERSONS, BRIDGES, FAMILY_INFO, PRACTICE_TENSES, SAY_PRONOUNS
+from controle_unimorph import check as check_unimorph
 verbs = build_verbs([i for i in items if i['kind'] == 'verbe'])
-for v, forms_str in PARADIGMS.items():
-    allf = {f for fs in verbs[v]['tenses'].values() for f in fs}
-    missing = set(forms_str.split()) - allf
-    assert not missing, (v, missing)
-dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'verbs': verbs})
+checked, errors = check_unimorph(verbs)
+assert not errors, 'Désaccords avec UniMorph à expliquer :\n' + '\n'.join(errors)
+# Formes des exercices (distracteurs) : présent, passé et imparfait, tirés des tables.
+for f in forms:
+    allf = {x for fs in verbs[f['verb']]['tenses'].values() for x in fs}
+    w = f['pt'].lower()
+    assert w in allf or ' ' in w or '-' in w, (f['verb'], f['pt'])
+paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
+dump('paradigmes.json', paradigms)
+dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
+                     'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS, 'verbs': verbs})
 dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
 
 # Liste de tous les textes à vocaliser (pour la génération audio).
@@ -84,6 +89,11 @@ for d in dialogues:
         texts.add(t['npc']['pt'])
         for o in t['options']:
             texts.add(o['pt'])
+# Section Verbes : « pronom + forme » des temps travaillés à l'oral (nós fizemos).
+for v in verbs.values():
+    for t in PRACTICE_TENSES:
+        for p, form in enumerate(v['tenses'][t]):
+            texts.add(f'{SAY_PRONOUNS[p]} {form}')
 with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
     json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
-print(f'{len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')
+print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')
