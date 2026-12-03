@@ -841,3 +841,10 @@ strong {
     box-shadow: 0 6px 0 var(--coral-deep), 0 0 0 24px transparent;
   }
 }
+
+/* Quand utiliser chaque temps (sous les conjugaisons) */
+.tense-hint { margin-top: 6px; padding-top: 6px; border-top: 1px dashed color-mix(in srgb, currentColor 18%, transparent); font-size: 12.5px; line-height: 1.35; text-align: left; }
+.tense-when { opacity: .8; }
+.tense-ex { margin-top: 3px; font-weight: 700; color: var(--blue); }
+.tense-ex-fr { opacity: .65; font-style: italic; }
+.card .tense-hint { font-size: 14px; }

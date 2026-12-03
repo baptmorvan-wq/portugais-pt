@@ -7,7 +7,7 @@ import { listenOnce, sttSupported, cancelListening, stopListening } from '../pla
 import { recorderSupported, startRecording } from '../platform/recorder'
 import { PtText } from './PtText'
 import { TutorButton } from './Tutor'
-import { SentenceVerbs, verbOf } from './Verbs'
+import { SentenceVerbs, TenseHint, verbOf } from './Verbs'
 import { AudioButton, AudioPair, useSpeak } from './Audio'
 import { IconMic, IconPlay } from './icons'
 import { HapticTap } from './Haptic'
@@ -152,7 +152,12 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
           <div className="muted" style={{ marginTop: 8 }}>
             {ex.sentence.fr}
           </div>
-          {ex.type === 'conj' && ex.item.tense && <div className="badge soft" style={{ marginTop: 8 }}>{ex.item.tense}</div>}
+          {ex.type === 'conj' && ex.item.tense && (
+            <>
+              <div className="badge soft" style={{ marginTop: 8 }}>{ex.item.tense}</div>
+              <TenseHint tense={ex.item.tense} />
+            </>
+          )}
         </div>
       )}
 
