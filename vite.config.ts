@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -23,7 +23,12 @@ function precacheList(): Plugin {
       }
       walk(outDir)
       const keep = files.filter((f) => !(f.startsWith('audio/') && f.endsWith('.mp3')) && f !== 'sw.js' && f !== 'precache.json').sort()
-      writeFileSync(join(outDir, 'precache.json'), JSON.stringify({ builtAt: new Date().toISOString(), files: keep }))
+      const builtAt = new Date().toISOString()
+      writeFileSync(join(outDir, 'precache.json'), JSON.stringify({ builtAt, files: keep }))
+      // Le service worker porte la date de publication : iOS le voit changer et recharge tout le cache
+      // (sinon un fichier corrigé au même nom, comme un son, resterait l'ancien sur le téléphone).
+      const sw = join(outDir, 'sw.js')
+      if (existsSync(sw)) writeFileSync(sw, readFileSync(sw, 'utf8').replace('__BUILD__', builtAt))
     },
   }
 }
