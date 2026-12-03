@@ -1,5 +1,19 @@
 import type { Item } from '../core/types'
 import { findVerbs, verbData, type VerbHit } from '../core/verbs'
+import { tenseInfo } from '../core/tenses'
+
+/** Quand utiliser ce temps, avec un exemple pt-PT et sa traduction. */
+export function TenseHint({ tense }: { tense?: string }) {
+  const info = tenseInfo(tense)
+  if (!info) return null
+  return (
+    <div className="tense-hint">
+      <div className="tense-when">{info.when}</div>
+      <div className="tense-ex" lang="pt-PT">{info.pt}</div>
+      <div className="tense-ex-fr">{info.fr}</div>
+    </div>
+  )
+}
 
 const SHORT: Record<string, string> = {
   'Présent': 'présent',
@@ -43,6 +57,7 @@ export function VerbTable({ hit }: { hit: VerbHit }) {
                 <span className="pers">{persons[p].split(' / ')[0]}</span> <b lang="pt-PT">{f}</b>
               </div>
             ))}
+            <TenseHint tense={t} />
           </div>
         ))}
       </div>
@@ -59,14 +74,18 @@ export function SentenceVerbs({ text, prefer }: { text: string; prefer?: string 
   if (!hits.length) return null
   return (
     <div className="sentence-verbs">
-      {hits.map((h) => (
-        <details key={h.verb.inf} className="verb-panel">
-          <summary>
-            <b lang="pt-PT">{h.form}</b> → {h.verb.inf} ({h.verb.fr}) · <span className="muted">{describe(h, text)}</span>
-          </summary>
-          <VerbTable hit={h} />
-        </details>
-      ))}
+      {hits.map((h) => {
+        const d = describe(h, text)
+        return (
+          <details key={h.verb.inf} className="verb-panel">
+            <summary>
+              <b lang="pt-PT">{h.form}</b> → {h.verb.inf} ({h.verb.fr}) · <span className="muted">{d}</span>
+            </summary>
+            {d.startsWith('impératif') && <TenseHint tense="impératif" />}
+            <VerbTable hit={h} />
+          </details>
+        )
+      })}
     </div>
   )
 }
