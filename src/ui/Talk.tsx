@@ -111,7 +111,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
 
   const speakAnswer = async () => {
     setListening(true)
-    const out = await listenOnce(10000)
+    const out = await listenOnce({ timeoutMs: 10000 })
     setListening(false)
     if (out.kind !== 'result') {
       setSpeechMsg(
@@ -217,7 +217,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
             })}
             {picked === null && settings.speechExercises && sttSupported() && (
               <button className="btn coral block" onClick={listening ? stopListening : speakAnswer}>
-                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute… touche quand tu as fini' : 'Dire ma réponse'}
+                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute… je valide dès que tu as fini' : 'Dire ma réponse'}
               </button>
             )}
             {speechMsg && <div className="notice small">{speechMsg}</div>}

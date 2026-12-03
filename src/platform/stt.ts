@@ -66,7 +66,17 @@ export function stopListening() {
  * dernier texte reconnu, on attend un peu après la fin, et on s'arrête au plus
  * tard après `timeoutMs`.
  */
-export function listenOnce(timeoutMs = 10000): Promise<SttOutcome> {
+export interface ListenOptions {
+  /** Durée maximale d'écoute. */
+  timeoutMs?: number
+  /** Silence après le dernier mot reconnu au bout duquel on valide tout seul. */
+  silenceMs?: number
+  /** Valide immédiatement dès que ce qui est entendu convient (ex. le mot attendu). */
+  accept?: (transcripts: string[]) => boolean
+}
+
+export function listenOnce(opts: number | ListenOptions = 10000): Promise<SttOutcome> {
+  const { timeoutMs = 10000, silenceMs = 1300, accept } = typeof opts === 'number' ? { timeoutMs: opts } : opts
   const C = ctor()
   if (!C) return Promise.resolve({ kind: 'unsupported' })
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
@@ -74,10 +84,12 @@ export function listenOnce(timeoutMs = 10000): Promise<SttOutcome> {
   return new Promise((resolve) => {
     let settled = false
     let heard: string[] = []
+    let silence: ReturnType<typeof setTimeout> | undefined
     const finish = (o: SttOutcome) => {
       if (settled) return
       settled = true
       clearTimeout(timer)
+      clearTimeout(silence)
       active = null
       finishNow = null
       setAudioSession('playback')
@@ -87,6 +99,13 @@ export function listenOnce(timeoutMs = 10000): Promise<SttOutcome> {
       heard.some((t) => t.trim()) ? { kind: 'result', transcripts: heard } : otherwise
     const rec = new C()
     active = rec
+    const stopQuietly = () => {
+      try {
+        rec.abort()
+      } catch {
+        /* rien */
+      }
+    }
     rec.lang = 'pt-PT'
     rec.interimResults = true
     rec.continuous = false
@@ -101,7 +120,19 @@ export function listenOnce(timeoutMs = 10000): Promise<SttOutcome> {
       if (last) for (let i = 0; i < last.length; i++) alts.push((prefix + last[i].transcript).trim())
       if (alts.length) heard = alts
       const isFinal = (last as unknown as { isFinal?: boolean })?.isFinal
-      if (isFinal) finish(withHeard({ kind: 'nothing' }))
+      // Le bon mot est déjà reconnu, ou la phrase est finie : on valide sans attendre un appui.
+      if (isFinal || (accept && heard.length && accept(heard))) {
+        stopQuietly()
+        finish(withHeard({ kind: 'nothing' }))
+        return
+      }
+      // Sinon, on valide après un court silence (l'iPhone n'envoie souvent jamais de résultat « final »).
+      clearTimeout(silence)
+      if (heard.some((t) => t.trim()))
+        silence = setTimeout(() => {
+          stopQuietly()
+          finish(withHeard({ kind: 'nothing' }))
+        }, silenceMs)
     }
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') finish(withHeard({ kind: 'denied' }))

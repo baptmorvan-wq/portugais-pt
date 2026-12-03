@@ -334,7 +334,7 @@ export function SpeakExercise({
 
   const listen = async () => {
     setPhase('listening')
-    const out = await listenOnce(10000)
+    const out = await listenOnce({ timeoutMs: 10000, accept: (t) => compareSpeech(t, ex.accepted).score >= 1 })
     if (out.kind === 'result') {
       const res = compareSpeech(out.transcripts, ex.accepted)
       setPhase('result')
@@ -397,7 +397,7 @@ export function SpeakExercise({
             {phase === 'listening' ? '■' : <IconMic />}
           </button>
           <p className="muted small" style={{ textAlign: 'center' }}>
-            {phase === 'listening' ? 'Je t’écoute… touche ■ quand tu as fini' : 'Touche le micro puis parle'}
+            {phase === 'listening' ? 'Je t’écoute… je valide dès que tu as fini' : 'Touche le micro puis parle'}
           </p>
         </>
       )}
