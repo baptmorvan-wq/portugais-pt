@@ -5,12 +5,8 @@ import { requestPersistence } from './data/db'
 import { createLearnSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
-<<<<<<< HEAD
 import { startOfflineKeeper } from './platform/offline'
-import { sfx } from './platform/feedback'
-=======
 import { setSoundChoices, sfx } from './platform/feedback'
->>>>>>> origin/main
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
