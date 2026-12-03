@@ -745,8 +745,8 @@ vêm|viennent
 vês|tu vois
 zangada|fâchée
 zangado|fâché
-à|à la
-às|aux / à (heure)
+à|à la (a + a : « vou à praia »)
+às|aux (a + as) / à (heure)
 água|eau
 é|est
 és|tu es
@@ -1005,3 +1005,4 @@ fato|costume
 casamento|mariage
 propina|frais de scolarité
 cara|chère
+junto|près (junto a = au bord de, à côté de)

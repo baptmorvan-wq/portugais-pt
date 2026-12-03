@@ -24,6 +24,8 @@ export interface Exercise {
   accepted: string[]
   /** Mots mélangés (exercice d'ordre). */
   tiles?: string[]
+  /** Autres mots du cours : les taper tels quels reste une erreur (exercice écrit). */
+  others?: string[]
 }
 
 const PROMPTS: Record<ExerciseType, string> = {
@@ -215,9 +217,10 @@ export function buildExercise(
       for (let k = 0; k < 5 && tiles.join(' ') === words.join(' '); k++) tiles = shuffle(words, rng)
       return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
     }
+    case 'type':
+      return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers) }
     case 'speak':
     case 'say':
-    case 'type':
       return { ...base, answer: item.pt }
   }
 }

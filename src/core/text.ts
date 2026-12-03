@@ -41,24 +41,77 @@ export interface MatchResult {
   closest: string
 }
 
-/** Compare une réponse saisie à toutes les réponses acceptées. */
-export function matchAnswer(input: string, accepted: string[]): MatchResult {
+/** Forme de comparaison souple : sans accents, sans tirets, apostrophes ni espaces. */
+function loose(s: string): string {
+  return stripAccents(normalize(s)).replace(/[-' ]/g, '')
+}
+
+/**
+ * Distance d'édition où l'inversion de deux lettres voisines (« porblema ») ne compte
+ * que pour une faute, comme une lettre en trop, en moins ou remplacée.
+ */
+export function editDistance(a: string, b: string): number {
+  if (a === b) return 0
+  const m = a.length
+  const n = b.length
+  if (!m) return n
+  if (!n) return m
+  const d: number[][] = Array.from({ length: m + 1 }, (_, i) => [i, ...Array<number>(n).fill(0)])
+  for (let j = 1; j <= n; j++) d[0][j] = j
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
+    }
+  }
+  return d[m][n]
+}
+
+/**
+ * Nombre de petites fautes tolérées selon la longueur (lettres seulement) :
+ * aucune jusqu'à 4 lettres (pão/mão, caro/cara restent distincts), puis 1, 2, 3.
+ */
+export function typoTolerance(length: number): number {
+  if (length < 5) return 0
+  if (length < 10) return 1
+  if (length < 16) return 2
+  return 3
+}
+
+/**
+ * Compare une réponse saisie à toutes les réponses acceptées, avec indulgence :
+ * accents oubliés, tirets ou espaces (lembrar-se / lembrar se) et petites fautes de frappe
+ * comptent juste, avec un rappel de l'orthographe exacte.
+ * `others` : autres mots du cours ; taper exactement l'un d'eux (avó au lieu de avô,
+ * cara au lieu de caro) reste une erreur, ce n'est pas une faute de frappe.
+ */
+export function matchAnswer(input: string, accepted: string[], others: string[] = []): MatchResult {
   const inp = normalize(input)
+  const inpLoose = loose(input)
   let best: MatchResult = { ok: false, quality: 'wrong', closest: accepted[0] ?? '' }
+  for (const a of accepted) if (normalize(a) === inp) return { ok: true, quality: 'exact', closest: a }
+  if (!inpLoose) return best
+
+  // Un autre mot du cours, tapé tel quel (accents compris), n'est pas une faute de frappe.
+  const acceptedLoose = new Set(accepted.map(loose))
+  const otherWord = others.find((o) => normalize(o) === inp && !acceptedLoose.has(loose(o)))
+  if (otherWord) return best
+
   let bestDist = Infinity
   for (const a of accepted) {
-    const exp = normalize(a)
-    if (inp === exp) return { ok: true, quality: 'exact', closest: a }
-    const d = levenshtein(stripAccents(inp), stripAccents(exp))
-    if (d === 0) {
-      best = { ok: true, quality: 'accents', closest: a }
-      bestDist = -1
-      continue
+    const exp = loose(a)
+    if (!exp) continue
+    if (exp === inpLoose) {
+      // Seuls les accents (ou un tiret, une espace) diffèrent.
+      const sameLetters = stripAccents(normalize(a)) === stripAccents(inp)
+      return { ok: true, quality: sameLetters ? 'accents' : 'typo', closest: a }
     }
+    const d = editDistance(inpLoose, exp)
     if (d < bestDist) {
       bestDist = d
-      const tolerance = exp.length >= 5 ? 1 : 0
-      best = d <= tolerance ? { ok: true, quality: 'typo', closest: a } : { ok: false, quality: 'wrong', closest: a }
+      const ok = d <= typoTolerance(exp.length) && !others.some((o) => loose(o) === inpLoose && !acceptedLoose.has(inpLoose))
+      best = { ok, quality: ok ? 'typo' : 'wrong', closest: a }
     }
   }
   return best
