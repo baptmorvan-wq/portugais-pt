@@ -41,9 +41,12 @@ export default function App() {
   useEffect(() => {
     Promise.all([reloadCatalog(), getSettings().then(setSettings)]).catch((e) => setError(String(e?.message ?? e)))
     void requestPersistence()
+    // iOS n'autorise l'audio qu'à la fin d'un toucher (touchend / click), pas au pointerdown :
+    // on relance à chaque toucher tant que le son n'est pas actif (il peut être interrompu plus tard).
     const unlock = () => sfx.unlock()
-    window.addEventListener('pointerdown', unlock, { once: true })
-    return () => window.removeEventListener('pointerdown', unlock)
+    const evts = ['pointerdown', 'touchend', 'click'] as const
+    evts.forEach((e) => window.addEventListener(e, unlock, { passive: true }))
+    return () => evts.forEach((e) => window.removeEventListener(e, unlock))
   }, [reloadCatalog])
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
