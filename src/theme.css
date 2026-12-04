@@ -931,3 +931,311 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .progress-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .progress-dots span.done { background: var(--mint); }
 .progress-dots span.miss { background: var(--coral); }
+
+/* =====================================================================
+   Animations de récompense (src/ui/Motion.tsx)
+   Tout passe par transform et opacity. L'état final est l'état de base :
+   sans animation (réglage ou « réduire les animations »), tout reste lisible.
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* ---------- Barre de progression : tram 28 et reflet ---------- */
+.progress-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.progress-wrap .progress {
+  flex: 1;
+}
+.progress > div.shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.progress > div[data-shine='a'].shine::before { animation: shineA 700ms var(--ease-out) 120ms; }
+.progress > div[data-shine='b'].shine::before { animation: shineB 700ms var(--ease-out) 120ms; }
+@keyframes shineA { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@keyframes shineB { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+.tram-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  transition: transform 600ms var(--spring);
+}
+.tram {
+  position: relative;
+  display: block;
+  margin-right: -12px;
+  filter: drop-shadow(0 2px 0 rgba(27, 36, 64, 0.18));
+}
+.tram-svg { display: block; }
+.tram.hop { animation: tramHop 460ms var(--ease-out); }
+@keyframes tramHop {
+  0% { transform: none; }
+  30% { transform: translateY(-5px) rotate(-4deg); }
+  60% { transform: translateY(0) rotate(1.5deg); }
+  100% { transform: none; }
+}
+/* Série en cours : petites étincelles bleues au bout de la perche */
+.tram .spark {
+  position: absolute;
+  right: 3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8fd3ff;
+  box-shadow: 0 0 6px 2px rgba(80, 180, 255, 0.8);
+  animation: spark 520ms steps(2, jump-none) infinite;
+}
+@keyframes spark {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.6) translate(-2px, 1px); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ---------- +XP qui monte vers le compteur ---------- */
+.xp-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.xp-float {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -18px;
+  width: 36px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--sun-deep);
+  pointer-events: none;
+  opacity: 0;
+  animation: xpFloat 760ms var(--ease-out);
+}
+.xp-float.bonus { color: var(--coral); }
+@keyframes xpFloat {
+  0% { opacity: 0; transform: translateY(26px) scale(0.9); }
+  25% { opacity: 1; transform: translateY(14px) scale(1.08); }
+  75% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.92); }
+}
+
+/* ---------- Série (3, 5, 10 d'affilée) ---------- */
+.combo { padding: 4px 18px 4px 6px; }
+.combo-text { display: flex; flex-direction: column; line-height: 1.05; }
+.combo-text b { font-weight: 700; }
+.combo-text small { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.combo-fire { position: relative; display: grid; place-items: center; }
+.combo-fire::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid var(--sun);
+  opacity: 0;
+  animation: ring 700ms var(--ease-out) 80ms;
+}
+.combo.big { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 45%, var(--line)); box-shadow: 0 4px 0 color-mix(in srgb, var(--violet) 45%, var(--line)), var(--shadow); }
+.combo.big .combo-fire::before { border-color: var(--violet); }
+@keyframes ring {
+  0% { opacity: 0.9; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* ---------- Bonne réponse : la tuile s'illumine ---------- */
+.choice.right { position: relative; overflow: hidden; }
+.choice.right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--mint) 30%, transparent) 50%, transparent 75%);
+  transform: translateX(110%);
+  animation: shineA 560ms var(--ease-out);
+  pointer-events: none;
+}
+.sheet.ok .sheet-icon { animation: popIn 380ms var(--spring) 60ms both; }
+
+/* ---------- Fin de séance : carreau d'azulejo ---------- */
+.done-screen .trophy {
+  position: relative;
+  animation: none;
+}
+.az-seal {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--blue) 30%, var(--line)), var(--shadow);
+  animation: sealIn 520ms var(--spring);
+}
+.az-seal.perfect { box-shadow: 0 6px 0 var(--sun-deep), 0 0 0 4px var(--sun-soft), var(--shadow); }
+.az-seal svg { display: block; }
+@keyframes sealIn {
+  from { opacity: 0; transform: scale(0.9) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+.az-frame {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: draw 600ms var(--ease-out) 120ms both;
+}
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.az-q { animation: quarterIn 360ms var(--ease-enter) both; animation-delay: calc(260ms + var(--i) * 90ms); }
+@keyframes quarterIn {
+  from { opacity: 0; transform: scale(0.6) rotate(-20deg); }
+  to { opacity: 1; transform: none; }
+}
+.az-rose { animation: roseIn 620ms var(--spring) 640ms both; }
+@keyframes roseIn {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.az-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  transform: translateX(120%);
+  animation: sealShine 800ms var(--ease-out) 1100ms;
+  pointer-events: none;
+}
+@keyframes sealShine { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+
+.ribbon {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 3px 12px;
+  border-radius: 8px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 3px 0 var(--sun-deep);
+  white-space: nowrap;
+  animation: stamp 420ms var(--spring) 1000ms both;
+}
+@keyframes stamp {
+  from { opacity: 0; transform: translateX(-50%) rotate(-12deg) scale(1.5); }
+  to { opacity: 1; transform: translateX(-50%) rotate(-3deg); }
+}
+
+.tile-burst {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tile-burst i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: tileFly 1100ms var(--ease-out) 820ms both;
+}
+.tile-burst i.blue { background: var(--blue); }
+.tile-burst i.sun { background: var(--sun); }
+.tile-burst i.white { background: #fff; border: 1.5px solid var(--blue); }
+@keyframes tileFly {
+  0% { opacity: 0; transform: translate(0, 0) rotate(45deg) scale(0.6); }
+  10%, 55% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+}
+
+.done-title { animation: riseIn 420ms var(--ease-enter) 380ms both; }
+.done-screen > p.muted { animation: riseIn 420ms var(--ease-enter) 460ms both; }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.done-stat { animation: popIn 420ms var(--spring) 500ms both; }
+.done-stat:nth-child(2) { animation-delay: 620ms; }
+.done-stat:nth-child(3) { animation-delay: 740ms; }
+
+/* Les mots de la séance se retournent comme des carreaux */
+.word-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+  perspective: 600px;
+}
+.word-tile {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--mint) 45%, var(--line));
+  animation: flipIn 420ms var(--ease-out) both;
+  animation-delay: calc(900ms + min(var(--i), 20) * 55ms);
+  backface-visibility: hidden;
+}
+.word-tile.shaky {
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sun) 55%, var(--line));
+}
+@keyframes flipIn {
+  from { opacity: 0; transform: rotateX(-90deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Mot passé en long terme, maîtrisé, sorti des difficiles : reflet + arrivée */
+.notice.promo {
+  position: relative;
+  overflow: hidden;
+  animation: riseIn 420ms var(--ease-enter) 1300ms both;
+}
+.notice.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+  transform: translateX(120%);
+  animation: sealShine 900ms var(--ease-out) 1750ms;
+  pointer-events: none;
+}
+
+/* ---------- Accueil : compteurs et anneau du jour ---------- */
+.ring .fill { animation: ringFill 1000ms var(--ease-out) 200ms both; }
+@keyframes ringFill { from { stroke-dashoffset: 251.3; } }
+.big-row { display: flex; align-items: center; }
+.gain-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 15px;
+  font-weight: 700;
+  vertical-align: middle;
+  animation: popIn 420ms var(--spring) 900ms both;
+}
+
+/* « Réduire les animations » : on garde de simples fondus, sans mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .tram-rail { transition: none; }
+  .tram .spark, .tile-burst { display: none; }
+}
