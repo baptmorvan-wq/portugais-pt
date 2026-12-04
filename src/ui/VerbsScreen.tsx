@@ -290,7 +290,7 @@ function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode:
   const done = i >= items.length
 
   const next = async (grade: Grade, ok: boolean) => {
-    await recordVerbCard(item.cardId, grade, ok)
+    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense })
     setResults((r) => [...r, ok])
     setI((n) => n + 1)
   }
