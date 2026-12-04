@@ -11,6 +11,8 @@ export interface AnswerLog {
   correct: boolean
   ms: number
   given?: string
+  /** Réponse donnée pendant une leçon d'entraînement libre. */
+  practice?: boolean
   /** Temps verbal (section Verbes). */
   tense?: string
 }
@@ -22,6 +24,10 @@ export interface DayStat {
   reviewed: number
   correct: number
   wrong: number
+  /** Mots retravaillés en leçon d'entraînement libre. */
+  practiced?: number
+  /** Leçons d'entraînement terminées. */
+  lessons?: number
 }
 
 export interface KV {

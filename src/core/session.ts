@@ -28,6 +28,8 @@ export interface SItem {
 
 export interface SessionState {
   mode: SessionMode
+  /** Leçon d'entraînement libre (mode « review ») : ne modifie pas le planning des révisions. */
+  practice?: boolean
   createdAt: number
   items: SItem[]
   /** Nouveaux mots pas encore introduits (ordre de priorité). */
@@ -79,6 +81,11 @@ export function createReviewSession(dueIds: string[], resumeNew: string[] = [], 
     ...dueIds.filter((id) => !resumeNew.includes(id)).map((id) => sitem(id, false, hard.has(id))),
   ]
   return { mode: 'review', createdAt: now, items, pending: [], target: 0, step: 0, maxActive: 3, lastMatchStep: 0 }
+}
+
+/** Leçon d'entraînement libre sur des mots déjà appris (voir core/practice.ts). */
+export function createPracticeSession(ids: string[], now = Date.now(), hard: Set<string> = new Set()): SessionState {
+  return { ...createReviewSession(ids, [], now, hard), practice: true }
 }
 
 export function createLearnSession(newIds: string[], target: number, now = Date.now()): SessionState {
