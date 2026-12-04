@@ -613,6 +613,8 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
             {easy ? 'Écarté : il ne reviendra plus (annuler)' : 'Trop facile ? Ne plus me proposer ce mot'}
           </button>
         )}
+      </div>
+      <div className="sheet-foot">
         <button ref={btn} className={`btn block ${ok ? 'mint' : 'coral'}`} onClick={onNext}>
           Continuer
         </button>
