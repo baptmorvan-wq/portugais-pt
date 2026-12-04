@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise } from '../core/exercises'
 import type { Item } from '../core/types'
 import { compareSpeech, matchAnswer, normalize, type MatchQuality, type SpeechResult } from '../core/text'
@@ -186,43 +186,309 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
 
 // ---------------- Remettre dans l'ordre ----------------
 
+const REDUCED = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+interface Drag {
+  tile: number
+  from: 'bank' | 'line'
+  /** Place d'origine dans la phrase (si le mot vient de la phrase). */
+  origin: number
+  /** Le doigt est au-dessus de la phrase. */
+  over: boolean
+  /** Position d'insertion dans la phrase (sans le mot déplacé). */
+  index: number
+  w: number
+  h: number
+  left: number
+  top: number
+}
+
+/**
+ * Construire la phrase. Un toucher ajoute le mot à la fin (ou le retire de la
+ * phrase) ; on peut aussi faire glisser un mot au doigt pour l'insérer entre
+ * deux mots déjà placés, ou réordonner la phrase sans tout recommencer.
+ * Les mots « volent » d'une place à l'autre (technique FLIP).
+ */
 export function OrderExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
   const tiles = ex.tiles!
   const [placed, setPlaced] = useState<number[]>([])
   const [checked, setChecked] = useState<boolean | null>(null)
+  const [drag, setDrag] = useState<Drag | null>(null)
+  const dragRef = useRef<Drag | null>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
+  const ghostRef = useRef<HTMLDivElement>(null)
+  const els = useRef(new Map<string, HTMLElement>())
+  const first = useRef(new Map<string, DOMRect>())
+  const press = useRef<{ id: number; tile: number; from: 'bank' | 'line'; x: number; y: number; ox: number; oy: number; el: HTMLElement } | null>(null)
+  const suppressClick = useRef(false)
+  const editable = !locked && checked === null
+
   useEffect(() => {
     setPlaced([])
     setChecked(null)
+    setDrag(null)
+    dragRef.current = null
+    first.current.clear()
   }, [ex])
+
+  const reg = (key: string) => (el: HTMLElement | null) => {
+    if (el) els.current.set(key, el)
+    else els.current.delete(key)
+  }
+
+  /** « First » du FLIP : positions visibles de toutes les tuiles avant un changement. */
+  const snapshot = (overrides: Record<string, DOMRect | undefined> = {}) => {
+    const m = new Map<string, DOMRect>()
+    els.current.forEach((el, k) => {
+      const r = el.getBoundingClientRect()
+      if (r.width) m.set(k, r)
+    })
+    for (const [k, r] of Object.entries(overrides)) if (r) m.set(k, r)
+    first.current = m
+  }
+
+  // « Last, Invert, Play » : chaque tuile glisse de son ancienne place vers la nouvelle.
+  useLayoutEffect(() => {
+    const prev = first.current
+    if (!prev.size) return
+    first.current = new Map()
+    if (REDUCED) return
+    els.current.forEach((el, k) => {
+      const a = prev.get(k)
+      if (!a) return
+      el.getAnimations().forEach((an) => an.cancel())
+      const b = el.getBoundingClientRect()
+      if (!b.width) return
+      const dx = a.left - b.left
+      const dy = a.top - b.top
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return
+      const far = Math.hypot(dx, dy) > 120
+      el.animate(
+        [{ transform: `translate(${dx}px, ${dy}px)${far ? ' scale(1.04)' : ''}` }, { transform: 'none' }],
+        { duration: far ? 340 : 240, easing: 'cubic-bezier(0.22, 1.25, 0.4, 1)' },
+      )
+    })
+  })
+
+  const placedRef = useRef(placed)
+  placedRef.current = placed
+
+  const lineOrder = (d: Drag | null, list = placedRef.current) => (d && d.from === 'line' ? list.filter((p) => p !== d.tile) : list)
+
+  /** Place définitive d'une tuile de la phrase, sans tenir compte des animations en cours. */
+  const layoutRect = (el: HTMLElement | undefined) => {
+    const line = lineRef.current
+    if (!el || !line || !el.offsetWidth) return undefined
+    const l = line.getBoundingClientRect()
+    const left = l.left + line.clientLeft + el.offsetLeft
+    const top = l.top + line.clientTop + el.offsetTop
+    return { left, top, width: el.offsetWidth, height: el.offsetHeight, right: left + el.offsetWidth, bottom: top + el.offsetHeight }
+  }
+
+  /** Où insérer le mot si on le lâche en (x, y) ? Stable : rien ne bouge tant qu'on survole la place libre. */
+  const indexAt = (x: number, y: number, d: Drag): number => {
+    const order = lineOrder(d)
+    const pr = d.over ? layoutRect(els.current.get(d.from === 'line' ? 'l' + d.tile : 'ph')) : undefined
+    if (pr && x >= pr.left - 4 && x <= pr.right + 4 && y >= pr.top - 6 && y <= pr.bottom + 6) return d.index
+    const rects = order.map((t) => layoutRect(els.current.get('l' + t))).filter((r) => !!r)
+    if (!rects.length) return 0
+    // Rangée la plus proche du doigt, puis premier mot dont le centre est à droite du doigt.
+    let best = Infinity
+    let rowTop = rects[0].top
+    for (const r of rects) {
+      const dist = Math.abs(y - (r.top + r.height / 2))
+      if (dist < best - 2) {
+        best = dist
+        rowTop = r.top
+      }
+    }
+    let last = -1
+    for (let k = 0; k < rects.length; k++) {
+      const r = rects[k]
+      if (Math.abs(r.top - rowTop) > 4) continue
+      if (x < r.left + r.width / 2) return k
+      last = k
+    }
+    return last + 1
+  }
+
+  const isOver = (x: number, y: number) => {
+    const r = lineRef.current?.getBoundingClientRect()
+    return !!r && x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 28 && y <= r.bottom + 28
+  }
+
+  const update = (d: Drag) => {
+    snapshot()
+    dragRef.current = d
+    setDrag(d)
+  }
+
+  const moveGhost = (x: number, y: number) => {
+    const p = press.current
+    const g = ghostRef.current
+    const d = dragRef.current
+    if (!p || !g || !d) return
+    g.style.transform = `translate(${x - p.ox - d.left}px, ${y - p.oy - d.top}px) rotate(-2deg) scale(1.06)`
+  }
+
+  const onMove = (e: PointerEvent) => {
+    const p = press.current
+    if (!p || p.id !== e.pointerId) return
+    const d = dragRef.current
+    if (!d) {
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 7) return
+      // Le mot se décolle : il suit le doigt.
+      const r = p.el.getBoundingClientRect()
+      const origin = p.from === 'line' ? placedRef.current.indexOf(p.tile) : -1
+      const over = isOver(e.clientX, e.clientY)
+      suppressClick.current = true
+      update({ tile: p.tile, from: p.from, origin, over, index: p.from === 'line' ? origin : placedRef.current.length, w: r.width, h: r.height, left: r.left, top: r.top })
+      requestAnimationFrame(() => moveGhost(e.clientX, e.clientY))
+      return
+    }
+    e.preventDefault()
+    moveGhost(e.clientX, e.clientY)
+    const over = isOver(e.clientX, e.clientY)
+    const index = over ? indexAt(e.clientX, e.clientY, d) : d.index
+    if (over !== d.over || index !== d.index) update({ ...d, over, index })
+  }
+
+  const finish = (e: PointerEvent) => {
+    const p = press.current
+    if (!p || p.id !== e.pointerId) return
+    press.current = null
+    window.removeEventListener('pointermove', stableMove)
+    window.removeEventListener('pointerup', stableFinish)
+    window.removeEventListener('pointercancel', stableFinish)
+    const d = dragRef.current
+    if (!d) return
+    const ghost = ghostRef.current?.getBoundingClientRect()
+    const order = lineOrder(d)
+    let next: number[]
+    let target: string
+    if (e.type === 'pointercancel') {
+      next = placedRef.current
+      target = d.from === 'line' ? 'l' + d.tile : 'b' + d.tile
+    } else if (d.over) {
+      next = [...order.slice(0, d.index), d.tile, ...order.slice(d.index)]
+      target = 'l' + d.tile
+    } else {
+      // Lâché hors de la phrase : le mot retourne dans la réserve.
+      next = order
+      target = 'b' + d.tile
+    }
+    snapshot({ [target]: ghost })
+    dragRef.current = null
+    setDrag(null)
+    setPlaced(next)
+    // Le clic qui suit le relâchement ne doit pas compter comme un toucher.
+    setTimeout(() => (suppressClick.current = false), 0)
+  }
+
+  // Écouteurs posés sur la fenêtre : le glisser continue même si la tuile d'origine change de place.
+  const onMoveRef = useRef(onMove)
+  const finishRef = useRef(finish)
+  onMoveRef.current = onMove
+  finishRef.current = finish
+  const stableMove = useRef((e: PointerEvent) => onMoveRef.current(e)).current
+  const stableFinish = useRef((e: PointerEvent) => finishRef.current(e)).current
+  useEffect(
+    () => () => {
+      window.removeEventListener('pointermove', stableMove)
+      window.removeEventListener('pointerup', stableFinish)
+      window.removeEventListener('pointercancel', stableFinish)
+    },
+    [stableMove, stableFinish],
+  )
+
+  const onPointerDown = (e: React.PointerEvent<HTMLElement>, tile: number, from: 'bank' | 'line') => {
+    if (!editable || press.current || (e.pointerType === 'mouse' && e.button !== 0)) return
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    press.current = { id: e.pointerId, tile, from, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, el }
+    suppressClick.current = false
+    window.addEventListener('pointermove', stableMove, { passive: false })
+    window.addEventListener('pointerup', stableFinish)
+    window.addEventListener('pointercancel', stableFinish)
+  }
+
+  const tapBank = (i: number) => {
+    if (suppressClick.current || !editable || placed.includes(i)) return
+    snapshot({ ['l' + i]: els.current.get('b' + i)?.getBoundingClientRect() })
+    setPlaced([...placed, i])
+  }
+  const tapLine = (i: number) => {
+    if (suppressClick.current || !editable) return
+    snapshot({ ['b' + i]: els.current.get('l' + i)?.getBoundingClientRect() })
+    setPlaced(placed.filter((p) => p !== i))
+  }
+
   const check = () => {
     const given = placed.map((i) => tiles[i]).join(' ')
     const ok = normalize(given) === normalize(ex.answer)
     setChecked(ok)
     onResult({ correct: ok, given })
   }
+
+  // Phrase affichée pendant le glisser : une place libre apparaît là où le mot tomberait.
+  // Si le mot vient de la phrase, c'est sa propre tuile qui devient cette place (elle reste dans la page).
+  const order = lineOrder(drag, placed)
+  const items: (number | 'ph')[] = [...order]
+  if (drag) {
+    if (drag.from === 'line') items.splice(drag.over ? drag.index : items.length, 0, drag.tile)
+    else if (drag.over) items.splice(drag.index, 0, 'ph')
+  }
+  const hint = placed.length > 1 && editable && !drag
+
   return (
     <>
       <div className="ex-label">{TYPE_LABEL.order}</div>
       <div className="ex-title">Traduis : « {ex.item.ex.fr} »</div>
-      <div className={`answer-line${checked === false ? ' shake' : ''}`} aria-live="polite" data-answer={TEST ? ex.answer : undefined}>
-        {placed.map((i) => (
-          <button key={i} className="tile" onClick={() => !locked && checked === null && setPlaced(placed.filter((p) => p !== i))}>
-            {tiles[i]}
-          </button>
-        ))}
+      <div
+        ref={lineRef}
+        className={`answer-line${checked === false ? ' shake' : ''}${drag?.over ? ' drop-over' : ''}${drag ? ' dragging' : ''}`}
+        aria-live="polite"
+        data-answer={TEST ? ex.answer : undefined}
+      >
+        {items.map((i) =>
+          i === 'ph' ? (
+            <span key="ph" ref={reg('ph')} className="tile tile-slot" style={{ width: drag!.w }} aria-hidden="true" />
+          ) : drag?.from === 'line' && drag.tile === i ? (
+            <span key={'l' + i} ref={reg('l' + i)} className={`tile tile-slot${drag.over ? '' : ' gone'}`} style={{ width: drag.w }} aria-hidden="true" />
+          ) : (
+            <button key={'l' + i} ref={reg('l' + i)} className="tile drag-tile" onClick={() => tapLine(i)} onPointerDown={(e) => onPointerDown(e, i, 'line')} onContextMenu={(e) => e.preventDefault()}>
+              {tiles[i]}
+            </button>
+          ),
+        )}
       </div>
-      <div className="tiles" style={{ marginTop: 18 }}>
-        {tiles.map((t, i) => (
-          <button
-            key={i}
-            className={`tile${placed.includes(i) ? ' used' : ''}`}
-            onClick={() => !locked && checked === null && !placed.includes(i) && setPlaced([...placed, i])}
-            aria-hidden={placed.includes(i)}
-          >
-            {t}
-          </button>
-        ))}
+      <div className={`order-hint${hint ? ' show' : ''}`} aria-hidden={!hint}>
+        Fais glisser un mot pour l’insérer ailleurs
       </div>
+      <div className="tiles">
+        {tiles.map((t, i) => {
+          const used = placed.includes(i) || drag?.tile === i
+          return (
+            <button
+              key={i}
+              ref={reg('b' + i)}
+              className={`tile drag-tile${used ? ' used' : ''}`}
+              onClick={() => tapBank(i)}
+              onPointerDown={used ? undefined : (e) => onPointerDown(e, i, 'bank')}
+              onContextMenu={(e) => e.preventDefault()}
+              aria-hidden={used}
+              tabIndex={used ? -1 : undefined}
+            >
+              {t}
+            </button>
+          )
+        })}
+      </div>
+      {drag && (
+        <div ref={ghostRef} className="tile tile-ghost" style={{ left: drag.left, top: drag.top, width: drag.w, height: drag.h }} aria-hidden="true">
+          {tiles[drag.tile]}
+        </div>
+      )}
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         <button className="btn block" disabled={placed.length !== tiles.length || checked !== null || locked} onClick={check}>
           Vérifier
