@@ -553,6 +553,98 @@ strong {
   animation: tileIn 260ms var(--spring);
 }
 
+/* Construire la phrase : glisser-déposer au doigt (style tuiles en relief) */
+.drag-tile {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer-line .tile.drag-tile {
+  animation: none;
+}
+
+.answer-line {
+  position: relative;
+  border-radius: 14px;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.answer-line.dragging {
+  border-bottom-style: dashed;
+}
+
+.answer-line.drop-over {
+  background: color-mix(in srgb, var(--blue-soft) 55%, transparent);
+  border-bottom-color: var(--blue);
+}
+
+/* Place libre où le mot va tomber */
+.tile.tile-slot {
+  display: inline-block;
+  padding: 0;
+  background: color-mix(in srgb, var(--blue-soft) 70%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--blue) 45%, transparent);
+  box-shadow: none;
+  animation: slotIn 200ms var(--spring);
+}
+
+.tile.tile-slot.gone {
+  display: none;
+}
+
+@keyframes slotIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Mot déjà utilisé : son emplacement reste marqué dans la réserve */
+.tiles .tile.used {
+  visibility: visible;
+  color: transparent;
+  background: var(--line);
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Mot tenu par le doigt */
+.tile-ghost {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border-color: var(--blue);
+  box-shadow: 0 4px 0 var(--blue-deep), 0 18px 30px -12px rgba(27, 36, 64, 0.45);
+  will-change: transform;
+  transition: box-shadow 150ms var(--ease);
+}
+
+.order-hint {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.order-hint.show {
+  opacity: 1;
+  transform: none;
+}
+
+.order-hint + .tiles {
+  margin-top: 10px;
+}
+
 .text-input {
   border-radius: 18px;
   transition: border-color 150ms;
