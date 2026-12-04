@@ -7,6 +7,7 @@ Application web installable (PWA) pour apprendre le **portugais du Portugal (pt-
 - **Découverte mot par mot** : français → portugais, exemple traduit, audio normal et ralenti, puis un exercice immédiat.
 - **Pas de quota** : 5, 10, 20 mots ou « sans limite ». On peut s'arrêter à tout moment, la session reprend exactement au même endroit.
 - **Révisions automatiques (FSRS)** : chaque session commence par les mots à réviser, les plus difficiles d'abord. Un mot appris aujourd'hui revient le lendemain ; un mot raté revient vite ; un mot maîtrisé revient de moins en moins souvent, sans disparaître.
+- **Leçons d'entraînement à volonté** : une fois les révisions faites, « Lancer une leçon » fait retravailler 10 mots déjà appris (les plus fragiles d'abord), autant de fois qu'on veut dans la journée. Elles ne touchent pas au planning des révisions : une réussite en leçon ne compte pas comme rappel prouvé pour les niveaux Long terme / Maîtrisé, et les mots qui attendent un long écart sont laissés de côté (`src/core/practice.ts`).
 - **Exercices adaptatifs, presque sans clavier** : reconnaître, retrouver le mot, écouter, compléter une phrase, remettre dans l'ordre, associer, conjugaison, prononcer. La saisie au clavier est rare et réservée aux mots bien connus.
 - **Synonymes acceptés** (ex. zangado / chateado), accents oubliés tolérés et signalés.
 - **Conversations** de difficulté croissante (A1 → B1), réponses à choisir ou à dire.

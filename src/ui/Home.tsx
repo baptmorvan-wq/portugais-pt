@@ -6,6 +6,7 @@ import { IconFlame } from './icons'
 import { Lottie } from './Lottie'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
+import { LESSON_SIZE } from '../core/practice'
 
 interface Props {
   onReview: () => void
@@ -14,9 +15,10 @@ interface Props {
   onTalk: () => void
   onHard: () => void
   onShowHard: () => void
+  onPractice: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }: Props) {
+export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -34,7 +36,8 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }
   const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
   const hour = new Date().getHours()
-  const todayDone = stats.today.learned + stats.today.reviewed
+  const todayDone = stats.today.learned + stats.today.reviewed + (stats.today.practiced ?? 0)
+  const lessonsToday = stats.today.lessons ?? 0
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -87,6 +90,10 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }
           <button className="btn block cta" onClick={onReview}>
             Réviser {reviewCount} mot{reviewCount > 1 ? 's' : ''}
           </button>
+        ) : stats.remaining === 0 && stats.learned > 0 ? (
+          <button className="btn block cta" onClick={onPractice}>
+            Lancer une leçon
+          </button>
         ) : (
           <button className="btn block cta" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
             Apprendre de nouveaux mots
@@ -111,6 +118,34 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard }
           <span>à réviser</span>
         </div>
       </div>
+
+      {stats.learned > 0 && !saved && (
+        <>
+          <h2>S’entraîner</h2>
+          <button className="lesson-card" onClick={onPractice} aria-label={`Lancer une leçon${lessonsToday > 0 ? ` (${lessonsToday} aujourd’hui)` : ''}`}>
+            <span className="emoji" aria-hidden>
+              <Lottie name="star" size={38} />
+            </span>
+            <span style={{ flex: 1 }}>
+              <b style={{ fontSize: 19 }}>Lancer une leçon</b>
+              <div className="small" style={{ opacity: 0.92, fontWeight: 600 }}>
+                {Math.min(LESSON_SIZE, stats.learned)} mots déjà appris, les plus fragiles d’abord. Autant de leçons que tu veux.
+              </div>
+            </span>
+            {lessonsToday > 0 && (
+              <span className="lesson-count" aria-label={`${lessonsToday} leçon${lessonsToday > 1 ? 's' : ''} aujourd’hui`}>
+                <b>{lessonsToday}</b>
+                <span>auj.</span>
+              </span>
+            )}
+          </button>
+          {reviewCount > 0 && (
+            <p className="small muted" style={{ margin: '8px 4px 0' }}>
+              Les mots à réviser aujourd’hui n’y sont pas : ils passent par tes révisions.
+            </p>
+          )}
+        </>
+      )}
 
       {reviewCount === 0 && !saved && stats.remaining > 0 && (
         <>
