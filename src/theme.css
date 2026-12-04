@@ -932,6 +932,59 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .progress-dots span.done { background: var(--mint); }
 .progress-dots span.miss { background: var(--coral); }
 
+/* Leçon d'entraînement libre (accueil) : même relief que la carte Conversations, en violet. */
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--violet) 62%, #000);
+  transition: transform 110ms var(--ease), box-shadow 110ms var(--ease);
+}
+.lesson-card:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 color-mix(in srgb, var(--violet) 62%, #000);
+}
+.lesson-card .emoji {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.lesson-count {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, #fff 22%, transparent);
+  line-height: 1.05;
+}
+.lesson-count b {
+  font-size: 22px;
+}
+.lesson-count span {
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+  .lesson-card {
+    background: #5b40e6;
+    box-shadow: 0 5px 0 #3a26a8;
+  }
+  .lesson-card:active {
+    box-shadow: 0 0 0 #3a26a8;
+  }
+}
 /* ---------- Écran Progrès ---------- */
 .pg {
   --lv-cours: #c9471f;

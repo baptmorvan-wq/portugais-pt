@@ -8,12 +8,15 @@ import {
   tomorrowMorning,
   isDue,
   newCardRecord,
+  retrievability,
   reviewPriority,
   type CardRecord,
   type Grade,
 } from '../core/srs'
 import type { SessionState, SItem } from '../core/session'
 import { analyse, type Difficulty } from '../core/difficult'
+import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
+import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
 import { effectiveDue, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
@@ -27,14 +30,17 @@ export function dayKey(d: Date): string {
 async function bumpDay(now: Date, patch: Partial<Omit<DayStat, 'day'>>) {
   const day = dayKey(now)
   await db.transaction('rw', db.days, async () => {
-    const cur = (await db.days.get(day)) ?? { day, learned: 0, reviewed: 0, correct: 0, wrong: 0 }
-    await db.days.put({
-      day,
+    const cur: DayStat = (await db.days.get(day)) ?? { day, learned: 0, reviewed: 0, correct: 0, wrong: 0 }
+    const next: DayStat = {
+      ...cur,
       learned: cur.learned + (patch.learned ?? 0),
       reviewed: cur.reviewed + (patch.reviewed ?? 0),
       correct: cur.correct + (patch.correct ?? 0),
       wrong: cur.wrong + (patch.wrong ?? 0),
-    })
+    }
+    if (patch.practiced) next.practiced = (cur.practiced ?? 0) + patch.practiced
+    if (patch.lessons) next.lessons = (cur.lessons ?? 0) + patch.lessons
+    await db.days.put(next)
   })
 }
 
@@ -57,9 +63,10 @@ export async function recordAnswer(
   ms: number,
   given?: string,
   now = new Date(),
+  practice = false,
 ): Promise<void> {
   await db.transaction('rw', db.cards, db.logs, db.days, async () => {
-    await db.logs.add({ itemId, at: now, exercise, correct, ms, given })
+    await db.logs.add({ itemId, at: now, exercise, correct, ms, given, ...(practice ? { practice: true } : {}) })
     const rec = (await db.cards.get(itemId)) ?? newCardRecord(itemId, now)
     await db.cards.put({
       ...rec,
@@ -94,6 +101,38 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
     await bumpDay(now, wasLearned ? { reviewed: 1 } : { learned: 1 })
     return next
   })
+}
+
+/**
+ * Mot validé pendant une leçon d'entraînement libre : le planning FSRS ne bouge pas
+ * (les révisions prévues restent la référence), on compte seulement le mot du jour.
+ */
+export async function recordPracticed(now = new Date()): Promise<void> {
+  await bumpDay(now, { practiced: 1 })
+}
+
+/** Une leçon d'entraînement vient d'être terminée. */
+export async function recordLesson(now = new Date()): Promise<void> {
+  await bumpDay(now, { lessons: 1 })
+}
+
+/** Mots d'une leçon d'entraînement libre : déjà appris, pas à réviser aujourd'hui. */
+export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now = new Date(), rng: Rng = Math.random): string[] {
+  const hard = new Set(hardIds(p.diff, p.cards, catalog))
+  const due = new Set(dueIds(p.cards, catalog, now, hard, p.memory))
+  const today = dayKey(now)
+  const candidates: PracticeCandidate[] = [...p.cards.values()]
+    .filter((c) => c.learnedAt && !c.easy && catalog.byId.has(c.id) && !due.has(c.id))
+    .map((c) => ({
+      id: c.id,
+      hard: hard.has(c.id),
+      errRatio: c.wrong / Math.max(1, c.correct + c.wrong),
+      lastCorrect: c.lastCorrect,
+      retrievability: retrievability(c, now),
+      seenToday: !!c.lastSeen && dayKey(new Date(c.lastSeen)) === today,
+      memory: p.memory.get(c.id),
+    }))
+  return pickPractice(candidates, n, rng)
 }
 
 /** Marque (ou démarque) un mot comme « trop facile » : il ne revient plus dans les séances. */

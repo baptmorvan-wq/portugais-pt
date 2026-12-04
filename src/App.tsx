@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, practiceIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
-import { createLearnSession, createReviewSession, type SessionState } from './core/session'
+import { createLearnSession, createPracticeSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
@@ -93,6 +93,15 @@ export default function App() {
     const ids = hardIds(await getDifficulties(), cards, catalog)
     if (ids.length) setSession(createReviewSession(ids, [], Date.now(), new Set(ids)))
   }
+  /** Leçon d'entraînement libre : autant qu'on veut, sur des mots déjà appris. */
+  const startPractice = async () => {
+    const p = await getProgress()
+    const ids = practiceIds(p, catalog)
+    if (!ids.length) return
+    const s = createPracticeSession(ids, Date.now(), new Set(hardIds(p.diff, p.cards, catalog)))
+    await saveSession(s)
+    setSession(s)
+  }
   const startLearn = async (target: number, theme?: string) => {
     const cards = await getCards()
     const ids = nextNewIds(cards, catalog, Number.isFinite(target) ? target : 10, theme ? { theme } : {})
@@ -117,6 +126,7 @@ export default function App() {
               setHomeKey((k) => k + 1)
             }}
             onStartLearn={(n) => void startLearn(n)}
+            onStartPractice={() => void startPractice()}
           />
         ) : dialogue ? (
           <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
@@ -129,6 +139,7 @@ export default function App() {
                   key={homeKey}
                   onReview={startReview}
                   onLearn={(n) => void startLearn(n)}
+                  onPractice={() => void startPractice()}
                   onResume={(s) => setSession(s)}
                   onTalk={() => setTab('talk')}
                   onHard={() => void startHard()}

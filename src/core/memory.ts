@@ -8,6 +8,7 @@
 // - Une réussite ne compte que si c'est la première réponse de la journée pour ce mot
 //   (« rappel à froid »), et seulement à partir du lendemain de l'apprentissage.
 // - Une erreur au premier essai d'une journée remet la série à zéro.
+// - Leçons d'entraînement libre : le mot est vu, mais une réussite n'y compte pas comme rappel.
 // Tout est recalculé depuis le journal des réponses : rien à migrer.
 
 import type { Mastery } from './srs'
@@ -32,6 +33,8 @@ export interface LoggedAttempt {
   at: Date
   correct: boolean
   exercise?: string
+  /** Réponse donnée pendant une leçon d'entraînement libre (voir core/practice.ts). */
+  practice?: boolean
 }
 
 export interface MemoryState {
@@ -77,6 +80,13 @@ export function memoryState(learnedAt: Date | undefined, attempts: LoggedAttempt
     lastDay = Math.max(lastDay, k)
     if (k <= learnDay) continue
     const list = byDay.get(k)!
+    // Leçon d'entraînement libre en premier ce jour-là : le mot est « vu » (l'écart repart
+    // de ce jour), une erreur montre qu'il est oublié, mais une réussite ne compte pas
+    // comme rappel prouvé : seules les révisions prévues font monter de niveau.
+    if (list[0].practice && list[0].correct) {
+      prev = k
+      continue
+    }
     if (list[0].correct) {
       recalls++
       longestGap = Math.max(longestGap, k - prev)

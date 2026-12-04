@@ -15,7 +15,8 @@ import { buildExercise, chooseType, distractorLevel, type Exercise } from '../co
 import { mulberry32 } from '../core/rng'
 import type { ExerciseType } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
-import { getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, saveSession } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession } from '../data/repo'
+import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
@@ -30,11 +31,12 @@ interface Props {
   initial: SessionState
   onExit: () => void
   onStartLearn: (target: number) => void
+  onStartPractice: () => void
 }
 
 let speechPausedUntil = 0
 
-export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
+export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }: Props) {
   const { catalog, settings } = useApp()
   const [state, setState] = useState<SessionState>(initial)
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
@@ -43,7 +45,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   const [forced, setForced] = useState<ExerciseType | null>(null)
   const [error, setError] = useState<string | null>(null)
   const startedAt = useRef(Date.now())
-  const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0, xp: 0, bestCombo: 0 })
+  const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0, practiced: 0, xp: 0, bestCombo: 0 })
   // Habillage : points d'expérience et séries de bonnes réponses (affichage seulement).
   const [combo, setCombo] = useState(0)
   const [xp, setXp] = useState(0)
@@ -140,8 +142,12 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
       }
       const eff = applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
       try {
-        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given)
-        if (eff.finished) {
+        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), !!state.practice)
+        if (eff.finished && state.practice) {
+          // Leçon d'entraînement : le planning des révisions ne bouge pas.
+          await recordPracticed()
+          stats.current.practiced++
+        } else if (eff.finished) {
           const rec = await recordFinished(eff.finished)
           setCards((m) => new Map(m).set(rec.id, rec))
           if (eff.finished.isNew) stats.current.learned++
@@ -191,7 +197,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
   }
 
   if (step.kind === 'done') {
-    return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} />
+    return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartPractice={onStartPractice} />
   }
 
   const p = progress(state)
@@ -233,7 +239,7 @@ export function SessionScreen({ initial, onExit, onStartLearn }: Props) {
             items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
             onDone={async (errors) => {
               if (settings.sound) sfx.correct()
-              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0).catch(() => undefined)
+              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0, undefined, new Date(), !!state.practice).catch(() => undefined)
               setState((s) => markMatchDone(s))
             }}
           />
@@ -285,21 +291,30 @@ function DoneScreen({
   minutes,
   onExit,
   onStartLearn,
+  onStartPractice,
 }: {
   state: SessionState
   hardBefore: Set<string> | null
   levelBefore: Map<string, Mastery> | null
-  stats: { correct: number; wrong: number; learned: number; reviewed: number; xp: number; bestCombo: number }
+  stats: { correct: number; wrong: number; learned: number; reviewed: number; practiced: number; xp: number; bestCombo: number }
   minutes: number
   onExit: () => void
   onStartLearn: (target: number) => void
+  onStartPractice: () => void
 }) {
   const { settings, catalog } = useApp()
   const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
   const [promoted, setPromoted] = useState<{ long: string[]; maitrise: string[] }>({ long: [], maitrise: [] })
+  const [lessonsToday, setLessonsToday] = useState(0)
   useEffect(() => {
     if (settings.sound) sfx.complete()
     saveSession(null)
+    if (state.practice) {
+      recordLesson()
+        .then(() => db.days.get(dayKey(new Date())))
+        .then((d) => setLessonsToday(d?.lessons ?? 0))
+        .catch(() => undefined)
+    }
     const ids = new Set(state.items.map((i) => i.id))
     if (levelBefore) {
       getProgress().then((p) => {
@@ -331,9 +346,11 @@ function DoneScreen({
         <div className="trophy">
           <Lottie name={rate >= 80 ? 'trophy' : 'party'} size={150} />
         </div>
-        <h1 style={{ margin: 0 }}>{state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
+        <h1 style={{ margin: 0 }}>{state.practice ? 'Leçon terminée !' : state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
         <p className="muted" style={{ fontWeight: 600 }}>
-          {state.mode === 'review'
+          {state.practice
+            ? `${stats.practiced} mot${stats.practiced > 1 ? 's' : ''} retravaillé${stats.practiced > 1 ? 's' : ''}${lessonsToday > 0 ? ` · ${lessonsToday}${lessonsToday > 1 ? 'e' : 're'} leçon du jour` : ''}`
+            : state.mode === 'review'
             ? `${state.items.filter((i) => !i.isNew).length} mot(s) révisé(s)`
             : `${stats.learned} nouveau(x) mot(s) appris`}
           {stats.bestCombo >= 3 ? ` · meilleure série : ${stats.bestCombo}` : ''}
@@ -374,8 +391,13 @@ function DoneScreen({
             <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>. {hardChange.added.length > 1 ? 'Ils reviendront' : 'Il reviendra'} chaque jour jusqu’à ce que tu {hardChange.added.length > 1 ? 'les' : 'le'} réussisses.
           </div>
         )}
+        {state.practice && (
+          <button className="btn block cta" style={{ marginTop: 16 }} onClick={onStartPractice}>
+            Encore une leçon
+          </button>
+        )}
         <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
-          <b>{state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
+          <b>{state.practice ? 'Ou de nouveaux mots ?' : state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
           <p className="small muted" style={{ marginTop: 4 }}>
             Pas de quota : choisis combien tu veux en découvrir. Tu peux t’arrêter à tout moment.
           </p>

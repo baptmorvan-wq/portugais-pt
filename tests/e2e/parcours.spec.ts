@@ -101,6 +101,37 @@ test('liste de vocabulaire et recherche', async ({ page }) => {
   await expect(page.getByText(/Aussi accepté : chateado/)).toBeVisible()
 })
 
+test('leçons d’entraînement à volonté après avoir appris ses mots', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
+  await page.goto('/')
+  // Pas de leçon possible tant qu'aucun mot n'est appris.
+  await expect(page.getByRole('button', { name: /Lancer une leçon/ })).toHaveCount(0)
+  await page.getByRole('button', { name: '5 mots' }).click()
+  await playUntilDone(page)
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+
+  // Plus rien à réviser ce soir, mais on peut lancer une leçon.
+  await expect(page.getByRole('button', { name: /Réviser/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /Lancer une leçon/ }).click()
+  await expect(page.locator('.progress')).toBeVisible()
+  await playUntilDone(page)
+  await expect(page.getByRole('heading', { name: 'Leçon terminée !' })).toBeVisible()
+  await expect(page.getByText(/5 mots retravaillés · 1re leçon du jour/)).toBeVisible()
+
+  // Et une autre, tout de suite.
+  await page.getByRole('button', { name: 'Encore une leçon' }).click()
+  await expect(page.locator('.progress')).toBeVisible()
+  await playUntilDone(page)
+  await expect(page.getByText(/2e leçon du jour/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await expect(page.locator('.lesson-count')).toContainText('2')
+
+  // Le planning n'a pas bougé : les 5 mots sont à réviser le lendemain.
+  await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Réviser 5 mots' })).toBeVisible()
+})
+
 test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: '10 mots' }).click()
