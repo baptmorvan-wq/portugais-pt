@@ -11,6 +11,8 @@ export interface AnswerLog {
   correct: boolean
   ms: number
   given?: string
+  /** Temps verbal (section Verbes). */
+  tense?: string
 }
 
 export interface DayStat {
