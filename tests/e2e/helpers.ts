@@ -80,5 +80,6 @@ export async function playUntilDone(page: Page, max = 400, wrongOnce = 0) {
 
 export async function bigNumber(page: Page) {
   await expect(page.locator('.big-number')).toBeVisible()
-  return Number(await page.locator('.big-number').textContent())
+  // Valeur finale (le nombre affiché défile pendant une seconde).
+  return Number(await page.locator('.big-number').getAttribute('data-value'))
 }

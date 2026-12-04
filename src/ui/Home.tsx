@@ -4,6 +4,7 @@ import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
 import { Lottie } from './Lottie'
+import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { LESSON_SIZE } from '../core/practice'
@@ -74,7 +75,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
             <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
               Mots et expressions appris
             </div>
-            <div className="big-number">{stats.learned}</div>
+            <LearnedCounter value={stats.learned} />
             <div className="small" style={{ opacity: 0.9, fontWeight: 600 }}>
               {stats.today.learned > 0 ? `+${stats.today.learned} aujourd’hui · ` : ''}
               {stats.remaining} à découvrir
@@ -277,6 +278,33 @@ function Growth({ data }: { data: { day: string; total: number }[] }) {
       <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} role="img" aria-label={`Vocabulaire passé de ${first} à ${last} mots en 30 jours`}>
         <polyline points={pts} fill="none" stroke="var(--mint)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
       </svg>
+    </div>
+  )
+}
+
+/** Nombre de mots appris : défile depuis la dernière visite et affiche le gain (« +5 »). */
+function LearnedCounter({ value }: { value: number }) {
+  const [from] = useState(() => {
+    try {
+      const v = Number(localStorage.getItem('fala.lastLearned'))
+      return Number.isFinite(v) && v > 0 && v < value ? v : value
+    } catch {
+      return value
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem('fala.lastLearned', String(value))
+    } catch {
+      /* rien */
+    }
+  }, [value])
+  return (
+    <div className="big-row">
+      <div className="big-number" data-value={value}>
+        <CountUp from={from} to={value} ms={1100} delay={250} />
+      </div>
+      {value > from && <span className="gain-pill">+{value - from}</span>}
     </div>
   )
 }

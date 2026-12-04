@@ -25,6 +25,7 @@ import { useApp } from './context'
 import { ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
 import { Lottie, preloadAnim } from './Lottie'
+import { AzulejoSeal, CountUp, TileBurst, TramIcon, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
 
 interface Props {
@@ -50,6 +51,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
   const [combo, setCombo] = useState(0)
   const [xp, setXp] = useState(0)
   const [comboShow, setComboShow] = useState<{ n: number; key: number } | null>(null)
+  // « +10 » qui monte vers le compteur d'XP, et petit saut du tram à chaque bonne réponse.
+  const [xpFloat, setXpFloat] = useState<{ pts: number; key: number } | null>(null)
+  const [hops, setHops] = useState(0)
 
   // Mots difficiles au début de la séance, pour annoncer à la fin ceux qui en sont sortis.
   const hardBefore = useRef<Set<string> | null>(null)
@@ -62,7 +66,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
       hardBefore.current = new Set([...p.diff].filter(([, x]) => x.hard).map(([id]) => id))
       levelBefore.current = new Map([...p.memory].map(([id, m]) => [id, m.level]))
     })
-    preloadAnim('star', 'fire', 'trophy', 'party')
+    preloadAnim('star', 'fire')
   }, [])
 
   // Sauvegarde de la session à chaque étape : on peut quitter n'importe quand.
@@ -125,6 +129,8 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
         const pts = 10 + (c >= 3 ? 5 : 0)
         setCombo(c)
         setXp((x) => x + pts)
+        setXpFloat({ pts, key: Date.now() })
+        setHops((h) => h + 1)
         stats.current.xp += pts
         stats.current.bestCombo = Math.max(stats.current.bestCombo, c)
         const milestone = c === 3 || c === 5 || c % 10 === 0
@@ -190,6 +196,11 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
     const t = setTimeout(() => setComboShow(null), 1550)
     return () => clearTimeout(t)
   }, [comboShow])
+  useEffect(() => {
+    if (!xpFloat) return
+    const t = setTimeout(() => setXpFloat(null), 800)
+    return () => clearTimeout(t)
+  }, [xpFloat])
 
   const exit = () => {
     stopAudio()
@@ -210,8 +221,16 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
         <button className="icon-btn" onClick={exit} aria-label="Quitter la session (ta progression est enregistrée)">
           <IconClose />
         </button>
-        <div className={`progress${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
-          <div style={{ width: `${pct}%` }} />
+        <div className="progress-wrap">
+          <div className={`progress${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
+            <div style={{ width: `${pct}%` }} data-shine={hops % 2 ? 'a' : 'b'} className={hops ? 'shine' : ''} />
+          </div>
+          <div className="tram-rail" style={{ transform: `translateX(calc(${Math.max(pct, 9)}% - 100%))` }} aria-hidden>
+            <span key={hops} className={`tram${hops ? ' hop' : ''}${combo >= 3 ? ' hot' : ''}`}>
+              <TramIcon size={30} />
+              {combo >= 3 && <i className="spark" />}
+            </span>
+          </div>
         </div>
         <span className="small muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 700 }}>
           {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${state.items.length}`}
@@ -221,8 +240,15 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
             context={`${itemContext(exercise.item, `En plein exercice (${exercise.type}) : ne donne pas la réponse, seulement un indice si l’élève le demande`)}`}
           />
         )}
-        <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} points d’expérience`}>
-          <b>{xp}</b> XP
+        <span className="xp-wrap">
+          <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} points d’expérience`}>
+            <b>{xp}</b> XP
+          </span>
+          {xpFloat && (
+            <span key={xpFloat.key} className={`xp-float${xpFloat.pts > 10 ? ' bonus' : ''}`} aria-hidden>
+              +{xpFloat.pts}
+            </span>
+          )}
         </span>
       </div>
       {error && <div className="notice err">{error}</div>}
@@ -259,9 +285,14 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
       </div>
       {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} />}
       {comboShow && (
-        <div key={comboShow.key} className="combo" role="status">
-          <Lottie name="fire" size={34} />
-          <span>{comboShow.n} d’affilée !</span>
+        <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
+          <span className="combo-fire">
+            <Lottie name="fire" size={34} />
+          </span>
+          <span className="combo-text">
+            <b>{comboShow.n} d’affilée !</b>
+            <small lang="pt-PT">{comboShow.n >= 10 ? 'Imparável !' : comboShow.n >= 5 ? 'Em chamas !' : 'Boa !'}</small>
+          </span>
         </div>
       )}
     </div>
@@ -340,13 +371,22 @@ function DoneScreen({
       .join(', ')
   const total = stats.correct + stats.wrong
   const rate = total ? Math.round((stats.correct / total) * 100) : 100
+  const perfect = stats.wrong === 0 && total >= 4
+  const motion = useMotion()
+  const tiles = state.items.filter((i) => catalog.byId.has(i.id))
   return (
-    <div className="session">
+    <div className={`session${motion ? '' : ' no-anim'}`}>
       <div className="done-screen stage">
         <div className="trophy">
-          <Lottie name={rate >= 80 ? 'trophy' : 'party'} size={150} />
+          {motion && <TileBurst count={perfect ? 24 : 16} />}
+          <AzulejoSeal perfect={perfect} />
+          {perfect && (
+            <span className="ribbon" lang="pt-PT">
+              Sem erros !
+            </span>
+          )}
         </div>
-        <h1 style={{ margin: 0 }}>{state.practice ? 'Leçon terminée !' : state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
+        <h1 className="done-title" style={{ margin: 0 }}>{state.practice ? 'Leçon terminée !' : state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
         <p className="muted" style={{ fontWeight: 600 }}>
           {state.practice
             ? `${stats.practiced} mot${stats.practiced > 1 ? 's' : ''} retravaillé${stats.practiced > 1 ? 's' : ''}${lessonsToday > 0 ? ` · ${lessonsToday}${lessonsToday > 1 ? 'e' : 're'} leçon du jour` : ''}`
@@ -359,30 +399,41 @@ function DoneScreen({
           <div className="done-stat sun">
             <div>XP</div>
             <div>
-              <CountUp to={stats.xp} animate={settings.animations} />
+              <CountUp to={stats.xp} delay={500} />
             </div>
           </div>
           <div className="done-stat mint">
             <div>Précision</div>
-            <div>{rate} %</div>
+            <div>
+              <CountUp to={rate} delay={620} suffix=" %" />
+            </div>
           </div>
           <div className="done-stat blue">
             <div>Temps</div>
             <div>{Math.max(1, Math.round(minutes))} min</div>
           </div>
         </div>
+        {tiles.length > 0 && (
+          <div className="word-tiles" aria-label="Les mots de cette séance">
+            {tiles.map((it, i) => (
+              <span key={it.id} className={`word-tile${it.errors ? ' shaky' : ''}`} style={{ ['--i' as string]: i }} lang="pt-PT" title={it.errors ? 'À revoir : au moins une erreur' : 'Réussi'}>
+                {catalog.byId.get(it.id)!.pt}
+              </span>
+            ))}
+          </div>
+        )}
         {promoted.maitrise.length > 0 && (
-          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+          <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
             <b>Maîtrisé{promoted.maitrise.length > 1 ? 's' : ''} :</b> <span lang="pt-PT">{words(promoted.maitrise)}</span>. Retrouvé{promoted.maitrise.length > 1 ? 's' : ''} sans erreur après plus de 3 semaines.
           </div>
         )}
         {promoted.long.length > 0 && (
-          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+          <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
             <b>Passé{promoted.long.length > 1 ? 's' : ''} en long terme :</b> <span lang="pt-PT">{words(promoted.long)}</span>. Retrouvé{promoted.long.length > 1 ? 's' : ''} du premier coup 3 jours différents, même après une semaine sans {promoted.long.length > 1 ? 'les' : 'le'} voir.
           </div>
         )}
         {hardChange.cleared.length > 0 && (
-          <div className="notice ok" style={{ textAlign: 'left', marginTop: 16 }} role="status">
+          <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
             <b>Tu les connais maintenant :</b> <span lang="pt-PT">{words(hardChange.cleared)}</span>. {hardChange.cleared.length > 1 ? 'Ils sortent' : 'Il sort'} des mots difficiles.
           </div>
         )}
@@ -421,21 +472,3 @@ function DoneScreen({
     </div>
   )
 }
-
-function CountUp({ to, animate }: { to: number; animate: boolean }) {
-  const [v, setV] = useState(animate ? 0 : to)
-  useEffect(() => {
-    if (!animate || to === 0) return setV(to)
-    const start = performance.now()
-    let raf = 0
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / 900)
-      setV(Math.round(to * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [to, animate])
-  return <>{v}</>
-}
-
