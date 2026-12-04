@@ -13,6 +13,8 @@ export interface AnswerLog {
   given?: string
   /** Réponse donnée pendant une leçon d'entraînement libre. */
   practice?: boolean
+  /** Temps verbal (section Verbes). */
+  tense?: string
 }
 
 export interface DayStat {

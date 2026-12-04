@@ -131,3 +131,27 @@ test('leçons d’entraînement à volonté après avoir appris ses mots', async
   await page.reload()
   await expect(page.getByRole('button', { name: 'Réviser 5 mots' })).toBeVisible()
 })
+
+test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '10 mots' }).click()
+  const panel = page.locator('.sheet .verb-panel').first()
+  for (let i = 0; i < 300 && !(await panel.isVisible().catch(() => false)); i++) {
+    const cont = page.locator('.sheet').getByRole('button', { name: 'Continuer' })
+    if (await cont.isVisible().catch(() => false)) await cont.click()
+    else if ((await playStep(page)) === 'done') break
+  }
+  await expect(panel).toBeVisible()
+  await panel.locator('> summary').click()
+  const inner = page.locator('.sheet-inner')
+  const { scrollH, clientH } = await inner.evaluate((el) => ({ scrollH: el.scrollHeight, clientH: el.clientHeight }))
+  // La feuille tient dans l'écran et son contenu défile.
+  const box = (await page.locator('.sheet').boundingBox())!
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(scrollH).toBeGreaterThan(clientH)
+  await inner.hover()
+  await page.mouse.wheel(0, 2000)
+  await expect.poll(() => inner.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+  await expect(page.locator('.sheet').getByRole('button', { name: 'Continuer' })).toBeInViewport()
+  await page.screenshot({ path: 'test-results/verbe-feuille.png' })
+})

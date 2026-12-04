@@ -16,9 +16,10 @@ interface Props {
   onHard: () => void
   onShowHard: () => void
   onPractice: () => void
+  onProgress: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice }: Props) {
+export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -221,6 +222,9 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
           <span>aujourd’hui</span>
         </div>
         <Growth data={stats.growth} />
+        <button className="btn ghost block" style={{ marginTop: 12 }} onClick={onProgress}>
+          Voir mes statistiques et mes erreurs
+        </button>
       </div>
 
       <h2>Parler</h2>

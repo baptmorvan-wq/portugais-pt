@@ -708,11 +708,30 @@ select {
   padding: 18px 16px calc(18px + var(--safe-bottom));
   border-radius: 24px 24px 0 0;
   animation: up 160ms ease-out;
+  /* Quand un tableau de verbe est déplié, la feuille peut dépasser l'écran :
+     le contenu défile, le bouton Continuer reste visible en bas. */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--safe-top) - 12px);
+  max-height: calc(100dvh - var(--safe-top) - 12px);
 }
 
 .sheet-inner {
   max-width: 528px;
+  width: 100%;
   margin: 0 auto;
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet-foot {
+  max-width: 528px;
+  width: 100%;
+  margin: 0 auto;
+  flex: none;
 }
 
 .sheet.ok {

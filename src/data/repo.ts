@@ -17,6 +17,7 @@ import type { SessionState, SItem } from '../core/session'
 import { analyse, type Difficulty } from '../core/difficult'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
+import { computeAnalytics, type Analytics } from '../core/analytics'
 import { effectiveDue, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
 export function dayKey(d: Date): string {
@@ -449,11 +450,30 @@ export async function getCustomItems(): Promise<Item[]> {
 // ---------- Section Verbes ----------
 
 /** Enregistre une forme travaillée dans la section Verbes (cartes « vb: » / « vp: », hors catalogue). */
-export async function recordVerbCard(id: string, grade: Grade, ok: boolean, now = new Date()): Promise<CardRecord> {
-  return db.transaction('rw', db.cards, async () => {
+export async function recordVerbCard(
+  id: string,
+  grade: Grade,
+  ok: boolean,
+  now = new Date(),
+  log?: { mode: string; tense: string; given?: string; ms?: number },
+): Promise<CardRecord> {
+  return db.transaction('rw', db.cards, db.logs, db.days, async () => {
     const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
     const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now }, grade, now)
     await db.cards.put(next)
+    // Journal : sert aux statistiques (réussite par temps verbal) et compte pour la série du jour.
+    if (log) {
+      await db.logs.add({ itemId: id, at: now, exercise: `verbe-${log.mode}`, correct: ok, ms: log.ms ?? 0, given: log.given, tense: log.tense })
+      await bumpDay(now, ok ? { correct: 1 } : { wrong: 1 })
+    }
     return next
   })
+}
+
+// ---------- Statistiques détaillées (écran Progrès) ----------
+
+export async function getAnalytics(catalog: Catalog, now = new Date()): Promise<Analytics> {
+  const [{ cards, diff }, logs] = await Promise.all([getProgress(), db.logs.toArray()])
+  const hard = new Set(hardIds(diff, cards, catalog))
+  return computeAnalytics(logs, cards, catalog.byId, catalog.items.length, hard, now)
 }

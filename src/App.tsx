@@ -17,6 +17,7 @@ import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
 import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
 import { VerbsScreen } from './ui/VerbsScreen'
+import { ProgressScreen } from './ui/Progress'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 
@@ -34,6 +35,7 @@ export default function App() {
   const [dialogue, setDialogue] = useState<Dialogue | null>(null)
   const [homeKey, setHomeKey] = useState(0)
   const [wordsHard, setWordsHard] = useState(false)
+  const [showProgress, setShowProgress] = useState(false)
 
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(await getCustomItems())
@@ -131,7 +133,8 @@ export default function App() {
         ) : (
           <div className="app">
             <main>
-              {tab === 'home' && (
+              {tab === 'home' && showProgress && <ProgressScreen onBack={() => setShowProgress(false)} onHard={() => void startHard()} />}
+              {tab === 'home' && !showProgress && (
                 <Home
                   key={homeKey}
                   onReview={startReview}
@@ -143,6 +146,10 @@ export default function App() {
                   onShowHard={() => {
                     setWordsHard(true)
                     setTab('words')
+                  }}
+                  onProgress={() => {
+                    setShowProgress(true)
+                    window.scrollTo(0, 0)
                   }}
                 />
               )}
@@ -172,6 +179,7 @@ export default function App() {
                 ).map(([id, label, Icon]) => (
                   <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined} onClick={() => {
                     setWordsHard(false)
+                    setShowProgress(false)
                     setTab(id)
                   }}>
                     <Icon />
