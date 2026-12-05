@@ -83,3 +83,13 @@ export async function bigNumber(page: Page) {
   // Valeur finale (le nombre affiché défile pendant une seconde).
   return Number(await page.locator('.big-number').getAttribute('data-value'))
 }
+
+/** Lance la leçon en cours du parcours (ou la première leçon de l'unité nommée). */
+export async function startLesson(page: Page, unit?: string) {
+  if (unit) {
+    await page.locator('.unit-head').click()
+    await page.locator('.unit-row', { hasText: unit }).first().click()
+    await page.locator('.stop.todo, .stop.current').first().click()
+  } else await page.locator('.stop.current').click()
+  await page.locator('.lesson-sheet').getByRole('button', { name: /^(Commencer|Continuer)/ }).click()
+}

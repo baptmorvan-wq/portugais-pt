@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
 import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, practiceIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
 import { createLearnSession, createPracticeSession, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
+import { buildUnits, nextPathWords } from './core/units'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
 import { setSoundChoices, sfx } from './platform/feedback'
@@ -60,6 +61,8 @@ export default function App() {
     setSoundChoices({ success: settings.successSound, pair: settings.pairSound })
   }, [settings.successSound, settings.pairSound])
 
+  const units = useMemo(() => (catalog ? buildUnits(catalog.items) : []), [catalog])
+
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => {
       const next = { ...s, ...patch }
@@ -111,9 +114,28 @@ export default function App() {
     await saveSession(s)
     setSession(s)
   }
+  /** Leçon du parcours : ces mots-là (plus les mots qu'ils supposent connus, s'il en manque). */
+  const startLearnIds = async (wanted: string[]) => {
+    const cards = await getCards()
+    const isKnown = (id: string) => !!cards.get(id)?.learnedAt || !!cards.get(id)?.easy
+    const ids: string[] = []
+    for (const id of wanted) {
+      if (isKnown(id)) continue
+      for (const r of catalog.byId.get(id)?.requires ?? []) if (catalog.byId.has(r) && !isKnown(r) && !ids.includes(r)) ids.push(r)
+      if (!ids.includes(id)) ids.push(id)
+    }
+    if (!ids.length) return
+    const s = createLearnSession(ids, ids.length)
+    await saveSession(s)
+    setSession(s)
+  }
   const startLearn = async (target: number, theme?: string) => {
     const cards = await getCards()
-    const ids = nextNewIds(cards, catalog, Number.isFinite(target) ? target : 10, theme ? { theme } : {})
+    const isKnown = (id: string) => !!cards.get(id)?.learnedAt || !!cards.get(id)?.easy
+    // Sans thème choisi, les nouveaux mots suivent le parcours de l'accueil.
+    const ids = theme
+      ? nextNewIds(cards, catalog, Number.isFinite(target) ? target : 10, { theme })
+      : nextPathWords(units, isKnown, Number.isFinite(target) ? target : 10)
     // Les mots commencés mais pas validés passent en premier.
     const resume = unfinishedIds(cards, catalog)
     const s = createLearnSession([...resume, ...ids.filter((i) => !resume.includes(i))], target)
@@ -147,7 +169,7 @@ export default function App() {
                 <Home
                   key={homeKey}
                   onReview={startReview}
-                  onLearn={(n) => void startLearn(n)}
+                  onLearnIds={(ids) => void startLearnIds(ids)}
                   onPractice={() => void startPractice()}
                   onPracticeIds={(ids) => void startPracticeIds(ids)}
                   onResume={(s) => setSession(s)}

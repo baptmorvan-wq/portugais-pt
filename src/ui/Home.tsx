@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { getCards, getStats, loadSession, type Stats } from '../data/repo'
+import { useEffect, useMemo, useState } from 'react'
+import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
@@ -8,12 +8,12 @@ import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { LESSON_SIZE } from '../core/practice'
-import { stopWordIds } from '../core/route'
-import { RouteMap } from './Route'
+import { buildUnits, pathView } from '../core/units'
+import { PathMap } from './PathMap'
 
 interface Props {
   onReview: () => void
-  onLearn: (target: number) => void
+  onLearnIds: (ids: string[]) => void
   onResume: (s: SessionState) => void
   onTalk: () => void
   onHard: () => void
@@ -23,25 +23,26 @@ interface Props {
   onProgress: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onPracticeIds, onProgress }: Props) {
+export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHard, onPractice, onPracticeIds, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
   const [unfinished, setUnfinished] = useState(0)
-  const [learnedOrder, setLearnedOrder] = useState<{ id: string; learnedAt: Date }[]>([])
+  const [known, setKnown] = useState<Set<string> | null>(null)
+  const units = useMemo(() => buildUnits(catalog.items), [catalog])
   const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
     getCards().then((c) => {
-      const all = [...c.values()].filter((x) => catalog.byId.has(x.id))
-      setUnfinished([...c.values()].filter((x) => !x.learnedAt).length)
-      setLearnedOrder(all.filter((x) => x.learnedAt).map((x) => ({ id: x.id, learnedAt: x.learnedAt! })))
+      // Le bouton « Réviser » ne compte que les mots que la révision reprendra vraiment.
+      setUnfinished(unfinishedIds(c, catalog).length)
+      setKnown(new Set([...c.values()].filter((x) => x.learnedAt || x.easy).map((x) => x.id)))
     })
   }, [catalog])
 
-  if (!stats) return <div className="page" aria-busy="true" />
+  if (!stats || !known) return <div className="page" aria-busy="true" />
 
   const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
@@ -77,7 +78,17 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
       )}
       <QueueHomeCard />
 
-      <section className="hero compact" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
+      <PathMap
+        path={pathView(units, (id) => known.has(id))}
+        reviewCount={reviewCount}
+        resumable={!!saved}
+        onLearn={onLearnIds}
+        onReplay={onPracticeIds}
+        onReview={onReview}
+        onResume={() => saved && onResume(saved)}
+      />
+
+      <section className="hero compact" style={{ marginTop: 22 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
           <div>
             <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
@@ -91,19 +102,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
           </div>
           <DailyRing done={todayDone} goal={DAILY_GOAL} />
         </div>
-
       </section>
-
-      <RouteMap
-        learned={stats.learned}
-        total={catalog.items.length}
-        reviewCount={reviewCount}
-        resumable={!!saved}
-        onLearnStop={onLearn}
-        onReview={onReview}
-        onResume={() => saved && onResume(saved)}
-        onReplayStop={(stop) => onPracticeIds(stopWordIds(learnedOrder, stop))}
-      />
 
       <div className="stats">
         <div className="stat mint">
