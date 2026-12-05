@@ -36,6 +36,11 @@ const INFO: Record<string, TenseInfo> = {
     pt: 'Logo à noite vou jantar com a Ana.',
     fr: 'Ce soir, je vais dîner avec Ana.',
   },
+  'en cours': {
+    when: 'Ce qui est en train de se passer, là, maintenant. Au Portugal : estar a + infinitif.',
+    pt: 'Agora estou a trabalhar, ligo-te depois.',
+    fr: 'Là, je travaille, je te rappelle après.',
+  },
   'impératif': {
     when: 'Pour donner un ordre, un conseil ou inviter quelqu’un.',
     pt: 'Fecha a porta, por favor.',

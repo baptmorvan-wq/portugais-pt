@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { findVerbs, personMarker, setVerbs, verbData, type VerbData } from '../../src/core/verbs'
-import { cardIdFor, diagnose, gradeForSpeed, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
+import { cardIdFor, diagnose, gradeForSpeed, nextLevel, openLevels, openTenses, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
 import { Rating } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord } from '../../src/core/srs'
@@ -157,5 +157,42 @@ describe('phrases : le temps vient du repère, pas d’une étiquette', () => {
     expect(picked.map((i) => i.cardId)).not.toContain('vb:fazer:0:0')
     // Le passé est commencé : de nouvelles formes du passé peuvent venir.
     expect(picked.some((i) => i.tense === PERF && i.cardId !== 'vb:fazer:1:0')).toBe(true)
+  })
+})
+
+describe('paliers et structures de l’oral', () => {
+  const FP = 'Futur proche (ir + infinitif)'
+  const EC = 'En cours (estar a + infinitif)'
+  const rec = (id: string, correct = 0) => ({ ...newCardRecord(id, new Date()), correct, lastCorrect: true })
+  it('vou fazer / estou a fazer, pronom après l’infinitif', () => {
+    expect(V.fazer.phrases![FP][3].ans).toBe('vamos fazer')
+    expect(V.fazer.phrases![EC][0].ans).toBe('estou a fazer')
+    expect(V.levantar.phrases![FP][0].ans).toBe('vou levantar-me')
+    expect(V.ir.phrases![FP]).toBeUndefined()
+    expect(V.estar.phrases![EC]).toBeUndefined()
+    expect(cardIdFor(V.fazer, FP, 2, data).id).toBe('vs:fp:2')
+  })
+  it('corrigé de structure : personne, « a » oublié, temps simple', () => {
+    const it0: DrillItem = { inf: 'fazer', tense: EC, person: 0, answer: 'estou a fazer', cardId: 'vs:ea:0', kind: 'motif' }
+    expect(diagnose('estou a fazer', it0, V.fazer, data)).toEqual({ ok: true })
+    const a = diagnose('estou fazer', it0, V.fazer, data)
+    expect(!a.ok && a.hint).toContain('« a »')
+    const b = diagnose('está a fazer', it0, V.fazer, data)
+    expect(!b.ok && b.kind).toBe('personne')
+    const c = diagnose('faço', it0, V.fazer, data)
+    expect(!c.ok && c.kind).toBe('temps')
+  })
+  it('un palier s’ouvre quand une de ses formes est travaillée', () => {
+    expect(openLevels(data, new Map())).toEqual([0])
+    expect(openTenses(data, new Map())).toEqual(['Présent'])
+    const cards = new Map([['vs:fp:0', rec('vs:fp:0')]])
+    expect(openLevels(data, cards)).toEqual([0, 1])
+    expect(openTenses(data, cards)).toContain(EC)
+  })
+  it('le palier suivant est prêt après 8 formes solides', () => {
+    const few = new Map(Array.from({ length: 7 }, (_, i) => [`vp:-ar:0:${i}`, rec(`vp:-ar:0:${i}`, 2)] as const))
+    expect(nextLevel(data, few)).toEqual({ index: 1, solid: 7, ready: false })
+    const many = new Map(Array.from({ length: 8 }, (_, i) => [`vp:-er:0:${i}`, rec(`vp:-er:0:${i}`, 2)] as const))
+    expect(nextLevel(data, many)?.ready).toBe(true)
   })
 })

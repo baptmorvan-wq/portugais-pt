@@ -10,10 +10,26 @@
 # les verbes pronominaux restent en enclise (levanto-me), comme à l'oral pt-PT.
 
 P, PS, I = 'Présent', 'Passé (pretérito perfeito)', 'Imparfait'
+# Structures de l'oral : auxiliaire au présent + infinitif (vou fazer, estou a fazer).
+FP, EC = 'Futur proche (ir + infinitif)', 'En cours (estar a + infinitif)'
+STRUCTURES = {FP: {'key': 'fp', 'aux': 'ir', 'link': ''}, EC: {'key': 'ea', 'aux': 'estar', 'link': 'a '}}
+# Paliers : on avance par phrases utiles, pas par tableaux. Un palier s'ouvre seul, puis se mélange aux autres.
+LEVELS = [
+    {'name': 'Ce que tu fais', 'tenses': [P], 'ex': 'moro, trabalho, gosto'},
+    {'name': 'Bientôt et en ce moment', 'tenses': [FP, EC], 'ex': 'vou fazer, estou a fazer'},
+    {'name': 'Ce qui s’est passé', 'tenses': [PS], 'ex': 'fiz, fui, falámos'},
+    {'name': 'Avant, et poliment', 'tenses': [I], 'ex': 'era, tinha, queria'},
+]
+# Sans « en cours » naturel (estar a ter de…) : en plus des verbes d'état.
+NO_PROG = {'ter', 'conseguir', 'lembrar', 'reparar', 'mudar', 'achar', 'partir', 'ganhar', 'perceber', 'ir', 'vir', 'cair', 'sair', 'chegar', 'acordar', 'levantar', 'acabar', 'começar', 'perder', 'esquecer', 'receber', 'entrar', 'subir', 'descer', 'abrir', 'fechar', 'pagar', 'encontrar', 'ligar', 'apanhar'}
+NO_FUT = {'ir'}
+FUT_ETAT = {'estar', 'ser', 'precisar', 'poder'}  # verbes d'état qui se disent bien au futur proche  # « vou ir » ne se dit pas : amanhã vou à praia.
 
 MARKERS = {
     P: [('Todos os dias', 'Tous les jours'), ('Normalmente', 'D’habitude'), ('Ao fim de semana', 'Le week-end')],
     'etat': [('Hoje em dia', 'De nos jours'), ('Agora', 'Maintenant')],
+    FP: [('Amanhã', 'Demain'), ('Logo à noite', 'Ce soir'), ('No próximo fim de semana', 'Le week-end prochain')],
+    EC: [('Neste momento', 'En ce moment même'), ('Agora mesmo', 'Là, maintenant')],
     PS: [('Ontem', 'Hier'), ('No sábado passado', 'Samedi dernier'), ('Ontem à noite', 'Hier soir'), ('Na semana passada', 'La semaine dernière')],
     I: [('Antigamente', 'Autrefois'), ('Naquela altura', 'À cette époque-là'), ('Dantes', 'Avant')],
 }
@@ -28,7 +44,8 @@ FRAMES = {
     # Irréguliers : chaque temps travaillé doit avoir une phrase.
     'pôr': [('a mesa', 'mettre la table', {})],
     'fazer': [('o jantar', 'faire le dîner', {})],
-    'querer': [('ir à praia', 'vouloir aller à la plage', {'etat': True})],
+    'querer': [('ir à praia', 'vouloir aller à la plage', {'t': (P, PS), 'etat': True}),
+               ('um café, se faz favor', 'vouloir un café (poliment)', {'t': (I,), 'm': {I: [('Ao balcão', 'Au comptoir')]}})],
     'poder': [('sair mais cedo', 'pouvoir partir plus tôt', {'etat': True})],
     'ter': [('de trabalhar até tarde', 'devoir travailler tard', {})],
     'conseguir': [('dormir bem', 'réussir à bien dormir', {})],
@@ -66,7 +83,8 @@ FRAMES = {
     'lembrar': [('do nome dela', 'se souvenir de son nom', {'t': (PS, I)})],
     'esquecer': [('as chaves', 'oublier les clés', {})],
     'falar': [('com a vizinha', 'parler avec la voisine', {})],
-    'gostar': [('de peixe', 'aimer le poisson', {'t': (P, I), 'etat': True}),
+    'gostar': [('de peixe', 'aimer le poisson', {'t': (P,), 'etat': True}),
+               ('de marcar uma mesa', 'aimer réserver une table (poliment)', {'t': (I,), 'm': {I: [('Ao telefone', 'Au téléphone')]}}),
                ('do jantar', 'aimer le dîner', {'t': (PS,)})],
     'perceber': [('a pergunta', 'comprendre la question', {})],
     'ficar': [('em casa', 'rester à la maison', {})],
@@ -185,6 +203,24 @@ def build(verbs):
                 pt = f'{m_pt} {PT_SUBJ[p]}{ans} {c}.'
                 row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
                 texts.append(pt)
+            out[t] = row
+        # Structures : l'auxiliaire porte la personne, l'infinitif ne bouge pas (pronom après l'infinitif).
+        base = next((f for f in frames if P in f[2].get('t', _ALL)), frames[0])
+        comp, gloss, opt = base
+        for t, st in STRUCTURES.items():
+            if (t == FP and (inf in NO_FUT or (opt.get('etat') and inf not in FUT_ETAT))) or (t == EC and (inf in NO_PROG or opt.get('etat'))):
+                continue
+            aux = verbs[st['aux']]['tenses'][P]
+            marks = MARKERS[t]
+            row = []
+            for p in range(5):
+                m_pt, m_fr = marks[(p + len(inf)) % len(marks)]
+                verb = inf + (f"-{CLITIC[p]}" if v['refl'] else '')
+                ans = f"{aux[p]} {st['link']}{verb}"
+                pt = f'{m_pt} {PT_SUBJ[p]}{ans} {_agree(comp, p)}.'
+                row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
+                texts.append(pt)
+                texts.append(f"{['eu', 'tu', 'ele', 'nós', 'eles'][p]} {ans}")  # écoute : « ele vai fazer »
             out[t] = row
         v['phrases'] = out
     return texts
