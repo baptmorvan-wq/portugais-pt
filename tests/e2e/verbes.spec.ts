@@ -32,16 +32,16 @@ async function learn(page: Page, ids: string[]) {
   }, ids)
 }
 
-test('section Verbes : tables reliées, puis entraînement oral et écrit', async ({ page }) => {
+test('section Verbes : paliers, entraînement en phrases, ouverture d’un palier', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Verbes' }).click()
   await expect(page.getByText('Apprends d’abord quelques verbes')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Trois ponts entre les temps' })).toBeVisible()
 
-  await learn(page, ['v.fazer', 'v.por', 'v.querer'])
+  await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer'])
   await page.reload()
   await page.getByRole('button', { name: 'Verbes' }).click()
-  await expect(page.getByText('3 verbes connus')).toBeVisible()
+  await expect(page.locator('.level.open')).toHaveCount(1)
+  await expect(page.locator('.level.next')).toContainText('Bientôt et en ce moment')
 
   // Fiche d'un verbe : formes clés, famille, tables avec subjonctifs repliés.
   await page.locator('.verb-item', { hasText: 'fazer' }).first().click()
@@ -51,9 +51,10 @@ test('section Verbes : tables reliées, puis entraînement oral et écrit', asyn
   await expect(page.getByText('faça', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: '← Verbes' }).click()
 
-  // Oral : dire, révéler, s'auto-noter.
-  await page.getByRole('button', { name: /^Commencer \(/ }).click()
+  // Oral : un repère de temps, dire, révéler, s'auto-noter.
+  await page.getByRole('button', { name: /^S’entraîner/ }).click()
   for (let i = 0; i < 10; i++) {
+    await expect(page.locator('.drill-prompt.phrase .who')).toHaveText(/…$/)
     await page.getByRole('button', { name: 'Voir la réponse' }).click()
     await expect(page.locator('.mini-row .cell.target')).toBeVisible()
     await page.locator('[data-correct="true"]').click()
@@ -61,9 +62,9 @@ test('section Verbes : tables reliées, puis entraînement oral et écrit', asyn
   await expect(page.getByText('10 / 10')).toBeVisible()
   await page.getByRole('button', { name: 'Retour aux verbes' }).click()
 
-  // Écrit : une erreur de personne donne un indice sans la réponse, puis on corrige.
-  await page.getByRole('button', { name: /en l’écrivant/ }).click()
-  await page.getByRole('button', { name: /^Commencer \(/ }).click()
+  // Écrit : une erreur donne un indice sans la réponse, puis on corrige.
+  await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
+  await page.getByRole('button', { name: /^S’entraîner/ }).click()
   const input = page.locator('input[data-answer]')
   const answer = (await input.getAttribute('data-answer'))!
   await input.fill('zzz')
@@ -74,6 +75,41 @@ test('section Verbes : tables reliées, puis entraînement oral et écrit', asyn
   await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.getByText('2 / 10')).toBeVisible()
+  await page.getByRole('button', { name: '✕ Arrêter' }).click()
+
+  // Palier suivant : ouvert quand assez de formes sont solides (ici, on le force).
+  await page.evaluate(async () => {
+    const db: IDBDatabase = await new Promise((res) => {
+      const r = indexedDB.open('portugais-pt')
+      r.onsuccess = () => res(r.result)
+    })
+    const store = db.transaction('cards', 'readwrite').objectStore('cards')
+    const all: { id: string; correct: number; lastCorrect?: boolean }[] = await new Promise((res) => {
+      const r = store.getAll()
+      r.onsuccess = () => res(r.result)
+    })
+    const tx = db.transaction('cards', 'readwrite')
+    for (const c of all.filter((c) => /^v[bp]:/.test(c.id))) tx.objectStore('cards').put({ ...c, correct: 2, lastCorrect: true })
+    await new Promise((r) => (tx.oncomplete = r))
+  })
+  await page.reload()
+  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: 'Découvrir', exact: true }).click()
+  for (let i = 0; i < 4; i++) {
+    await page.locator('[data-correct="true"]').click()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+  }
+  // Puis le palier seul, à l'écrit : vou fazer / estou a fazer.
+  for (let i = 0; i < 6; i++) {
+    const inp = page.locator('input[data-answer]')
+    const ans = (await inp.getAttribute('data-answer'))!
+    expect(ans).toMatch(/^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /)
+    await inp.fill(ans)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+  }
+  await page.getByRole('button', { name: 'Retour aux verbes' }).click()
+  await expect(page.locator('.level.open')).toHaveCount(2)
 })
 
 test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ page }) => {

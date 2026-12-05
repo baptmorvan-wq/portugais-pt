@@ -1810,3 +1810,15 @@ details.derived > summary::-webkit-details-marker { display: none; }
   .stop-bubble { animation: none; }
 }
 .no-anim .stop-bubble { animation: none; }
+
+/* Section Verbes : paliers */
+.verbs-go { font-size: 20px; }
+.levels { list-style: none; padding: 0; margin: 16px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.level { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--surface); opacity: .55; }
+.level.open, .level.next { opacity: 1; }
+.level.next { outline: 2px solid var(--sun); }
+.level-dot { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--sun-soft); }
+.level.open .level-dot { background: var(--sun); }
+.level-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.verbs-system { margin-top: 20px; }
+.verbs-system summary { cursor: pointer; font-weight: 700; }

@@ -73,12 +73,13 @@ for f in forms:
     allf = {x for fs in verbs[f['verb']]['tenses'].values() for x in fs}
     w = f['pt'].lower()
     assert w in allf or ' ' in w or '-' in w, (f['verb'], f['pt'])
-from phrases_verbes import build as build_phrases
+from phrases_verbes import build as build_phrases, LEVELS, STRUCTURES
 phrase_texts = build_phrases(verbs)
 paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
 dump('paradigmes.json', paradigms)
 dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
-                     'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS, 'verbs': verbs})
+                     'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS,
+                     'levels': LEVELS, 'structures': STRUCTURES, 'verbs': verbs})
 dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
 
 # Liste de tous les textes à vocaliser (pour la génération audio).

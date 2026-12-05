@@ -83,6 +83,49 @@
   "nós",
   "eles"
  ],
+ "levels": [
+  {
+   "name": "Ce que tu fais",
+   "tenses": [
+    "Présent"
+   ],
+   "ex": "moro, trabalho, gosto"
+  },
+  {
+   "name": "Bientôt et en ce moment",
+   "tenses": [
+    "Futur proche (ir + infinitif)",
+    "En cours (estar a + infinitif)"
+   ],
+   "ex": "vou fazer, estou a fazer"
+  },
+  {
+   "name": "Ce qui s’est passé",
+   "tenses": [
+    "Passé (pretérito perfeito)"
+   ],
+   "ex": "fiz, fui, falámos"
+  },
+  {
+   "name": "Avant, et poliment",
+   "tenses": [
+    "Imparfait"
+   ],
+   "ex": "era, tinha, queria"
+  }
+ ],
+ "structures": {
+  "Futur proche (ir + infinitif)": {
+   "key": "fp",
+   "aux": "ir",
+   "link": ""
+  },
+  "En cours (estar a + infinitif)": {
+   "key": "ea",
+   "aux": "estar",
+   "link": "a "
+  }
+ },
  "verbs": {
   "pôr": {
    "inf": "pôr",
@@ -357,6 +400,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "mettre la table"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou pôr a mesa.",
+      "ans": "vou pôr",
+      "cue": "Demain, je…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Logo à noite vais pôr a mesa.",
+      "ans": "vais pôr",
+      "cue": "Ce soir, tu…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai pôr a mesa.",
+      "ans": "vai pôr",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Amanhã vamos pôr a mesa.",
+      "ans": "vamos pôr",
+      "cue": "Demain, nous…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Logo à noite eles vão pôr a mesa.",
+      "ans": "vão pôr",
+      "cue": "Ce soir, ils…",
+      "gloss": "mettre la table"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a pôr a mesa.",
+      "ans": "estou a pôr",
+      "cue": "Là, maintenant, je…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Neste momento estás a pôr a mesa.",
+      "ans": "estás a pôr",
+      "cue": "En ce moment même, tu…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Agora mesmo ele está a pôr a mesa.",
+      "ans": "está a pôr",
+      "cue": "Là, maintenant, il…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Neste momento estamos a pôr a mesa.",
+      "ans": "estamos a pôr",
+      "cue": "En ce moment même, nous…",
+      "gloss": "mettre la table"
+     },
+     {
+      "pt": "Agora mesmo eles estão a pôr a mesa.",
+      "ans": "estão a pôr",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "mettre la table"
+     }
     ]
    }
   },
@@ -605,6 +712,70 @@
       "cue": "Avant, ils…",
       "gloss": "faire le dîner"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou fazer o jantar.",
+      "ans": "vou fazer",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Amanhã vais fazer o jantar.",
+      "ans": "vais fazer",
+      "cue": "Demain, tu…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Logo à noite ele vai fazer o jantar.",
+      "ans": "vai fazer",
+      "cue": "Ce soir, il…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "No próximo fim de semana vamos fazer o jantar.",
+      "ans": "vamos fazer",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Amanhã eles vão fazer o jantar.",
+      "ans": "vão fazer",
+      "cue": "Demain, ils…",
+      "gloss": "faire le dîner"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a fazer o jantar.",
+      "ans": "estou a fazer",
+      "cue": "Là, maintenant, je…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Neste momento estás a fazer o jantar.",
+      "ans": "estás a fazer",
+      "cue": "En ce moment même, tu…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Agora mesmo ele está a fazer o jantar.",
+      "ans": "está a fazer",
+      "cue": "Là, maintenant, il…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Neste momento estamos a fazer o jantar.",
+      "ans": "estamos a fazer",
+      "cue": "En ce moment même, nous…",
+      "gloss": "faire le dîner"
+     },
+     {
+      "pt": "Agora mesmo eles estão a fazer o jantar.",
+      "ans": "estão a fazer",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "faire le dîner"
+     }
     ]
    }
   },
@@ -750,7 +921,7 @@
      {
       "pt": "Hoje em dia quero ir à praia.",
       "ans": "quero",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "vouloir aller à la plage"
      },
      {
@@ -762,7 +933,7 @@
      {
       "pt": "Hoje em dia ele quer ir à praia.",
       "ans": "quer",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "vouloir aller à la plage"
      },
      {
@@ -774,7 +945,7 @@
      {
       "pt": "Hoje em dia eles querem ir à praia.",
       "ans": "querem",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "vouloir aller à la plage"
      }
     ],
@@ -812,34 +983,34 @@
     ],
     "Imparfait": [
      {
-      "pt": "Dantes queria ir à praia.",
+      "pt": "Ao balcão queria um café, se faz favor.",
       "ans": "queria",
-      "cue": "Avant, je…",
-      "gloss": "vouloir aller à la plage"
+      "cue": "Au comptoir, je…",
+      "gloss": "vouloir un café (poliment)"
      },
      {
-      "pt": "Antigamente querias ir à praia.",
+      "pt": "Ao balcão querias um café, se faz favor.",
       "ans": "querias",
-      "cue": "Autrefois, tu…",
-      "gloss": "vouloir aller à la plage"
+      "cue": "Au comptoir, tu…",
+      "gloss": "vouloir un café (poliment)"
      },
      {
-      "pt": "Naquela altura ele queria ir à praia.",
+      "pt": "Ao balcão ele queria um café, se faz favor.",
       "ans": "queria",
-      "cue": "À cette époque-là, il…",
-      "gloss": "vouloir aller à la plage"
+      "cue": "Au comptoir, il…",
+      "gloss": "vouloir un café (poliment)"
      },
      {
-      "pt": "Dantes queríamos ir à praia.",
+      "pt": "Ao balcão queríamos um café, se faz favor.",
       "ans": "queríamos",
-      "cue": "Avant, nous…",
-      "gloss": "vouloir aller à la plage"
+      "cue": "Au comptoir, nous…",
+      "gloss": "vouloir un café (poliment)"
      },
      {
-      "pt": "Antigamente eles queriam ir à praia.",
+      "pt": "Ao balcão eles queriam um café, se faz favor.",
       "ans": "queriam",
-      "cue": "Autrefois, ils…",
-      "gloss": "vouloir aller à la plage"
+      "cue": "Au comptoir, ils…",
+      "gloss": "vouloir un café (poliment)"
      }
     ]
    }
@@ -956,7 +1127,7 @@
      {
       "pt": "Hoje em dia podes sair mais cedo.",
       "ans": "podes",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "pouvoir partir plus tôt"
      },
      {
@@ -968,7 +1139,7 @@
      {
       "pt": "Hoje em dia podemos sair mais cedo.",
       "ans": "podemos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "pouvoir partir plus tôt"
      },
      {
@@ -1039,6 +1210,38 @@
       "pt": "Dantes eles podiam sair mais cedo.",
       "ans": "podiam",
       "cue": "Avant, ils…",
+      "gloss": "pouvoir partir plus tôt"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou poder sair mais cedo.",
+      "ans": "vou poder",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "pouvoir partir plus tôt"
+     },
+     {
+      "pt": "Amanhã vais poder sair mais cedo.",
+      "ans": "vais poder",
+      "cue": "Demain, tu…",
+      "gloss": "pouvoir partir plus tôt"
+     },
+     {
+      "pt": "Logo à noite ele vai poder sair mais cedo.",
+      "ans": "vai poder",
+      "cue": "Ce soir, il…",
+      "gloss": "pouvoir partir plus tôt"
+     },
+     {
+      "pt": "No próximo fim de semana vamos poder sair mais cedo.",
+      "ans": "vamos poder",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "pouvoir partir plus tôt"
+     },
+     {
+      "pt": "Amanhã eles vão poder sair mais cedo.",
+      "ans": "vão poder",
+      "cue": "Demain, ils…",
       "gloss": "pouvoir partir plus tôt"
      }
     ]
@@ -1277,6 +1480,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "devoir travailler tard"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ter de trabalhar até tarde.",
+      "ans": "vou ter",
+      "cue": "Demain, je…",
+      "gloss": "devoir travailler tard"
+     },
+     {
+      "pt": "Logo à noite vais ter de trabalhar até tarde.",
+      "ans": "vais ter",
+      "cue": "Ce soir, tu…",
+      "gloss": "devoir travailler tard"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ter de trabalhar até tarde.",
+      "ans": "vai ter",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "devoir travailler tard"
+     },
+     {
+      "pt": "Amanhã vamos ter de trabalhar até tarde.",
+      "ans": "vamos ter",
+      "cue": "Demain, nous…",
+      "gloss": "devoir travailler tard"
+     },
+     {
+      "pt": "Logo à noite eles vão ter de trabalhar até tarde.",
+      "ans": "vão ter",
+      "cue": "Ce soir, ils…",
+      "gloss": "devoir travailler tard"
+     }
     ]
    }
   },
@@ -1360,7 +1595,7 @@
      {
       "pt": "Hoje em dia preciso de ajuda.",
       "ans": "preciso",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "avoir besoin d’aide"
      },
      {
@@ -1372,7 +1607,7 @@
      {
       "pt": "Hoje em dia ele precisa de ajuda.",
       "ans": "precisa",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "avoir besoin d’aide"
      },
      {
@@ -1384,7 +1619,7 @@
      {
       "pt": "Hoje em dia eles precisam de ajuda.",
       "ans": "precisam",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "avoir besoin d’aide"
      }
     ],
@@ -1449,6 +1684,38 @@
       "pt": "Dantes eles precisavam de ajuda.",
       "ans": "precisavam",
       "cue": "Avant, ils…",
+      "gloss": "avoir besoin d’aide"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou precisar de ajuda.",
+      "ans": "vou precisar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "avoir besoin d’aide"
+     },
+     {
+      "pt": "Amanhã vais precisar de ajuda.",
+      "ans": "vais precisar",
+      "cue": "Demain, tu…",
+      "gloss": "avoir besoin d’aide"
+     },
+     {
+      "pt": "Logo à noite ele vai precisar de ajuda.",
+      "ans": "vai precisar",
+      "cue": "Ce soir, il…",
+      "gloss": "avoir besoin d’aide"
+     },
+     {
+      "pt": "No próximo fim de semana vamos precisar de ajuda.",
+      "ans": "vamos precisar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "avoir besoin d’aide"
+     },
+     {
+      "pt": "Amanhã eles vão precisar de ajuda.",
+      "ans": "vão precisar",
+      "cue": "Demain, ils…",
       "gloss": "avoir besoin d’aide"
      }
     ]
@@ -1623,6 +1890,70 @@
       "pt": "Antigamente eles tentavam ligar à Ana.",
       "ans": "tentavam",
       "cue": "Autrefois, ils…",
+      "gloss": "essayer d’appeler Ana"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou tentar ligar à Ana.",
+      "ans": "vou tentar",
+      "cue": "Demain, je…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Logo à noite vais tentar ligar à Ana.",
+      "ans": "vais tentar",
+      "cue": "Ce soir, tu…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai tentar ligar à Ana.",
+      "ans": "vai tentar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Amanhã vamos tentar ligar à Ana.",
+      "ans": "vamos tentar",
+      "cue": "Demain, nous…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Logo à noite eles vão tentar ligar à Ana.",
+      "ans": "vão tentar",
+      "cue": "Ce soir, ils…",
+      "gloss": "essayer d’appeler Ana"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a tentar ligar à Ana.",
+      "ans": "estou a tentar",
+      "cue": "En ce moment même, je…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Agora mesmo estás a tentar ligar à Ana.",
+      "ans": "estás a tentar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Neste momento ele está a tentar ligar à Ana.",
+      "ans": "está a tentar",
+      "cue": "En ce moment même, il…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Agora mesmo estamos a tentar ligar à Ana.",
+      "ans": "estamos a tentar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "essayer d’appeler Ana"
+     },
+     {
+      "pt": "Neste momento eles estão a tentar ligar à Ana.",
+      "ans": "estão a tentar",
+      "cue": "En ce moment même, ils…",
       "gloss": "essayer d’appeler Ana"
      }
     ]
@@ -1805,6 +2136,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "réussir à bien dormir"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou conseguir dormir bem.",
+      "ans": "vou conseguir",
+      "cue": "Demain, je…",
+      "gloss": "réussir à bien dormir"
+     },
+     {
+      "pt": "Logo à noite vais conseguir dormir bem.",
+      "ans": "vais conseguir",
+      "cue": "Ce soir, tu…",
+      "gloss": "réussir à bien dormir"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai conseguir dormir bem.",
+      "ans": "vai conseguir",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "réussir à bien dormir"
+     },
+     {
+      "pt": "Amanhã vamos conseguir dormir bem.",
+      "ans": "vamos conseguir",
+      "cue": "Demain, nous…",
+      "gloss": "réussir à bien dormir"
+     },
+     {
+      "pt": "Logo à noite eles vão conseguir dormir bem.",
+      "ans": "vão conseguir",
+      "cue": "Ce soir, ils…",
+      "gloss": "réussir à bien dormir"
+     }
     ]
    }
   },
@@ -1913,6 +2276,38 @@
       "pt": "Ontem à noite eles acharam o filme ótimo.",
       "ans": "acharam",
       "cue": "Hier soir, ils…",
+      "gloss": "trouver le film génial"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou achar o filme ótimo.",
+      "ans": "vou achar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "trouver le film génial"
+     },
+     {
+      "pt": "Amanhã vais achar o filme ótimo.",
+      "ans": "vais achar",
+      "cue": "Demain, tu…",
+      "gloss": "trouver le film génial"
+     },
+     {
+      "pt": "Logo à noite ele vai achar o filme ótimo.",
+      "ans": "vai achar",
+      "cue": "Ce soir, il…",
+      "gloss": "trouver le film génial"
+     },
+     {
+      "pt": "No próximo fim de semana vamos achar o filme ótimo.",
+      "ans": "vamos achar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "trouver le film génial"
+     },
+     {
+      "pt": "Amanhã eles vão achar o filme ótimo.",
+      "ans": "vão achar",
+      "cue": "Demain, ils…",
       "gloss": "trouver le film génial"
      }
     ]
@@ -2087,6 +2482,70 @@
       "pt": "Naquela altura eles esperavam pelo autocarro.",
       "ans": "esperavam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "attendre le bus"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou esperar pelo autocarro.",
+      "ans": "vou esperar",
+      "cue": "Ce soir, je…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "No próximo fim de semana vais esperar pelo autocarro.",
+      "ans": "vais esperar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Amanhã ele vai esperar pelo autocarro.",
+      "ans": "vai esperar",
+      "cue": "Demain, il…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Logo à noite vamos esperar pelo autocarro.",
+      "ans": "vamos esperar",
+      "cue": "Ce soir, nous…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão esperar pelo autocarro.",
+      "ans": "vão esperar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "attendre le bus"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a esperar pelo autocarro.",
+      "ans": "estou a esperar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Neste momento estás a esperar pelo autocarro.",
+      "ans": "estás a esperar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Agora mesmo ele está a esperar pelo autocarro.",
+      "ans": "está a esperar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Neste momento estamos a esperar pelo autocarro.",
+      "ans": "estamos a esperar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "attendre le bus"
+     },
+     {
+      "pt": "Agora mesmo eles estão a esperar pelo autocarro.",
+      "ans": "estão a esperar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "attendre le bus"
      }
     ]
@@ -2337,6 +2796,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "apporter le vin"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou trazer o vinho.",
+      "ans": "vou trazer",
+      "cue": "Demain, je…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Logo à noite vais trazer o vinho.",
+      "ans": "vais trazer",
+      "cue": "Ce soir, tu…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai trazer o vinho.",
+      "ans": "vai trazer",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Amanhã vamos trazer o vinho.",
+      "ans": "vamos trazer",
+      "cue": "Demain, nous…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Logo à noite eles vão trazer o vinho.",
+      "ans": "vão trazer",
+      "cue": "Ce soir, ils…",
+      "gloss": "apporter le vin"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a trazer o vinho.",
+      "ans": "estou a trazer",
+      "cue": "En ce moment même, je…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Agora mesmo estás a trazer o vinho.",
+      "ans": "estás a trazer",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Neste momento ele está a trazer o vinho.",
+      "ans": "está a trazer",
+      "cue": "En ce moment même, il…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Agora mesmo estamos a trazer o vinho.",
+      "ans": "estamos a trazer",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "apporter le vin"
+     },
+     {
+      "pt": "Neste momento eles estão a trazer o vinho.",
+      "ans": "estão a trazer",
+      "cue": "En ce moment même, ils…",
+      "gloss": "apporter le vin"
+     }
     ]
    }
   },
@@ -2509,6 +3032,70 @@
       "pt": "Dantes eles levavam o guarda-chuva.",
       "ans": "levavam",
       "cue": "Avant, ils…",
+      "gloss": "emporter le parapluie"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou levar o guarda-chuva.",
+      "ans": "vou levar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Amanhã vais levar o guarda-chuva.",
+      "ans": "vais levar",
+      "cue": "Demain, tu…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Logo à noite ele vai levar o guarda-chuva.",
+      "ans": "vai levar",
+      "cue": "Ce soir, il…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "No próximo fim de semana vamos levar o guarda-chuva.",
+      "ans": "vamos levar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Amanhã eles vão levar o guarda-chuva.",
+      "ans": "vão levar",
+      "cue": "Demain, ils…",
+      "gloss": "emporter le parapluie"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a levar o guarda-chuva.",
+      "ans": "estou a levar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Neste momento estás a levar o guarda-chuva.",
+      "ans": "estás a levar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Agora mesmo ele está a levar o guarda-chuva.",
+      "ans": "está a levar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Neste momento estamos a levar o guarda-chuva.",
+      "ans": "estamos a levar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "emporter le parapluie"
+     },
+     {
+      "pt": "Agora mesmo eles estão a levar o guarda-chuva.",
+      "ans": "estão a levar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "emporter le parapluie"
      }
     ]
@@ -2685,6 +3272,70 @@
       "cue": "Avant, ils…",
       "gloss": "prendre des photos"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou tirar fotografias.",
+      "ans": "vou tirar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Amanhã vais tirar fotografias.",
+      "ans": "vais tirar",
+      "cue": "Demain, tu…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Logo à noite ele vai tirar fotografias.",
+      "ans": "vai tirar",
+      "cue": "Ce soir, il…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "No próximo fim de semana vamos tirar fotografias.",
+      "ans": "vamos tirar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Amanhã eles vão tirar fotografias.",
+      "ans": "vão tirar",
+      "cue": "Demain, ils…",
+      "gloss": "prendre des photos"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a tirar fotografias.",
+      "ans": "estou a tirar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Neste momento estás a tirar fotografias.",
+      "ans": "estás a tirar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Agora mesmo ele está a tirar fotografias.",
+      "ans": "está a tirar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Neste momento estamos a tirar fotografias.",
+      "ans": "estamos a tirar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "prendre des photos"
+     },
+     {
+      "pt": "Agora mesmo eles estão a tirar fotografias.",
+      "ans": "estão a tirar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "prendre des photos"
+     }
     ]
    }
   },
@@ -2859,6 +3510,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "laisser la voiture au garage"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou deixar o carro na garagem.",
+      "ans": "vou deixar",
+      "cue": "Demain, je…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Logo à noite vais deixar o carro na garagem.",
+      "ans": "vais deixar",
+      "cue": "Ce soir, tu…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai deixar o carro na garagem.",
+      "ans": "vai deixar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Amanhã vamos deixar o carro na garagem.",
+      "ans": "vamos deixar",
+      "cue": "Demain, nous…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Logo à noite eles vão deixar o carro na garagem.",
+      "ans": "vão deixar",
+      "cue": "Ce soir, ils…",
+      "gloss": "laisser la voiture au garage"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a deixar o carro na garagem.",
+      "ans": "estou a deixar",
+      "cue": "En ce moment même, je…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Agora mesmo estás a deixar o carro na garagem.",
+      "ans": "estás a deixar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Neste momento ele está a deixar o carro na garagem.",
+      "ans": "está a deixar",
+      "cue": "En ce moment même, il…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Agora mesmo estamos a deixar o carro na garagem.",
+      "ans": "estamos a deixar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "laisser la voiture au garage"
+     },
+     {
+      "pt": "Neste momento eles estão a deixar o carro na garagem.",
+      "ans": "estão a deixar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "laisser la voiture au garage"
+     }
     ]
    }
   },
@@ -2999,6 +3714,38 @@
       "pt": "Naquela altura eles lembravam-se do nome dela.",
       "ans": "lembravam-se",
       "cue": "À cette époque-là, ils…",
+      "gloss": "se souvenir de son nom"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou lembrar-me do nome dela.",
+      "ans": "vou lembrar-me",
+      "cue": "Ce soir, je…",
+      "gloss": "se souvenir de son nom"
+     },
+     {
+      "pt": "No próximo fim de semana vais lembrar-te do nome dela.",
+      "ans": "vais lembrar-te",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "se souvenir de son nom"
+     },
+     {
+      "pt": "Amanhã ele vai lembrar-se do nome dela.",
+      "ans": "vai lembrar-se",
+      "cue": "Demain, il…",
+      "gloss": "se souvenir de son nom"
+     },
+     {
+      "pt": "Logo à noite vamos lembrar-nos do nome dela.",
+      "ans": "vamos lembrar-nos",
+      "cue": "Ce soir, nous…",
+      "gloss": "se souvenir de son nom"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão lembrar-se do nome dela.",
+      "ans": "vão lembrar-se",
+      "cue": "Le week-end prochain, ils…",
       "gloss": "se souvenir de son nom"
      }
     ]
@@ -3173,6 +3920,38 @@
       "pt": "Dantes eles esqueciam as chaves.",
       "ans": "esqueciam",
       "cue": "Avant, ils…",
+      "gloss": "oublier les clés"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou esquecer as chaves.",
+      "ans": "vou esquecer",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "oublier les clés"
+     },
+     {
+      "pt": "Amanhã vais esquecer as chaves.",
+      "ans": "vais esquecer",
+      "cue": "Demain, tu…",
+      "gloss": "oublier les clés"
+     },
+     {
+      "pt": "Logo à noite ele vai esquecer as chaves.",
+      "ans": "vai esquecer",
+      "cue": "Ce soir, il…",
+      "gloss": "oublier les clés"
+     },
+     {
+      "pt": "No próximo fim de semana vamos esquecer as chaves.",
+      "ans": "vamos esquecer",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "oublier les clés"
+     },
+     {
+      "pt": "Amanhã eles vão esquecer as chaves.",
+      "ans": "vão esquecer",
+      "cue": "Demain, ils…",
       "gloss": "oublier les clés"
      }
     ]
@@ -3362,7 +4141,7 @@
      {
       "pt": "Hoje em dia és muito pontual.",
       "ans": "és",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "être très ponctuel"
      },
      {
@@ -3374,7 +4153,7 @@
      {
       "pt": "Hoje em dia somos muito pontuais.",
       "ans": "somos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "être très ponctuel"
      },
      {
@@ -3445,6 +4224,38 @@
       "pt": "Antigamente eles eram muito pontuais.",
       "ans": "eram",
       "cue": "Autrefois, ils…",
+      "gloss": "être très ponctuel"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ser muito pontual.",
+      "ans": "vou ser",
+      "cue": "Demain, je…",
+      "gloss": "être très ponctuel"
+     },
+     {
+      "pt": "Logo à noite vais ser muito pontual.",
+      "ans": "vais ser",
+      "cue": "Ce soir, tu…",
+      "gloss": "être très ponctuel"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ser muito pontual.",
+      "ans": "vai ser",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "être très ponctuel"
+     },
+     {
+      "pt": "Amanhã vamos ser muito pontuais.",
+      "ans": "vamos ser",
+      "cue": "Demain, nous…",
+      "gloss": "être très ponctuel"
+     },
+     {
+      "pt": "Logo à noite eles vão ser muito pontuais.",
+      "ans": "vão ser",
+      "cue": "Ce soir, ils…",
       "gloss": "être très ponctuel"
      }
     ]
@@ -3606,7 +4417,7 @@
      {
       "pt": "Hoje em dia estás em casa.",
       "ans": "estás",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "être à la maison"
      },
      {
@@ -3618,7 +4429,7 @@
      {
       "pt": "Hoje em dia estamos em casa.",
       "ans": "estamos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "être à la maison"
      },
      {
@@ -3689,6 +4500,38 @@
       "pt": "Dantes eles estavam em casa.",
       "ans": "estavam",
       "cue": "Avant, ils…",
+      "gloss": "être à la maison"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou estar em casa.",
+      "ans": "vou estar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "être à la maison"
+     },
+     {
+      "pt": "Amanhã vais estar em casa.",
+      "ans": "vais estar",
+      "cue": "Demain, tu…",
+      "gloss": "être à la maison"
+     },
+     {
+      "pt": "Logo à noite ele vai estar em casa.",
+      "ans": "vai estar",
+      "cue": "Ce soir, il…",
+      "gloss": "être à la maison"
+     },
+     {
+      "pt": "No próximo fim de semana vamos estar em casa.",
+      "ans": "vamos estar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "être à la maison"
+     },
+     {
+      "pt": "Amanhã eles vão estar em casa.",
+      "ans": "vão estar",
+      "cue": "Demain, ils…",
       "gloss": "être à la maison"
      }
     ]
@@ -4175,6 +5018,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "venir en train"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou vir de comboio.",
+      "ans": "vou vir",
+      "cue": "Demain, je…",
+      "gloss": "venir en train"
+     },
+     {
+      "pt": "Logo à noite vais vir de comboio.",
+      "ans": "vais vir",
+      "cue": "Ce soir, tu…",
+      "gloss": "venir en train"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai vir de comboio.",
+      "ans": "vai vir",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "venir en train"
+     },
+     {
+      "pt": "Amanhã vamos vir de comboio.",
+      "ans": "vamos vir",
+      "cue": "Demain, nous…",
+      "gloss": "venir en train"
+     },
+     {
+      "pt": "Logo à noite eles vão vir de comboio.",
+      "ans": "vão vir",
+      "cue": "Ce soir, ils…",
+      "gloss": "venir en train"
+     }
     ]
    }
   },
@@ -4322,7 +5197,7 @@
      {
       "pt": "Hoje em dia sabes nadar.",
       "ans": "sabes",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "savoir nager"
      },
      {
@@ -4334,7 +5209,7 @@
      {
       "pt": "Hoje em dia sabemos nadar.",
       "ans": "sabemos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "savoir nager"
      },
      {
@@ -4655,6 +5530,70 @@
       "cue": "Avant, ils…",
       "gloss": "dire la vérité"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou dizer a verdade.",
+      "ans": "vou dizer",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Amanhã vais dizer a verdade.",
+      "ans": "vais dizer",
+      "cue": "Demain, tu…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Logo à noite ele vai dizer a verdade.",
+      "ans": "vai dizer",
+      "cue": "Ce soir, il…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "No próximo fim de semana vamos dizer a verdade.",
+      "ans": "vamos dizer",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Amanhã eles vão dizer a verdade.",
+      "ans": "vão dizer",
+      "cue": "Demain, ils…",
+      "gloss": "dire la vérité"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a dizer a verdade.",
+      "ans": "estou a dizer",
+      "cue": "Là, maintenant, je…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Neste momento estás a dizer a verdade.",
+      "ans": "estás a dizer",
+      "cue": "En ce moment même, tu…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Agora mesmo ele está a dizer a verdade.",
+      "ans": "está a dizer",
+      "cue": "Là, maintenant, il…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Neste momento estamos a dizer a verdade.",
+      "ans": "estamos a dizer",
+      "cue": "En ce moment même, nous…",
+      "gloss": "dire la vérité"
+     },
+     {
+      "pt": "Agora mesmo eles estão a dizer a verdade.",
+      "ans": "estão a dizer",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "dire la vérité"
+     }
     ]
    }
   },
@@ -4829,6 +5768,70 @@
       "cue": "Avant, ils…",
       "gloss": "parler avec la voisine"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou falar com a vizinha.",
+      "ans": "vou falar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Amanhã vais falar com a vizinha.",
+      "ans": "vais falar",
+      "cue": "Demain, tu…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Logo à noite ele vai falar com a vizinha.",
+      "ans": "vai falar",
+      "cue": "Ce soir, il…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "No próximo fim de semana vamos falar com a vizinha.",
+      "ans": "vamos falar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Amanhã eles vão falar com a vizinha.",
+      "ans": "vão falar",
+      "cue": "Demain, ils…",
+      "gloss": "parler avec la voisine"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a falar com a vizinha.",
+      "ans": "estou a falar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Neste momento estás a falar com a vizinha.",
+      "ans": "estás a falar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Agora mesmo ele está a falar com a vizinha.",
+      "ans": "está a falar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Neste momento estamos a falar com a vizinha.",
+      "ans": "estamos a falar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "parler avec la voisine"
+     },
+     {
+      "pt": "Agora mesmo eles estão a falar com a vizinha.",
+      "ans": "estão a falar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "parler avec la voisine"
+     }
     ]
    }
   },
@@ -4912,7 +5915,7 @@
      {
       "pt": "Hoje em dia gosto de peixe.",
       "ans": "gosto",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "aimer le poisson"
      },
      {
@@ -4924,7 +5927,7 @@
      {
       "pt": "Hoje em dia ele gosta de peixe.",
       "ans": "gosta",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "aimer le poisson"
      },
      {
@@ -4936,7 +5939,7 @@
      {
       "pt": "Hoje em dia eles gostam de peixe.",
       "ans": "gostam",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "aimer le poisson"
      }
     ],
@@ -4974,34 +5977,34 @@
     ],
     "Imparfait": [
      {
-      "pt": "Dantes gostava de peixe.",
+      "pt": "Ao telefone gostava de marcar uma mesa.",
       "ans": "gostava",
-      "cue": "Avant, je…",
-      "gloss": "aimer le poisson"
+      "cue": "Au téléphone, je…",
+      "gloss": "aimer réserver une table (poliment)"
      },
      {
-      "pt": "Antigamente gostavas de peixe.",
+      "pt": "Ao telefone gostavas de marcar uma mesa.",
       "ans": "gostavas",
-      "cue": "Autrefois, tu…",
-      "gloss": "aimer le poisson"
+      "cue": "Au téléphone, tu…",
+      "gloss": "aimer réserver une table (poliment)"
      },
      {
-      "pt": "Naquela altura ele gostava de peixe.",
+      "pt": "Ao telefone ele gostava de marcar uma mesa.",
       "ans": "gostava",
-      "cue": "À cette époque-là, il…",
-      "gloss": "aimer le poisson"
+      "cue": "Au téléphone, il…",
+      "gloss": "aimer réserver une table (poliment)"
      },
      {
-      "pt": "Dantes gostávamos de peixe.",
+      "pt": "Ao telefone gostávamos de marcar uma mesa.",
       "ans": "gostávamos",
-      "cue": "Avant, nous…",
-      "gloss": "aimer le poisson"
+      "cue": "Au téléphone, nous…",
+      "gloss": "aimer réserver une table (poliment)"
      },
      {
-      "pt": "Antigamente eles gostavam de peixe.",
+      "pt": "Ao telefone eles gostavam de marcar uma mesa.",
       "ans": "gostavam",
-      "cue": "Autrefois, ils…",
-      "gloss": "aimer le poisson"
+      "cue": "Au téléphone, ils…",
+      "gloss": "aimer réserver une table (poliment)"
      }
     ]
    }
@@ -5175,6 +6178,38 @@
       "pt": "Dantes eles percebiam a pergunta.",
       "ans": "percebiam",
       "cue": "Avant, ils…",
+      "gloss": "comprendre la question"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou perceber a pergunta.",
+      "ans": "vou perceber",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "comprendre la question"
+     },
+     {
+      "pt": "Amanhã vais perceber a pergunta.",
+      "ans": "vais perceber",
+      "cue": "Demain, tu…",
+      "gloss": "comprendre la question"
+     },
+     {
+      "pt": "Logo à noite ele vai perceber a pergunta.",
+      "ans": "vai perceber",
+      "cue": "Ce soir, il…",
+      "gloss": "comprendre la question"
+     },
+     {
+      "pt": "No próximo fim de semana vamos perceber a pergunta.",
+      "ans": "vamos perceber",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "comprendre la question"
+     },
+     {
+      "pt": "Amanhã eles vão perceber a pergunta.",
+      "ans": "vão perceber",
+      "cue": "Demain, ils…",
       "gloss": "comprendre la question"
      }
     ]
@@ -5417,6 +6452,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "faire une fête"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou dar uma festa.",
+      "ans": "vou dar",
+      "cue": "Demain, je…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Logo à noite vais dar uma festa.",
+      "ans": "vais dar",
+      "cue": "Ce soir, tu…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai dar uma festa.",
+      "ans": "vai dar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Amanhã vamos dar uma festa.",
+      "ans": "vamos dar",
+      "cue": "Demain, nous…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Logo à noite eles vão dar uma festa.",
+      "ans": "vão dar",
+      "cue": "Ce soir, ils…",
+      "gloss": "faire une fête"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a dar uma festa.",
+      "ans": "estou a dar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Neste momento estás a dar uma festa.",
+      "ans": "estás a dar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Agora mesmo ele está a dar uma festa.",
+      "ans": "está a dar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Neste momento estamos a dar uma festa.",
+      "ans": "estamos a dar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "faire une fête"
+     },
+     {
+      "pt": "Agora mesmo eles estão a dar uma festa.",
+      "ans": "estão a dar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "faire une fête"
+     }
     ]
    }
   },
@@ -5625,6 +6724,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "regarder le match"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ver o jogo.",
+      "ans": "vou ver",
+      "cue": "Demain, je…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Logo à noite vais ver o jogo.",
+      "ans": "vais ver",
+      "cue": "Ce soir, tu…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ver o jogo.",
+      "ans": "vai ver",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Amanhã vamos ver o jogo.",
+      "ans": "vamos ver",
+      "cue": "Demain, nous…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Logo à noite eles vão ver o jogo.",
+      "ans": "vão ver",
+      "cue": "Ce soir, ils…",
+      "gloss": "regarder le match"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a ver o jogo.",
+      "ans": "estou a ver",
+      "cue": "Là, maintenant, je…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Neste momento estás a ver o jogo.",
+      "ans": "estás a ver",
+      "cue": "En ce moment même, tu…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Agora mesmo ele está a ver o jogo.",
+      "ans": "está a ver",
+      "cue": "Là, maintenant, il…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Neste momento estamos a ver o jogo.",
+      "ans": "estamos a ver",
+      "cue": "En ce moment même, nous…",
+      "gloss": "regarder le match"
+     },
+     {
+      "pt": "Agora mesmo eles estão a ver o jogo.",
+      "ans": "estão a ver",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "regarder le match"
+     }
     ]
    }
   },
@@ -5797,6 +6960,70 @@
       "pt": "Dantes eles ficavam em casa.",
       "ans": "ficavam",
       "cue": "Avant, ils…",
+      "gloss": "rester à la maison"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou ficar em casa.",
+      "ans": "vou ficar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Amanhã vais ficar em casa.",
+      "ans": "vais ficar",
+      "cue": "Demain, tu…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Logo à noite ele vai ficar em casa.",
+      "ans": "vai ficar",
+      "cue": "Ce soir, il…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "No próximo fim de semana vamos ficar em casa.",
+      "ans": "vamos ficar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Amanhã eles vão ficar em casa.",
+      "ans": "vão ficar",
+      "cue": "Demain, ils…",
+      "gloss": "rester à la maison"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a ficar em casa.",
+      "ans": "estou a ficar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Neste momento estás a ficar em casa.",
+      "ans": "estás a ficar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Agora mesmo ele está a ficar em casa.",
+      "ans": "está a ficar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Neste momento estamos a ficar em casa.",
+      "ans": "estamos a ficar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "rester à la maison"
+     },
+     {
+      "pt": "Agora mesmo eles estão a ficar em casa.",
+      "ans": "estão a ficar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "rester à la maison"
      }
     ]
@@ -6023,6 +7250,38 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "sortir avec les amis"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou sair com os amigos.",
+      "ans": "vou sair",
+      "cue": "Ce soir, je…",
+      "gloss": "sortir avec les amis"
+     },
+     {
+      "pt": "No próximo fim de semana vais sair com os amigos.",
+      "ans": "vais sair",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "sortir avec les amis"
+     },
+     {
+      "pt": "Amanhã ele vai sair com os amigos.",
+      "ans": "vai sair",
+      "cue": "Demain, il…",
+      "gloss": "sortir avec les amis"
+     },
+     {
+      "pt": "Logo à noite vamos sair com os amigos.",
+      "ans": "vamos sair",
+      "cue": "Ce soir, nous…",
+      "gloss": "sortir avec les amis"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão sair com os amigos.",
+      "ans": "vão sair",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "sortir avec les amis"
+     }
     ]
    }
   },
@@ -6195,6 +7454,38 @@
       "pt": "Antigamente eles chegavam atrasados.",
       "ans": "chegavam",
       "cue": "Autrefois, ils…",
+      "gloss": "arriver en retard"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou chegar atrasado.",
+      "ans": "vou chegar",
+      "cue": "Demain, je…",
+      "gloss": "arriver en retard"
+     },
+     {
+      "pt": "Logo à noite vais chegar atrasado.",
+      "ans": "vais chegar",
+      "cue": "Ce soir, tu…",
+      "gloss": "arriver en retard"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai chegar atrasado.",
+      "ans": "vai chegar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "arriver en retard"
+     },
+     {
+      "pt": "Amanhã vamos chegar atrasados.",
+      "ans": "vamos chegar",
+      "cue": "Demain, nous…",
+      "gloss": "arriver en retard"
+     },
+     {
+      "pt": "Logo à noite eles vão chegar atrasados.",
+      "ans": "vão chegar",
+      "cue": "Ce soir, ils…",
       "gloss": "arriver en retard"
      }
     ]
@@ -6371,6 +7662,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "rentrer tard à la maison"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou voltar tarde para casa.",
+      "ans": "vou voltar",
+      "cue": "Demain, je…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Logo à noite vais voltar tarde para casa.",
+      "ans": "vais voltar",
+      "cue": "Ce soir, tu…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai voltar tarde para casa.",
+      "ans": "vai voltar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Amanhã vamos voltar tarde para casa.",
+      "ans": "vamos voltar",
+      "cue": "Demain, nous…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Logo à noite eles vão voltar tarde para casa.",
+      "ans": "vão voltar",
+      "cue": "Ce soir, ils…",
+      "gloss": "rentrer tard à la maison"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a voltar tarde para casa.",
+      "ans": "estou a voltar",
+      "cue": "En ce moment même, je…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Agora mesmo estás a voltar tarde para casa.",
+      "ans": "estás a voltar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Neste momento ele está a voltar tarde para casa.",
+      "ans": "está a voltar",
+      "cue": "En ce moment même, il…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Agora mesmo estamos a voltar tarde para casa.",
+      "ans": "estamos a voltar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "rentrer tard à la maison"
+     },
+     {
+      "pt": "Neste momento eles estão a voltar tarde para casa.",
+      "ans": "estão a voltar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "rentrer tard à la maison"
+     }
     ]
    }
   },
@@ -6543,6 +7898,38 @@
       "pt": "Naquela altura eles começavam a trabalhar às nove.",
       "ans": "começavam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "commencer à travailler à neuf heures"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou começar a trabalhar às nove.",
+      "ans": "vou começar",
+      "cue": "Ce soir, je…",
+      "gloss": "commencer à travailler à neuf heures"
+     },
+     {
+      "pt": "No próximo fim de semana vais começar a trabalhar às nove.",
+      "ans": "vais começar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "commencer à travailler à neuf heures"
+     },
+     {
+      "pt": "Amanhã ele vai começar a trabalhar às nove.",
+      "ans": "vai começar",
+      "cue": "Demain, il…",
+      "gloss": "commencer à travailler à neuf heures"
+     },
+     {
+      "pt": "Logo à noite vamos começar a trabalhar às nove.",
+      "ans": "vamos começar",
+      "cue": "Ce soir, nous…",
+      "gloss": "commencer à travailler à neuf heures"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão começar a trabalhar às nove.",
+      "ans": "vão começar",
+      "cue": "Le week-end prochain, ils…",
       "gloss": "commencer à travailler à neuf heures"
      }
     ]
@@ -6719,6 +8106,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "finir le travail tôt"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou acabar o trabalho cedo.",
+      "ans": "vou acabar",
+      "cue": "Demain, je…",
+      "gloss": "finir le travail tôt"
+     },
+     {
+      "pt": "Logo à noite vais acabar o trabalho cedo.",
+      "ans": "vais acabar",
+      "cue": "Ce soir, tu…",
+      "gloss": "finir le travail tôt"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai acabar o trabalho cedo.",
+      "ans": "vai acabar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "finir le travail tôt"
+     },
+     {
+      "pt": "Amanhã vamos acabar o trabalho cedo.",
+      "ans": "vamos acabar",
+      "cue": "Demain, nous…",
+      "gloss": "finir le travail tôt"
+     },
+     {
+      "pt": "Logo à noite eles vão acabar o trabalho cedo.",
+      "ans": "vão acabar",
+      "cue": "Ce soir, ils…",
+      "gloss": "finir le travail tôt"
+     }
     ]
    }
   },
@@ -6891,6 +8310,70 @@
       "pt": "Antigamente eles pensavam nas férias.",
       "ans": "pensavam",
       "cue": "Autrefois, ils…",
+      "gloss": "penser aux vacances"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou pensar nas férias.",
+      "ans": "vou pensar",
+      "cue": "Demain, je…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Logo à noite vais pensar nas férias.",
+      "ans": "vais pensar",
+      "cue": "Ce soir, tu…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai pensar nas férias.",
+      "ans": "vai pensar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Amanhã vamos pensar nas férias.",
+      "ans": "vamos pensar",
+      "cue": "Demain, nous…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Logo à noite eles vão pensar nas férias.",
+      "ans": "vão pensar",
+      "cue": "Ce soir, ils…",
+      "gloss": "penser aux vacances"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a pensar nas férias.",
+      "ans": "estou a pensar",
+      "cue": "En ce moment même, je…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Agora mesmo estás a pensar nas férias.",
+      "ans": "estás a pensar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Neste momento ele está a pensar nas férias.",
+      "ans": "está a pensar",
+      "cue": "En ce moment même, il…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Agora mesmo estamos a pensar nas férias.",
+      "ans": "estamos a pensar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "penser aux vacances"
+     },
+     {
+      "pt": "Neste momento eles estão a pensar nas férias.",
+      "ans": "estão a pensar",
+      "cue": "En ce moment même, ils…",
       "gloss": "penser aux vacances"
      }
     ]
@@ -7073,6 +8556,70 @@
       "cue": "Avant, ils…",
       "gloss": "écouter de la musique"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou ouvir música.",
+      "ans": "vou ouvir",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Amanhã vais ouvir música.",
+      "ans": "vais ouvir",
+      "cue": "Demain, tu…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Logo à noite ele vai ouvir música.",
+      "ans": "vai ouvir",
+      "cue": "Ce soir, il…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "No próximo fim de semana vamos ouvir música.",
+      "ans": "vamos ouvir",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Amanhã eles vão ouvir música.",
+      "ans": "vão ouvir",
+      "cue": "Demain, ils…",
+      "gloss": "écouter de la musique"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a ouvir música.",
+      "ans": "estou a ouvir",
+      "cue": "Là, maintenant, je…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Neste momento estás a ouvir música.",
+      "ans": "estás a ouvir",
+      "cue": "En ce moment même, tu…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Agora mesmo ele está a ouvir música.",
+      "ans": "está a ouvir",
+      "cue": "Là, maintenant, il…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Neste momento estamos a ouvir música.",
+      "ans": "estamos a ouvir",
+      "cue": "En ce moment même, nous…",
+      "gloss": "écouter de la musique"
+     },
+     {
+      "pt": "Agora mesmo eles estão a ouvir música.",
+      "ans": "estão a ouvir",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "écouter de la musique"
+     }
     ]
    }
   },
@@ -7162,7 +8709,7 @@
      {
       "pt": "Hoje em dia sinto-me cansado.",
       "ans": "sinto-me",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "se sentir fatigué"
      },
      {
@@ -7174,7 +8721,7 @@
      {
       "pt": "Hoje em dia ele sente-se cansado.",
       "ans": "sente-se",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "se sentir fatigué"
      },
      {
@@ -7186,7 +8733,7 @@
      {
       "pt": "Hoje em dia eles sentem-se cansados.",
       "ans": "sentem-se",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "se sentir fatigué"
      }
     ],
@@ -7427,6 +8974,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "retrouver Rita au café"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou encontrar a Rita no café.",
+      "ans": "vou encontrar",
+      "cue": "Demain, je…",
+      "gloss": "retrouver Rita au café"
+     },
+     {
+      "pt": "Logo à noite vais encontrar a Rita no café.",
+      "ans": "vais encontrar",
+      "cue": "Ce soir, tu…",
+      "gloss": "retrouver Rita au café"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai encontrar a Rita no café.",
+      "ans": "vai encontrar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "retrouver Rita au café"
+     },
+     {
+      "pt": "Amanhã vamos encontrar a Rita no café.",
+      "ans": "vamos encontrar",
+      "cue": "Demain, nous…",
+      "gloss": "retrouver Rita au café"
+     },
+     {
+      "pt": "Logo à noite eles vão encontrar a Rita no café.",
+      "ans": "vão encontrar",
+      "cue": "Ce soir, ils…",
+      "gloss": "retrouver Rita au café"
+     }
     ]
    }
   },
@@ -7607,6 +9186,70 @@
       "cue": "Avant, ils…",
       "gloss": "demander l’addition"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou pedir a conta.",
+      "ans": "vou pedir",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Amanhã vais pedir a conta.",
+      "ans": "vais pedir",
+      "cue": "Demain, tu…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Logo à noite ele vai pedir a conta.",
+      "ans": "vai pedir",
+      "cue": "Ce soir, il…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "No próximo fim de semana vamos pedir a conta.",
+      "ans": "vamos pedir",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Amanhã eles vão pedir a conta.",
+      "ans": "vão pedir",
+      "cue": "Demain, ils…",
+      "gloss": "demander l’addition"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a pedir a conta.",
+      "ans": "estou a pedir",
+      "cue": "Là, maintenant, je…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Neste momento estás a pedir a conta.",
+      "ans": "estás a pedir",
+      "cue": "En ce moment même, tu…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Agora mesmo ele está a pedir a conta.",
+      "ans": "está a pedir",
+      "cue": "Là, maintenant, il…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Neste momento estamos a pedir a conta.",
+      "ans": "estamos a pedir",
+      "cue": "En ce moment même, nous…",
+      "gloss": "demander l’addition"
+     },
+     {
+      "pt": "Agora mesmo eles estão a pedir a conta.",
+      "ans": "estão a pedir",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "demander l’addition"
+     }
     ]
    }
   },
@@ -7779,6 +9422,70 @@
       "pt": "Antigamente eles perguntavam o caminho.",
       "ans": "perguntavam",
       "cue": "Autrefois, ils…",
+      "gloss": "demander le chemin"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou perguntar o caminho.",
+      "ans": "vou perguntar",
+      "cue": "Demain, je…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Logo à noite vais perguntar o caminho.",
+      "ans": "vais perguntar",
+      "cue": "Ce soir, tu…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai perguntar o caminho.",
+      "ans": "vai perguntar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Amanhã vamos perguntar o caminho.",
+      "ans": "vamos perguntar",
+      "cue": "Demain, nous…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Logo à noite eles vão perguntar o caminho.",
+      "ans": "vão perguntar",
+      "cue": "Ce soir, ils…",
+      "gloss": "demander le chemin"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a perguntar o caminho.",
+      "ans": "estou a perguntar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Neste momento estás a perguntar o caminho.",
+      "ans": "estás a perguntar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Agora mesmo ele está a perguntar o caminho.",
+      "ans": "está a perguntar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Neste momento estamos a perguntar o caminho.",
+      "ans": "estamos a perguntar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "demander le chemin"
+     },
+     {
+      "pt": "Agora mesmo eles estão a perguntar o caminho.",
+      "ans": "estão a perguntar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "demander le chemin"
      }
     ]
@@ -7955,6 +9662,38 @@
       "cue": "Avant, ils…",
       "gloss": "payer l’addition"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou pagar a conta.",
+      "ans": "vou pagar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "payer l’addition"
+     },
+     {
+      "pt": "Amanhã vais pagar a conta.",
+      "ans": "vais pagar",
+      "cue": "Demain, tu…",
+      "gloss": "payer l’addition"
+     },
+     {
+      "pt": "Logo à noite ele vai pagar a conta.",
+      "ans": "vai pagar",
+      "cue": "Ce soir, il…",
+      "gloss": "payer l’addition"
+     },
+     {
+      "pt": "No próximo fim de semana vamos pagar a conta.",
+      "ans": "vamos pagar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "payer l’addition"
+     },
+     {
+      "pt": "Amanhã eles vão pagar a conta.",
+      "ans": "vão pagar",
+      "cue": "Demain, ils…",
+      "gloss": "payer l’addition"
+     }
     ]
    }
   },
@@ -8127,6 +9866,70 @@
       "pt": "Naquela altura eles compravam pão.",
       "ans": "compravam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "acheter du pain"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou comprar pão.",
+      "ans": "vou comprar",
+      "cue": "Ce soir, je…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "No próximo fim de semana vais comprar pão.",
+      "ans": "vais comprar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Amanhã ele vai comprar pão.",
+      "ans": "vai comprar",
+      "cue": "Demain, il…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Logo à noite vamos comprar pão.",
+      "ans": "vamos comprar",
+      "cue": "Ce soir, nous…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão comprar pão.",
+      "ans": "vão comprar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "acheter du pain"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a comprar pão.",
+      "ans": "estou a comprar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Neste momento estás a comprar pão.",
+      "ans": "estás a comprar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Agora mesmo ele está a comprar pão.",
+      "ans": "está a comprar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Neste momento estamos a comprar pão.",
+      "ans": "estamos a comprar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "acheter du pain"
+     },
+     {
+      "pt": "Agora mesmo eles estão a comprar pão.",
+      "ans": "estão a comprar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "acheter du pain"
      }
     ]
@@ -8303,6 +10106,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "travailler à la maison"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou trabalhar em casa.",
+      "ans": "vou trabalhar",
+      "cue": "Demain, je…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Logo à noite vais trabalhar em casa.",
+      "ans": "vais trabalhar",
+      "cue": "Ce soir, tu…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai trabalhar em casa.",
+      "ans": "vai trabalhar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Amanhã vamos trabalhar em casa.",
+      "ans": "vamos trabalhar",
+      "cue": "Demain, nous…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Logo à noite eles vão trabalhar em casa.",
+      "ans": "vão trabalhar",
+      "cue": "Ce soir, ils…",
+      "gloss": "travailler à la maison"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a trabalhar em casa.",
+      "ans": "estou a trabalhar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Neste momento estás a trabalhar em casa.",
+      "ans": "estás a trabalhar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Agora mesmo ele está a trabalhar em casa.",
+      "ans": "está a trabalhar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Neste momento estamos a trabalhar em casa.",
+      "ans": "estamos a trabalhar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "travailler à la maison"
+     },
+     {
+      "pt": "Agora mesmo eles estão a trabalhar em casa.",
+      "ans": "estão a trabalhar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "travailler à la maison"
+     }
     ]
    }
   },
@@ -8477,6 +10344,70 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "étudier le portugais"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou estudar português.",
+      "ans": "vou estudar",
+      "cue": "Ce soir, je…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "No próximo fim de semana vais estudar português.",
+      "ans": "vais estudar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Amanhã ele vai estudar português.",
+      "ans": "vai estudar",
+      "cue": "Demain, il…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Logo à noite vamos estudar português.",
+      "ans": "vamos estudar",
+      "cue": "Ce soir, nous…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão estudar português.",
+      "ans": "vão estudar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "étudier le portugais"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a estudar português.",
+      "ans": "estou a estudar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Neste momento estás a estudar português.",
+      "ans": "estás a estudar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Agora mesmo ele está a estudar português.",
+      "ans": "está a estudar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Neste momento estamos a estudar português.",
+      "ans": "estamos a estudar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "étudier le portugais"
+     },
+     {
+      "pt": "Agora mesmo eles estão a estudar português.",
+      "ans": "estão a estudar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "étudier le portugais"
+     }
     ]
    }
   },
@@ -8566,7 +10497,7 @@
      {
       "pt": "Hoje em dia moras em Lisboa.",
       "ans": "moras",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "habiter à Lisbonne"
      },
      {
@@ -8578,7 +10509,7 @@
      {
       "pt": "Hoje em dia moramos em Lisboa.",
       "ans": "moramos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "habiter à Lisbonne"
      },
      {
@@ -8702,7 +10633,7 @@
      {
       "pt": "Hoje em dia conheço toda a gente.",
       "ans": "conheço",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "connaître tout le monde"
      },
      {
@@ -8714,7 +10645,7 @@
      {
       "pt": "Hoje em dia ele conhece toda a gente.",
       "ans": "conhece",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "connaître tout le monde"
      },
      {
@@ -8726,7 +10657,7 @@
      {
       "pt": "Hoje em dia eles conhecem toda a gente.",
       "ans": "conhecem",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "connaître tout le monde"
      }
     ],
@@ -8882,7 +10813,7 @@
      {
       "pt": "Hoje em dia pareces cansado.",
       "ans": "pareces",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "avoir l’air fatigué"
      },
      {
@@ -8894,7 +10825,7 @@
      {
       "pt": "Hoje em dia parecemos cansados.",
       "ans": "parecemos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "avoir l’air fatigué"
      },
      {
@@ -9141,6 +11072,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "aider la voisine"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ajudar a vizinha.",
+      "ans": "vou ajudar",
+      "cue": "Demain, je…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Logo à noite vais ajudar a vizinha.",
+      "ans": "vais ajudar",
+      "cue": "Ce soir, tu…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ajudar a vizinha.",
+      "ans": "vai ajudar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Amanhã vamos ajudar a vizinha.",
+      "ans": "vamos ajudar",
+      "cue": "Demain, nous…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Logo à noite eles vão ajudar a vizinha.",
+      "ans": "vão ajudar",
+      "cue": "Ce soir, ils…",
+      "gloss": "aider la voisine"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a ajudar a vizinha.",
+      "ans": "estou a ajudar",
+      "cue": "En ce moment même, je…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Agora mesmo estás a ajudar a vizinha.",
+      "ans": "estás a ajudar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Neste momento ele está a ajudar a vizinha.",
+      "ans": "está a ajudar",
+      "cue": "En ce moment même, il…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Agora mesmo estamos a ajudar a vizinha.",
+      "ans": "estamos a ajudar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "aider la voisine"
+     },
+     {
+      "pt": "Neste momento eles estão a ajudar a vizinha.",
+      "ans": "estão a ajudar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "aider la voisine"
+     }
     ]
    }
   },
@@ -9313,6 +11308,38 @@
       "pt": "Dantes eles ligavam à mãe.",
       "ans": "ligavam",
       "cue": "Avant, ils…",
+      "gloss": "appeler maman"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou ligar à mãe.",
+      "ans": "vou ligar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "appeler maman"
+     },
+     {
+      "pt": "Amanhã vais ligar à mãe.",
+      "ans": "vais ligar",
+      "cue": "Demain, tu…",
+      "gloss": "appeler maman"
+     },
+     {
+      "pt": "Logo à noite ele vai ligar à mãe.",
+      "ans": "vai ligar",
+      "cue": "Ce soir, il…",
+      "gloss": "appeler maman"
+     },
+     {
+      "pt": "No próximo fim de semana vamos ligar à mãe.",
+      "ans": "vamos ligar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "appeler maman"
+     },
+     {
+      "pt": "Amanhã eles vão ligar à mãe.",
+      "ans": "vão ligar",
+      "cue": "Demain, ils…",
       "gloss": "appeler maman"
      }
     ]
@@ -9489,6 +11516,38 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "prendre le bus"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou apanhar o autocarro.",
+      "ans": "vou apanhar",
+      "cue": "Ce soir, je…",
+      "gloss": "prendre le bus"
+     },
+     {
+      "pt": "No próximo fim de semana vais apanhar o autocarro.",
+      "ans": "vais apanhar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "prendre le bus"
+     },
+     {
+      "pt": "Amanhã ele vai apanhar o autocarro.",
+      "ans": "vai apanhar",
+      "cue": "Demain, il…",
+      "gloss": "prendre le bus"
+     },
+     {
+      "pt": "Logo à noite vamos apanhar o autocarro.",
+      "ans": "vamos apanhar",
+      "cue": "Ce soir, nous…",
+      "gloss": "prendre le bus"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão apanhar o autocarro.",
+      "ans": "vão apanhar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "prendre le bus"
+     }
     ]
    }
   },
@@ -9661,6 +11720,70 @@
       "pt": "Antigamente eles passavam o fim de semana em Sintra.",
       "ans": "passavam",
       "cue": "Autrefois, ils…",
+      "gloss": "passer le week-end à Sintra"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou passar o fim de semana em Sintra.",
+      "ans": "vou passar",
+      "cue": "Demain, je…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Logo à noite vais passar o fim de semana em Sintra.",
+      "ans": "vais passar",
+      "cue": "Ce soir, tu…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai passar o fim de semana em Sintra.",
+      "ans": "vai passar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Amanhã vamos passar o fim de semana em Sintra.",
+      "ans": "vamos passar",
+      "cue": "Demain, nous…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Logo à noite eles vão passar o fim de semana em Sintra.",
+      "ans": "vão passar",
+      "cue": "Ce soir, ils…",
+      "gloss": "passer le week-end à Sintra"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a passar o fim de semana em Sintra.",
+      "ans": "estou a passar",
+      "cue": "En ce moment même, je…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Agora mesmo estás a passar o fim de semana em Sintra.",
+      "ans": "estás a passar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Neste momento ele está a passar o fim de semana em Sintra.",
+      "ans": "está a passar",
+      "cue": "En ce moment même, il…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Agora mesmo estamos a passar o fim de semana em Sintra.",
+      "ans": "estamos a passar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "passer le week-end à Sintra"
+     },
+     {
+      "pt": "Neste momento eles estão a passar o fim de semana em Sintra.",
+      "ans": "estão a passar",
+      "cue": "En ce moment même, ils…",
       "gloss": "passer le week-end à Sintra"
      }
     ]
@@ -9842,6 +11965,38 @@
       "cue": "Autrefois, ils…",
       "gloss": "rater le train"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou perder o comboio.",
+      "ans": "vou perder",
+      "cue": "Demain, je…",
+      "gloss": "rater le train"
+     },
+     {
+      "pt": "Logo à noite vais perder o comboio.",
+      "ans": "vais perder",
+      "cue": "Ce soir, tu…",
+      "gloss": "rater le train"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai perder o comboio.",
+      "ans": "vai perder",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "rater le train"
+     },
+     {
+      "pt": "Amanhã vamos perder o comboio.",
+      "ans": "vamos perder",
+      "cue": "Demain, nous…",
+      "gloss": "rater le train"
+     },
+     {
+      "pt": "Logo à noite eles vão perder o comboio.",
+      "ans": "vão perder",
+      "cue": "Ce soir, ils…",
+      "gloss": "rater le train"
+     }
     ]
    }
   },
@@ -10014,6 +12169,70 @@
       "pt": "Antigamente eles jantavam fora.",
       "ans": "jantavam",
       "cue": "Autrefois, ils…",
+      "gloss": "dîner dehors"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou jantar fora.",
+      "ans": "vou jantar",
+      "cue": "Demain, je…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Logo à noite vais jantar fora.",
+      "ans": "vais jantar",
+      "cue": "Ce soir, tu…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai jantar fora.",
+      "ans": "vai jantar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Amanhã vamos jantar fora.",
+      "ans": "vamos jantar",
+      "cue": "Demain, nous…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Logo à noite eles vão jantar fora.",
+      "ans": "vão jantar",
+      "cue": "Ce soir, ils…",
+      "gloss": "dîner dehors"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a jantar fora.",
+      "ans": "estou a jantar",
+      "cue": "En ce moment même, je…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Agora mesmo estás a jantar fora.",
+      "ans": "estás a jantar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Neste momento ele está a jantar fora.",
+      "ans": "está a jantar",
+      "cue": "En ce moment même, il…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Agora mesmo estamos a jantar fora.",
+      "ans": "estamos a jantar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "dîner dehors"
+     },
+     {
+      "pt": "Neste momento eles estão a jantar fora.",
+      "ans": "estão a jantar",
+      "cue": "En ce moment même, ils…",
       "gloss": "dîner dehors"
      }
     ]
@@ -10190,6 +12409,70 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "déjeuner au bureau"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou almoçar no escritório.",
+      "ans": "vou almoçar",
+      "cue": "Ce soir, je…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "No próximo fim de semana vais almoçar no escritório.",
+      "ans": "vais almoçar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Amanhã ele vai almoçar no escritório.",
+      "ans": "vai almoçar",
+      "cue": "Demain, il…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Logo à noite vamos almoçar no escritório.",
+      "ans": "vamos almoçar",
+      "cue": "Ce soir, nous…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão almoçar no escritório.",
+      "ans": "vão almoçar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "déjeuner au bureau"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a almoçar no escritório.",
+      "ans": "estou a almoçar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Neste momento estás a almoçar no escritório.",
+      "ans": "estás a almoçar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Agora mesmo ele está a almoçar no escritório.",
+      "ans": "está a almoçar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Neste momento estamos a almoçar no escritório.",
+      "ans": "estamos a almoçar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "déjeuner au bureau"
+     },
+     {
+      "pt": "Agora mesmo eles estão a almoçar no escritório.",
+      "ans": "estão a almoçar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "déjeuner au bureau"
+     }
     ]
    }
   },
@@ -10364,6 +12647,70 @@
       "cue": "Avant, ils…",
       "gloss": "boire un café"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou beber um café.",
+      "ans": "vou beber",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Amanhã vais beber um café.",
+      "ans": "vais beber",
+      "cue": "Demain, tu…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Logo à noite ele vai beber um café.",
+      "ans": "vai beber",
+      "cue": "Ce soir, il…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "No próximo fim de semana vamos beber um café.",
+      "ans": "vamos beber",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Amanhã eles vão beber um café.",
+      "ans": "vão beber",
+      "cue": "Demain, ils…",
+      "gloss": "boire un café"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a beber um café.",
+      "ans": "estou a beber",
+      "cue": "Là, maintenant, je…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Neste momento estás a beber um café.",
+      "ans": "estás a beber",
+      "cue": "En ce moment même, tu…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Agora mesmo ele está a beber um café.",
+      "ans": "está a beber",
+      "cue": "Là, maintenant, il…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Neste momento estamos a beber um café.",
+      "ans": "estamos a beber",
+      "cue": "En ce moment même, nous…",
+      "gloss": "boire un café"
+     },
+     {
+      "pt": "Agora mesmo eles estão a beber um café.",
+      "ans": "estão a beber",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "boire un café"
+     }
     ]
    }
   },
@@ -10536,6 +12883,70 @@
       "pt": "Dantes eles comiam sopa.",
       "ans": "comiam",
       "cue": "Avant, ils…",
+      "gloss": "manger de la soupe"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou comer sopa.",
+      "ans": "vou comer",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Amanhã vais comer sopa.",
+      "ans": "vais comer",
+      "cue": "Demain, tu…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Logo à noite ele vai comer sopa.",
+      "ans": "vai comer",
+      "cue": "Ce soir, il…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "No próximo fim de semana vamos comer sopa.",
+      "ans": "vamos comer",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Amanhã eles vão comer sopa.",
+      "ans": "vão comer",
+      "cue": "Demain, ils…",
+      "gloss": "manger de la soupe"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a comer sopa.",
+      "ans": "estou a comer",
+      "cue": "Là, maintenant, je…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Neste momento estás a comer sopa.",
+      "ans": "estás a comer",
+      "cue": "En ce moment même, tu…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Agora mesmo ele está a comer sopa.",
+      "ans": "está a comer",
+      "cue": "Là, maintenant, il…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Neste momento estamos a comer sopa.",
+      "ans": "estamos a comer",
+      "cue": "En ce moment même, nous…",
+      "gloss": "manger de la soupe"
+     },
+     {
+      "pt": "Agora mesmo eles estão a comer sopa.",
+      "ans": "estão a comer",
+      "cue": "Là, maintenant, ils…",
       "gloss": "manger de la soupe"
      }
     ]
@@ -10718,6 +13129,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "bien dormir"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou dormir bem.",
+      "ans": "vou dormir",
+      "cue": "Demain, je…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Logo à noite vais dormir bem.",
+      "ans": "vais dormir",
+      "cue": "Ce soir, tu…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai dormir bem.",
+      "ans": "vai dormir",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Amanhã vamos dormir bem.",
+      "ans": "vamos dormir",
+      "cue": "Demain, nous…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Logo à noite eles vão dormir bem.",
+      "ans": "vão dormir",
+      "cue": "Ce soir, ils…",
+      "gloss": "bien dormir"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a dormir bem.",
+      "ans": "estou a dormir",
+      "cue": "En ce moment même, je…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Agora mesmo estás a dormir bem.",
+      "ans": "estás a dormir",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Neste momento ele está a dormir bem.",
+      "ans": "está a dormir",
+      "cue": "En ce moment même, il…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Agora mesmo estamos a dormir bem.",
+      "ans": "estamos a dormir",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "bien dormir"
+     },
+     {
+      "pt": "Neste momento eles estão a dormir bem.",
+      "ans": "estão a dormir",
+      "cue": "En ce moment même, ils…",
+      "gloss": "bien dormir"
+     }
     ]
    }
   },
@@ -10890,6 +13365,38 @@
       "pt": "Naquela altura eles acordavam cedo.",
       "ans": "acordavam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "se réveiller tôt"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou acordar cedo.",
+      "ans": "vou acordar",
+      "cue": "Ce soir, je…",
+      "gloss": "se réveiller tôt"
+     },
+     {
+      "pt": "No próximo fim de semana vais acordar cedo.",
+      "ans": "vais acordar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "se réveiller tôt"
+     },
+     {
+      "pt": "Amanhã ele vai acordar cedo.",
+      "ans": "vai acordar",
+      "cue": "Demain, il…",
+      "gloss": "se réveiller tôt"
+     },
+     {
+      "pt": "Logo à noite vamos acordar cedo.",
+      "ans": "vamos acordar",
+      "cue": "Ce soir, nous…",
+      "gloss": "se réveiller tôt"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão acordar cedo.",
+      "ans": "vão acordar",
+      "cue": "Le week-end prochain, ils…",
       "gloss": "se réveiller tôt"
      }
     ]
@@ -11066,6 +13573,38 @@
       "cue": "Avant, ils…",
       "gloss": "se lever à sept heures"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou levantar-me às sete.",
+      "ans": "vou levantar-me",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "se lever à sept heures"
+     },
+     {
+      "pt": "Amanhã vais levantar-te às sete.",
+      "ans": "vais levantar-te",
+      "cue": "Demain, tu…",
+      "gloss": "se lever à sept heures"
+     },
+     {
+      "pt": "Logo à noite ele vai levantar-se às sete.",
+      "ans": "vai levantar-se",
+      "cue": "Ce soir, il…",
+      "gloss": "se lever à sept heures"
+     },
+     {
+      "pt": "No próximo fim de semana vamos levantar-nos às sete.",
+      "ans": "vamos levantar-nos",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "se lever à sept heures"
+     },
+     {
+      "pt": "Amanhã eles vão levantar-se às sete.",
+      "ans": "vão levantar-se",
+      "cue": "Demain, ils…",
+      "gloss": "se lever à sept heures"
+     }
     ]
    }
   },
@@ -11240,6 +13779,38 @@
       "cue": "Avant, ils…",
       "gloss": "ouvrir la fenêtre"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou abrir a janela.",
+      "ans": "vou abrir",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "ouvrir la fenêtre"
+     },
+     {
+      "pt": "Amanhã vais abrir a janela.",
+      "ans": "vais abrir",
+      "cue": "Demain, tu…",
+      "gloss": "ouvrir la fenêtre"
+     },
+     {
+      "pt": "Logo à noite ele vai abrir a janela.",
+      "ans": "vai abrir",
+      "cue": "Ce soir, il…",
+      "gloss": "ouvrir la fenêtre"
+     },
+     {
+      "pt": "No próximo fim de semana vamos abrir a janela.",
+      "ans": "vamos abrir",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "ouvrir la fenêtre"
+     },
+     {
+      "pt": "Amanhã eles vão abrir a janela.",
+      "ans": "vão abrir",
+      "cue": "Demain, ils…",
+      "gloss": "ouvrir la fenêtre"
+     }
     ]
    }
   },
@@ -11412,6 +13983,38 @@
       "pt": "Antigamente eles fechavam a porta à chave.",
       "ans": "fechavam",
       "cue": "Autrefois, ils…",
+      "gloss": "fermer la porte à clé"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou fechar a porta à chave.",
+      "ans": "vou fechar",
+      "cue": "Demain, je…",
+      "gloss": "fermer la porte à clé"
+     },
+     {
+      "pt": "Logo à noite vais fechar a porta à chave.",
+      "ans": "vais fechar",
+      "cue": "Ce soir, tu…",
+      "gloss": "fermer la porte à clé"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai fechar a porta à chave.",
+      "ans": "vai fechar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "fermer la porte à clé"
+     },
+     {
+      "pt": "Amanhã vamos fechar a porta à chave.",
+      "ans": "vamos fechar",
+      "cue": "Demain, nous…",
+      "gloss": "fermer la porte à clé"
+     },
+     {
+      "pt": "Logo à noite eles vão fechar a porta à chave.",
+      "ans": "vão fechar",
+      "cue": "Ce soir, ils…",
       "gloss": "fermer la porte à clé"
      }
     ]
@@ -11593,6 +14196,70 @@
       "cue": "Avant, ils…",
       "gloss": "conduire jusqu’au travail"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou conduzir até ao trabalho.",
+      "ans": "vou conduzir",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Amanhã vais conduzir até ao trabalho.",
+      "ans": "vais conduzir",
+      "cue": "Demain, tu…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Logo à noite ele vai conduzir até ao trabalho.",
+      "ans": "vai conduzir",
+      "cue": "Ce soir, il…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "No próximo fim de semana vamos conduzir até ao trabalho.",
+      "ans": "vamos conduzir",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Amanhã eles vão conduzir até ao trabalho.",
+      "ans": "vão conduzir",
+      "cue": "Demain, ils…",
+      "gloss": "conduire jusqu’au travail"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a conduzir até ao trabalho.",
+      "ans": "estou a conduzir",
+      "cue": "En ce moment même, je…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Agora mesmo estás a conduzir até ao trabalho.",
+      "ans": "estás a conduzir",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Neste momento ele está a conduzir até ao trabalho.",
+      "ans": "está a conduzir",
+      "cue": "En ce moment même, il…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Agora mesmo estamos a conduzir até ao trabalho.",
+      "ans": "estamos a conduzir",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "conduire jusqu’au travail"
+     },
+     {
+      "pt": "Neste momento eles estão a conduzir até ao trabalho.",
+      "ans": "estão a conduzir",
+      "cue": "En ce moment même, ils…",
+      "gloss": "conduire jusqu’au travail"
+     }
     ]
    }
   },
@@ -11765,6 +14432,70 @@
       "pt": "Dantes eles arranjavam a bicicleta.",
       "ans": "arranjavam",
       "cue": "Avant, ils…",
+      "gloss": "réparer le vélo"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou arranjar a bicicleta.",
+      "ans": "vou arranjar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Amanhã vais arranjar a bicicleta.",
+      "ans": "vais arranjar",
+      "cue": "Demain, tu…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Logo à noite ele vai arranjar a bicicleta.",
+      "ans": "vai arranjar",
+      "cue": "Ce soir, il…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "No próximo fim de semana vamos arranjar a bicicleta.",
+      "ans": "vamos arranjar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Amanhã eles vão arranjar a bicicleta.",
+      "ans": "vão arranjar",
+      "cue": "Demain, ils…",
+      "gloss": "réparer le vélo"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a arranjar a bicicleta.",
+      "ans": "estou a arranjar",
+      "cue": "En ce moment même, je…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Agora mesmo estás a arranjar a bicicleta.",
+      "ans": "estás a arranjar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Neste momento ele está a arranjar a bicicleta.",
+      "ans": "está a arranjar",
+      "cue": "En ce moment même, il…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Agora mesmo estamos a arranjar a bicicleta.",
+      "ans": "estamos a arranjar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "réparer le vélo"
+     },
+     {
+      "pt": "Neste momento eles estão a arranjar a bicicleta.",
+      "ans": "estão a arranjar",
+      "cue": "En ce moment même, ils…",
       "gloss": "réparer le vélo"
      }
     ]
@@ -11941,6 +14672,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "réserver une table"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou marcar uma mesa.",
+      "ans": "vou marcar",
+      "cue": "Demain, je…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Logo à noite vais marcar uma mesa.",
+      "ans": "vais marcar",
+      "cue": "Ce soir, tu…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai marcar uma mesa.",
+      "ans": "vai marcar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Amanhã vamos marcar uma mesa.",
+      "ans": "vamos marcar",
+      "cue": "Demain, nous…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Logo à noite eles vão marcar uma mesa.",
+      "ans": "vão marcar",
+      "cue": "Ce soir, ils…",
+      "gloss": "réserver une table"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a marcar uma mesa.",
+      "ans": "estou a marcar",
+      "cue": "En ce moment même, je…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Agora mesmo estás a marcar uma mesa.",
+      "ans": "estás a marcar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Neste momento ele está a marcar uma mesa.",
+      "ans": "está a marcar",
+      "cue": "En ce moment même, il…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Agora mesmo estamos a marcar uma mesa.",
+      "ans": "estamos a marcar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "réserver une table"
+     },
+     {
+      "pt": "Neste momento eles estão a marcar uma mesa.",
+      "ans": "estão a marcar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "réserver une table"
+     }
     ]
    }
   },
@@ -12113,6 +14908,70 @@
       "pt": "Dantes eles combinavam um jantar com amigos.",
       "ans": "combinavam",
       "cue": "Avant, ils…",
+      "gloss": "prévoir un dîner entre amis"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou combinar um jantar com amigos.",
+      "ans": "vou combinar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Amanhã vais combinar um jantar com amigos.",
+      "ans": "vais combinar",
+      "cue": "Demain, tu…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Logo à noite ele vai combinar um jantar com amigos.",
+      "ans": "vai combinar",
+      "cue": "Ce soir, il…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "No próximo fim de semana vamos combinar um jantar com amigos.",
+      "ans": "vamos combinar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Amanhã eles vão combinar um jantar com amigos.",
+      "ans": "vão combinar",
+      "cue": "Demain, ils…",
+      "gloss": "prévoir un dîner entre amis"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a combinar um jantar com amigos.",
+      "ans": "estou a combinar",
+      "cue": "En ce moment même, je…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Agora mesmo estás a combinar um jantar com amigos.",
+      "ans": "estás a combinar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Neste momento ele está a combinar um jantar com amigos.",
+      "ans": "está a combinar",
+      "cue": "En ce moment même, il…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Agora mesmo estamos a combinar um jantar com amigos.",
+      "ans": "estamos a combinar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "prévoir un dîner entre amis"
+     },
+     {
+      "pt": "Neste momento eles estão a combinar um jantar com amigos.",
+      "ans": "estão a combinar",
+      "cue": "En ce moment même, ils…",
       "gloss": "prévoir un dîner entre amis"
      }
     ]
@@ -12289,6 +15148,70 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "profiter du soleil"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou aproveitar o sol.",
+      "ans": "vou aproveitar",
+      "cue": "Ce soir, je…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "No próximo fim de semana vais aproveitar o sol.",
+      "ans": "vais aproveitar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Amanhã ele vai aproveitar o sol.",
+      "ans": "vai aproveitar",
+      "cue": "Demain, il…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Logo à noite vamos aproveitar o sol.",
+      "ans": "vamos aproveitar",
+      "cue": "Ce soir, nous…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão aproveitar o sol.",
+      "ans": "vão aproveitar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "profiter du soleil"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a aproveitar o sol.",
+      "ans": "estou a aproveitar",
+      "cue": "En ce moment même, je…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Agora mesmo estás a aproveitar o sol.",
+      "ans": "estás a aproveitar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Neste momento ele está a aproveitar o sol.",
+      "ans": "está a aproveitar",
+      "cue": "En ce moment même, il…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Agora mesmo estamos a aproveitar o sol.",
+      "ans": "estamos a aproveitar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "profiter du soleil"
+     },
+     {
+      "pt": "Neste momento eles estão a aproveitar o sol.",
+      "ans": "estão a aproveitar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "profiter du soleil"
+     }
     ]
    }
   },
@@ -12399,6 +15322,38 @@
       "cue": "Hier soir, ils…",
       "gloss": "déménager"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou mudar de casa.",
+      "ans": "vou mudar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "déménager"
+     },
+     {
+      "pt": "Amanhã vais mudar de casa.",
+      "ans": "vais mudar",
+      "cue": "Demain, tu…",
+      "gloss": "déménager"
+     },
+     {
+      "pt": "Logo à noite ele vai mudar de casa.",
+      "ans": "vai mudar",
+      "cue": "Ce soir, il…",
+      "gloss": "déménager"
+     },
+     {
+      "pt": "No próximo fim de semana vamos mudar de casa.",
+      "ans": "vamos mudar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "déménager"
+     },
+     {
+      "pt": "Amanhã eles vão mudar de casa.",
+      "ans": "vão mudar",
+      "cue": "Demain, ils…",
+      "gloss": "déménager"
+     }
     ]
    }
   },
@@ -12488,7 +15443,7 @@
      {
       "pt": "Hoje em dia preocupas-te com o trabalho.",
       "ans": "preocupas-te",
-      "cue": "Aujourd’hui (de nos jours), tu…",
+      "cue": "De nos jours, tu…",
       "gloss": "s’inquiéter pour le travail"
      },
      {
@@ -12500,7 +15455,7 @@
      {
       "pt": "Hoje em dia preocupamo-nos com o trabalho.",
       "ans": "preocupamo-nos",
-      "cue": "Aujourd’hui (de nos jours), nous…",
+      "cue": "De nos jours, nous…",
       "gloss": "s’inquiéter pour le travail"
      },
      {
@@ -12753,6 +15708,70 @@
       "cue": "Avant, ils…",
       "gloss": "s’amuser énormément"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou divertir-me imenso.",
+      "ans": "vou divertir-me",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Amanhã vais divertir-te imenso.",
+      "ans": "vais divertir-te",
+      "cue": "Demain, tu…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Logo à noite ele vai divertir-se imenso.",
+      "ans": "vai divertir-se",
+      "cue": "Ce soir, il…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "No próximo fim de semana vamos divertir-nos imenso.",
+      "ans": "vamos divertir-nos",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Amanhã eles vão divertir-se imenso.",
+      "ans": "vão divertir-se",
+      "cue": "Demain, ils…",
+      "gloss": "s’amuser énormément"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a divertir-me imenso.",
+      "ans": "estou a divertir-me",
+      "cue": "En ce moment même, je…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Agora mesmo estás a divertir-te imenso.",
+      "ans": "estás a divertir-te",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Neste momento ele está a divertir-se imenso.",
+      "ans": "está a divertir-se",
+      "cue": "En ce moment même, il…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Agora mesmo estamos a divertir-nos imenso.",
+      "ans": "estamos a divertir-nos",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "s’amuser énormément"
+     },
+     {
+      "pt": "Neste momento eles estão a divertir-se imenso.",
+      "ans": "estão a divertir-se",
+      "cue": "En ce moment même, ils…",
+      "gloss": "s’amuser énormément"
+     }
     ]
    }
   },
@@ -12945,6 +15964,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "lire le journal"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ler o jornal.",
+      "ans": "vou ler",
+      "cue": "Demain, je…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Logo à noite vais ler o jornal.",
+      "ans": "vais ler",
+      "cue": "Ce soir, tu…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ler o jornal.",
+      "ans": "vai ler",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Amanhã vamos ler o jornal.",
+      "ans": "vamos ler",
+      "cue": "Demain, nous…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Logo à noite eles vão ler o jornal.",
+      "ans": "vão ler",
+      "cue": "Ce soir, ils…",
+      "gloss": "lire le journal"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a ler o jornal.",
+      "ans": "estou a ler",
+      "cue": "Là, maintenant, je…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Neste momento estás a ler o jornal.",
+      "ans": "estás a ler",
+      "cue": "En ce moment même, tu…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Agora mesmo ele está a ler o jornal.",
+      "ans": "está a ler",
+      "cue": "Là, maintenant, il…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Neste momento estamos a ler o jornal.",
+      "ans": "estamos a ler",
+      "cue": "En ce moment même, nous…",
+      "gloss": "lire le journal"
+     },
+     {
+      "pt": "Agora mesmo eles estão a ler o jornal.",
+      "ans": "estão a ler",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "lire le journal"
+     }
     ]
    }
   },
@@ -13117,6 +16200,70 @@
       "pt": "Dantes eles escreviam à avó.",
       "ans": "escreviam",
       "cue": "Avant, ils…",
+      "gloss": "écrire à mamie"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou escrever à avó.",
+      "ans": "vou escrever",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Amanhã vais escrever à avó.",
+      "ans": "vais escrever",
+      "cue": "Demain, tu…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Logo à noite ele vai escrever à avó.",
+      "ans": "vai escrever",
+      "cue": "Ce soir, il…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "No próximo fim de semana vamos escrever à avó.",
+      "ans": "vamos escrever",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Amanhã eles vão escrever à avó.",
+      "ans": "vão escrever",
+      "cue": "Demain, ils…",
+      "gloss": "écrire à mamie"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a escrever à avó.",
+      "ans": "estou a escrever",
+      "cue": "En ce moment même, je…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Agora mesmo estás a escrever à avó.",
+      "ans": "estás a escrever",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Neste momento ele está a escrever à avó.",
+      "ans": "está a escrever",
+      "cue": "En ce moment même, il…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Agora mesmo estamos a escrever à avó.",
+      "ans": "estamos a escrever",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "écrire à mamie"
+     },
+     {
+      "pt": "Neste momento eles estão a escrever à avó.",
+      "ans": "estão a escrever",
+      "cue": "En ce moment même, ils…",
       "gloss": "écrire à mamie"
      }
     ]
@@ -13293,6 +16440,70 @@
       "cue": "Avant, ils…",
       "gloss": "jouer au foot"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou jogar futebol.",
+      "ans": "vou jogar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Amanhã vais jogar futebol.",
+      "ans": "vais jogar",
+      "cue": "Demain, tu…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Logo à noite ele vai jogar futebol.",
+      "ans": "vai jogar",
+      "cue": "Ce soir, il…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "No próximo fim de semana vamos jogar futebol.",
+      "ans": "vamos jogar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Amanhã eles vão jogar futebol.",
+      "ans": "vão jogar",
+      "cue": "Demain, ils…",
+      "gloss": "jouer au foot"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a jogar futebol.",
+      "ans": "estou a jogar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Neste momento estás a jogar futebol.",
+      "ans": "estás a jogar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Agora mesmo ele está a jogar futebol.",
+      "ans": "está a jogar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Neste momento estamos a jogar futebol.",
+      "ans": "estamos a jogar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "jouer au foot"
+     },
+     {
+      "pt": "Agora mesmo eles estão a jogar futebol.",
+      "ans": "estão a jogar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "jouer au foot"
+     }
     ]
    }
   },
@@ -13467,6 +16678,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "louer une voiture"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou alugar um carro.",
+      "ans": "vou alugar",
+      "cue": "Demain, je…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Logo à noite vais alugar um carro.",
+      "ans": "vais alugar",
+      "cue": "Ce soir, tu…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai alugar um carro.",
+      "ans": "vai alugar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Amanhã vamos alugar um carro.",
+      "ans": "vamos alugar",
+      "cue": "Demain, nous…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Logo à noite eles vão alugar um carro.",
+      "ans": "vão alugar",
+      "cue": "Ce soir, ils…",
+      "gloss": "louer une voiture"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a alugar um carro.",
+      "ans": "estou a alugar",
+      "cue": "En ce moment même, je…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Agora mesmo estás a alugar um carro.",
+      "ans": "estás a alugar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Neste momento ele está a alugar um carro.",
+      "ans": "está a alugar",
+      "cue": "En ce moment même, il…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Agora mesmo estamos a alugar um carro.",
+      "ans": "estamos a alugar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "louer une voiture"
+     },
+     {
+      "pt": "Neste momento eles estão a alugar um carro.",
+      "ans": "estão a alugar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "louer une voiture"
+     }
     ]
    }
   },
@@ -13639,6 +16914,38 @@
       "pt": "Antigamente eles ganhavam o jogo.",
       "ans": "ganhavam",
       "cue": "Autrefois, ils…",
+      "gloss": "gagner le match"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou ganhar o jogo.",
+      "ans": "vou ganhar",
+      "cue": "Demain, je…",
+      "gloss": "gagner le match"
+     },
+     {
+      "pt": "Logo à noite vais ganhar o jogo.",
+      "ans": "vais ganhar",
+      "cue": "Ce soir, tu…",
+      "gloss": "gagner le match"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai ganhar o jogo.",
+      "ans": "vai ganhar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "gagner le match"
+     },
+     {
+      "pt": "Amanhã vamos ganhar o jogo.",
+      "ans": "vamos ganhar",
+      "cue": "Demain, nous…",
+      "gloss": "gagner le match"
+     },
+     {
+      "pt": "Logo à noite eles vão ganhar o jogo.",
+      "ans": "vão ganhar",
+      "cue": "Ce soir, ils…",
       "gloss": "gagner le match"
      }
     ]
@@ -13891,6 +17198,70 @@
       "cue": "Avant, ils…",
       "gloss": "aller à pied"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou andar a pé.",
+      "ans": "vou andar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Amanhã vais andar a pé.",
+      "ans": "vais andar",
+      "cue": "Demain, tu…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Logo à noite ele vai andar a pé.",
+      "ans": "vai andar",
+      "cue": "Ce soir, il…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "No próximo fim de semana vamos andar a pé.",
+      "ans": "vamos andar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Amanhã eles vão andar a pé.",
+      "ans": "vão andar",
+      "cue": "Demain, ils…",
+      "gloss": "aller à pied"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a andar a pé.",
+      "ans": "estou a andar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Neste momento estás a andar a pé.",
+      "ans": "estás a andar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Agora mesmo ele está a andar a pé.",
+      "ans": "está a andar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Neste momento estamos a andar a pé.",
+      "ans": "estamos a andar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "aller à pied"
+     },
+     {
+      "pt": "Agora mesmo eles estão a andar a pé.",
+      "ans": "estão a andar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "aller à pied"
+     }
     ]
    }
   },
@@ -14063,6 +17434,70 @@
       "pt": "Dantes eles tomavam um duche.",
       "ans": "tomavam",
       "cue": "Avant, ils…",
+      "gloss": "prendre une douche"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou tomar um duche.",
+      "ans": "vou tomar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Amanhã vais tomar um duche.",
+      "ans": "vais tomar",
+      "cue": "Demain, tu…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Logo à noite ele vai tomar um duche.",
+      "ans": "vai tomar",
+      "cue": "Ce soir, il…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "No próximo fim de semana vamos tomar um duche.",
+      "ans": "vamos tomar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Amanhã eles vão tomar um duche.",
+      "ans": "vão tomar",
+      "cue": "Demain, ils…",
+      "gloss": "prendre une douche"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a tomar um duche.",
+      "ans": "estou a tomar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Neste momento estás a tomar um duche.",
+      "ans": "estás a tomar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Agora mesmo ele está a tomar um duche.",
+      "ans": "está a tomar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Neste momento estamos a tomar um duche.",
+      "ans": "estamos a tomar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "prendre une douche"
+     },
+     {
+      "pt": "Agora mesmo eles estão a tomar um duche.",
+      "ans": "estão a tomar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "prendre une douche"
      }
     ]
@@ -14315,6 +17750,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "vendre des fruits au marché"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou vender fruta no mercado.",
+      "ans": "vou vender",
+      "cue": "Demain, je…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Logo à noite vais vender fruta no mercado.",
+      "ans": "vais vender",
+      "cue": "Ce soir, tu…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai vender fruta no mercado.",
+      "ans": "vai vender",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Amanhã vamos vender fruta no mercado.",
+      "ans": "vamos vender",
+      "cue": "Demain, nous…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Logo à noite eles vão vender fruta no mercado.",
+      "ans": "vão vender",
+      "cue": "Ce soir, ils…",
+      "gloss": "vendre des fruits au marché"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a vender fruta no mercado.",
+      "ans": "estou a vender",
+      "cue": "En ce moment même, je…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Agora mesmo estás a vender fruta no mercado.",
+      "ans": "estás a vender",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Neste momento ele está a vender fruta no mercado.",
+      "ans": "está a vender",
+      "cue": "En ce moment même, il…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Agora mesmo estamos a vender fruta no mercado.",
+      "ans": "estamos a vender",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "vendre des fruits au marché"
+     },
+     {
+      "pt": "Neste momento eles estão a vender fruta no mercado.",
+      "ans": "estão a vender",
+      "cue": "En ce moment même, ils…",
+      "gloss": "vendre des fruits au marché"
+     }
     ]
    }
   },
@@ -14487,6 +17986,70 @@
       "pt": "Dantes eles lavavam a loiça.",
       "ans": "lavavam",
       "cue": "Avant, ils…",
+      "gloss": "faire la vaisselle"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou lavar a loiça.",
+      "ans": "vou lavar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Amanhã vais lavar a loiça.",
+      "ans": "vais lavar",
+      "cue": "Demain, tu…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Logo à noite ele vai lavar a loiça.",
+      "ans": "vai lavar",
+      "cue": "Ce soir, il…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "No próximo fim de semana vamos lavar a loiça.",
+      "ans": "vamos lavar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Amanhã eles vão lavar a loiça.",
+      "ans": "vão lavar",
+      "cue": "Demain, ils…",
+      "gloss": "faire la vaisselle"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a lavar a loiça.",
+      "ans": "estou a lavar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Neste momento estás a lavar a loiça.",
+      "ans": "estás a lavar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Agora mesmo ele está a lavar a loiça.",
+      "ans": "está a lavar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Neste momento estamos a lavar a loiça.",
+      "ans": "estamos a lavar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "faire la vaisselle"
+     },
+     {
+      "pt": "Agora mesmo eles estão a lavar a loiça.",
+      "ans": "estão a lavar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "faire la vaisselle"
      }
     ]
@@ -14663,6 +18226,70 @@
       "cue": "Avant, ils…",
       "gloss": "cuisiner pour les amis"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou cozinhar para os amigos.",
+      "ans": "vou cozinhar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Amanhã vais cozinhar para os amigos.",
+      "ans": "vais cozinhar",
+      "cue": "Demain, tu…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Logo à noite ele vai cozinhar para os amigos.",
+      "ans": "vai cozinhar",
+      "cue": "Ce soir, il…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "No próximo fim de semana vamos cozinhar para os amigos.",
+      "ans": "vamos cozinhar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Amanhã eles vão cozinhar para os amigos.",
+      "ans": "vão cozinhar",
+      "cue": "Demain, ils…",
+      "gloss": "cuisiner pour les amis"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a cozinhar para os amigos.",
+      "ans": "estou a cozinhar",
+      "cue": "En ce moment même, je…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Agora mesmo estás a cozinhar para os amigos.",
+      "ans": "estás a cozinhar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Neste momento ele está a cozinhar para os amigos.",
+      "ans": "está a cozinhar",
+      "cue": "En ce moment même, il…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Agora mesmo estamos a cozinhar para os amigos.",
+      "ans": "estamos a cozinhar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "cuisiner pour les amis"
+     },
+     {
+      "pt": "Neste momento eles estão a cozinhar para os amigos.",
+      "ans": "estão a cozinhar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "cuisiner pour les amis"
+     }
     ]
    }
   },
@@ -14837,6 +18464,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "nettoyer la maison"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou limpar a casa.",
+      "ans": "vou limpar",
+      "cue": "Demain, je…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Logo à noite vais limpar a casa.",
+      "ans": "vais limpar",
+      "cue": "Ce soir, tu…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai limpar a casa.",
+      "ans": "vai limpar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Amanhã vamos limpar a casa.",
+      "ans": "vamos limpar",
+      "cue": "Demain, nous…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Logo à noite eles vão limpar a casa.",
+      "ans": "vão limpar",
+      "cue": "Ce soir, ils…",
+      "gloss": "nettoyer la maison"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a limpar a casa.",
+      "ans": "estou a limpar",
+      "cue": "En ce moment même, je…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Agora mesmo estás a limpar a casa.",
+      "ans": "estás a limpar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Neste momento ele está a limpar a casa.",
+      "ans": "está a limpar",
+      "cue": "En ce moment même, il…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Agora mesmo estamos a limpar a casa.",
+      "ans": "estamos a limpar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "nettoyer la maison"
+     },
+     {
+      "pt": "Neste momento eles estão a limpar a casa.",
+      "ans": "estão a limpar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "nettoyer la maison"
+     }
     ]
    }
   },
@@ -15009,6 +18700,38 @@
       "pt": "Antigamente eles entravam pela porta de trás.",
       "ans": "entravam",
       "cue": "Autrefois, ils…",
+      "gloss": "entrer par la porte de derrière"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou entrar pela porta de trás.",
+      "ans": "vou entrar",
+      "cue": "Demain, je…",
+      "gloss": "entrer par la porte de derrière"
+     },
+     {
+      "pt": "Logo à noite vais entrar pela porta de trás.",
+      "ans": "vais entrar",
+      "cue": "Ce soir, tu…",
+      "gloss": "entrer par la porte de derrière"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai entrar pela porta de trás.",
+      "ans": "vai entrar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "entrer par la porte de derrière"
+     },
+     {
+      "pt": "Amanhã vamos entrar pela porta de trás.",
+      "ans": "vamos entrar",
+      "cue": "Demain, nous…",
+      "gloss": "entrer par la porte de derrière"
+     },
+     {
+      "pt": "Logo à noite eles vão entrar pela porta de trás.",
+      "ans": "vão entrar",
+      "cue": "Ce soir, ils…",
       "gloss": "entrer par la porte de derrière"
      }
     ]
@@ -15199,6 +18922,38 @@
       "cue": "Avant, ils…",
       "gloss": "monter les escaliers"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou subir as escadas.",
+      "ans": "vou subir",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "monter les escaliers"
+     },
+     {
+      "pt": "Amanhã vais subir as escadas.",
+      "ans": "vais subir",
+      "cue": "Demain, tu…",
+      "gloss": "monter les escaliers"
+     },
+     {
+      "pt": "Logo à noite ele vai subir as escadas.",
+      "ans": "vai subir",
+      "cue": "Ce soir, il…",
+      "gloss": "monter les escaliers"
+     },
+     {
+      "pt": "No próximo fim de semana vamos subir as escadas.",
+      "ans": "vamos subir",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "monter les escaliers"
+     },
+     {
+      "pt": "Amanhã eles vão subir as escadas.",
+      "ans": "vão subir",
+      "cue": "Demain, ils…",
+      "gloss": "monter les escaliers"
+     }
     ]
    }
   },
@@ -15371,6 +19126,38 @@
       "pt": "Antigamente eles desciam as escadas.",
       "ans": "desciam",
       "cue": "Autrefois, ils…",
+      "gloss": "descendre les escaliers"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou descer as escadas.",
+      "ans": "vou descer",
+      "cue": "Demain, je…",
+      "gloss": "descendre les escaliers"
+     },
+     {
+      "pt": "Logo à noite vais descer as escadas.",
+      "ans": "vais descer",
+      "cue": "Ce soir, tu…",
+      "gloss": "descendre les escaliers"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai descer as escadas.",
+      "ans": "vai descer",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "descendre les escaliers"
+     },
+     {
+      "pt": "Amanhã vamos descer as escadas.",
+      "ans": "vamos descer",
+      "cue": "Demain, nous…",
+      "gloss": "descendre les escaliers"
+     },
+     {
+      "pt": "Logo à noite eles vão descer as escadas.",
+      "ans": "vão descer",
+      "cue": "Ce soir, ils…",
       "gloss": "descendre les escaliers"
      }
     ]
@@ -15547,6 +19334,70 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "montrer la ville aux amis"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou mostrar a cidade aos amigos.",
+      "ans": "vou mostrar",
+      "cue": "Ce soir, je…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "No próximo fim de semana vais mostrar a cidade aos amigos.",
+      "ans": "vais mostrar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Amanhã ele vai mostrar a cidade aos amigos.",
+      "ans": "vai mostrar",
+      "cue": "Demain, il…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Logo à noite vamos mostrar a cidade aos amigos.",
+      "ans": "vamos mostrar",
+      "cue": "Ce soir, nous…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão mostrar a cidade aos amigos.",
+      "ans": "vão mostrar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "montrer la ville aux amis"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a mostrar a cidade aos amigos.",
+      "ans": "estou a mostrar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Neste momento estás a mostrar a cidade aos amigos.",
+      "ans": "estás a mostrar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Agora mesmo ele está a mostrar a cidade aos amigos.",
+      "ans": "está a mostrar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Neste momento estamos a mostrar a cidade aos amigos.",
+      "ans": "estamos a mostrar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "montrer la ville aux amis"
+     },
+     {
+      "pt": "Agora mesmo eles estão a mostrar a cidade aos amigos.",
+      "ans": "estão a mostrar",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "montrer la ville aux amis"
+     }
     ]
    }
   },
@@ -15630,7 +19481,7 @@
      {
       "pt": "Hoje em dia uso óculos.",
       "ans": "uso",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "porter des lunettes"
      },
      {
@@ -15642,7 +19493,7 @@
      {
       "pt": "Hoje em dia ele usa óculos.",
       "ans": "usa",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "porter des lunettes"
      },
      {
@@ -15654,7 +19505,7 @@
      {
       "pt": "Hoje em dia eles usam óculos.",
       "ans": "usam",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "porter des lunettes"
      }
     ],
@@ -15901,6 +19752,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "mettre un manteau"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou vestir um casaco.",
+      "ans": "vou vestir",
+      "cue": "Demain, je…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Logo à noite vais vestir um casaco.",
+      "ans": "vais vestir",
+      "cue": "Ce soir, tu…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai vestir um casaco.",
+      "ans": "vai vestir",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Amanhã vamos vestir um casaco.",
+      "ans": "vamos vestir",
+      "cue": "Demain, nous…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Logo à noite eles vão vestir um casaco.",
+      "ans": "vão vestir",
+      "cue": "Ce soir, ils…",
+      "gloss": "mettre un manteau"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a vestir um casaco.",
+      "ans": "estou a vestir",
+      "cue": "En ce moment même, je…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Agora mesmo estás a vestir um casaco.",
+      "ans": "estás a vestir",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Neste momento ele está a vestir um casaco.",
+      "ans": "está a vestir",
+      "cue": "En ce moment même, il…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Agora mesmo estamos a vestir um casaco.",
+      "ans": "estamos a vestir",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "mettre un manteau"
+     },
+     {
+      "pt": "Neste momento eles estão a vestir um casaco.",
+      "ans": "estão a vestir",
+      "cue": "En ce moment même, ils…",
+      "gloss": "mettre un manteau"
+     }
     ]
    }
   },
@@ -16073,6 +19988,70 @@
       "pt": "Dantes eles nadavam no mar.",
       "ans": "nadavam",
       "cue": "Avant, ils…",
+      "gloss": "nager dans la mer"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou nadar no mar.",
+      "ans": "vou nadar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Amanhã vais nadar no mar.",
+      "ans": "vais nadar",
+      "cue": "Demain, tu…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Logo à noite ele vai nadar no mar.",
+      "ans": "vai nadar",
+      "cue": "Ce soir, il…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "No próximo fim de semana vamos nadar no mar.",
+      "ans": "vamos nadar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Amanhã eles vão nadar no mar.",
+      "ans": "vão nadar",
+      "cue": "Demain, ils…",
+      "gloss": "nager dans la mer"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a nadar no mar.",
+      "ans": "estou a nadar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Neste momento estás a nadar no mar.",
+      "ans": "estás a nadar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Agora mesmo ele está a nadar no mar.",
+      "ans": "está a nadar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Neste momento estamos a nadar no mar.",
+      "ans": "estamos a nadar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "nager dans la mer"
+     },
+     {
+      "pt": "Agora mesmo eles estão a nadar no mar.",
+      "ans": "estão a nadar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "nager dans la mer"
      }
     ]
@@ -16249,6 +20228,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "chanter sous la douche"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou cantar no duche.",
+      "ans": "vou cantar",
+      "cue": "Demain, je…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Logo à noite vais cantar no duche.",
+      "ans": "vais cantar",
+      "cue": "Ce soir, tu…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai cantar no duche.",
+      "ans": "vai cantar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Amanhã vamos cantar no duche.",
+      "ans": "vamos cantar",
+      "cue": "Demain, nous…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Logo à noite eles vão cantar no duche.",
+      "ans": "vão cantar",
+      "cue": "Ce soir, ils…",
+      "gloss": "chanter sous la douche"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a cantar no duche.",
+      "ans": "estou a cantar",
+      "cue": "En ce moment même, je…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Agora mesmo estás a cantar no duche.",
+      "ans": "estás a cantar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Neste momento ele está a cantar no duche.",
+      "ans": "está a cantar",
+      "cue": "En ce moment même, il…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Agora mesmo estamos a cantar no duche.",
+      "ans": "estamos a cantar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "chanter sous la douche"
+     },
+     {
+      "pt": "Neste momento eles estão a cantar no duche.",
+      "ans": "estão a cantar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "chanter sous la douche"
+     }
     ]
    }
   },
@@ -16421,6 +20464,70 @@
       "pt": "Antigamente eles dançavam a noite toda.",
       "ans": "dançavam",
       "cue": "Autrefois, ils…",
+      "gloss": "danser toute la nuit"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou dançar a noite toda.",
+      "ans": "vou dançar",
+      "cue": "Demain, je…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Logo à noite vais dançar a noite toda.",
+      "ans": "vais dançar",
+      "cue": "Ce soir, tu…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai dançar a noite toda.",
+      "ans": "vai dançar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Amanhã vamos dançar a noite toda.",
+      "ans": "vamos dançar",
+      "cue": "Demain, nous…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Logo à noite eles vão dançar a noite toda.",
+      "ans": "vão dançar",
+      "cue": "Ce soir, ils…",
+      "gloss": "danser toute la nuit"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a dançar a noite toda.",
+      "ans": "estou a dançar",
+      "cue": "En ce moment même, je…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Agora mesmo estás a dançar a noite toda.",
+      "ans": "estás a dançar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Neste momento ele está a dançar a noite toda.",
+      "ans": "está a dançar",
+      "cue": "En ce moment même, il…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Agora mesmo estamos a dançar a noite toda.",
+      "ans": "estamos a dançar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "danser toute la nuit"
+     },
+     {
+      "pt": "Neste momento eles estão a dançar a noite toda.",
+      "ans": "estão a dançar",
+      "cue": "En ce moment même, ils…",
       "gloss": "danser toute la nuit"
      }
     ]
@@ -16597,6 +20704,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "voyager en train"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou viajar de comboio.",
+      "ans": "vou viajar",
+      "cue": "Demain, je…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Logo à noite vais viajar de comboio.",
+      "ans": "vais viajar",
+      "cue": "Ce soir, tu…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai viajar de comboio.",
+      "ans": "vai viajar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Amanhã vamos viajar de comboio.",
+      "ans": "vamos viajar",
+      "cue": "Demain, nous…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Logo à noite eles vão viajar de comboio.",
+      "ans": "vão viajar",
+      "cue": "Ce soir, ils…",
+      "gloss": "voyager en train"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a viajar de comboio.",
+      "ans": "estou a viajar",
+      "cue": "En ce moment même, je…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Agora mesmo estás a viajar de comboio.",
+      "ans": "estás a viajar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Neste momento ele está a viajar de comboio.",
+      "ans": "está a viajar",
+      "cue": "En ce moment même, il…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Agora mesmo estamos a viajar de comboio.",
+      "ans": "estamos a viajar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "voyager en train"
+     },
+     {
+      "pt": "Neste momento eles estão a viajar de comboio.",
+      "ans": "estão a viajar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "voyager en train"
+     }
     ]
    }
   },
@@ -16769,6 +20940,70 @@
       "pt": "Dantes eles explicavam a regra.",
       "ans": "explicavam",
       "cue": "Avant, ils…",
+      "gloss": "expliquer la règle"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou explicar a regra.",
+      "ans": "vou explicar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Amanhã vais explicar a regra.",
+      "ans": "vais explicar",
+      "cue": "Demain, tu…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Logo à noite ele vai explicar a regra.",
+      "ans": "vai explicar",
+      "cue": "Ce soir, il…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "No próximo fim de semana vamos explicar a regra.",
+      "ans": "vamos explicar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Amanhã eles vão explicar a regra.",
+      "ans": "vão explicar",
+      "cue": "Demain, ils…",
+      "gloss": "expliquer la règle"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a explicar a regra.",
+      "ans": "estou a explicar",
+      "cue": "En ce moment même, je…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Agora mesmo estás a explicar a regra.",
+      "ans": "estás a explicar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Neste momento ele está a explicar a regra.",
+      "ans": "está a explicar",
+      "cue": "En ce moment même, il…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Agora mesmo estamos a explicar a regra.",
+      "ans": "estamos a explicar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "expliquer la règle"
+     },
+     {
+      "pt": "Neste momento eles estão a explicar a regra.",
+      "ans": "estão a explicar",
+      "cue": "En ce moment même, ils…",
       "gloss": "expliquer la règle"
      }
     ]
@@ -16945,6 +21180,70 @@
       "cue": "Avant, ils…",
       "gloss": "apprendre des mots nouveaux"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou aprender palavras novas.",
+      "ans": "vou aprender",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Amanhã vais aprender palavras novas.",
+      "ans": "vais aprender",
+      "cue": "Demain, tu…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Logo à noite ele vai aprender palavras novas.",
+      "ans": "vai aprender",
+      "cue": "Ce soir, il…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "No próximo fim de semana vamos aprender palavras novas.",
+      "ans": "vamos aprender",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Amanhã eles vão aprender palavras novas.",
+      "ans": "vão aprender",
+      "cue": "Demain, ils…",
+      "gloss": "apprendre des mots nouveaux"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a aprender palavras novas.",
+      "ans": "estou a aprender",
+      "cue": "En ce moment même, je…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Agora mesmo estás a aprender palavras novas.",
+      "ans": "estás a aprender",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Neste momento ele está a aprender palavras novas.",
+      "ans": "está a aprender",
+      "cue": "En ce moment même, il…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Agora mesmo estamos a aprender palavras novas.",
+      "ans": "estamos a aprender",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "apprendre des mots nouveaux"
+     },
+     {
+      "pt": "Neste momento eles estão a aprender palavras novas.",
+      "ans": "estão a aprender",
+      "cue": "En ce moment même, ils…",
+      "gloss": "apprendre des mots nouveaux"
+     }
     ]
    }
   },
@@ -17117,6 +21416,70 @@
       "pt": "Naquela altura eles ensinavam francês.",
       "ans": "ensinavam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "enseigner le français"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou ensinar francês.",
+      "ans": "vou ensinar",
+      "cue": "Ce soir, je…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "No próximo fim de semana vais ensinar francês.",
+      "ans": "vais ensinar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Amanhã ele vai ensinar francês.",
+      "ans": "vai ensinar",
+      "cue": "Demain, il…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Logo à noite vamos ensinar francês.",
+      "ans": "vamos ensinar",
+      "cue": "Ce soir, nous…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão ensinar francês.",
+      "ans": "vão ensinar",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "enseigner le français"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a ensinar francês.",
+      "ans": "estou a ensinar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Neste momento estás a ensinar francês.",
+      "ans": "estás a ensinar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Agora mesmo ele está a ensinar francês.",
+      "ans": "está a ensinar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Neste momento estamos a ensinar francês.",
+      "ans": "estamos a ensinar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "enseigner le français"
+     },
+     {
+      "pt": "Agora mesmo eles estão a ensinar francês.",
+      "ans": "estão a ensinar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "enseigner le français"
      }
     ]
@@ -17293,6 +21656,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "répondre au message"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou responder à mensagem.",
+      "ans": "vou responder",
+      "cue": "Demain, je…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Logo à noite vais responder à mensagem.",
+      "ans": "vais responder",
+      "cue": "Ce soir, tu…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai responder à mensagem.",
+      "ans": "vai responder",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Amanhã vamos responder à mensagem.",
+      "ans": "vamos responder",
+      "cue": "Demain, nous…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Logo à noite eles vão responder à mensagem.",
+      "ans": "vão responder",
+      "cue": "Ce soir, ils…",
+      "gloss": "répondre au message"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a responder à mensagem.",
+      "ans": "estou a responder",
+      "cue": "Là, maintenant, je…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Neste momento estás a responder à mensagem.",
+      "ans": "estás a responder",
+      "cue": "En ce moment même, tu…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Agora mesmo ele está a responder à mensagem.",
+      "ans": "está a responder",
+      "cue": "Là, maintenant, il…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Neste momento estamos a responder à mensagem.",
+      "ans": "estamos a responder",
+      "cue": "En ce moment même, nous…",
+      "gloss": "répondre au message"
+     },
+     {
+      "pt": "Agora mesmo eles estão a responder à mensagem.",
+      "ans": "estão a responder",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "répondre au message"
+     }
     ]
    }
   },
@@ -17465,6 +21892,38 @@
       "pt": "Naquela altura eles recebiam uma encomenda.",
       "ans": "recebiam",
       "cue": "À cette époque-là, ils…",
+      "gloss": "recevoir un colis"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou receber uma encomenda.",
+      "ans": "vou receber",
+      "cue": "Ce soir, je…",
+      "gloss": "recevoir un colis"
+     },
+     {
+      "pt": "No próximo fim de semana vais receber uma encomenda.",
+      "ans": "vais receber",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "recevoir un colis"
+     },
+     {
+      "pt": "Amanhã ele vai receber uma encomenda.",
+      "ans": "vai receber",
+      "cue": "Demain, il…",
+      "gloss": "recevoir un colis"
+     },
+     {
+      "pt": "Logo à noite vamos receber uma encomenda.",
+      "ans": "vamos receber",
+      "cue": "Ce soir, nous…",
+      "gloss": "recevoir un colis"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão receber uma encomenda.",
+      "ans": "vão receber",
+      "cue": "Le week-end prochain, ils…",
       "gloss": "recevoir un colis"
      }
     ]
@@ -17767,6 +22226,38 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "tomber dans la rue"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou cair na rua.",
+      "ans": "vou cair",
+      "cue": "Ce soir, je…",
+      "gloss": "tomber dans la rue"
+     },
+     {
+      "pt": "No próximo fim de semana vais cair na rua.",
+      "ans": "vais cair",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "tomber dans la rue"
+     },
+     {
+      "pt": "Amanhã ele vai cair na rua.",
+      "ans": "vai cair",
+      "cue": "Demain, il…",
+      "gloss": "tomber dans la rue"
+     },
+     {
+      "pt": "Logo à noite vamos cair na rua.",
+      "ans": "vamos cair",
+      "cue": "Ce soir, nous…",
+      "gloss": "tomber dans la rue"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão cair na rua.",
+      "ans": "vão cair",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "tomber dans la rue"
+     }
     ]
    }
   },
@@ -17939,6 +22430,38 @@
       "pt": "Antigamente eles partiam um copo.",
       "ans": "partiam",
       "cue": "Autrefois, ils…",
+      "gloss": "casser un verre"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou partir um copo.",
+      "ans": "vou partir",
+      "cue": "Demain, je…",
+      "gloss": "casser un verre"
+     },
+     {
+      "pt": "Logo à noite vais partir um copo.",
+      "ans": "vais partir",
+      "cue": "Ce soir, tu…",
+      "gloss": "casser un verre"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai partir um copo.",
+      "ans": "vai partir",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "casser un verre"
+     },
+     {
+      "pt": "Amanhã vamos partir um copo.",
+      "ans": "vamos partir",
+      "cue": "Demain, nous…",
+      "gloss": "casser un verre"
+     },
+     {
+      "pt": "Logo à noite eles vão partir um copo.",
+      "ans": "vão partir",
+      "cue": "Ce soir, ils…",
       "gloss": "casser un verre"
      }
     ]
@@ -18115,6 +22638,70 @@
       "cue": "Autrefois, ils…",
       "gloss": "envoyer un message"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Amanhã vou mandar uma mensagem.",
+      "ans": "vou mandar",
+      "cue": "Demain, je…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Logo à noite vais mandar uma mensagem.",
+      "ans": "vais mandar",
+      "cue": "Ce soir, tu…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "No próximo fim de semana ele vai mandar uma mensagem.",
+      "ans": "vai mandar",
+      "cue": "Le week-end prochain, il…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Amanhã vamos mandar uma mensagem.",
+      "ans": "vamos mandar",
+      "cue": "Demain, nous…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Logo à noite eles vão mandar uma mensagem.",
+      "ans": "vão mandar",
+      "cue": "Ce soir, ils…",
+      "gloss": "envoyer un message"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a mandar uma mensagem.",
+      "ans": "estou a mandar",
+      "cue": "En ce moment même, je…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Agora mesmo estás a mandar uma mensagem.",
+      "ans": "estás a mandar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Neste momento ele está a mandar uma mensagem.",
+      "ans": "está a mandar",
+      "cue": "En ce moment même, il…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Agora mesmo estamos a mandar uma mensagem.",
+      "ans": "estamos a mandar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "envoyer un message"
+     },
+     {
+      "pt": "Neste momento eles estão a mandar uma mensagem.",
+      "ans": "estão a mandar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "envoyer un message"
+     }
     ]
    }
   },
@@ -18280,7 +22867,7 @@
      {
       "pt": "Hoje em dia prefiro ficar em casa.",
       "ans": "prefiro",
-      "cue": "Aujourd’hui (de nos jours), je…",
+      "cue": "De nos jours, je…",
       "gloss": "préférer rester à la maison"
      },
      {
@@ -18292,7 +22879,7 @@
      {
       "pt": "Hoje em dia ele prefere ficar em casa.",
       "ans": "prefere",
-      "cue": "Aujourd’hui (de nos jours), il…",
+      "cue": "De nos jours, il…",
       "gloss": "préférer rester à la maison"
      },
      {
@@ -18304,7 +22891,7 @@
      {
       "pt": "Hoje em dia eles preferem ficar em casa.",
       "ans": "preferem",
-      "cue": "Aujourd’hui (de nos jours), ils…",
+      "cue": "De nos jours, ils…",
       "gloss": "préférer rester à la maison"
      }
     ],
@@ -18545,6 +23132,70 @@
       "cue": "Avant, ils…",
       "gloss": "chercher un logement"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou procurar casa.",
+      "ans": "vou procurar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Amanhã vais procurar casa.",
+      "ans": "vais procurar",
+      "cue": "Demain, tu…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Logo à noite ele vai procurar casa.",
+      "ans": "vai procurar",
+      "cue": "Ce soir, il…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "No próximo fim de semana vamos procurar casa.",
+      "ans": "vamos procurar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Amanhã eles vão procurar casa.",
+      "ans": "vão procurar",
+      "cue": "Demain, ils…",
+      "gloss": "chercher un logement"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a procurar casa.",
+      "ans": "estou a procurar",
+      "cue": "En ce moment même, je…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Agora mesmo estás a procurar casa.",
+      "ans": "estás a procurar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Neste momento ele está a procurar casa.",
+      "ans": "está a procurar",
+      "cue": "En ce moment même, il…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Agora mesmo estamos a procurar casa.",
+      "ans": "estamos a procurar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "chercher un logement"
+     },
+     {
+      "pt": "Neste momento eles estão a procurar casa.",
+      "ans": "estão a procurar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "chercher un logement"
+     }
     ]
    }
   },
@@ -18717,6 +23368,70 @@
       "pt": "Dantes eles puxavam a porta.",
       "ans": "puxavam",
       "cue": "Avant, ils…",
+      "gloss": "tirer la porte"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou puxar a porta.",
+      "ans": "vou puxar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Amanhã vais puxar a porta.",
+      "ans": "vais puxar",
+      "cue": "Demain, tu…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Logo à noite ele vai puxar a porta.",
+      "ans": "vai puxar",
+      "cue": "Ce soir, il…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "No próximo fim de semana vamos puxar a porta.",
+      "ans": "vamos puxar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Amanhã eles vão puxar a porta.",
+      "ans": "vão puxar",
+      "cue": "Demain, ils…",
+      "gloss": "tirer la porte"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a puxar a porta.",
+      "ans": "estou a puxar",
+      "cue": "Là, maintenant, je…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Neste momento estás a puxar a porta.",
+      "ans": "estás a puxar",
+      "cue": "En ce moment même, tu…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Agora mesmo ele está a puxar a porta.",
+      "ans": "está a puxar",
+      "cue": "Là, maintenant, il…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Neste momento estamos a puxar a porta.",
+      "ans": "estamos a puxar",
+      "cue": "En ce moment même, nous…",
+      "gloss": "tirer la porte"
+     },
+     {
+      "pt": "Agora mesmo eles estão a puxar a porta.",
+      "ans": "estão a puxar",
+      "cue": "Là, maintenant, ils…",
       "gloss": "tirer la porte"
      }
     ]
@@ -18893,6 +23608,70 @@
       "cue": "Avant, ils…",
       "gloss": "pousser la porte"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "No próximo fim de semana vou empurrar a porta.",
+      "ans": "vou empurrar",
+      "cue": "Le week-end prochain, je…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Amanhã vais empurrar a porta.",
+      "ans": "vais empurrar",
+      "cue": "Demain, tu…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Logo à noite ele vai empurrar a porta.",
+      "ans": "vai empurrar",
+      "cue": "Ce soir, il…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "No próximo fim de semana vamos empurrar a porta.",
+      "ans": "vamos empurrar",
+      "cue": "Le week-end prochain, nous…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Amanhã eles vão empurrar a porta.",
+      "ans": "vão empurrar",
+      "cue": "Demain, ils…",
+      "gloss": "pousser la porte"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Neste momento estou a empurrar a porta.",
+      "ans": "estou a empurrar",
+      "cue": "En ce moment même, je…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Agora mesmo estás a empurrar a porta.",
+      "ans": "estás a empurrar",
+      "cue": "Là, maintenant, tu…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Neste momento ele está a empurrar a porta.",
+      "ans": "está a empurrar",
+      "cue": "En ce moment même, il…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Agora mesmo estamos a empurrar a porta.",
+      "ans": "estamos a empurrar",
+      "cue": "Là, maintenant, nous…",
+      "gloss": "pousser la porte"
+     },
+     {
+      "pt": "Neste momento eles estão a empurrar a porta.",
+      "ans": "estão a empurrar",
+      "cue": "En ce moment même, ils…",
+      "gloss": "pousser la porte"
+     }
     ]
    }
   },
@@ -19067,6 +23846,70 @@
       "cue": "À cette époque-là, ils…",
       "gloss": "répondre au téléphone"
      }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou atender o telefone.",
+      "ans": "vou atender",
+      "cue": "Ce soir, je…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "No próximo fim de semana vais atender o telefone.",
+      "ans": "vais atender",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Amanhã ele vai atender o telefone.",
+      "ans": "vai atender",
+      "cue": "Demain, il…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Logo à noite vamos atender o telefone.",
+      "ans": "vamos atender",
+      "cue": "Ce soir, nous…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão atender o telefone.",
+      "ans": "vão atender",
+      "cue": "Le week-end prochain, ils…",
+      "gloss": "répondre au téléphone"
+     }
+    ],
+    "En cours (estar a + infinitif)": [
+     {
+      "pt": "Agora mesmo estou a atender o telefone.",
+      "ans": "estou a atender",
+      "cue": "Là, maintenant, je…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Neste momento estás a atender o telefone.",
+      "ans": "estás a atender",
+      "cue": "En ce moment même, tu…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Agora mesmo ele está a atender o telefone.",
+      "ans": "está a atender",
+      "cue": "Là, maintenant, il…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Neste momento estamos a atender o telefone.",
+      "ans": "estamos a atender",
+      "cue": "En ce moment même, nous…",
+      "gloss": "répondre au téléphone"
+     },
+     {
+      "pt": "Agora mesmo eles estão a atender o telefone.",
+      "ans": "estão a atender",
+      "cue": "Là, maintenant, ils…",
+      "gloss": "répondre au téléphone"
+     }
     ]
    }
   },
@@ -19175,6 +24018,38 @@
       "pt": "Ontem eles repararam num pormenor.",
       "ans": "repararam",
       "cue": "Hier, ils…",
+      "gloss": "remarquer un détail"
+     }
+    ],
+    "Futur proche (ir + infinitif)": [
+     {
+      "pt": "Logo à noite vou reparar num pormenor.",
+      "ans": "vou reparar",
+      "cue": "Ce soir, je…",
+      "gloss": "remarquer un détail"
+     },
+     {
+      "pt": "No próximo fim de semana vais reparar num pormenor.",
+      "ans": "vais reparar",
+      "cue": "Le week-end prochain, tu…",
+      "gloss": "remarquer un détail"
+     },
+     {
+      "pt": "Amanhã ele vai reparar num pormenor.",
+      "ans": "vai reparar",
+      "cue": "Demain, il…",
+      "gloss": "remarquer un détail"
+     },
+     {
+      "pt": "Logo à noite vamos reparar num pormenor.",
+      "ans": "vamos reparar",
+      "cue": "Ce soir, nous…",
+      "gloss": "remarquer un détail"
+     },
+     {
+      "pt": "No próximo fim de semana eles vão reparar num pormenor.",
+      "ans": "vão reparar",
+      "cue": "Le week-end prochain, ils…",
       "gloss": "remarquer un détail"
      }
     ]
