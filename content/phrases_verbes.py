@@ -1,0 +1,190 @@
+# Phrases de la section Verbes : le temps se déduit d'un repère (ontem, todos os dias,
+# antigamente…), jamais d'une étiquette de grammaire. Une phrase par verbe × temps × personne.
+#
+# FRAMES[verbe] = liste de cadres (complément pt, sens en français, options) :
+#   t       temps couverts (P = présent, PS = passé, I = imparfait ; par défaut les trois)
+#   etat    verbe d'état : au présent, repère « hoje em dia / agora » plutôt qu'une habitude
+#   m       repères propres au cadre, par temps (remplacent ceux par défaut)
+# « {a|b} » = accord : a au singulier (eu, tu, ele), b au pluriel (nós, eles).
+# Pas de repère qui attire le pronom avant le verbe (já, sempre, também, não…) :
+# les verbes pronominaux restent en enclise (levanto-me), comme à l'oral pt-PT.
+
+P, PS, I = 'Présent', 'Passé (pretérito perfeito)', 'Imparfait'
+
+MARKERS = {
+    P: [('Todos os dias', 'Tous les jours'), ('Normalmente', 'D’habitude'), ('Ao fim de semana', 'Le week-end')],
+    'etat': [('Hoje em dia', 'De nos jours'), ('Agora', 'Maintenant')],
+    PS: [('Ontem', 'Hier'), ('No sábado passado', 'Samedi dernier'), ('Ontem à noite', 'Hier soir'), ('Na semana passada', 'La semaine dernière')],
+    I: [('Antigamente', 'Autrefois'), ('Naquela altura', 'À cette époque-là'), ('Dantes', 'Avant')],
+}
+
+PT_SUBJ = ['', '', 'ele ', '', 'eles ']
+FR_SUBJ = ['je', 'tu', 'il', 'nous', 'ils']
+CLITIC = ['me', 'te', 'se', 'nos', 'se']
+
+_ALL = (P, PS, I)
+
+FRAMES = {
+    # Irréguliers : chaque temps travaillé doit avoir une phrase.
+    'pôr': [('a mesa', 'mettre la table', {})],
+    'fazer': [('o jantar', 'faire le dîner', {})],
+    'querer': [('ir à praia', 'vouloir aller à la plage', {'etat': True})],
+    'poder': [('sair mais cedo', 'pouvoir partir plus tôt', {'etat': True})],
+    'ter': [('de trabalhar até tarde', 'devoir travailler tard', {})],
+    'conseguir': [('dormir bem', 'réussir à bien dormir', {})],
+    'trazer': [('o vinho', 'apporter le vin', {})],
+    'ser': [('muito {pontual|pontuais}', 'être très ponctuel', {'etat': True})],
+    'estar': [('em casa', 'être à la maison', {'etat': True})],
+    'ir': [('à praia', 'aller à la plage', {})],
+    'vir': [('de comboio', 'venir en train', {})],
+    'saber': [('nadar', 'savoir nager', {'t': (P, I), 'etat': True}),
+              ('a notícia', 'apprendre la nouvelle', {'t': (PS,)})],
+    'dizer': [('a verdade', 'dire la vérité', {})],
+    'dar': [('uma festa', 'faire une fête', {})],
+    'ver': [('o jogo', 'regarder le match', {})],
+    'sair': [('com os amigos', 'sortir avec les amis', {})],
+    'ouvir': [('música', 'écouter de la musique', {})],
+    'sentir': [('{cansado|cansados}', 'se sentir fatigué', {'etat': True})],
+    'pedir': [('a conta', 'demander l’addition', {})],
+    'perder': [('o comboio', 'rater le train', {})],
+    'dormir': [('bem', 'bien dormir', {})],
+    'conduzir': [('até ao trabalho', 'conduire jusqu’au travail', {})],
+    'divertir': [('imenso', 's’amuser énormément', {})],
+    'ler': [('o jornal', 'lire le journal', {})],
+    'subir': [('as escadas', 'monter les escaliers', {})],
+    'vestir': [('um casaco', 'mettre un manteau', {})],
+    'cair': [('na rua', 'tomber dans la rue', {'m': {P: [('Às vezes', 'Parfois')]}})],
+    'preferir': [('ficar em casa', 'préférer rester à la maison', {'etat': True})],
+    # Réguliers : servent aux cartes « motif » (un verbe différent à chaque fois).
+    'precisar': [('de ajuda', 'avoir besoin d’aide', {'etat': True})],
+    'tentar': [('ligar à Ana', 'essayer d’appeler Ana', {})],
+    'achar': [('o filme ótimo', 'trouver le film génial', {'t': (PS,)})],
+    'esperar': [('pelo autocarro', 'attendre le bus', {})],
+    'levar': [('o guarda-chuva', 'emporter le parapluie', {})],
+    'tirar': [('fotografias', 'prendre des photos', {})],
+    'deixar': [('o carro na garagem', 'laisser la voiture au garage', {})],
+    'lembrar': [('do nome dela', 'se souvenir de son nom', {'t': (PS, I)})],
+    'esquecer': [('as chaves', 'oublier les clés', {})],
+    'falar': [('com a vizinha', 'parler avec la voisine', {})],
+    'gostar': [('de peixe', 'aimer le poisson', {'t': (P, I), 'etat': True}),
+               ('do jantar', 'aimer le dîner', {'t': (PS,)})],
+    'perceber': [('a pergunta', 'comprendre la question', {})],
+    'ficar': [('em casa', 'rester à la maison', {})],
+    'chegar': [('{atrasado|atrasados}', 'arriver en retard', {})],
+    'voltar': [('tarde para casa', 'rentrer tard à la maison', {})],
+    'começar': [('a trabalhar às nove', 'commencer à travailler à neuf heures', {})],
+    'acabar': [('o trabalho cedo', 'finir le travail tôt', {})],
+    'pensar': [('nas férias', 'penser aux vacances', {})],
+    'encontrar': [('a Rita no café', 'retrouver Rita au café', {})],
+    'perguntar': [('o caminho', 'demander le chemin', {})],
+    'pagar': [('a conta', 'payer l’addition', {})],
+    'comprar': [('pão', 'acheter du pain', {})],
+    'trabalhar': [('em casa', 'travailler à la maison', {})],
+    'estudar': [('português', 'étudier le portugais', {})],
+    'morar': [('em Lisboa', 'habiter à Lisbonne', {'t': (P, I), 'etat': True})],
+    'conhecer': [('toda a gente', 'connaître tout le monde', {'t': (P, I), 'etat': True}),
+                 ('a Marta', 'faire la connaissance de Marta', {'t': (PS,)})],
+    'parecer': [('{cansado|cansados}', 'avoir l’air fatigué', {'etat': True})],
+    'ajudar': [('a vizinha', 'aider la voisine', {})],
+    'ligar': [('à mãe', 'appeler maman', {})],
+    'apanhar': [('o autocarro', 'prendre le bus', {})],
+    'passar': [('o fim de semana em Sintra', 'passer le week-end à Sintra',
+                {'m': {P: [('Normalmente', 'D’habitude')], PS: [('No mês passado', 'Le mois dernier')]}})],
+    'jantar': [('fora', 'dîner dehors', {})],
+    'almoçar': [('no escritório', 'déjeuner au bureau', {})],
+    'beber': [('um café', 'boire un café', {})],
+    'comer': [('sopa', 'manger de la soupe', {})],
+    'acordar': [('cedo', 'se réveiller tôt', {})],
+    'levantar': [('às sete', 'se lever à sept heures', {})],
+    'abrir': [('a janela', 'ouvrir la fenêtre', {})],
+    'fechar': [('a porta à chave', 'fermer la porte à clé', {})],
+    'arranjar': [('a bicicleta', 'réparer le vélo', {})],
+    'marcar': [('uma mesa', 'réserver une table', {})],
+    'combinar': [('um jantar com amigos', 'prévoir un dîner entre amis', {})],
+    'aproveitar': [('o sol', 'profiter du soleil', {})],
+    'mudar': [('de casa', 'déménager', {'t': (PS,)})],
+    'preocupar': [('com o trabalho', 's’inquiéter pour le travail', {'etat': True})],
+    'escrever': [('à avó', 'écrire à mamie', {})],
+    'jogar': [('futebol', 'jouer au foot', {})],
+    'alugar': [('um carro', 'louer une voiture', {})],
+    'ganhar': [('o jogo', 'gagner le match', {})],
+    'andar': [('a pé', 'aller à pied', {})],
+    'tomar': [('um duche', 'prendre une douche', {})],
+    'vender': [('fruta no mercado', 'vendre des fruits au marché', {})],
+    'lavar': [('a loiça', 'faire la vaisselle', {})],
+    'cozinhar': [('para os amigos', 'cuisiner pour les amis', {})],
+    'limpar': [('a casa', 'nettoyer la maison', {})],
+    'entrar': [('pela porta de trás', 'entrer par la porte de derrière', {})],
+    'descer': [('as escadas', 'descendre les escaliers', {})],
+    'mostrar': [('a cidade aos amigos', 'montrer la ville aux amis', {})],
+    'usar': [('óculos', 'porter des lunettes', {'etat': True})],
+    'nadar': [('no mar', 'nager dans la mer', {})],
+    'cantar': [('no duche', 'chanter sous la douche', {})],
+    'dançar': [('a noite toda', 'danser toute la nuit', {})],
+    'viajar': [('de comboio', 'voyager en train', {})],
+    'explicar': [('a regra', 'expliquer la règle', {})],
+    'aprender': [('palavras novas', 'apprendre des mots nouveaux', {})],
+    'ensinar': [('francês', 'enseigner le français', {})],
+    'responder': [('à mensagem', 'répondre au message', {})],
+    'receber': [('uma encomenda', 'recevoir un colis', {})],
+    'partir': [('um copo', 'casser un verre', {})],
+    'mandar': [('uma mensagem', 'envoyer un message', {})],
+    'procurar': [('casa', 'chercher un logement', {})],
+    'puxar': [('a porta', 'tirer la porte', {})],
+    'empurrar': [('a porta', 'pousser la porte', {})],
+    'atender': [('o telefone', 'répondre au téléphone', {})],
+    'reparar': [('num pormenor', 'remarquer un détail', {'t': (PS,)})],
+}
+# Sans phrase naturelle à toutes les personnes : chamar-se, acontecer, chover, alinhar.
+
+
+def _agree(s, p):
+    out, i = '', 0
+    while i < len(s):
+        if s[i] == '{':
+            j = s.index('}', i)
+            a, b = s[i + 1:j].split('|')
+            out += a if p < 3 else b
+            i = j + 1
+        else:
+            out += s[i]
+            i += 1
+    return out
+
+
+def _chunk(form, p, refl):
+    """Forme + pronom en enclise (levantámo-nos : le -s de « nós » tombe)."""
+    if not refl:
+        return form
+    if p == 3 and form.endswith('s'):
+        return form[:-1] + '-nos'
+    return f'{form}-{CLITIC[p]}'
+
+
+def build(verbs):
+    """Ajoute v['phrases'][temps] = 5 phrases (une par personne). Renvoie les textes à vocaliser."""
+    texts = []
+    for inf, v in verbs.items():
+        frames = FRAMES.get(inf)
+        if not frames:
+            assert v['kind'] != 'irrégulier', f'phrase manquante pour {inf}'
+            continue
+        out = {}
+        for k, t in enumerate(_ALL):
+            fr_t = [f for f in frames if t in f[2].get('t', _ALL)]
+            if not fr_t:
+                assert v['kind'] != 'irrégulier', f'phrase manquante : {inf}, {t}'
+                continue
+            comp, gloss, opt = fr_t[0]
+            marks = opt.get('m', {}).get(t) or (MARKERS['etat'] if t == P and opt.get('etat') else MARKERS[t])
+            row = []
+            for p, form in enumerate(v['tenses'][t]):
+                m_pt, m_fr = marks[(p + k + len(inf)) % len(marks)]
+                ans = _chunk(form, p, v['refl'])
+                c = _agree(comp, p)
+                pt = f'{m_pt} {PT_SUBJ[p]}{ans} {c}.'
+                row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
+                texts.append(pt)
+            out[t] = row
+        v['phrases'] = out
+    return texts

@@ -27,6 +27,7 @@ import { IconClose } from './icons'
 import { Lottie, preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, TramIcon, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
+import { DailyVerbs, dailyVerbsDone } from './VerbsScreen'
 
 interface Props {
   initial: SessionState
@@ -54,6 +55,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
   // « +10 » qui monte vers le compteur d'XP, et petit saut du tram à chaque bonne réponse.
   const [xpFloat, setXpFloat] = useState<{ pts: number; key: number } | null>(null)
   const [hops, setHops] = useState(0)
+  // Fin de séance : les phrases de verbes du jour (une fois par jour, hors leçon d'entraînement).
+  const [verbsOver, setVerbsOver] = useState(() => !!initial.practice || dailyVerbsDone())
+  const endVerbs = useCallback(() => setVerbsOver(true), [])
 
   // Mots difficiles au début de la séance, pour annoncer à la fin ceux qui en sont sortis.
   const hardBefore = useRef<Set<string> | null>(null)
@@ -208,6 +212,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
   }
 
   if (step.kind === 'done') {
+    if (!verbsOver) return <DailyVerbs onDone={endVerbs} />
     return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartPractice={onStartPractice} />
   }
 
