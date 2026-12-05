@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getCards, getStats, loadSession, type Stats } from '../data/repo'
+import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
@@ -30,7 +30,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
-    getCards().then((c) => setUnfinished([...c.values()].filter((x) => !x.learnedAt).length))
+    getCards().then((c) => setUnfinished(unfinishedIds(c, catalog).length))
   }, [catalog])
 
   if (!stats) return <div className="page" aria-busy="true" />

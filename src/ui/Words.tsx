@@ -112,7 +112,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
       )}
       <p className="small muted">{list.length} entrée(s)</p>
       <div className="list-card">
-        {list.slice(0, 300).map((it) => {
+        {list.map((it) => {
           const c = cards.get(it.id)
           const mem = memory.get(it.id)
           const m = c?.learnedAt ? (mem?.level ?? 'court') : 'nouveau'

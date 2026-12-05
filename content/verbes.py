@@ -228,7 +228,10 @@ def build(verb_items):
     out = {}
     for it in verb_items:
         inf = base_inf(it['pt'])
-        if inf in out: continue
+        if inf in out:
+            # « ter de » peut arriver avant « ter » : le verbe seul donne le sens de base.
+            if it['pt'] == inf: out[inf].update(label=it['pt'], fr=it['fr'])
+            continue
         spec = IRREG.get(inf)
         t = table(base=inf, **spec) if spec else regular(inf)
         irr = bool(spec)

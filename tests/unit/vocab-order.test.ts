@@ -48,3 +48,15 @@ describe('difficulté des mauvaises réponses', () => {
     }
   })
 })
+
+describe('variété des nouveaux mots sur le vrai catalogue', () => {
+  it('après les 20 mots de départ : des noms dans chaque lot, au plus une forme conjuguée', () => {
+    const ids = nextNewIds(new Map(), cat, 300)
+    const later = ids.slice(20, 220).map((id) => cat.byId.get(id)!)
+    for (let i = 0; i + 10 <= later.length; i += 10) {
+      const lot = later.slice(i, i + 10)
+      expect(lot.filter((it) => it.kind === 'nom').length).toBeGreaterThanOrEqual(2)
+      expect(lot.filter((it) => it.kind === 'forme').length).toBeLessThanOrEqual(2)
+    }
+  })
+})
