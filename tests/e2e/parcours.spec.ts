@@ -13,7 +13,7 @@ test('parcours complet : apprendre 5 mots, recharger, réviser le lendemain', as
   expect(await bigNumber(page)).toBe(0)
 
   // Premier mot : fiche découverte avant toute question.
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await expect(page.getByText('Nouveau mot')).toBeVisible()
   await expect(page.getByText('Mettre / poser (un objet)', { exact: true })).toBeVisible()
   await expect(page.getByText('Põe o casaco em cima da cadeira.')).toBeVisible()
@@ -45,18 +45,18 @@ test('parcours complet : apprendre 5 mots, recharger, réviser le lendemain', as
 
 test('quitter en pleine session puis reprendre', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '10 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   for (let i = 0; i < 6; i++) await playStep(page)
   await page.getByRole('button', { name: /Quitter la session/ }).click()
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Reprendre ma session' })).toBeVisible()
-  await page.getByRole('button', { name: 'Reprendre ma session' }).click()
+  await expect(page.getByRole('button', { name: /^Reprendre l’arrêt/ })).toBeVisible()
+  await page.getByRole('button', { name: /^Reprendre l’arrêt/ }).click()
   await expect(page.locator('.progress')).toBeVisible()
 })
 
 test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await page.getByRole('button', { name: 'J’ai compris' }).click()
   await page.locator('.choices .choice:not([data-correct])').first().click()
   await expect(page.locator('.sheet.ko')).toBeVisible()
@@ -106,7 +106,7 @@ test('leçons d’entraînement à volonté après avoir appris ses mots', async
   await page.goto('/')
   // Pas de leçon possible tant qu'aucun mot n'est appris.
   await expect(page.getByRole('button', { name: /Lancer une leçon/ })).toHaveCount(0)
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await playUntilDone(page)
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
 
@@ -134,7 +134,7 @@ test('leçons d’entraînement à volonté après avoir appris ses mots', async
 
 test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '10 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   const panel = page.locator('.sheet .verb-panel').first()
   for (let i = 0; i < 300 && !(await panel.isVisible().catch(() => false)); i++) {
     const cont = page.locator('.sheet').getByRole('button', { name: 'Continuer' })
@@ -154,4 +154,20 @@ test('le tableau d’un verbe se lit en entier sous la feuille de résultat', as
   await expect.poll(() => inner.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
   await expect(page.locator('.sheet').getByRole('button', { name: 'Continuer' })).toBeInViewport()
   await page.screenshot({ path: 'test-results/verbe-feuille.png' })
+})
+
+test('parcours en tram : l’arrêt fait se rejoue, le suivant prend le relais', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
+  await page.goto('/')
+  await expect(page.locator('.district-title')).toContainText('Martim Moniz')
+  await page.getByRole('button', { name: /^Commencer l’arrêt 1 / }).click()
+  await playUntilDone(page)
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+
+  await expect(page.locator('.district-count')).toHaveText('1/10')
+  await expect(page.getByRole('button', { name: /^Commencer l’arrêt 2 / })).toBeVisible()
+  await page.getByRole('button', { name: /^Arrêt 1, fait/ }).click()
+  await expect(page.locator('.progress')).toBeVisible()
+  await playUntilDone(page)
+  await expect(page.getByRole('heading', { name: 'Leçon terminée !' })).toBeVisible()
 })
