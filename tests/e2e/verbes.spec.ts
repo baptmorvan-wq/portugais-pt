@@ -53,13 +53,19 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
 
   // Oral : un repère de temps, dire, révéler, s'auto-noter.
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
-  for (let i = 0; i < 10; i++) {
-    await expect(page.locator('.drill-prompt.phrase .who')).toHaveText(/…$/)
+  // Phrases (ou questions « Réponds »), parfois suivies de « Change une chose ».
+  const doneText = page.getByText('phrases réussies')
+  let n = 0
+  while (!(await doneText.isVisible().catch(() => false))) {
+    await expect(page.locator('.drill-prompt.phrase .who')).toHaveText(/…$|\?$/)
     await page.getByRole('button', { name: 'Voir la réponse' }).click()
     await expect(page.locator('.mini-row .cell.target')).toBeVisible()
     await page.locator('[data-correct="true"]').click()
+    await expect(page.getByRole('button', { name: 'Voir la réponse' }).or(doneText)).toBeVisible()
+    n++
   }
-  await expect(page.getByText('10 / 10')).toBeVisible()
+  expect(n).toBeGreaterThanOrEqual(10)
+  await expect(page.getByText(`${n} / ${n}`)).toBeVisible()
   await page.getByRole('button', { name: 'Retour aux verbes' }).click()
 
   // Écrit : une erreur donne un indice sans la réponse, puis on corrige.
@@ -74,7 +80,7 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
   await page.getByRole('button', { name: 'Vérifier' }).click()
   await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
-  await expect(page.getByText('2 / 10')).toBeVisible()
+  await expect(page.getByText(/^2 \/ 1[01]$/)).toBeVisible()
   await page.getByRole('button', { name: '✕ Arrêter' }).click()
 
   // Palier suivant : ouvert quand assez de formes sont solides (ici, on le force).
@@ -100,15 +106,18 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
     await page.getByRole('button', { name: 'Continuer' }).click()
   }
   // Puis le palier seul, à l'écrit : vou fazer / estou a fazer.
-  for (let i = 0; i < 6; i++) {
+  const back = page.getByRole('button', { name: 'Retour aux verbes' })
+  while (!(await back.isVisible().catch(() => false))) {
     const inp = page.locator('input[data-answer]')
     const ans = (await inp.getAttribute('data-answer'))!
-    expect(ans).toMatch(/^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /)
+    // Le palier seul (une variante « Change une chose » peut ramener un temps déjà vu).
+    if (!(await page.locator('.drill-twist').isVisible())) expect(ans).toMatch(/^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /)
     await inp.fill(ans)
     await page.getByRole('button', { name: 'Vérifier' }).click()
     await page.getByRole('button', { name: 'Continuer' }).click()
+    await expect(page.locator('input[data-answer]').or(back)).toBeVisible()
   }
-  await page.getByRole('button', { name: 'Retour aux verbes' }).click()
+  await back.click()
   await expect(page.locator('.level.open')).toHaveCount(2)
 })
 
@@ -123,18 +132,22 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
   await expect(daily).toBeVisible()
   // Indice = un repère de temps et une personne, jamais le nom du temps.
   const cue = (await page.locator('.drill-prompt.phrase .who').textContent())!
-  expect(cue).toMatch(/…$/)
+  expect(cue).toMatch(/…$|\?$/)
   expect(cue).not.toMatch(/présent|passé|imparfait/i)
   // Écrit : la phrase à trous, puis la phrase entière au corrigé.
   await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
   await expect(page.locator('.drill-blank .blank')).toBeVisible()
-  for (let i = 0; i < 5; i++) {
+  let k = 0
+  while (await daily.isVisible().catch(() => false)) {
     const input = page.locator('input[data-answer]')
     await input.fill((await input.getAttribute('data-answer'))!)
     await page.getByRole('button', { name: 'Vérifier' }).click()
     await expect(page.locator('.drill-answer.phrase')).toBeVisible()
     await page.getByRole('button', { name: 'Continuer' }).click()
+    await expect(page.locator('input[data-answer]').or(page.getByRole('heading', { name: /terminée/ }))).toBeVisible()
+    k++
   }
+  expect(k).toBeGreaterThanOrEqual(5)
   await playUntilDone(page)
   const verbCards = () => page.evaluate(async () => {
     const db: IDBDatabase = await new Promise((res) => {
@@ -147,10 +160,11 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
     })
     return keys.filter((k) => /^v[bp]:/.test(k)).length
   })
-  expect(await verbCards()).toBe(5)
+  const before = await verbCards()
+  expect(before).toBeGreaterThanOrEqual(5)
   // Deuxième séance le même jour : plus de verbes.
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await playUntilDone(page)
-  expect(await verbCards()).toBe(5)
+  expect(await verbCards()).toBe(before)
 })

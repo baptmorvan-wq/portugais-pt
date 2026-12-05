@@ -1822,3 +1822,7 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .level-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .verbs-system { margin-top: 20px; }
 .verbs-system summary { cursor: pointer; font-weight: 700; }
+.drill-twist { text-align: center; margin-top: 10px; }
+.drill-twist::before { content: '↻ '; }
+.drill-twist { font-weight: 800; color: var(--blue); }
+.drill-prompt.reply .who { font-size: 22px; }
