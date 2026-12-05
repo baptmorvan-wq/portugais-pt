@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { playStep } from './helpers'
+import { playStep, startLesson } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -14,7 +14,7 @@ async function reachOrder(page: Page) {
     await page.goto('/')
     await page.evaluate(() => indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => indexedDB.deleteDatabase(d.name!)))))
     await page.goto('/')
-    await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
+    await startLesson(page)
     for (let i = 0; i < 300; i++) {
       if (await line.count()) return line
       const k = await playStep(page)

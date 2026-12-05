@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { playStep, playUntilDone } from './helpers'
+import { playStep, playUntilDone, startLesson } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -125,7 +125,7 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir'])
   await page.reload()
-  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
+  await startLesson(page)
   // On joue la séance jusqu'aux verbes du jour.
   const daily = page.getByText('Verbes du jour')
   for (let i = 0; i < 400 && !(await daily.isVisible().catch(() => false)); i++) await playStep(page)
@@ -164,7 +164,7 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
   expect(before).toBeGreaterThanOrEqual(5)
   // Deuxième séance le même jour : plus de verbes.
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
-  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
+  await startLesson(page)
   await playUntilDone(page)
   expect(await verbCards()).toBe(before)
 })
