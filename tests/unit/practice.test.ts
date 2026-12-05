@@ -120,7 +120,7 @@ describe('niveau de mémoire et entraînement', () => {
 
 describe('choix des mots d’une leçon', () => {
   const mem = (level: MemoryState['level'], recalls: number, longestGap: number): MemoryState => ({ level, recalls, longestGap, produced: false })
-  const cand = (id: string, extra: Partial<PracticeCandidate> = {}): PracticeCandidate => ({ id, hard: false, errRatio: 0, retrievability: 0.9, seenToday: false, ...extra })
+  const cand = (id: string, extra: Partial<PracticeCandidate> = {}): PracticeCandidate => ({ id, hard: false, errRatio: 0, retrievability: 0.9, ...extra })
 
   it('protège les mots qui attendent un long écart pour monter de niveau', () => {
     expect(waitsForGap(mem('court', 0, 0))).toBe(false)
@@ -134,7 +134,7 @@ describe('choix des mots d’une leçon', () => {
   })
 
   it('les mots fragiles d’abord, ceux déjà vus aujourd’hui en dernier', () => {
-    const list = [cand('vu', { seenToday: true, hard: true }), cand('ok'), cand('fragile', { hard: true, lastCorrect: false, retrievability: 0.5 })]
+    const list = [cand('vu', { daysSinceSeen: 0, hard: true }), cand('ok'), cand('fragile', { hard: true, lastCorrect: false, retrievability: 0.5 })]
     expect(pickPractice(list, 3, mulberry32(4))).toEqual(['fragile', 'ok', 'vu'])
   })
 

@@ -1483,8 +1483,8 @@
   },
   "ter": {
    "inf": "ter",
-   "label": "ter de",
-   "fr": "Devoir (obligation)",
+   "label": "ter",
+   "fr": "Avoir",
    "kind": "irrégulier",
    "group": "-er",
    "refl": false,

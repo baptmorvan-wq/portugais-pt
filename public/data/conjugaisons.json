@@ -5,7 +5,7 @@
    "fr": "je suis (ser)",
    "pt": "Sou",
    "kind": "forme",
-   "rank": 236,
+   "rank": 1000,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -31,7 +31,7 @@
    "fr": "tu es (ser)",
    "pt": "és",
    "kind": "forme",
-   "rank": 281,
+   "rank": 2200,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -56,7 +56,7 @@
    "fr": "il / elle est (ser)",
    "pt": "é",
    "kind": "forme",
-   "rank": 326,
+   "rank": 3600,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -83,7 +83,7 @@
    "fr": "ils / elles sont (ser)",
    "pt": "são",
    "kind": "forme",
-   "rank": 371,
+   "rank": 4980,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -110,7 +110,7 @@
    "fr": "c’était (moment précis) (ser)",
    "pt": "foi",
    "kind": "forme",
-   "rank": 416,
+   "rank": 5260,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -138,7 +138,7 @@
    "fr": "j’étais (description, habitude) (ser)",
    "pt": "era",
    "kind": "forme",
-   "rank": 461,
+   "rank": 5370,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -163,7 +163,7 @@
    "fr": "je suis (lieu, état) (estar)",
    "pt": "Estou",
    "kind": "forme",
-   "rank": 246,
+   "rank": 1100,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -189,7 +189,7 @@
    "fr": "tu vas / tu es (état) (estar)",
    "pt": "estás",
    "kind": "forme",
-   "rank": 291,
+   "rank": 2400,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -214,7 +214,7 @@
    "fr": "il fait / c’est (météo, état) (estar)",
    "pt": "está",
    "kind": "forme",
-   "rank": 336,
+   "rank": 3800,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -241,7 +241,7 @@
    "fr": "nous sommes (estar)",
    "pt": "Estamos",
    "kind": "forme",
-   "rank": 381,
+   "rank": 5080,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -266,7 +266,7 @@
    "fr": "j’ai été (quelque part) (estar)",
    "pt": "Estive",
    "kind": "forme",
-   "rank": 426,
+   "rank": 5280,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -291,7 +291,7 @@
    "fr": "j’étais en train de (estar)",
    "pt": "Estava",
    "kind": "forme",
-   "rank": 471,
+   "rank": 5380,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -317,7 +317,7 @@
    "fr": "j’ai (ter)",
    "pt": "Tenho",
    "kind": "forme",
-   "rank": 256,
+   "rank": 1200,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -343,7 +343,7 @@
    "fr": "tu as (ter)",
    "pt": "Tens",
    "kind": "forme",
-   "rank": 301,
+   "rank": 2600,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -368,7 +368,7 @@
    "fr": "il / elle a (ter)",
    "pt": "tem",
    "kind": "forme",
-   "rank": 346,
+   "rank": 4100,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -393,7 +393,7 @@
    "fr": "nous avons / on doit (ter)",
    "pt": "Temos",
    "kind": "forme",
-   "rank": 391,
+   "rank": 5170,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -418,7 +418,7 @@
    "fr": "j’ai eu (ter)",
    "pt": "Tive",
    "kind": "forme",
-   "rank": 436,
+   "rank": 5310,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -443,7 +443,7 @@
    "fr": "il / elle a eu (ter)",
    "pt": "teve",
    "kind": "forme",
-   "rank": 481,
+   "rank": 5410,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -468,7 +468,7 @@
    "fr": "j’avais (ter)",
    "pt": "tinha",
    "kind": "forme",
-   "rank": 526,
+   "rank": 5470,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -493,7 +493,7 @@
    "fr": "j’ai beaucoup travaillé (ces derniers temps) (ter)",
    "pt": "Tenho trabalhado",
    "kind": "forme",
-   "rank": 571,
+   "rank": 5510,
    "level": "B1",
    "themes": [
     "conjugaison",
@@ -520,7 +520,7 @@
    "fr": "je fais (fazer)",
    "pt": "Faço",
    "kind": "forme",
-   "rank": 226,
+   "rank": 300,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -543,7 +543,7 @@
    "fr": "tu fais (fazer)",
    "pt": "fazes",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1400,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -565,7 +565,7 @@
    "fr": "il fait (météo) (fazer)",
    "pt": "Faz",
    "kind": "forme",
-   "rank": 316,
+   "rank": 2800,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -593,7 +593,7 @@
    "fr": "j’ai fait (fazer)",
    "pt": "Fiz",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4500,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -615,7 +615,7 @@
    "fr": "tu as fait (fazer)",
    "pt": "fizeste",
    "kind": "forme",
-   "rank": 406,
+   "rank": 5210,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -637,7 +637,7 @@
    "fr": "il / elle a fait (fazer)",
    "pt": "fez",
    "kind": "forme",
-   "rank": 451,
+   "rank": 5360,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -660,7 +660,7 @@
    "fr": "je faisais (fazer)",
    "pt": "fazia",
    "kind": "forme",
-   "rank": 496,
+   "rank": 5450,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -682,7 +682,7 @@
    "fr": "je vais (ir)",
    "pt": "Vou",
    "kind": "forme",
-   "rank": 266,
+   "rank": 1300,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -704,7 +704,7 @@
    "fr": "tu vas (ir)",
    "pt": "Vais",
    "kind": "forme",
-   "rank": 311,
+   "rank": 2700,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -726,7 +726,7 @@
    "fr": "allons-y / nous allons (ir)",
    "pt": "Vamos",
    "kind": "forme",
-   "rank": 356,
+   "rank": 4300,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -748,7 +748,7 @@
    "fr": "je suis allé(e) (ir)",
    "pt": "fui",
    "kind": "forme",
-   "rank": 401,
+   "rank": 5190,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -775,7 +775,7 @@
    "fr": "tu es allé(e) (ir)",
    "pt": "Foste",
    "kind": "forme",
-   "rank": 446,
+   "rank": 5340,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -797,7 +797,7 @@
    "fr": "nous sommes allés (ir)",
    "pt": "fomos",
    "kind": "forme",
-   "rank": 491,
+   "rank": 5430,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -823,7 +823,7 @@
    "fr": "j’allais (ir)",
    "pt": "ia",
    "kind": "forme",
-   "rank": 536,
+   "rank": 5490,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -848,7 +848,7 @@
    "fr": "je vais rendre visite (ir)",
    "pt": "vou visitar",
    "kind": "forme",
-   "rank": 581,
+   "rank": 5520,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -875,7 +875,7 @@
    "fr": "on va voir (ir)",
    "pt": "Vamos ver",
    "kind": "forme",
-   "rank": 626,
+   "rank": 5540,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -901,7 +901,7 @@
    "fr": "vas-y (ir)",
    "pt": "Vai",
    "kind": "forme",
-   "rank": 671,
+   "rank": 5550,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -926,7 +926,7 @@
    "fr": "je viens (vir)",
    "pt": "Venho",
    "kind": "forme",
-   "rank": 276,
+   "rank": 2100,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -948,7 +948,7 @@
    "fr": "il / elle vient (vir)",
    "pt": "vem",
    "kind": "forme",
-   "rank": 321,
+   "rank": 3500,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -970,7 +970,7 @@
    "fr": "ils viennent (vir)",
    "pt": "vêm",
    "kind": "forme",
-   "rank": 366,
+   "rank": 4930,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -996,7 +996,7 @@
    "fr": "je suis venu(e) (vir)",
    "pt": "Vim",
    "kind": "forme",
-   "rank": 411,
+   "rank": 5250,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1018,7 +1018,7 @@
    "fr": "il / elle est venu(e) (vir)",
    "pt": "veio",
    "kind": "forme",
-   "rank": 456,
+   "rank": 5330,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1040,7 +1040,7 @@
    "fr": "viens (vir)",
    "pt": "Vem",
    "kind": "forme",
-   "rank": 501,
+   "rank": 5460,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1065,7 +1065,7 @@
    "fr": "je veux (querer)",
    "pt": "Quero",
    "kind": "forme",
-   "rank": 226,
+   "rank": 400,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1087,7 +1087,7 @@
    "fr": "tu veux (querer)",
    "pt": "queres",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1500,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1109,7 +1109,7 @@
    "fr": "je n’ai pas voulu (querer)",
    "pt": "quis",
    "kind": "forme",
-   "rank": 316,
+   "rank": 2900,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1136,7 +1136,7 @@
    "fr": "je voudrais (querer)",
    "pt": "Queria",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4580,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1163,7 +1163,7 @@
    "fr": "je peux (poder)",
    "pt": "Posso",
    "kind": "forme",
-   "rank": 226,
+   "rank": 500,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1185,7 +1185,7 @@
    "fr": "vous pouvez (poder)",
    "pt": "Pode",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1600,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1208,7 +1208,7 @@
    "fr": "nous pouvons (poder)",
    "pt": "podemos",
    "kind": "forme",
-   "rank": 316,
+   "rank": 3000,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1230,7 +1230,7 @@
    "fr": "je n’ai pas pu (poder)",
    "pt": "pude",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4650,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1257,7 +1257,7 @@
    "fr": "tu pourrais (poder)",
    "pt": "Podias",
    "kind": "forme",
-   "rank": 406,
+   "rank": 5220,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1284,7 +1284,7 @@
    "fr": "je sais (saber)",
    "pt": "sei",
    "kind": "forme",
-   "rank": 286,
+   "rank": 2300,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1306,7 +1306,7 @@
    "fr": "il / elle sait (saber)",
    "pt": "sabe",
    "kind": "forme",
-   "rank": 331,
+   "rank": 3700,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1328,7 +1328,7 @@
    "fr": "j’ai appris (une nouvelle) (saber)",
    "pt": "Soube",
    "kind": "forme",
-   "rank": 376,
+   "rank": 5030,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1354,7 +1354,7 @@
    "fr": "je ne savais pas (saber)",
    "pt": "sabia",
    "kind": "forme",
-   "rank": 421,
+   "rank": 5270,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1379,7 +1379,7 @@
    "fr": "je (te) dis (dizer)",
    "pt": "Digo",
    "kind": "forme",
-   "rank": 296,
+   "rank": 2500,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1401,7 +1401,7 @@
    "fr": "il / elle dit (dizer)",
    "pt": "diz",
    "kind": "forme",
-   "rank": 341,
+   "rank": 4000,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1423,7 +1423,7 @@
    "fr": "elle a dit (dizer)",
    "pt": "disse",
    "kind": "forme",
-   "rank": 386,
+   "rank": 5150,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1445,7 +1445,7 @@
    "fr": "tu as dit (dizer)",
    "pt": "disseste",
    "kind": "forme",
-   "rank": 431,
+   "rank": 5300,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1467,7 +1467,7 @@
    "fr": "je vous écoute / dites (dizer)",
    "pt": "Diga",
    "kind": "forme",
-   "rank": 476,
+   "rank": 5400,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1494,7 +1494,7 @@
    "fr": "je mets (pôr)",
    "pt": "ponho",
    "kind": "forme",
-   "rank": 226,
+   "rank": 600,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1516,7 +1516,7 @@
    "fr": "tu mets (pôr)",
    "pt": "Pões",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1700,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1538,7 +1538,7 @@
    "fr": "j’ai mis (pôr)",
    "pt": "Pus",
    "kind": "forme",
-   "rank": 316,
+   "rank": 3100,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1560,7 +1560,7 @@
    "fr": "il / elle a mis (pôr)",
    "pt": "pôs",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4720,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1583,7 +1583,7 @@
    "fr": "mets (pôr)",
    "pt": "Põe",
    "kind": "forme",
-   "rank": 406,
+   "rank": 5230,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1608,7 +1608,7 @@
    "fr": "je donne / je te ramène (dar)",
    "pt": "Dou",
    "kind": "forme",
-   "rank": 336,
+   "rank": 3900,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1630,7 +1630,7 @@
    "fr": "c’est possible (dar)",
    "pt": "Dá",
    "kind": "forme",
-   "rank": 381,
+   "rank": 5130,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1653,7 +1653,7 @@
    "fr": "j’ai donné (dar)",
    "pt": "Dei",
    "kind": "forme",
-   "rank": 426,
+   "rank": 5290,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1676,7 +1676,7 @@
    "fr": "ça n’a pas été possible (dar)",
    "pt": "deu",
    "kind": "forme",
-   "rank": 471,
+   "rank": 5390,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1698,7 +1698,7 @@
    "fr": "je (te) vois (ver)",
    "pt": "Vejo",
    "kind": "forme",
-   "rank": 346,
+   "rank": 4200,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1721,7 +1721,7 @@
    "fr": "tu vois (ver)",
    "pt": "Vês",
    "kind": "forme",
-   "rank": 391,
+   "rank": 5180,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1743,7 +1743,7 @@
    "fr": "j’ai vu (ver)",
    "pt": "Vi",
    "kind": "forme",
-   "rank": 436,
+   "rank": 5320,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1765,7 +1765,7 @@
    "fr": "quelqu’un a vu (ver)",
    "pt": "viu",
    "kind": "forme",
-   "rank": 481,
+   "rank": 5420,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1787,7 +1787,7 @@
    "fr": "fais attention / fais en sorte (ver)",
    "pt": "Vê",
    "kind": "forme",
-   "rank": 526,
+   "rank": 5480,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1813,7 +1813,7 @@
    "fr": "je reste (ficar)",
    "pt": "fico",
    "kind": "forme",
-   "rank": 356,
+   "rank": 4400,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1835,7 +1835,7 @@
    "fr": "tu restes (ficar)",
    "pt": "Ficas",
    "kind": "forme",
-   "rank": 401,
+   "rank": 5200,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1857,7 +1857,7 @@
    "fr": "se trouve (ficar)",
    "pt": "fica",
    "kind": "forme",
-   "rank": 446,
+   "rank": 5350,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1884,7 +1884,7 @@
    "fr": "j’ai été (devenu) (ficar)",
    "pt": "Fiquei",
    "kind": "forme",
-   "rank": 491,
+   "rank": 5440,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1909,7 +1909,7 @@
    "fr": "nous sommes restés (ficar)",
    "pt": "Ficámos",
    "kind": "forme",
-   "rank": 536,
+   "rank": 5500,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1935,7 +1935,7 @@
    "fr": "fais comme chez toi (ficar)",
    "pt": "Fica",
    "kind": "forme",
-   "rank": 581,
+   "rank": 5530,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -1960,7 +1960,7 @@
    "fr": "tu as besoin (precisar)",
    "pt": "Precisas",
    "kind": "forme",
-   "rank": 226,
+   "rank": 700,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -1982,7 +1982,7 @@
    "fr": "il / elle a besoin (precisar)",
    "pt": "precisa",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1800,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -2004,7 +2004,7 @@
    "fr": "j’ai eu besoin (precisar)",
    "pt": "Precisei",
    "kind": "forme",
-   "rank": 316,
+   "rank": 3200,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2026,7 +2026,7 @@
    "fr": "j’aurais besoin (precisar)",
    "pt": "Precisava",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4780,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2052,7 +2052,7 @@
    "fr": "tu penses (achar)",
    "pt": "achas",
    "kind": "forme",
-   "rank": 226,
+   "rank": 800,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -2074,7 +2074,7 @@
    "fr": "il / elle trouve (achar)",
    "pt": "acha",
    "kind": "forme",
-   "rank": 271,
+   "rank": 1900,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -2096,7 +2096,7 @@
    "fr": "j’ai trouvé (avis) (achar)",
    "pt": "Achei",
    "kind": "forme",
-   "rank": 316,
+   "rank": 3300,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2121,7 +2121,7 @@
    "fr": "je pensais (achar)",
    "pt": "achava",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4830,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2146,7 +2146,7 @@
    "fr": "tu arrives à (conseguir)",
    "pt": "Consegues",
    "kind": "forme",
-   "rank": 226,
+   "rank": 900,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -2168,7 +2168,7 @@
    "fr": "il / elle arrive à (conseguir)",
    "pt": "consegue",
    "kind": "forme",
-   "rank": 271,
+   "rank": 2000,
    "level": "A1",
    "themes": [
     "conjugaison",
@@ -2190,7 +2190,7 @@
    "fr": "j’ai réussi (conseguir)",
    "pt": "consegui",
    "kind": "forme",
-   "rank": 316,
+   "rank": 3400,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2215,7 +2215,7 @@
    "fr": "tu as réussi à (conseguir)",
    "pt": "Conseguiste",
    "kind": "forme",
-   "rank": 361,
+   "rank": 4880,
    "level": "A2",
    "themes": [
     "conjugaison",
@@ -2237,7 +2237,7 @@
    "fr": "je n’arrivais pas (conseguir)",
    "pt": "conseguia",
    "kind": "forme",
-   "rank": 406,
+   "rank": 5240,
    "level": "A2",
    "themes": [
     "conjugaison",

@@ -395,7 +395,7 @@
    "fr": "Être (identité, caractère)",
    "pt": "ser",
    "kind": "verbe",
-   "rank": 210,
+   "rank": 220,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -412,7 +412,7 @@
    "fr": "Être (état, situation)",
    "pt": "estar",
    "kind": "verbe",
-   "rank": 220,
+   "rank": 270,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -429,7 +429,7 @@
    "fr": "Avoir",
    "pt": "ter",
    "kind": "verbe",
-   "rank": 230,
+   "rank": 320,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -445,7 +445,7 @@
    "fr": "Aller",
    "pt": "ir",
    "kind": "verbe",
-   "rank": 240,
+   "rank": 370,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -462,7 +462,7 @@
    "fr": "Venir",
    "pt": "vir",
    "kind": "verbe",
-   "rank": 250,
+   "rank": 420,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -479,7 +479,7 @@
    "fr": "Savoir",
    "pt": "saber",
    "kind": "verbe",
-   "rank": 260,
+   "rank": 470,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -496,7 +496,7 @@
    "fr": "Dire",
    "pt": "dizer",
    "kind": "verbe",
-   "rank": 270,
+   "rank": 520,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -513,7 +513,7 @@
    "fr": "Parler",
    "pt": "falar",
    "kind": "verbe",
-   "rank": 280,
+   "rank": 570,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -530,7 +530,7 @@
    "fr": "Aimer (bien)",
    "pt": "gostar de",
    "kind": "verbe",
-   "rank": 290,
+   "rank": 620,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -551,7 +551,7 @@
    "fr": "Comprendre",
    "pt": "perceber",
    "kind": "verbe",
-   "rank": 300,
+   "rank": 670,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -573,7 +573,7 @@
    "fr": "Donner",
    "pt": "dar",
    "kind": "verbe",
-   "rank": 310,
+   "rank": 770,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -590,7 +590,7 @@
    "fr": "Voir / regarder",
    "pt": "ver",
    "kind": "verbe",
-   "rank": 320,
+   "rank": 820,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -606,7 +606,7 @@
    "fr": "Rester / se trouver / devenir",
    "pt": "ficar",
    "kind": "verbe",
-   "rank": 330,
+   "rank": 870,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -623,7 +623,7 @@
    "fr": "Je pensais que",
    "pt": "pensava que",
    "kind": "expression",
-   "rank": 340,
+   "rank": 260,
    "level": "A2",
    "themes": [
     "opinion"
@@ -642,7 +642,7 @@
    "fr": "Je viens de (faire)",
    "pt": "acabei de",
    "kind": "expression",
-   "rank": 350,
+   "rank": 290,
    "level": "A2",
    "themes": [
     "temps"
@@ -659,7 +659,7 @@
    "fr": "Ça dépend",
    "pt": "depende",
    "kind": "expression",
-   "rank": 360,
+   "rank": 390,
    "level": "A1",
    "themes": [
     "opinion",
@@ -676,7 +676,7 @@
    "fr": "Je n’ai pas eu le temps",
    "pt": "não tive tempo",
    "kind": "expression",
-   "rank": 370,
+   "rank": 530,
    "level": "A2",
    "themes": [
     "temps",
@@ -693,7 +693,7 @@
    "fr": "Qu’est-ce que tu veux dire ?",
    "pt": "o que é que queres dizer?",
    "kind": "expression",
-   "rank": 380,
+   "rank": 330,
    "level": "A2",
    "themes": [
     "communication",
@@ -713,7 +713,7 @@
    "fr": "Peut-être (sans doute)",
    "pt": "se calhar",
    "kind": "expression",
-   "rank": 390,
+   "rank": 660,
    "level": "A2",
    "themes": [
     "conversation",
@@ -734,7 +734,7 @@
    "fr": "Sortir / partir",
    "pt": "sair",
    "kind": "verbe",
-   "rank": 400,
+   "rank": 970,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -752,7 +752,7 @@
    "fr": "Arriver",
    "pt": "chegar",
    "kind": "verbe",
-   "rank": 410,
+   "rank": 1020,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -770,7 +770,7 @@
    "fr": "Revenir / rentrer",
    "pt": "voltar",
    "kind": "verbe",
-   "rank": 420,
+   "rank": 1070,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -787,7 +787,7 @@
    "fr": "D’accord",
    "pt": "está bem",
    "kind": "expression",
-   "rank": 430,
+   "rank": 790,
    "level": "A1",
    "themes": [
     "conversation"
@@ -809,7 +809,7 @@
    "fr": "Bien sûr",
    "pt": "claro",
    "kind": "expression",
-   "rank": 440,
+   "rank": 930,
    "level": "A1",
    "themes": [
     "conversation"
@@ -830,7 +830,7 @@
    "fr": "Eh oui / c’est vrai",
    "pt": "pois é",
    "kind": "expression",
-   "rank": 450,
+   "rank": 1060,
    "level": "A2",
    "themes": [
     "conversation"
@@ -850,7 +850,7 @@
    "fr": "Bon / voilà (pour conclure)",
    "pt": "pronto",
    "kind": "expression",
-   "rank": 460,
+   "rank": 1190,
    "level": "A2",
    "themes": [
     "conversation",
@@ -868,7 +868,7 @@
    "fr": "Je n’ai pas compris",
    "pt": "não percebi",
    "kind": "expression",
-   "rank": 470,
+   "rank": 590,
    "level": "A1",
    "themes": [
     "communication"
@@ -887,7 +887,7 @@
    "fr": "Tu peux répéter ?",
    "pt": "podes repetir?",
    "kind": "expression",
-   "rank": 480,
+   "rank": 730,
    "level": "A1",
    "themes": [
     "communication",
@@ -908,7 +908,7 @@
    "fr": "Comment on dit… ?",
    "pt": "como é que se diz?",
    "kind": "expression",
-   "rank": 490,
+   "rank": 860,
    "level": "A1",
    "themes": [
     "communication",
@@ -928,7 +928,7 @@
    "fr": "Qu’est-ce que ça veut dire ?",
    "pt": "o que quer dizer?",
    "kind": "expression",
-   "rank": 500,
+   "rank": 990,
    "level": "A1",
    "themes": [
     "communication",
@@ -948,7 +948,7 @@
    "fr": "Ça va ?",
    "pt": "tudo bem?",
    "kind": "expression",
-   "rank": 510,
+   "rank": 1430,
    "level": "A1",
    "themes": [
     "salutations"
@@ -968,7 +968,7 @@
    "fr": "Bof / comme ci, comme ça",
    "pt": "mais ou menos",
    "kind": "expression",
-   "rank": 520,
+   "rank": 1330,
    "level": "A1",
    "themes": [
     "conversation"
@@ -984,7 +984,7 @@
    "fr": "Comment ça s’est passé ?",
    "pt": "como correu?",
    "kind": "expression",
-   "rank": 530,
+   "rank": 1460,
    "level": "A2",
    "themes": [
     "conversation",
@@ -1002,7 +1002,7 @@
    "fr": "S’il vous plaît / s’il te plaît",
    "pt": "se faz favor",
    "kind": "expression",
-   "rank": 540,
+   "rank": 1130,
    "level": "A1",
    "themes": [
     "politesse",
@@ -1023,7 +1023,7 @@
    "fr": "Merci (dit par un homme)",
    "pt": "obrigado",
    "kind": "expression",
-   "rank": 550,
+   "rank": 1260,
    "level": "A1",
    "themes": [
     "politesse"
@@ -1043,7 +1043,7 @@
    "fr": "Pardon / désolé (à un ami)",
    "pt": "desculpa",
    "kind": "expression",
-   "rank": 560,
+   "rank": 1390,
    "level": "A1",
    "themes": [
     "politesse"
@@ -1063,7 +1063,7 @@
    "fr": "Je vous en prie / allez-y",
    "pt": "faça favor",
    "kind": "expression",
-   "rank": 570,
+   "rank": 1530,
    "level": "A2",
    "themes": [
     "politesse"
@@ -1080,7 +1080,7 @@
    "fr": "À plus tard",
    "pt": "até logo",
    "kind": "expression",
-   "rank": 580,
+   "rank": 1560,
    "level": "A1",
    "themes": [
     "salutations"
@@ -1100,7 +1100,7 @@
    "fr": "À tout de suite",
    "pt": "até já",
    "kind": "expression",
-   "rank": 590,
+   "rank": 1690,
    "level": "A1",
    "themes": [
     "salutations"
@@ -1116,7 +1116,7 @@
    "fr": "Où ?",
    "pt": "onde",
    "kind": "mot",
-   "rank": 600,
+   "rank": 1590,
    "level": "A1",
    "themes": [
     "questions"
@@ -1133,7 +1133,7 @@
    "fr": "Quand ?",
    "pt": "quando",
    "kind": "mot",
-   "rank": 610,
+   "rank": 1730,
    "level": "A1",
    "themes": [
     "questions"
@@ -1149,7 +1149,7 @@
    "fr": "Qui ?",
    "pt": "quem",
    "kind": "mot",
-   "rank": 620,
+   "rank": 1860,
    "level": "A1",
    "themes": [
     "questions"
@@ -1165,7 +1165,7 @@
    "fr": "Quel / lequel ?",
    "pt": "qual",
    "kind": "mot",
-   "rank": 630,
+   "rank": 1990,
    "level": "A1",
    "themes": [
     "questions"
@@ -1182,7 +1182,7 @@
    "fr": "Comment ?",
    "pt": "como",
    "kind": "mot",
-   "rank": 640,
+   "rank": 2130,
    "level": "A1",
    "themes": [
     "questions"
@@ -1198,7 +1198,7 @@
    "fr": "Pourquoi ? (début de question)",
    "pt": "porque é que",
    "kind": "mot",
-   "rank": 650,
+   "rank": 2260,
    "level": "A1",
    "themes": [
     "questions"
@@ -1218,7 +1218,7 @@
    "fr": "Combien ça coûte ?",
    "pt": "quanto custa?",
    "kind": "expression",
-   "rank": 660,
+   "rank": 2390,
    "level": "A1",
    "themes": [
     "questions",
@@ -1238,7 +1238,7 @@
    "fr": "À quelle heure ?",
    "pt": "a que horas?",
    "kind": "expression",
-   "rank": 670,
+   "rank": 2530,
    "level": "A1",
    "themes": [
     "questions",
@@ -1255,7 +1255,7 @@
    "fr": "Quoi ? / Comment ? (pas entendu)",
    "pt": "o quê?",
    "kind": "expression",
-   "rank": 680,
+   "rank": 2660,
    "level": "A1",
    "themes": [
     "questions",
@@ -1275,7 +1275,7 @@
    "fr": "Je pense que oui",
    "pt": "acho que sim",
    "kind": "expression",
-   "rank": 690,
+   "rank": 1660,
    "level": "A1",
    "themes": [
     "opinion"
@@ -1292,7 +1292,7 @@
    "fr": "Alors / donc",
    "pt": "então",
    "kind": "mot",
-   "rank": 700,
+   "rank": 1790,
    "level": "A1",
    "themes": [
     "liaison"
@@ -1309,7 +1309,7 @@
    "fr": "Mais",
    "pt": "mas",
    "kind": "mot",
-   "rank": 710,
+   "rank": 1930,
    "level": "A1",
    "themes": [
     "liaison"
@@ -1325,7 +1325,7 @@
    "fr": "Parce que",
    "pt": "porque",
    "kind": "mot",
-   "rank": 720,
+   "rank": 2060,
    "level": "A1",
    "themes": [
     "liaison"
@@ -1341,7 +1341,7 @@
    "fr": "Déjà / tout de suite",
    "pt": "já",
    "kind": "mot",
-   "rank": 730,
+   "rank": 1830,
    "level": "A1",
    "themes": [
     "temps"
@@ -1358,7 +1358,7 @@
    "fr": "Encore / toujours",
    "pt": "ainda",
    "kind": "mot",
-   "rank": 740,
+   "rank": 1960,
    "level": "A1",
    "themes": [
     "temps"
@@ -1375,7 +1375,7 @@
    "fr": "Aussi",
    "pt": "também",
    "kind": "mot",
-   "rank": 750,
+   "rank": 2190,
    "level": "A1",
    "themes": [
     "liaison"
@@ -1391,7 +1391,7 @@
    "fr": "Moi non plus / non plus",
    "pt": "também não",
    "kind": "expression",
-   "rank": 760,
+   "rank": 2090,
    "level": "A1",
    "themes": [
     "conversation"
@@ -1407,7 +1407,7 @@
    "fr": "Ce n’est pas grave",
    "pt": "não faz mal",
    "kind": "expression",
-   "rank": 770,
+   "rank": 2230,
    "level": "A1",
    "themes": [
     "conversation",
@@ -1427,7 +1427,7 @@
    "fr": "Peu importe / ça m’est égal",
    "pt": "tanto faz",
    "kind": "expression",
-   "rank": 780,
+   "rank": 2360,
    "level": "A2",
    "themes": [
     "opinion",
@@ -1448,7 +1448,7 @@
    "fr": "Sérieux ? / Vraiment ?",
    "pt": "a sério?",
    "kind": "expression",
-   "rank": 790,
+   "rank": 2490,
    "level": "A1",
    "themes": [
     "conversation"
@@ -1464,7 +1464,7 @@
    "fr": "Au fait / tant que j’y suis",
    "pt": "já agora",
    "kind": "expression",
-   "rank": 800,
+   "rank": 2630,
    "level": "A2",
    "themes": [
     "conversation",
@@ -1482,7 +1482,7 @@
    "fr": "Écoute / dis (pour attirer l’attention)",
    "pt": "olha",
    "kind": "expression",
-   "rank": 810,
+   "rank": 2760,
    "level": "A2",
    "themes": [
     "conversation"
@@ -1502,7 +1502,7 @@
    "fr": "C’est-à-dire",
    "pt": "ou seja",
    "kind": "expression",
-   "rank": 820,
+   "rank": 2330,
    "level": "A2",
    "themes": [
     "liaison"
@@ -1518,7 +1518,7 @@
    "fr": "Enfin / je veux dire",
    "pt": "quer dizer",
    "kind": "expression",
-   "rank": 830,
+   "rank": 2890,
    "level": "A2",
    "themes": [
     "liaison",
@@ -1535,7 +1535,7 @@
    "fr": "J’ai envie de",
    "pt": "apetece-me",
    "kind": "expression",
-   "rank": 840,
+   "rank": 3030,
    "level": "A2",
    "themes": [
     "envie",
@@ -1556,7 +1556,7 @@
    "fr": "J’aimerais",
    "pt": "gostava de",
    "kind": "expression",
-   "rank": 850,
+   "rank": 2460,
    "level": "A2",
    "themes": [
     "envie",
@@ -1577,7 +1577,7 @@
    "fr": "Tu me manques / J’ai la nostalgie",
    "pt": "tenho saudades",
    "kind": "expression",
-   "rank": 860,
+   "rank": 2560,
    "level": "A2",
    "themes": [
     "émotions"
@@ -1594,7 +1594,7 @@
    "fr": "J’en ai marre (de)",
    "pt": "estou farto",
    "kind": "expression",
-   "rank": 870,
+   "rank": 2690,
    "level": "A2",
    "themes": [
     "émotions"
@@ -1614,7 +1614,7 @@
    "fr": "Je suis en train de travailler",
    "pt": "estou a trabalhar",
    "kind": "expression",
-   "rank": 880,
+   "rank": 2730,
    "level": "A1",
    "themes": [
     "travail",
@@ -1632,7 +1632,7 @@
    "fr": "J’attends (en ce moment)",
    "pt": "estou à espera",
    "kind": "expression",
-   "rank": 890,
+   "rank": 2860,
    "level": "A2",
    "themes": [
     "temps"
@@ -1648,7 +1648,7 @@
    "fr": "Tu as raison",
    "pt": "tens razão",
    "kind": "expression",
-   "rank": 900,
+   "rank": 2590,
    "level": "A1",
    "themes": [
     "opinion"
@@ -1665,7 +1665,7 @@
    "fr": "Je suis d’accord",
    "pt": "concordo",
    "kind": "expression",
-   "rank": 910,
+   "rank": 2790,
    "level": "A2",
    "themes": [
     "opinion"
@@ -1685,7 +1685,7 @@
    "fr": "Je n’en ai aucune idée",
    "pt": "não faço ideia",
    "kind": "expression",
-   "rank": 920,
+   "rank": 3160,
    "level": "A2",
    "themes": [
     "conversation"
@@ -1701,7 +1701,7 @@
    "fr": "Ça ne vaut pas la peine",
    "pt": "não vale a pena",
    "kind": "expression",
-   "rank": 930,
+   "rank": 2930,
    "level": "A2",
    "themes": [
     "opinion"
@@ -1718,7 +1718,7 @@
    "fr": "À mon avis",
    "pt": "na minha opinião",
    "kind": "expression",
-   "rank": 940,
+   "rank": 3060,
    "level": "A2",
    "themes": [
     "opinion"
@@ -1737,7 +1737,7 @@
    "fr": "Il me semble que",
    "pt": "parece-me que",
    "kind": "expression",
-   "rank": 950,
+   "rank": 3190,
    "level": "B1",
    "themes": [
     "opinion"
@@ -1753,7 +1753,7 @@
    "fr": "Il faut",
    "pt": "é preciso",
    "kind": "expression",
-   "rank": 960,
+   "rank": 2830,
    "level": "A2",
    "themes": [
     "obligation"
@@ -1770,7 +1770,7 @@
    "fr": "Je devrais",
    "pt": "devia",
    "kind": "expression",
-   "rank": 970,
+   "rank": 3230,
    "level": "A2",
    "themes": [
     "obligation",
@@ -1791,7 +1791,7 @@
    "fr": "J’ai faim",
    "pt": "tenho fome",
    "kind": "expression",
-   "rank": 980,
+   "rank": 2960,
    "level": "A1",
    "themes": [
     "besoin",
@@ -1809,7 +1809,7 @@
    "fr": "J’ai sommeil",
    "pt": "tenho sono",
    "kind": "expression",
-   "rank": 990,
+   "rank": 3090,
    "level": "A1",
    "themes": [
     "besoin"
@@ -1825,7 +1825,7 @@
    "fr": "Je suis pressé(e)",
    "pt": "estou com pressa",
    "kind": "expression",
-   "rank": 1000,
+   "rank": 2990,
    "level": "A2",
    "themes": [
     "temps"
@@ -1844,7 +1844,7 @@
    "fr": "De temps en temps",
    "pt": "de vez em quando",
    "kind": "expression",
-   "rank": 1010,
+   "rank": 3130,
    "level": "A2",
    "themes": [
     "temps"
@@ -1863,7 +1863,7 @@
    "fr": "Parfois",
    "pt": "às vezes",
    "kind": "mot",
-   "rank": 1020,
+   "rank": 3260,
    "level": "A1",
    "themes": [
     "temps"
@@ -1879,7 +1879,7 @@
    "fr": "Jamais",
    "pt": "nunca",
    "kind": "mot",
-   "rank": 1030,
+   "rank": 3390,
    "level": "A1",
    "themes": [
     "temps"
@@ -1895,7 +1895,7 @@
    "fr": "Toujours",
    "pt": "sempre",
    "kind": "mot",
-   "rank": 1040,
+   "rank": 3530,
    "level": "A1",
    "themes": [
     "temps"
@@ -1912,7 +1912,7 @@
    "fr": "Ne… plus",
    "pt": "já não",
    "kind": "expression",
-   "rank": 1050,
+   "rank": 3660,
    "level": "A2",
    "themes": [
     "temps"
@@ -1928,7 +1928,7 @@
    "fr": "Dans (+ durée)",
    "pt": "daqui a",
    "kind": "expression",
-   "rank": 1060,
+   "rank": 3690,
    "level": "A2",
    "themes": [
     "temps"
@@ -1947,7 +1947,7 @@
    "fr": "Depuis / il y a (+ durée)",
    "pt": "há",
    "kind": "mot",
-   "rank": 1070,
+   "rank": 3790,
    "level": "A2",
    "themes": [
     "temps"
@@ -1964,7 +1964,7 @@
    "fr": "Hier",
    "pt": "ontem",
    "kind": "mot",
-   "rank": 1080,
+   "rank": 3830,
    "level": "A1",
    "themes": [
     "temps"
@@ -1981,7 +1981,7 @@
    "fr": "Aujourd’hui",
    "pt": "hoje",
    "kind": "mot",
-   "rank": 1090,
+   "rank": 3860,
    "level": "A1",
    "themes": [
     "temps"
@@ -1997,7 +1997,7 @@
    "fr": "Demain",
    "pt": "amanhã",
    "kind": "mot",
-   "rank": 1100,
+   "rank": 3930,
    "level": "A1",
    "themes": [
     "temps"
@@ -2014,7 +2014,7 @@
    "fr": "Maintenant",
    "pt": "agora",
    "kind": "mot",
-   "rank": 1110,
+   "rank": 3960,
    "level": "A1",
    "themes": [
     "temps"
@@ -2030,7 +2030,7 @@
    "fr": "Après / ensuite",
    "pt": "depois",
    "kind": "mot",
-   "rank": 1120,
+   "rank": 3990,
    "level": "A1",
    "themes": [
     "temps",
@@ -2047,7 +2047,7 @@
    "fr": "Tôt",
    "pt": "cedo",
    "kind": "mot",
-   "rank": 1130,
+   "rank": 4060,
    "level": "A1",
    "themes": [
     "temps"
@@ -2064,7 +2064,7 @@
    "fr": "Tard",
    "pt": "tarde",
    "kind": "mot",
-   "rank": 1140,
+   "rank": 4090,
    "level": "A1",
    "themes": [
     "temps"
@@ -2081,7 +2081,7 @@
    "fr": "Le week-end",
    "pt": "o fim de semana",
    "kind": "nom",
-   "rank": 1150,
+   "rank": 510,
    "level": "A1",
    "themes": [
     "temps",
@@ -2098,7 +2098,7 @@
    "fr": "Commencer",
    "pt": "começar",
    "kind": "verbe",
-   "rank": 1160,
+   "rank": 1220,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2114,7 +2114,7 @@
    "fr": "Finir / terminer",
    "pt": "acabar",
    "kind": "verbe",
-   "rank": 1170,
+   "rank": 1270,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2133,7 +2133,7 @@
    "fr": "Penser / réfléchir",
    "pt": "pensar",
    "kind": "verbe",
-   "rank": 1180,
+   "rank": 1320,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2150,7 +2150,7 @@
    "fr": "Entendre / écouter",
    "pt": "ouvir",
    "kind": "verbe",
-   "rank": 1190,
+   "rank": 1370,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -2168,7 +2168,7 @@
    "fr": "Se sentir",
    "pt": "sentir-se",
    "kind": "verbe",
-   "rank": 1200,
+   "rank": 1420,
    "level": "A2",
    "themes": [
     "santé",
@@ -2186,7 +2186,7 @@
    "fr": "Trouver / retrouver",
    "pt": "encontrar",
    "kind": "verbe",
-   "rank": 1210,
+   "rank": 1470,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2203,7 +2203,7 @@
    "fr": "Demander (qqch) / commander",
    "pt": "pedir",
    "kind": "verbe",
-   "rank": 1220,
+   "rank": 1520,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -2221,7 +2221,7 @@
    "fr": "Demander (une question)",
    "pt": "perguntar",
    "kind": "verbe",
-   "rank": 1230,
+   "rank": 1570,
    "level": "A1",
    "themes": [
     "communication"
@@ -2237,7 +2237,7 @@
    "fr": "Payer",
    "pt": "pagar",
    "kind": "verbe",
-   "rank": 1240,
+   "rank": 1620,
    "level": "A1",
    "themes": [
     "courses",
@@ -2254,7 +2254,7 @@
    "fr": "Acheter",
    "pt": "comprar",
    "kind": "verbe",
-   "rank": 1250,
+   "rank": 1670,
    "level": "A1",
    "themes": [
     "courses"
@@ -2270,7 +2270,7 @@
    "fr": "Travailler",
    "pt": "trabalhar",
    "kind": "verbe",
-   "rank": 1260,
+   "rank": 1720,
    "level": "A1",
    "themes": [
     "travail"
@@ -2286,7 +2286,7 @@
    "fr": "Étudier",
    "pt": "estudar",
    "kind": "verbe",
-   "rank": 1270,
+   "rank": 1770,
    "level": "A1",
    "themes": [
     "études"
@@ -2302,7 +2302,7 @@
    "fr": "Habiter",
    "pt": "morar",
    "kind": "verbe",
-   "rank": 1280,
+   "rank": 1820,
    "level": "A1",
    "themes": [
     "maison"
@@ -2321,7 +2321,7 @@
    "fr": "Connaître / faire la connaissance",
    "pt": "conhecer",
    "kind": "verbe",
-   "rank": 1290,
+   "rank": 1870,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2338,7 +2338,7 @@
    "fr": "Sembler / avoir l’air",
    "pt": "parecer",
    "kind": "verbe",
-   "rank": 1300,
+   "rank": 1920,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -2354,7 +2354,7 @@
    "fr": "Aider",
    "pt": "ajudar",
    "kind": "verbe",
-   "rank": 1310,
+   "rank": 1970,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2370,7 +2370,7 @@
    "fr": "Appeler (téléphoner)",
    "pt": "ligar",
    "kind": "verbe",
-   "rank": 1320,
+   "rank": 2020,
    "level": "A1",
    "themes": [
     "communication"
@@ -2390,7 +2390,7 @@
    "fr": "Prendre (bus, train) / attraper",
    "pt": "apanhar",
    "kind": "verbe",
-   "rank": 1330,
+   "rank": 2070,
    "level": "A2",
    "themes": [
     "transports"
@@ -2407,7 +2407,7 @@
    "fr": "Passer",
    "pt": "passar",
    "kind": "verbe",
-   "rank": 1340,
+   "rank": 2120,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2423,7 +2423,7 @@
    "fr": "Perdre / rater",
    "pt": "perder",
    "kind": "verbe",
-   "rank": 1350,
+   "rank": 2170,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2439,7 +2439,7 @@
    "fr": "Dîner",
    "pt": "jantar",
    "kind": "verbe",
-   "rank": 1360,
+   "rank": 2220,
    "level": "A1",
    "themes": [
     "nourriture",
@@ -2457,7 +2457,7 @@
    "fr": "Déjeuner",
    "pt": "almoçar",
    "kind": "verbe",
-   "rank": 1370,
+   "rank": 2270,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -2473,7 +2473,7 @@
    "fr": "Boire",
    "pt": "beber",
    "kind": "verbe",
-   "rank": 1380,
+   "rank": 2320,
    "level": "A1",
    "themes": [
     "nourriture",
@@ -2490,7 +2490,7 @@
    "fr": "Manger",
    "pt": "comer",
    "kind": "verbe",
-   "rank": 1390,
+   "rank": 2370,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -2506,7 +2506,7 @@
    "fr": "Dormir",
    "pt": "dormir",
    "kind": "verbe",
-   "rank": 1400,
+   "rank": 2420,
    "level": "A1",
    "themes": [
     "maison"
@@ -2523,7 +2523,7 @@
    "fr": "Se réveiller",
    "pt": "acordar",
    "kind": "verbe",
-   "rank": 1410,
+   "rank": 2470,
    "level": "A1",
    "themes": [
     "maison"
@@ -2539,7 +2539,7 @@
    "fr": "Se lever",
    "pt": "levantar-se",
    "kind": "verbe",
-   "rank": 1420,
+   "rank": 2520,
    "level": "A2",
    "themes": [
     "maison"
@@ -2555,7 +2555,7 @@
    "fr": "Ouvrir",
    "pt": "abrir",
    "kind": "verbe",
-   "rank": 1430,
+   "rank": 2570,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2571,7 +2571,7 @@
    "fr": "Fermer",
    "pt": "fechar",
    "kind": "verbe",
-   "rank": 1440,
+   "rank": 2620,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -2587,7 +2587,7 @@
    "fr": "Conduire",
    "pt": "conduzir",
    "kind": "verbe",
-   "rank": 1450,
+   "rank": 2670,
    "level": "A2",
    "themes": [
     "transports"
@@ -2604,7 +2604,7 @@
    "fr": "Trouver / obtenir / réparer",
    "pt": "arranjar",
    "kind": "verbe",
-   "rank": 1460,
+   "rank": 2720,
    "level": "A2",
    "themes": [
     "travail",
@@ -2622,7 +2622,7 @@
    "fr": "Réserver / fixer (un rendez-vous)",
    "pt": "marcar",
    "kind": "verbe",
-   "rank": 1470,
+   "rank": 2770,
    "level": "A2",
    "themes": [
     "santé",
@@ -2643,7 +2643,7 @@
    "fr": "Convenir / prévoir ensemble",
    "pt": "combinar",
    "kind": "verbe",
-   "rank": 1480,
+   "rank": 2820,
    "level": "A2",
    "themes": [
     "sorties",
@@ -2661,7 +2661,7 @@
    "fr": "Profiter",
    "pt": "aproveitar",
    "kind": "verbe",
-   "rank": 1490,
+   "rank": 2870,
    "level": "A2",
    "themes": [
     "sorties"
@@ -2677,7 +2677,7 @@
    "fr": "Changer / déménager",
    "pt": "mudar",
    "kind": "verbe",
-   "rank": 1500,
+   "rank": 2920,
    "level": "A2",
    "themes": [
     "maison",
@@ -2695,7 +2695,7 @@
    "fr": "S’inquiéter",
    "pt": "preocupar-se",
    "kind": "verbe",
-   "rank": 1510,
+   "rank": 2970,
    "level": "A2",
    "themes": [
     "émotions"
@@ -2711,7 +2711,7 @@
    "fr": "S’amuser",
    "pt": "divertir-se",
    "kind": "verbe",
-   "rank": 1520,
+   "rank": 3020,
    "level": "A2",
    "themes": [
     "sorties",
@@ -2729,7 +2729,7 @@
    "fr": "Lire",
    "pt": "ler",
    "kind": "verbe",
-   "rank": 1530,
+   "rank": 3070,
    "level": "A1",
    "themes": [
     "loisirs"
@@ -2745,7 +2745,7 @@
    "fr": "Écrire",
    "pt": "escrever",
    "kind": "verbe",
-   "rank": 1540,
+   "rank": 3120,
    "level": "A1",
    "themes": [
     "communication"
@@ -2761,7 +2761,7 @@
    "fr": "Jouer (sport, jeu)",
    "pt": "jogar",
    "kind": "verbe",
-   "rank": 1550,
+   "rank": 3170,
    "level": "A1",
    "themes": [
     "loisirs"
@@ -2778,7 +2778,7 @@
    "fr": "Louer",
    "pt": "alugar",
    "kind": "verbe",
-   "rank": 1560,
+   "rank": 3220,
    "level": "A2",
    "themes": [
     "maison",
@@ -2795,7 +2795,7 @@
    "fr": "Gagner",
    "pt": "ganhar",
    "kind": "verbe",
-   "rank": 1570,
+   "rank": 3270,
    "level": "A1",
    "themes": [
     "loisirs",
@@ -2812,7 +2812,7 @@
    "fr": "Aller chercher",
    "pt": "ir buscar",
    "kind": "verbe",
-   "rank": 1580,
+   "rank": 3320,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -2832,7 +2832,7 @@
    "fr": "Être partant (familier)",
    "pt": "alinhar",
    "kind": "verbe",
-   "rank": 1590,
+   "rank": 3370,
    "level": "B1",
    "themes": [
     "sorties",
@@ -2850,7 +2850,7 @@
    "fr": "Les toilettes / la salle de bain",
    "pt": "a casa de banho",
    "kind": "nom",
-   "rank": 1600,
+   "rank": 1710,
    "level": "A1",
    "themes": [
     "maison",
@@ -2868,7 +2868,7 @@
    "fr": "Le téléphone portable",
    "pt": "o telemóvel",
    "kind": "nom",
-   "rank": 1610,
+   "rank": 1780,
    "level": "A1",
    "themes": [
     "technologie"
@@ -2885,7 +2885,7 @@
    "fr": "Le bus",
    "pt": "o autocarro",
    "kind": "nom",
-   "rank": 1620,
+   "rank": 1910,
    "level": "A1",
    "themes": [
     "transports"
@@ -2902,7 +2902,7 @@
    "fr": "Le train",
    "pt": "o comboio",
    "kind": "nom",
-   "rank": 1630,
+   "rank": 2040,
    "level": "A1",
    "themes": [
     "transports"
@@ -2919,7 +2919,7 @@
    "fr": "L’arrêt (de bus)",
    "pt": "a paragem",
    "kind": "nom",
-   "rank": 1640,
+   "rank": 2180,
    "level": "A2",
    "themes": [
     "transports"
@@ -2936,7 +2936,7 @@
    "fr": "Le billet / ticket",
    "pt": "o bilhete",
    "kind": "nom",
-   "rank": 1650,
+   "rank": 2310,
    "level": "A1",
    "themes": [
     "transports",
@@ -2953,7 +2953,7 @@
    "fr": "Le petit-déjeuner",
    "pt": "o pequeno-almoço",
    "kind": "nom",
-   "rank": 1660,
+   "rank": 2210,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -2970,7 +2970,7 @@
    "fr": "Le déjeuner",
    "pt": "o almoço",
    "kind": "nom",
-   "rank": 1670,
+   "rank": 2340,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -2986,7 +2986,7 @@
    "fr": "Le serveur",
    "pt": "o empregado",
    "kind": "nom",
-   "rank": 1680,
+   "rank": 2380,
    "level": "A1",
    "themes": [
     "restaurant"
@@ -3006,7 +3006,7 @@
    "fr": "L’addition",
    "pt": "a conta",
    "kind": "nom",
-   "rank": 1690,
+   "rank": 2510,
    "level": "A1",
    "themes": [
     "restaurant"
@@ -3023,7 +3023,7 @@
    "fr": "Le menu / la carte",
    "pt": "a ementa",
    "kind": "nom",
-   "rank": 1700,
+   "rank": 2640,
    "level": "A2",
    "themes": [
     "restaurant"
@@ -3040,7 +3040,7 @@
    "fr": "Un expresso (à Lisbonne)",
    "pt": "uma bica",
    "kind": "nom",
-   "rank": 1710,
+   "rank": 2880,
    "level": "A2",
    "themes": [
     "restaurant",
@@ -3062,7 +3062,7 @@
    "fr": "Un café au lait (en verre)",
    "pt": "um galão",
    "kind": "nom",
-   "rank": 1720,
+   "rank": 3010,
    "level": "A2",
    "themes": [
     "restaurant",
@@ -3079,7 +3079,7 @@
    "fr": "Une bière pression",
    "pt": "uma imperial",
    "kind": "nom",
-   "rank": 1730,
+   "rank": 3140,
    "level": "A2",
    "themes": [
     "restaurant",
@@ -3100,7 +3100,7 @@
    "fr": "Le jus",
    "pt": "o sumo",
    "kind": "nom",
-   "rank": 1740,
+   "rank": 2480,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -3117,7 +3117,7 @@
    "fr": "L’eau",
    "pt": "a água",
    "kind": "nom",
-   "rank": 1750,
+   "rank": 2610,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -3134,7 +3134,7 @@
    "fr": "Le verre",
    "pt": "o copo",
    "kind": "nom",
-   "rank": 1760,
+   "rank": 2740,
    "level": "A1",
    "themes": [
     "nourriture",
@@ -3151,7 +3151,7 @@
    "fr": "L’assiette / le plat",
    "pt": "o prato",
    "kind": "nom",
-   "rank": 1770,
+   "rank": 3310,
    "level": "A1",
    "themes": [
     "nourriture",
@@ -3168,7 +3168,7 @@
    "fr": "Le pain",
    "pt": "o pão",
    "kind": "nom",
-   "rank": 1780,
+   "rank": 3180,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -3185,7 +3185,7 @@
    "fr": "L’argent",
    "pt": "o dinheiro",
    "kind": "nom",
-   "rank": 1790,
+   "rank": 2780,
    "level": "A1",
    "themes": [
     "courses"
@@ -3201,7 +3201,7 @@
    "fr": "Le distributeur / la carte bancaire",
    "pt": "o multibanco",
    "kind": "nom",
-   "rank": 1800,
+   "rank": 2910,
    "level": "A2",
    "themes": [
     "courses"
@@ -3218,7 +3218,7 @@
    "fr": "L’ami",
    "pt": "o amigo",
    "kind": "nom",
-   "rank": 1810,
+   "rank": 2810,
    "level": "A1",
    "themes": [
     "relations"
@@ -3235,7 +3235,7 @@
    "fr": "Le copain (petit ami)",
    "pt": "o namorado",
    "kind": "nom",
-   "rank": 1820,
+   "rank": 2940,
    "level": "A1",
    "themes": [
     "relations"
@@ -3252,7 +3252,7 @@
    "fr": "La fille / jeune femme",
    "pt": "a rapariga",
    "kind": "nom",
-   "rank": 1830,
+   "rank": 3080,
    "level": "A1",
    "themes": [
     "relations"
@@ -3269,7 +3269,7 @@
    "fr": "Le garçon / jeune homme",
    "pt": "o rapaz",
    "kind": "nom",
-   "rank": 1840,
+   "rank": 3210,
    "level": "A1",
    "themes": [
     "relations"
@@ -3285,7 +3285,7 @@
    "fr": "L’enfant / le gamin",
    "pt": "o miúdo",
    "kind": "nom",
-   "rank": 1850,
+   "rank": 3340,
    "level": "A2",
    "themes": [
     "relations"
@@ -3305,7 +3305,7 @@
    "fr": "Les parents",
    "pt": "os pais",
    "kind": "nom",
-   "rank": 1860,
+   "rank": 3480,
    "level": "A1",
    "themes": [
     "relations"
@@ -3322,7 +3322,7 @@
    "fr": "On / nous (familier)",
    "pt": "a gente",
    "kind": "mot",
-   "rank": 1870,
+   "rank": 3290,
    "level": "A2",
    "themes": [
     "conversation"
@@ -3339,7 +3339,7 @@
    "fr": "Le travail",
    "pt": "o trabalho",
    "kind": "nom",
-   "rank": 1880,
+   "rank": 3040,
    "level": "A1",
    "themes": [
     "travail"
@@ -3355,7 +3355,7 @@
    "fr": "L’emploi / le poste",
    "pt": "o emprego",
    "kind": "nom",
-   "rank": 1890,
+   "rank": 3240,
    "level": "A2",
    "themes": [
     "travail"
@@ -3372,7 +3372,7 @@
    "fr": "La réunion",
    "pt": "a reunião",
    "kind": "nom",
-   "rank": 1900,
+   "rank": 3380,
    "level": "A2",
    "themes": [
     "travail"
@@ -3388,7 +3388,7 @@
    "fr": "Le cours",
    "pt": "a aula",
    "kind": "nom",
-   "rank": 1910,
+   "rank": 3110,
    "level": "A1",
    "themes": [
     "études"
@@ -3404,7 +3404,7 @@
    "fr": "La fac",
    "pt": "a faculdade",
    "kind": "nom",
-   "rank": 1920,
+   "rank": 3280,
    "level": "A2",
    "themes": [
     "études"
@@ -3420,7 +3420,7 @@
    "fr": "L’examen",
    "pt": "o exame",
    "kind": "nom",
-   "rank": 1930,
+   "rank": 3410,
    "level": "A1",
    "themes": [
     "études"
@@ -3436,7 +3436,7 @@
    "fr": "Les vacances",
    "pt": "as férias",
    "kind": "nom",
-   "rank": 1940,
+   "rank": 3510,
    "level": "A1",
    "themes": [
     "sorties",
@@ -3453,7 +3453,7 @@
    "fr": "La plage",
    "pt": "a praia",
    "kind": "nom",
-   "rank": 1950,
+   "rank": 3640,
    "level": "A1",
    "themes": [
     "sorties"
@@ -3469,7 +3469,7 @@
    "fr": "La fête",
    "pt": "a festa",
    "kind": "nom",
-   "rank": 1960,
+   "rank": 3780,
    "level": "A1",
    "themes": [
     "sorties"
@@ -3485,7 +3485,7 @@
    "fr": "Le match / le jeu",
    "pt": "o jogo",
    "kind": "nom",
-   "rank": 1970,
+   "rank": 3540,
    "level": "A1",
    "themes": [
     "loisirs"
@@ -3501,7 +3501,7 @@
    "fr": "Le temps (durée et météo)",
    "pt": "o tempo",
    "kind": "nom",
-   "rank": 1980,
+   "rank": 3680,
    "level": "A1",
    "themes": [
     "temps"
@@ -3518,7 +3518,7 @@
    "fr": "La semaine",
    "pt": "a semana",
    "kind": "nom",
-   "rank": 1990,
+   "rank": 3810,
    "level": "A1",
    "themes": [
     "temps"
@@ -3535,7 +3535,7 @@
    "fr": "La fois",
    "pt": "a vez",
    "kind": "nom",
-   "rank": 2000,
+   "rank": 3940,
    "level": "A1",
    "themes": [
     "temps"
@@ -3551,7 +3551,7 @@
    "fr": "Un morceau / un peu",
    "pt": "um bocado",
    "kind": "nom",
-   "rank": 2010,
+   "rank": 3610,
    "level": "A2",
    "themes": [
     "conversation"
@@ -3571,7 +3571,7 @@
    "fr": "La chose",
    "pt": "a coisa",
    "kind": "nom",
-   "rank": 2020,
+   "rank": 3740,
    "level": "A1",
    "themes": [
     "conversation"
@@ -3588,7 +3588,7 @@
    "fr": "Le problème",
    "pt": "o problema",
    "kind": "nom",
-   "rank": 2030,
+   "rank": 3880,
    "level": "A1",
    "themes": [
     "conversation"
@@ -3604,7 +3604,7 @@
    "fr": "L’idée",
    "pt": "a ideia",
    "kind": "nom",
-   "rank": 2040,
+   "rank": 4010,
    "level": "A1",
    "themes": [
     "conversation"
@@ -3620,7 +3620,7 @@
    "fr": "Le bruit",
    "pt": "o barulho",
    "kind": "nom",
-   "rank": 2050,
+   "rank": 4040,
    "level": "A2",
    "themes": [
     "maison",
@@ -3637,7 +3637,7 @@
    "fr": "La circulation",
    "pt": "o trânsito",
    "kind": "nom",
-   "rank": 2060,
+   "rank": 4180,
    "level": "A2",
    "themes": [
     "transports",
@@ -3654,7 +3654,7 @@
    "fr": "La clé",
    "pt": "a chave",
    "kind": "nom",
-   "rank": 2070,
+   "rank": 4210,
    "level": "A1",
    "themes": [
     "maison"
@@ -3670,7 +3670,7 @@
    "fr": "La chambre",
    "pt": "o quarto",
    "kind": "nom",
-   "rank": 2080,
+   "rank": 4340,
    "level": "A1",
    "themes": [
     "maison"
@@ -3687,7 +3687,7 @@
    "fr": "Le frigo",
    "pt": "o frigorífico",
    "kind": "nom",
-   "rank": 2090,
+   "rank": 4480,
    "level": "A2",
    "themes": [
     "maison"
@@ -3704,7 +3704,7 @@
    "fr": "L’écran",
    "pt": "o ecrã",
    "kind": "nom",
-   "rank": 2100,
+   "rank": 4140,
    "level": "B1",
    "themes": [
     "technologie"
@@ -3721,7 +3721,7 @@
    "fr": "Le médecin",
    "pt": "o médico",
    "kind": "nom",
-   "rank": 2110,
+   "rank": 4310,
    "level": "A1",
    "themes": [
     "santé"
@@ -3737,7 +3737,7 @@
    "fr": "Le rhume",
    "pt": "a constipação",
    "kind": "nom",
-   "rank": 2120,
+   "rank": 4440,
    "level": "A2",
    "themes": [
     "santé"
@@ -3754,7 +3754,7 @@
    "fr": "J’ai mal à…",
    "pt": "dói-me",
    "kind": "expression",
-   "rank": 2130,
+   "rank": 3330,
    "level": "A2",
    "themes": [
     "santé"
@@ -3774,7 +3774,7 @@
    "fr": "Le trajet en voiture offert",
    "pt": "a boleia",
    "kind": "nom",
-   "rank": 2140,
+   "rank": 4570,
    "level": "B1",
    "themes": [
     "transports"
@@ -3791,7 +3791,7 @@
    "fr": "La pâtisserie-café",
    "pt": "a pastelaria",
    "kind": "nom",
-   "rank": 2150,
+   "rank": 4920,
    "level": "A2",
    "themes": [
     "ville",
@@ -3809,7 +3809,7 @@
    "fr": "Bon / bien",
    "pt": "bom",
    "kind": "adjectif",
-   "rank": 2160,
+   "rank": 450,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -3826,7 +3826,7 @@
    "fr": "Mignon / sympa / joli",
    "pt": "giro",
    "kind": "adjectif",
-   "rank": 2170,
+   "rank": 550,
    "level": "A2",
    "themes": [
     "adjectifs",
@@ -3848,7 +3848,7 @@
    "fr": "Cool / sympa",
    "pt": "fixe",
    "kind": "adjectif",
-   "rank": 2180,
+   "rank": 650,
    "level": "A2",
    "themes": [
     "adjectifs",
@@ -3869,7 +3869,7 @@
    "fr": "Sympathique / gentil",
    "pt": "simpático",
    "kind": "adjectif",
-   "rank": 2190,
+   "rank": 750,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -3890,7 +3890,7 @@
    "fr": "Pénible / ennuyeux",
    "pt": "chato",
    "kind": "adjectif",
-   "rank": 2200,
+   "rank": 850,
    "level": "A2",
    "themes": [
     "adjectifs",
@@ -3908,7 +3908,7 @@
    "fr": "C’est barbant",
    "pt": "é uma seca",
    "kind": "expression",
-   "rank": 2210,
+   "rank": 3360,
    "level": "B1",
    "themes": [
     "opinion"
@@ -3928,7 +3928,7 @@
    "fr": "Drôle",
    "pt": "engraçado",
    "kind": "adjectif",
-   "rank": 2220,
+   "rank": 950,
    "level": "A2",
    "themes": [
     "adjectifs"
@@ -3944,7 +3944,7 @@
    "fr": "Cher",
    "pt": "caro",
    "kind": "adjectif",
-   "rank": 2230,
+   "rank": 1050,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -3962,7 +3962,7 @@
    "fr": "Pas cher / bon marché",
    "pt": "barato",
    "kind": "adjectif",
-   "rank": 2240,
+   "rank": 1150,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -3979,7 +3979,7 @@
    "fr": "Facile",
    "pt": "fácil",
    "kind": "adjectif",
-   "rank": 2250,
+   "rank": 1250,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -3995,7 +3995,7 @@
    "fr": "Difficile",
    "pt": "difícil",
    "kind": "adjectif",
-   "rank": 2260,
+   "rank": 1350,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4011,7 +4011,7 @@
    "fr": "Plein / bondé",
    "pt": "cheio",
    "kind": "adjectif",
-   "rank": 2270,
+   "rank": 1550,
    "level": "A2",
    "themes": [
     "adjectifs"
@@ -4028,7 +4028,7 @@
    "fr": "Occupé",
    "pt": "ocupado",
    "kind": "adjectif",
-   "rank": 2280,
+   "rank": 1650,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -4045,7 +4045,7 @@
    "fr": "Libre",
    "pt": "livre",
    "kind": "adjectif",
-   "rank": 2290,
+   "rank": 1850,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4061,7 +4061,7 @@
    "fr": "Content",
    "pt": "contente",
    "kind": "adjectif",
-   "rank": 2300,
+   "rank": 1950,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -4081,7 +4081,7 @@
    "fr": "Inquiet",
    "pt": "preocupado",
    "kind": "adjectif",
-   "rank": 2310,
+   "rank": 2150,
    "level": "A2",
    "themes": [
     "adjectifs",
@@ -4098,7 +4098,7 @@
    "fr": "Malade",
    "pt": "doente",
    "kind": "adjectif",
-   "rank": 2320,
+   "rank": 2250,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -4115,7 +4115,7 @@
    "fr": "Juste / exact",
    "pt": "certo",
    "kind": "adjectif",
-   "rank": 2330,
+   "rank": 2450,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4132,7 +4132,7 @@
    "fr": "Près",
    "pt": "perto",
    "kind": "mot",
-   "rank": 2340,
+   "rank": 3430,
    "level": "A1",
    "themes": [
     "ville"
@@ -4149,7 +4149,7 @@
    "fr": "Loin",
    "pt": "longe",
    "kind": "mot",
-   "rank": 2350,
+   "rank": 3560,
    "level": "A1",
    "themes": [
     "ville"
@@ -4165,7 +4165,7 @@
    "fr": "Chaud",
    "pt": "quente",
    "kind": "adjectif",
-   "rank": 2360,
+   "rank": 2650,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4182,7 +4182,7 @@
    "fr": "Froid",
    "pt": "frio",
    "kind": "adjectif",
-   "rank": 2370,
+   "rank": 2850,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4198,7 +4198,7 @@
    "fr": "Prochain",
    "pt": "próximo",
    "kind": "adjectif",
-   "rank": 2380,
+   "rank": 2950,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -4215,7 +4215,7 @@
    "fr": "Dernier",
    "pt": "último",
    "kind": "adjectif",
-   "rank": 2390,
+   "rank": 3150,
    "level": "A1",
    "themes": [
     "adjectifs",
@@ -4235,7 +4235,7 @@
    "fr": "Meilleur / mieux",
    "pt": "melhor",
    "kind": "adjectif",
-   "rank": 2400,
+   "rank": 3250,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -4252,7 +4252,7 @@
    "fr": "Énormément / très",
    "pt": "imenso",
    "kind": "mot",
-   "rank": 2410,
+   "rank": 3460,
    "level": "A2",
    "themes": [
     "conversation"
@@ -4272,7 +4272,7 @@
    "fr": "Trop",
    "pt": "demasiado",
    "kind": "mot",
-   "rank": 2420,
+   "rank": 3590,
    "level": "A2",
    "themes": [
     "conversation"
@@ -4288,7 +4288,7 @@
    "fr": "Assez / pas mal",
    "pt": "bastante",
    "kind": "mot",
-   "rank": 2430,
+   "rank": 3730,
    "level": "A2",
    "themes": [
     "conversation"
@@ -4304,7 +4304,7 @@
    "fr": "Oui",
    "pt": "sim",
    "kind": "mot",
-   "rank": 205,
+   "rank": 230,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4320,7 +4320,7 @@
    "fr": "Non / ne… pas",
    "pt": "não",
    "kind": "mot",
-   "rank": 225,
+   "rank": 360,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4337,7 +4337,7 @@
    "fr": "Salut / bonjour",
    "pt": "olá",
    "kind": "expression",
-   "rank": 245,
+   "rank": 460,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4353,7 +4353,7 @@
    "fr": "Bonjour (le matin)",
    "pt": "bom dia",
    "kind": "expression",
-   "rank": 265,
+   "rank": 490,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4370,7 +4370,7 @@
    "fr": "Bonjour (l’après-midi)",
    "pt": "boa tarde",
    "kind": "expression",
-   "rank": 285,
+   "rank": 630,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4386,7 +4386,7 @@
    "fr": "Bonsoir / bonne nuit",
    "pt": "boa noite",
    "kind": "expression",
-   "rank": 305,
+   "rank": 760,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4402,7 +4402,7 @@
    "fr": "Au revoir",
    "pt": "adeus",
    "kind": "expression",
-   "rank": 325,
+   "rank": 890,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4422,7 +4422,7 @@
    "fr": "De rien",
    "pt": "de nada",
    "kind": "expression",
-   "rank": 345,
+   "rank": 1030,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4438,7 +4438,7 @@
    "fr": "Excusez-moi (vous)",
    "pt": "desculpe",
    "kind": "expression",
-   "rank": 365,
+   "rank": 1160,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4458,7 +4458,7 @@
    "fr": "Enchanté(e)",
    "pt": "muito prazer",
    "kind": "expression",
-   "rank": 385,
+   "rank": 1290,
    "level": "A1",
    "themes": [
     "salutations"
@@ -4477,7 +4477,7 @@
    "fr": "Un / une (1)",
    "pt": "um",
    "kind": "mot",
-   "rank": 405,
+   "rank": 430,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4497,7 +4497,7 @@
    "fr": "Deux (2)",
    "pt": "dois",
    "kind": "mot",
-   "rank": 425,
+   "rank": 560,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4517,7 +4517,7 @@
    "fr": "Trois (3)",
    "pt": "três",
    "kind": "mot",
-   "rank": 445,
+   "rank": 690,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4533,7 +4533,7 @@
    "fr": "Quatre (4)",
    "pt": "quatro",
    "kind": "mot",
-   "rank": 465,
+   "rank": 830,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4550,7 +4550,7 @@
    "fr": "Cinq (5)",
    "pt": "cinco",
    "kind": "mot",
-   "rank": 485,
+   "rank": 960,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4566,7 +4566,7 @@
    "fr": "Six (6)",
    "pt": "seis",
    "kind": "mot",
-   "rank": 505,
+   "rank": 1090,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4582,7 +4582,7 @@
    "fr": "Sept (7)",
    "pt": "sete",
    "kind": "mot",
-   "rank": 525,
+   "rank": 1230,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4598,7 +4598,7 @@
    "fr": "Huit (8)",
    "pt": "oito",
    "kind": "mot",
-   "rank": 545,
+   "rank": 1360,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4614,7 +4614,7 @@
    "fr": "Neuf (9)",
    "pt": "nove",
    "kind": "mot",
-   "rank": 565,
+   "rank": 1490,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4630,7 +4630,7 @@
    "fr": "Dix (10)",
    "pt": "dez",
    "kind": "mot",
-   "rank": 585,
+   "rank": 1630,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4646,7 +4646,7 @@
    "fr": "Douze (12)",
    "pt": "doze",
    "kind": "mot",
-   "rank": 605,
+   "rank": 1760,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4663,7 +4663,7 @@
    "fr": "Quinze (15)",
    "pt": "quinze",
    "kind": "mot",
-   "rank": 625,
+   "rank": 1890,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4679,7 +4679,7 @@
    "fr": "Vingt (20)",
    "pt": "vinte",
    "kind": "mot",
-   "rank": 645,
+   "rank": 2030,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4696,7 +4696,7 @@
    "fr": "Trente (30)",
    "pt": "trinta",
    "kind": "mot",
-   "rank": 665,
+   "rank": 2160,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4713,7 +4713,7 @@
    "fr": "Cent (100)",
    "pt": "cem",
    "kind": "mot",
-   "rank": 685,
+   "rank": 2290,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4730,7 +4730,7 @@
    "fr": "Mille (1000)",
    "pt": "mil",
    "kind": "mot",
-   "rank": 705,
+   "rank": 2430,
    "level": "A2",
    "themes": [
     "nombres"
@@ -4746,7 +4746,7 @@
    "fr": "Premier / première",
    "pt": "primeiro",
    "kind": "adjectif",
-   "rank": 725,
+   "rank": 350,
    "level": "A1",
    "themes": [
     "nombres"
@@ -4765,7 +4765,7 @@
    "fr": "Midi",
    "pt": "o meio-dia",
    "kind": "nom",
-   "rank": 745,
+   "rank": 240,
    "level": "A1",
    "themes": [
     "temps"
@@ -4782,7 +4782,7 @@
    "fr": "Lundi",
    "pt": "a segunda-feira",
    "kind": "nom",
-   "rank": 765,
+   "rank": 280,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4802,7 +4802,7 @@
    "fr": "Mardi",
    "pt": "a terça-feira",
    "kind": "nom",
-   "rank": 785,
+   "rank": 410,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4821,7 +4821,7 @@
    "fr": "Mercredi",
    "pt": "a quarta-feira",
    "kind": "nom",
-   "rank": 805,
+   "rank": 540,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4840,7 +4840,7 @@
    "fr": "Jeudi",
    "pt": "a quinta-feira",
    "kind": "nom",
-   "rank": 825,
+   "rank": 680,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4860,7 +4860,7 @@
    "fr": "Vendredi",
    "pt": "a sexta-feira",
    "kind": "nom",
-   "rank": 845,
+   "rank": 810,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4879,7 +4879,7 @@
    "fr": "Samedi",
    "pt": "o sábado",
    "kind": "nom",
-   "rank": 865,
+   "rank": 940,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4895,7 +4895,7 @@
    "fr": "Dimanche",
    "pt": "o domingo",
    "kind": "nom",
-   "rank": 885,
+   "rank": 1080,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4912,7 +4912,7 @@
    "fr": "Janvier",
    "pt": "janeiro",
    "kind": "nom",
-   "rank": 905,
+   "rank": 1210,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4929,7 +4929,7 @@
    "fr": "Février",
    "pt": "fevereiro",
    "kind": "nom",
-   "rank": 925,
+   "rank": 1340,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4945,7 +4945,7 @@
    "fr": "Mars",
    "pt": "março",
    "kind": "nom",
-   "rank": 945,
+   "rank": 1480,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4961,7 +4961,7 @@
    "fr": "Avril",
    "pt": "abril",
    "kind": "nom",
-   "rank": 965,
+   "rank": 1610,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4977,7 +4977,7 @@
    "fr": "Mai",
    "pt": "maio",
    "kind": "nom",
-   "rank": 985,
+   "rank": 1740,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -4993,7 +4993,7 @@
    "fr": "Juin",
    "pt": "junho",
    "kind": "nom",
-   "rank": 1005,
+   "rank": 1880,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5010,7 +5010,7 @@
    "fr": "Juillet",
    "pt": "julho",
    "kind": "nom",
-   "rank": 1025,
+   "rank": 2010,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5026,7 +5026,7 @@
    "fr": "Août",
    "pt": "agosto",
    "kind": "nom",
-   "rank": 1045,
+   "rank": 2140,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5042,7 +5042,7 @@
    "fr": "Septembre",
    "pt": "setembro",
    "kind": "nom",
-   "rank": 1065,
+   "rank": 2280,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5058,7 +5058,7 @@
    "fr": "Octobre",
    "pt": "outubro",
    "kind": "nom",
-   "rank": 1085,
+   "rank": 2410,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5074,7 +5074,7 @@
    "fr": "Novembre",
    "pt": "novembro",
    "kind": "nom",
-   "rank": 1105,
+   "rank": 2540,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5090,7 +5090,7 @@
    "fr": "Décembre",
    "pt": "dezembro",
    "kind": "nom",
-   "rank": 1125,
+   "rank": 2680,
    "level": "A1",
    "themes": [
     "jours et mois"
@@ -5106,7 +5106,7 @@
    "fr": "Jour",
    "pt": "o dia",
    "kind": "nom",
-   "rank": 1145,
+   "rank": 380,
    "level": "A1",
    "themes": [
     "temps"
@@ -5122,7 +5122,7 @@
    "fr": "Mois",
    "pt": "o mês",
    "kind": "nom",
-   "rank": 1165,
+   "rank": 640,
    "level": "A1",
    "themes": [
     "temps"
@@ -5138,7 +5138,7 @@
    "fr": "An / année",
    "pt": "o ano",
    "kind": "nom",
-   "rank": 1185,
+   "rank": 780,
    "level": "A1",
    "themes": [
     "temps"
@@ -5155,7 +5155,7 @@
    "fr": "Heure",
    "pt": "a hora",
    "kind": "nom",
-   "rank": 1205,
+   "rank": 910,
    "level": "A1",
    "themes": [
     "temps"
@@ -5171,7 +5171,7 @@
    "fr": "Matin",
    "pt": "a manhã",
    "kind": "nom",
-   "rank": 1225,
+   "rank": 1040,
    "level": "A1",
    "themes": [
     "temps"
@@ -5188,7 +5188,7 @@
    "fr": "Soir / nuit",
    "pt": "a noite",
    "kind": "nom",
-   "rank": 1245,
+   "rank": 1180,
    "level": "A1",
    "themes": [
     "temps"
@@ -5204,7 +5204,7 @@
    "fr": "Famille",
    "pt": "a família",
    "kind": "nom",
-   "rank": 1265,
+   "rank": 340,
    "level": "A1",
    "themes": [
     "famille"
@@ -5220,7 +5220,7 @@
    "fr": "Père",
    "pt": "o pai",
    "kind": "nom",
-   "rank": 1285,
+   "rank": 480,
    "level": "A1",
    "themes": [
     "famille"
@@ -5237,7 +5237,7 @@
    "fr": "Mère",
    "pt": "a mãe",
    "kind": "nom",
-   "rank": 1305,
+   "rank": 610,
    "level": "A1",
    "themes": [
     "famille"
@@ -5253,7 +5253,7 @@
    "fr": "Frère",
    "pt": "o irmão",
    "kind": "nom",
-   "rank": 1325,
+   "rank": 740,
    "level": "A1",
    "themes": [
     "famille"
@@ -5270,7 +5270,7 @@
    "fr": "Sœur",
    "pt": "a irmã",
    "kind": "nom",
-   "rank": 1345,
+   "rank": 880,
    "level": "A1",
    "themes": [
     "famille"
@@ -5286,7 +5286,7 @@
    "fr": "Fils",
    "pt": "o filho",
    "kind": "nom",
-   "rank": 1365,
+   "rank": 1010,
    "level": "A1",
    "themes": [
     "famille"
@@ -5303,7 +5303,7 @@
    "fr": "Fille (enfant)",
    "pt": "a filha",
    "kind": "nom",
-   "rank": 1385,
+   "rank": 1140,
    "level": "A1",
    "themes": [
     "famille"
@@ -5320,7 +5320,7 @@
    "fr": "Grand-père",
    "pt": "o avô",
    "kind": "nom",
-   "rank": 1405,
+   "rank": 1280,
    "level": "A1",
    "themes": [
     "famille"
@@ -5337,7 +5337,7 @@
    "fr": "Grand-mère",
    "pt": "a avó",
    "kind": "nom",
-   "rank": 1425,
+   "rank": 1410,
    "level": "A1",
    "themes": [
     "famille"
@@ -5353,7 +5353,7 @@
    "fr": "Mari",
    "pt": "o marido",
    "kind": "nom",
-   "rank": 1445,
+   "rank": 1540,
    "level": "A1",
    "themes": [
     "famille"
@@ -5369,7 +5369,7 @@
    "fr": "Femme / épouse",
    "pt": "a mulher",
    "kind": "nom",
-   "rank": 1465,
+   "rank": 1680,
    "level": "A1",
    "themes": [
     "famille"
@@ -5388,7 +5388,7 @@
    "fr": "Oncle",
    "pt": "o tio",
    "kind": "nom",
-   "rank": 1485,
+   "rank": 1810,
    "level": "A1",
    "themes": [
     "famille"
@@ -5405,7 +5405,7 @@
    "fr": "Enfant",
    "pt": "a criança",
    "kind": "nom",
-   "rank": 1505,
+   "rank": 1940,
    "level": "A1",
    "themes": [
     "famille"
@@ -5425,7 +5425,7 @@
    "fr": "Bébé",
    "pt": "o bebé",
    "kind": "nom",
-   "rank": 1525,
+   "rank": 2080,
    "level": "A1",
    "themes": [
     "famille"
@@ -5442,7 +5442,7 @@
    "fr": "Maison",
    "pt": "a casa",
    "kind": "nom",
-   "rank": 1545,
+   "rank": 1310,
    "level": "A1",
    "themes": [
     "maison"
@@ -5459,7 +5459,7 @@
    "fr": "Cuisine (pièce)",
    "pt": "a cozinha",
    "kind": "nom",
-   "rank": 1565,
+   "rank": 1440,
    "level": "A1",
    "themes": [
     "maison"
@@ -5475,7 +5475,7 @@
    "fr": "Salon / salle",
    "pt": "a sala",
    "kind": "nom",
-   "rank": 1585,
+   "rank": 1580,
    "level": "A1",
    "themes": [
     "maison"
@@ -5491,7 +5491,7 @@
    "fr": "Porte",
    "pt": "a porta",
    "kind": "nom",
-   "rank": 1605,
+   "rank": 1840,
    "level": "A1",
    "themes": [
     "maison"
@@ -5507,7 +5507,7 @@
    "fr": "Fenêtre",
    "pt": "a janela",
    "kind": "nom",
-   "rank": 1625,
+   "rank": 1980,
    "level": "A1",
    "themes": [
     "maison"
@@ -5523,7 +5523,7 @@
    "fr": "Table",
    "pt": "a mesa",
    "kind": "nom",
-   "rank": 1645,
+   "rank": 2110,
    "level": "A1",
    "themes": [
     "maison"
@@ -5539,7 +5539,7 @@
    "fr": "Chaise",
    "pt": "a cadeira",
    "kind": "nom",
-   "rank": 1665,
+   "rank": 2240,
    "level": "A1",
    "themes": [
     "maison"
@@ -5555,7 +5555,7 @@
    "fr": "Lit",
    "pt": "a cama",
    "kind": "nom",
-   "rank": 1685,
+   "rank": 2440,
    "level": "A1",
    "themes": [
     "maison"
@@ -5571,7 +5571,7 @@
    "fr": "Canapé",
    "pt": "o sofá",
    "kind": "nom",
-   "rank": 1705,
+   "rank": 2580,
    "level": "A1",
    "themes": [
     "maison"
@@ -5587,7 +5587,7 @@
    "fr": "Étage / appartement",
    "pt": "o andar",
    "kind": "nom",
-   "rank": 1725,
+   "rank": 2710,
    "level": "A2",
    "themes": [
     "maison"
@@ -5604,7 +5604,7 @@
    "fr": "Vêtements / linge",
    "pt": "a roupa",
    "kind": "nom",
-   "rank": 1745,
+   "rank": 2840,
    "level": "A1",
    "themes": [
     "maison",
@@ -5621,7 +5621,7 @@
    "fr": "Vaisselle",
    "pt": "a loiça",
    "kind": "nom",
-   "rank": 1765,
+   "rank": 2980,
    "level": "A2",
    "themes": [
     "maison"
@@ -5640,7 +5640,7 @@
    "fr": "Nourriture / cuisine",
    "pt": "a comida",
    "kind": "nom",
-   "rank": 1785,
+   "rank": 3440,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5656,7 +5656,7 @@
    "fr": "Viande",
    "pt": "a carne",
    "kind": "nom",
-   "rank": 1805,
+   "rank": 3580,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5672,7 +5672,7 @@
    "fr": "Poisson",
    "pt": "o peixe",
    "kind": "nom",
-   "rank": 1825,
+   "rank": 3710,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5688,7 +5688,7 @@
    "fr": "Riz",
    "pt": "o arroz",
    "kind": "nom",
-   "rank": 1845,
+   "rank": 3840,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5704,7 +5704,7 @@
    "fr": "Fruits",
    "pt": "a fruta",
    "kind": "nom",
-   "rank": 1865,
+   "rank": 3980,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5720,7 +5720,7 @@
    "fr": "Fromage",
    "pt": "o queijo",
    "kind": "nom",
-   "rank": 1885,
+   "rank": 4110,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5737,7 +5737,7 @@
    "fr": "Poulet",
    "pt": "o frango",
    "kind": "nom",
-   "rank": 1905,
+   "rank": 4240,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5753,7 +5753,7 @@
    "fr": "Pomme de terre",
    "pt": "a batata",
    "kind": "nom",
-   "rank": 1925,
+   "rank": 4380,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5769,7 +5769,7 @@
    "fr": "Légumes",
    "pt": "os legumes",
    "kind": "nom",
-   "rank": 1945,
+   "rank": 4510,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5785,7 +5785,7 @@
    "fr": "Sucre",
    "pt": "o açúcar",
    "kind": "nom",
-   "rank": 1965,
+   "rank": 4610,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5801,7 +5801,7 @@
    "fr": "Œuf",
    "pt": "o ovo",
    "kind": "nom",
-   "rank": 1985,
+   "rank": 4710,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5817,7 +5817,7 @@
    "fr": "Goûter / en-cas",
    "pt": "o lanche",
    "kind": "nom",
-   "rank": 2005,
+   "rank": 4790,
    "level": "A2",
    "themes": [
     "nourriture"
@@ -5833,7 +5833,7 @@
    "fr": "Sandwich",
    "pt": "a sandes",
    "kind": "nom",
-   "rank": 2025,
+   "rank": 4850,
    "level": "A1",
    "themes": [
     "nourriture"
@@ -5853,7 +5853,7 @@
    "fr": "Main",
    "pt": "a mão",
    "kind": "nom",
-   "rank": 2045,
+   "rank": 3910,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5869,7 +5869,7 @@
    "fr": "Jambe",
    "pt": "a perna",
    "kind": "nom",
-   "rank": 2065,
+   "rank": 4080,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5886,7 +5886,7 @@
    "fr": "Bras",
    "pt": "o braço",
    "kind": "nom",
-   "rank": 2085,
+   "rank": 4280,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5902,7 +5902,7 @@
    "fr": "Dos",
    "pt": "as costas",
    "kind": "nom",
-   "rank": 2105,
+   "rank": 4410,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5919,7 +5919,7 @@
    "fr": "Ventre",
    "pt": "a barriga",
    "kind": "nom",
-   "rank": 2125,
+   "rank": 4540,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5935,7 +5935,7 @@
    "fr": "Dent",
    "pt": "o dente",
    "kind": "nom",
-   "rank": 2145,
+   "rank": 4640,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5951,7 +5951,7 @@
    "fr": "Gorge",
    "pt": "a garganta",
    "kind": "nom",
-   "rank": 2165,
+   "rank": 4730,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5967,7 +5967,7 @@
    "fr": "Œil",
    "pt": "o olho",
    "kind": "nom",
-   "rank": 2185,
+   "rank": 4800,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -5983,7 +5983,7 @@
    "fr": "Cheveux",
    "pt": "o cabelo",
    "kind": "nom",
-   "rank": 2205,
+   "rank": 4870,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -6000,7 +6000,7 @@
    "fr": "Fièvre",
    "pt": "a febre",
    "kind": "nom",
-   "rank": 2225,
+   "rank": 4940,
    "level": "A1",
    "themes": [
     "corps et santé"
@@ -6017,7 +6017,7 @@
    "fr": "Couleur",
    "pt": "a cor",
    "kind": "nom",
-   "rank": 2245,
+   "rank": 4590,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6033,7 +6033,7 @@
    "fr": "Rouge",
    "pt": "vermelho",
    "kind": "adjectif",
-   "rank": 2265,
+   "rank": 1450,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6053,7 +6053,7 @@
    "fr": "Bleu",
    "pt": "azul",
    "kind": "adjectif",
-   "rank": 2285,
+   "rank": 1750,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6069,7 +6069,7 @@
    "fr": "Vert",
    "pt": "verde",
    "kind": "adjectif",
-   "rank": 2305,
+   "rank": 2050,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6085,7 +6085,7 @@
    "fr": "Noir",
    "pt": "preto",
    "kind": "adjectif",
-   "rank": 2325,
+   "rank": 2350,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6104,7 +6104,7 @@
    "fr": "Blanc",
    "pt": "branco",
    "kind": "adjectif",
-   "rank": 2345,
+   "rank": 2550,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6123,7 +6123,7 @@
    "fr": "Gris",
    "pt": "cinzento",
    "kind": "adjectif",
-   "rank": 2365,
+   "rank": 2750,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6143,7 +6143,7 @@
    "fr": "Marron / châtain",
    "pt": "castanho",
    "kind": "adjectif",
-   "rank": 2385,
+   "rank": 3050,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6163,7 +6163,7 @@
    "fr": "Rose",
    "pt": "cor-de-rosa",
    "kind": "adjectif",
-   "rank": 2405,
+   "rank": 3350,
    "level": "A1",
    "themes": [
     "couleurs"
@@ -6179,7 +6179,7 @@
    "fr": "Ville",
    "pt": "a cidade",
    "kind": "nom",
-   "rank": 2425,
+   "rank": 4660,
    "level": "A1",
    "themes": [
     "ville"
@@ -6195,7 +6195,7 @@
    "fr": "Rue",
    "pt": "a rua",
    "kind": "nom",
-   "rank": 2445,
+   "rank": 4750,
    "level": "A1",
    "themes": [
     "ville"
@@ -6211,7 +6211,7 @@
    "fr": "Banque / banc",
    "pt": "o banco",
    "kind": "nom",
-   "rank": 2465,
+   "rank": 4820,
    "level": "A1",
    "themes": [
     "ville"
@@ -6227,7 +6227,7 @@
    "fr": "Magasin",
    "pt": "a loja",
    "kind": "nom",
-   "rank": 2485,
+   "rank": 4890,
    "level": "A1",
    "themes": [
     "ville"
@@ -6243,7 +6243,7 @@
    "fr": "Marché",
    "pt": "o mercado",
    "kind": "nom",
-   "rank": 2505,
+   "rank": 4950,
    "level": "A1",
    "themes": [
     "ville"
@@ -6259,7 +6259,7 @@
    "fr": "Place",
    "pt": "a praça",
    "kind": "nom",
-   "rank": 2525,
+   "rank": 4970,
    "level": "A1",
    "themes": [
     "ville"
@@ -6275,7 +6275,7 @@
    "fr": "École",
    "pt": "a escola",
    "kind": "nom",
-   "rank": 2545,
+   "rank": 4990,
    "level": "A1",
    "themes": [
     "ville"
@@ -6291,7 +6291,7 @@
    "fr": "Hôpital",
    "pt": "o hospital",
    "kind": "nom",
-   "rank": 2565,
+   "rank": 5000,
    "level": "A1",
    "themes": [
     "ville"
@@ -6307,7 +6307,7 @@
    "fr": "Mer",
    "pt": "o mar",
    "kind": "nom",
-   "rank": 2585,
+   "rank": 5020,
    "level": "A1",
    "themes": [
     "ville"
@@ -6323,7 +6323,7 @@
    "fr": "Fleuve / rivière",
    "pt": "o rio",
    "kind": "nom",
-   "rank": 2605,
+   "rank": 5040,
    "level": "A1",
    "themes": [
     "ville"
@@ -6339,7 +6339,7 @@
    "fr": "Village",
    "pt": "a aldeia",
    "kind": "nom",
-   "rank": 2625,
+   "rank": 5050,
    "level": "A2",
    "themes": [
     "ville"
@@ -6355,7 +6355,7 @@
    "fr": "Pays",
    "pt": "o país",
    "kind": "nom",
-   "rank": 2645,
+   "rank": 5070,
    "level": "A1",
    "themes": [
     "ville"
@@ -6372,7 +6372,7 @@
    "fr": "Avion",
    "pt": "o avião",
    "kind": "nom",
-   "rank": 2665,
+   "rank": 5090,
    "level": "A1",
    "themes": [
     "ville"
@@ -6388,7 +6388,7 @@
    "fr": "Vélo",
    "pt": "a bicicleta",
    "kind": "nom",
-   "rank": 2685,
+   "rank": 5100,
    "level": "A1",
    "themes": [
     "ville"
@@ -6404,7 +6404,7 @@
    "fr": "Voiture",
    "pt": "o carro",
    "kind": "nom",
-   "rank": 2705,
+   "rank": 5120,
    "level": "A1",
    "themes": [
     "ville"
@@ -6420,7 +6420,7 @@
    "fr": "Pull",
    "pt": "a camisola",
    "kind": "nom",
-   "rank": 2725,
+   "rank": 4680,
    "level": "A1",
    "themes": [
     "vêtements"
@@ -6437,7 +6437,7 @@
    "fr": "Pantalon",
    "pt": "as calças",
    "kind": "nom",
-   "rank": 2745,
+   "rank": 4770,
    "level": "A1",
    "themes": [
     "vêtements"
@@ -6454,7 +6454,7 @@
    "fr": "Chemise",
    "pt": "a camisa",
    "kind": "nom",
-   "rank": 2765,
+   "rank": 4840,
    "level": "A1",
    "themes": [
     "vêtements"
@@ -6470,7 +6470,7 @@
    "fr": "Robe",
    "pt": "o vestido",
    "kind": "nom",
-   "rank": 2785,
+   "rank": 4900,
    "level": "A1",
    "themes": [
     "vêtements"
@@ -6486,7 +6486,7 @@
    "fr": "Grand",
    "pt": "grande",
    "kind": "adjectif",
-   "rank": 2805,
+   "rank": 3450,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6503,7 +6503,7 @@
    "fr": "Petit",
    "pt": "pequeno",
    "kind": "adjectif",
-   "rank": 2825,
+   "rank": 3550,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6522,7 +6522,7 @@
    "fr": "Nouveau / neuf / jeune",
    "pt": "novo",
    "kind": "adjectif",
-   "rank": 2845,
+   "rank": 3650,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6542,7 +6542,7 @@
    "fr": "Vieux",
    "pt": "velho",
    "kind": "adjectif",
-   "rank": 2865,
+   "rank": 3750,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6562,7 +6562,7 @@
    "fr": "Beau / joli",
    "pt": "bonito",
    "kind": "adjectif",
-   "rank": 2885,
+   "rank": 3850,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6583,7 +6583,7 @@
    "fr": "Laid / moche",
    "pt": "feio",
    "kind": "adjectif",
-   "rank": 2905,
+   "rank": 3950,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6602,7 +6602,7 @@
    "fr": "Mauvais",
    "pt": "mau",
    "kind": "adjectif",
-   "rank": 2925,
+   "rank": 4050,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6622,7 +6622,7 @@
    "fr": "Vide",
    "pt": "vazio",
    "kind": "adjectif",
-   "rank": 2945,
+   "rank": 4150,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6641,7 +6641,7 @@
    "fr": "Grand (taille) / haut",
    "pt": "alto",
    "kind": "adjectif",
-   "rank": 2965,
+   "rank": 4250,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6660,7 +6660,7 @@
    "fr": "Petit (taille) / bas",
    "pt": "baixo",
    "kind": "adjectif",
-   "rank": 2985,
+   "rank": 4350,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6679,7 +6679,7 @@
    "fr": "Rapide",
    "pt": "rápido",
    "kind": "adjectif",
-   "rank": 3005,
+   "rank": 4450,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6698,7 +6698,7 @@
    "fr": "Lent",
    "pt": "lento",
    "kind": "adjectif",
-   "rank": 3025,
+   "rank": 4550,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6717,7 +6717,7 @@
    "fr": "Ouvert",
    "pt": "aberto",
    "kind": "adjectif",
-   "rank": 3045,
+   "rank": 4620,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6736,7 +6736,7 @@
    "fr": "Fermé",
    "pt": "fechado",
    "kind": "adjectif",
-   "rank": 3065,
+   "rank": 4690,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6755,7 +6755,7 @@
    "fr": "Propre",
    "pt": "limpo",
    "kind": "adjectif",
-   "rank": 3085,
+   "rank": 4760,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6774,7 +6774,7 @@
    "fr": "Sale",
    "pt": "sujo",
    "kind": "adjectif",
-   "rank": 3105,
+   "rank": 4810,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6793,7 +6793,7 @@
    "fr": "Heureux / heureuse",
    "pt": "feliz",
    "kind": "adjectif",
-   "rank": 3125,
+   "rank": 4860,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6809,7 +6809,7 @@
    "fr": "Triste",
    "pt": "triste",
    "kind": "adjectif",
-   "rank": 3145,
+   "rank": 4910,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6825,7 +6825,7 @@
    "fr": "Important",
    "pt": "importante",
    "kind": "adjectif",
-   "rank": 3165,
+   "rank": 4960,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6841,7 +6841,7 @@
    "fr": "Pire",
    "pt": "pior",
    "kind": "adjectif",
-   "rank": 3185,
+   "rank": 5010,
    "level": "A2",
    "themes": [
     "adjectifs"
@@ -6857,7 +6857,7 @@
    "fr": "Autre",
    "pt": "outro",
    "kind": "adjectif",
-   "rank": 3205,
+   "rank": 5060,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6876,7 +6876,7 @@
    "fr": "Même",
    "pt": "mesmo",
    "kind": "adjectif",
-   "rank": 3225,
+   "rank": 5110,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6896,7 +6896,7 @@
    "fr": "Préféré",
    "pt": "preferido",
    "kind": "adjectif",
-   "rank": 3245,
+   "rank": 5140,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6916,7 +6916,7 @@
    "fr": "Seul",
    "pt": "sozinho",
    "kind": "adjectif",
-   "rank": 3265,
+   "rank": 5160,
    "level": "A1",
    "themes": [
     "adjectifs"
@@ -6935,7 +6935,7 @@
    "fr": "Marcher / aller (à pied)",
    "pt": "andar",
    "kind": "verbe",
-   "rank": 3285,
+   "rank": 3420,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -6952,7 +6952,7 @@
    "fr": "Prendre (boisson, bus, douche)",
    "pt": "tomar",
    "kind": "verbe",
-   "rank": 3305,
+   "rank": 3470,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -6969,7 +6969,7 @@
    "fr": "S’appeler",
    "pt": "chamar-se",
    "kind": "verbe",
-   "rank": 3325,
+   "rank": 3520,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -6986,7 +6986,7 @@
    "fr": "Vendre",
    "pt": "vender",
    "kind": "verbe",
-   "rank": 3345,
+   "rank": 3570,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7002,7 +7002,7 @@
    "fr": "Laver",
    "pt": "lavar",
    "kind": "verbe",
-   "rank": 3365,
+   "rank": 3620,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7018,7 +7018,7 @@
    "fr": "Cuisiner",
    "pt": "cozinhar",
    "kind": "verbe",
-   "rank": 3385,
+   "rank": 3670,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7034,7 +7034,7 @@
    "fr": "Nettoyer",
    "pt": "limpar",
    "kind": "verbe",
-   "rank": 3405,
+   "rank": 3720,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7050,7 +7050,7 @@
    "fr": "Entrer",
    "pt": "entrar",
    "kind": "verbe",
-   "rank": 3425,
+   "rank": 3770,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7066,7 +7066,7 @@
    "fr": "Monter",
    "pt": "subir",
    "kind": "verbe",
-   "rank": 3445,
+   "rank": 3820,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7083,7 +7083,7 @@
    "fr": "Descendre",
    "pt": "descer",
    "kind": "verbe",
-   "rank": 3465,
+   "rank": 3870,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7099,7 +7099,7 @@
    "fr": "Montrer",
    "pt": "mostrar",
    "kind": "verbe",
-   "rank": 3485,
+   "rank": 3920,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7115,7 +7115,7 @@
    "fr": "Utiliser / porter",
    "pt": "usar",
    "kind": "verbe",
-   "rank": 3505,
+   "rank": 3970,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7131,7 +7131,7 @@
    "fr": "Mettre (un vêtement)",
    "pt": "vestir",
    "kind": "verbe",
-   "rank": 3525,
+   "rank": 4020,
    "level": "A2",
    "themes": [
     "verbes essentiels",
@@ -7152,7 +7152,7 @@
    "fr": "Nager",
    "pt": "nadar",
    "kind": "verbe",
-   "rank": 3545,
+   "rank": 4070,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7168,7 +7168,7 @@
    "fr": "Chanter",
    "pt": "cantar",
    "kind": "verbe",
-   "rank": 3565,
+   "rank": 4120,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7184,7 +7184,7 @@
    "fr": "Danser",
    "pt": "dançar",
    "kind": "verbe",
-   "rank": 3585,
+   "rank": 4170,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7200,7 +7200,7 @@
    "fr": "Voyager",
    "pt": "viajar",
    "kind": "verbe",
-   "rank": 3605,
+   "rank": 4220,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7216,7 +7216,7 @@
    "fr": "Expliquer",
    "pt": "explicar",
    "kind": "verbe",
-   "rank": 3625,
+   "rank": 4270,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7232,7 +7232,7 @@
    "fr": "Apprendre",
    "pt": "aprender",
    "kind": "verbe",
-   "rank": 3645,
+   "rank": 4320,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7249,7 +7249,7 @@
    "fr": "Enseigner / apprendre à quelqu’un",
    "pt": "ensinar",
    "kind": "verbe",
-   "rank": 3665,
+   "rank": 4370,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -7265,7 +7265,7 @@
    "fr": "Répondre",
    "pt": "responder",
    "kind": "verbe",
-   "rank": 3685,
+   "rank": 4420,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7281,7 +7281,7 @@
    "fr": "Recevoir",
    "pt": "receber",
    "kind": "verbe",
-   "rank": 3705,
+   "rank": 4470,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7297,7 +7297,7 @@
    "fr": "Arriver / se passer",
    "pt": "acontecer",
    "kind": "verbe",
-   "rank": 3725,
+   "rank": 4520,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -7313,7 +7313,7 @@
    "fr": "Tomber",
    "pt": "cair",
    "kind": "verbe",
-   "rank": 3745,
+   "rank": 4560,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -7330,7 +7330,7 @@
    "fr": "Casser",
    "pt": "partir",
    "kind": "verbe",
-   "rank": 3765,
+   "rank": 4600,
    "level": "A2",
    "themes": [
     "verbes essentiels"
@@ -7350,7 +7350,7 @@
    "fr": "Envoyer",
    "pt": "mandar",
    "kind": "verbe",
-   "rank": 3785,
+   "rank": 4630,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7369,7 +7369,7 @@
    "fr": "Pleuvoir",
    "pt": "chover",
    "kind": "verbe",
-   "rank": 3805,
+   "rank": 4670,
    "level": "A1",
    "themes": [
     "verbes essentiels",
@@ -7386,7 +7386,7 @@
    "fr": "Préférer",
    "pt": "preferir",
    "kind": "verbe",
-   "rank": 3825,
+   "rank": 4700,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7403,7 +7403,7 @@
    "fr": "Chercher",
    "pt": "procurar",
    "kind": "verbe",
-   "rank": 3845,
+   "rank": 4740,
    "level": "A1",
    "themes": [
     "verbes essentiels"
@@ -7420,7 +7420,7 @@
    "fr": "Peu / un peu",
    "pt": "pouco",
    "kind": "mot",
-   "rank": 3865,
+   "rank": 3490,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7439,7 +7439,7 @@
    "fr": "Rien",
    "pt": "nada",
    "kind": "mot",
-   "rank": 3885,
+   "rank": 3630,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7456,7 +7456,7 @@
    "fr": "Personne",
    "pt": "ninguém",
    "kind": "mot",
-   "rank": 3905,
+   "rank": 3760,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7472,7 +7472,7 @@
    "fr": "Quelqu’un",
    "pt": "alguém",
    "kind": "mot",
-   "rank": 3925,
+   "rank": 3890,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7488,7 +7488,7 @@
    "fr": "Tous / tout le monde",
    "pt": "todos",
    "kind": "mot",
-   "rank": 3945,
+   "rank": 4030,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7507,7 +7507,7 @@
    "fr": "Ensemble",
    "pt": "juntos",
    "kind": "mot",
-   "rank": 3965,
+   "rank": 4130,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7526,7 +7526,7 @@
    "fr": "Presque",
    "pt": "quase",
    "kind": "mot",
-   "rank": 3985,
+   "rank": 4160,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7542,7 +7542,7 @@
    "fr": "Peut-être",
    "pt": "talvez",
    "kind": "mot",
-   "rank": 4005,
+   "rank": 4190,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7562,7 +7562,7 @@
    "fr": "Là-bas",
    "pt": "ali",
    "kind": "mot",
-   "rank": 4025,
+   "rank": 4230,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7581,7 +7581,7 @@
    "fr": "Dedans / à l’intérieur",
    "pt": "dentro",
    "kind": "mot",
-   "rank": 4045,
+   "rank": 4260,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7597,7 +7597,7 @@
    "fr": "Sous / en dessous",
    "pt": "debaixo",
    "kind": "mot",
-   "rank": 4065,
+   "rank": 4290,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7613,7 +7613,7 @@
    "fr": "À côté",
    "pt": "ao lado",
    "kind": "mot",
-   "rank": 4085,
+   "rank": 4330,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7629,7 +7629,7 @@
    "fr": "Très / beaucoup",
    "pt": "muito",
    "kind": "mot",
-   "rank": 4105,
+   "rank": 4360,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7646,7 +7646,7 @@
    "fr": "Bien",
    "pt": "bem",
    "kind": "mot",
-   "rank": 4125,
+   "rank": 4390,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7662,7 +7662,7 @@
    "fr": "Mal",
    "pt": "mal",
    "kind": "mot",
-   "rank": 4145,
+   "rank": 4430,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7678,7 +7678,7 @@
    "fr": "Plus",
    "pt": "mais",
    "kind": "mot",
-   "rank": 4165,
+   "rank": 4460,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7694,7 +7694,7 @@
    "fr": "Avec",
    "pt": "com",
    "kind": "mot",
-   "rank": 4185,
+   "rank": 4490,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7711,7 +7711,7 @@
    "fr": "Sans",
    "pt": "sem",
    "kind": "mot",
-   "rank": 4205,
+   "rank": 4530,
    "level": "A1",
    "themes": [
     "mots outils"
@@ -7727,7 +7727,7 @@
    "fr": "Tirer (vers soi)",
    "pt": "puxar",
    "kind": "verbe",
-   "rank": 305,
+   "rank": 720,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7745,7 +7745,7 @@
    "fr": "Pousser",
    "pt": "empurrar",
    "kind": "verbe",
-   "rank": 365,
+   "rank": 920,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7763,7 +7763,7 @@
    "fr": "Bizarre",
    "pt": "esquisito",
    "kind": "adjectif",
-   "rank": 425,
+   "rank": 250,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7784,7 +7784,7 @@
    "fr": "Le nom de famille",
    "pt": "o apelido",
    "kind": "nom",
-   "rank": 485,
+   "rank": 210,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7802,7 +7802,7 @@
    "fr": "Répondre (au téléphone), servir (un client)",
    "pt": "atender",
    "kind": "verbe",
-   "rank": 545,
+   "rank": 1120,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7820,7 +7820,7 @@
    "fr": "Le comptoir, le guichet",
    "pt": "o balcão",
    "kind": "nom",
-   "rank": 605,
+   "rank": 310,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7838,7 +7838,7 @@
    "fr": "La boucherie",
    "pt": "o talho",
    "kind": "nom",
-   "rank": 665,
+   "rank": 440,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7856,7 +7856,7 @@
    "fr": "Le jambon cru",
    "pt": "o presunto",
    "kind": "nom",
-   "rank": 725,
+   "rank": 580,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7874,7 +7874,7 @@
    "fr": "Le persil",
    "pt": "a salsa",
    "kind": "nom",
-   "rank": 785,
+   "rank": 710,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7892,7 +7892,7 @@
    "fr": "La bouteille",
    "pt": "a garrafa",
    "kind": "nom",
-   "rank": 845,
+   "rank": 840,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7910,7 +7910,7 @@
    "fr": "La place libre",
    "pt": "a vaga",
    "kind": "nom",
-   "rank": 905,
+   "rank": 980,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7928,7 +7928,7 @@
    "fr": "La lettre (courrier)",
    "pt": "a carta",
    "kind": "nom",
-   "rank": 965,
+   "rank": 1110,
    "level": "A1",
    "themes": [
     "faux amis",
@@ -7946,7 +7946,7 @@
    "fr": "Le cartable, le dossier",
    "pt": "a pasta",
    "kind": "nom",
-   "rank": 1025,
+   "rank": 1240,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7964,7 +7964,7 @@
    "fr": "Le salaire",
    "pt": "o ordenado",
    "kind": "nom",
-   "rank": 1085,
+   "rank": 1380,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -7985,7 +7985,7 @@
    "fr": "Remarquer",
    "pt": "reparar em",
    "kind": "verbe",
-   "rank": 1145,
+   "rank": 1170,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -8003,7 +8003,7 @@
    "fr": "Le costume (vêtement)",
    "pt": "o fato",
    "kind": "nom",
-   "rank": 1205,
+   "rank": 1510,
    "level": "A2",
    "themes": [
     "faux amis",
@@ -8021,7 +8021,7 @@
    "fr": "Les frais de scolarité",
    "pt": "a propina",
    "kind": "nom",
-   "rank": 1265,
+   "rank": 1640,
    "level": "B1",
    "themes": [
     "faux amis",

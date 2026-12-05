@@ -6,7 +6,6 @@ import {
   applyGrade,
   gradeFromOutcome,
   tomorrowMorning,
-  isDue,
   newCardRecord,
   retrievability,
   reviewPriority,
@@ -120,7 +119,13 @@ export async function recordLesson(now = new Date()): Promise<void> {
 export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now = new Date(), rng: Rng = Math.random): string[] {
   const hard = new Set(hardIds(p.diff, p.cards, catalog))
   const due = new Set(dueIds(p.cards, catalog, now, hard, p.memory))
-  const today = dayKey(now)
+  const daysAgo = (d: Date) => {
+    const a = new Date(d)
+    a.setHours(12, 0, 0, 0)
+    const b = new Date(now)
+    b.setHours(12, 0, 0, 0)
+    return Math.round((b.getTime() - a.getTime()) / 86400000)
+  }
   const candidates: PracticeCandidate[] = [...p.cards.values()]
     .filter((c) => c.learnedAt && !c.easy && catalog.byId.has(c.id) && !due.has(c.id))
     .map((c) => ({
@@ -129,7 +134,7 @@ export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now 
       errRatio: c.wrong / Math.max(1, c.correct + c.wrong),
       lastCorrect: c.lastCorrect,
       retrievability: retrievability(c, now),
-      seenToday: !!c.lastSeen && dayKey(new Date(c.lastSeen)) === today,
+      daysSinceSeen: c.lastSeen ? daysAgo(new Date(c.lastSeen)) : undefined,
       memory: p.memory.get(c.id),
     }))
   return pickPractice(candidates, n, rng)
@@ -211,8 +216,11 @@ export function dueIds(
   hard: Set<string> = new Set(),
   memory: Map<string, MemoryState> = new Map(),
 ): string[] {
-  const due = (c: CardRecord) =>
-    isDue(c, now) || (!!c.learnedAt && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() <= now.getTime())
+  // Une révision prévue aujourd'hui, à n'importe quelle heure, compte dès le matin : toutes les
+  // révisions du jour arrivent d'un coup au lieu de tomber au compte-gouttes dans la journée.
+  const endOfDay = new Date(now)
+  endOfDay.setHours(24, 0, 0, 0)
+  const due = (c: CardRecord) => !!c.learnedAt && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() < endOfDay.getTime()
   return [...cards.values()]
     .filter((c) => catalog.byId.has(c.id) && !c.easy && (due(c) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
     .sort((a, b) => reviewPriority(b, now) + (hard.has(b.id) ? 5 : 0) - reviewPriority(a, now) - (hard.has(a.id) ? 5 : 0))

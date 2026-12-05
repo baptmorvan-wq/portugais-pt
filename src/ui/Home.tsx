@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getCards, getStats, loadSession, type Stats } from '../data/repo'
+import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
@@ -36,7 +36,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
     getCards().then((c) => {
       const all = [...c.values()].filter((x) => catalog.byId.has(x.id))
-      setUnfinished([...c.values()].filter((x) => !x.learnedAt).length)
+      setUnfinished(unfinishedIds(c, catalog).length)
       setLearnedOrder(all.filter((x) => x.learnedAt).map((x) => ({ id: x.id, learnedAt: x.learnedAt! })))
     })
   }, [catalog])

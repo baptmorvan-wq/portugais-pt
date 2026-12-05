@@ -2,7 +2,7 @@
 """Génère les fichiers JSON du catalogue dans public/data/ à partir des sources Python."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from vocab_base import BASE
+from vocab_base import BASE, MES_MOTS
 from vocab_base2 import BASE2
 from vocab_fauxamis import FAUX
 from conjugaisons import F, VERB_ITEM
@@ -45,6 +45,56 @@ for (verb, tense, form, fr, ex_pt, ex_fr, distr, note) in F:
     if distr: it['distractors'] = distr
     if note: it['note'] = note
     forms.append(it)
+
+# Ordre final d'apprentissage : on mélange les catégories pour ne pas enchaîner des dizaines
+# de verbes et de formes conjuguées. Les 20 mots de Baptiste restent en tête ; ensuite, sur
+# 10 mots : 3 noms, 2 verbes, 3 mots ou expressions, 1 adjectif et au plus 1 forme conjuguée,
+# chaque catégorie gardant son ordre de priorité. Une forme n'arrive qu'après son verbe et
+# au moins 40 mots après une autre forme du même verbe.
+def _cat(it):
+    k = it['kind']
+    if k in ('mot', 'expression'): return 'X'
+    return {'nom': 'N', 'verbe': 'V', 'adjectif': 'A', 'forme': 'F'}[k]
+
+_all = sorted(items + forms, key=lambda x: x['rank'])
+_head = [it for it in _all if MES_MOTS in it['themes'] and it['kind'] != 'forme'][:20]
+_head_ids = {it['id'] for it in _head}
+_pools = {c: [it for it in _all if it['id'] not in _head_ids and _cat(it) == c] for c in 'NVXAF'}
+PATTERN = 'NVXNAXVNXF'
+order = list(_head)
+placed = {it['id']: i for i, it in enumerate(order)}
+last_form_of = {}
+recent_of = {c: [] for c in 'NVXAF'}
+def _take(c):
+    pool = _pools[c]
+    # Noms, mots et expressions : on varie les thèmes (pas sept jours de la semaine d'affilée),
+    # en ne regardant que les 40 noms (15 mots) suivants de la catégorie pour garder l'ordre de priorité.
+    if c in ('N', 'X') and pool:
+        recent = {t for it in recent_of[c][-3:] for t in it['themes']}
+        win = pool[:40 if c == 'N' else 15]
+        best = next((it for it in win if not set(it['themes']) & recent), pool[0])
+        pool.remove(best); pool.insert(0, best)
+    for j, it in enumerate(pool):
+        if c == 'F':
+            if it['requires'][0] not in placed: continue
+            if len(order) - last_form_of.get(it['verb'], -10**9) < 40: continue
+            last_form_of[it['verb']] = len(order)
+        placed[it['id']] = len(order)
+        recent_of[c].append(it)
+        order.append(pool.pop(j))
+        return True
+    return False
+while any(_pools.values()):
+    progressed = False
+    for c in PATTERN:
+        progressed |= _take(c)
+    if not progressed:
+        # Il ne reste que des formes trop proches de la précédente du même verbe : on les place.
+        for c in 'NVXAF':
+            if _pools[c]:
+                it = _pools[c].pop(0); placed[it['id']] = len(order); order.append(it)
+for i, it in enumerate(order):
+    it['rank'] = (i + 1) * 10
 
 dialogues = [dict(d, order=i + 1) for i, d in enumerate(D)]
 
