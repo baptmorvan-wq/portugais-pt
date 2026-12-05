@@ -73,6 +73,8 @@ for f in forms:
     allf = {x for fs in verbs[f['verb']]['tenses'].values() for x in fs}
     w = f['pt'].lower()
     assert w in allf or ' ' in w or '-' in w, (f['verb'], f['pt'])
+from phrases_verbes import build as build_phrases
+phrase_texts = build_phrases(verbs)
 paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
 dump('paradigmes.json', paradigms)
 dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
@@ -94,6 +96,7 @@ for v in verbs.values():
     for t in PRACTICE_TENSES:
         for p, form in enumerate(v['tenses'][t]):
             texts.add(f'{SAY_PRONOUNS[p]} {form}')
+texts.update(phrase_texts)
 with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
     json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
 print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')

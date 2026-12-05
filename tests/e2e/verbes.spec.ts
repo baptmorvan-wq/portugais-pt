@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { playStep, playUntilDone } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -73,4 +74,47 @@ test('section Verbes : tables reliées, puis entraînement oral et écrit', asyn
   await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.getByText('2 / 10')).toBeVisible()
+})
+
+test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ page }) => {
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'v.ir'])
+  await page.reload()
+  await page.getByRole('button', { name: '5 mots' }).click()
+  // On joue la séance jusqu'aux verbes du jour.
+  const daily = page.getByText('Verbes du jour')
+  for (let i = 0; i < 400 && !(await daily.isVisible().catch(() => false)); i++) await playStep(page)
+  await expect(daily).toBeVisible()
+  // Indice = un repère de temps et une personne, jamais le nom du temps.
+  const cue = (await page.locator('.drill-prompt.phrase .who').textContent())!
+  expect(cue).toMatch(/…$/)
+  expect(cue).not.toMatch(/présent|passé|imparfait/i)
+  // Écrit : la phrase à trous, puis la phrase entière au corrigé.
+  await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
+  await expect(page.locator('.drill-blank .blank')).toBeVisible()
+  for (let i = 0; i < 5; i++) {
+    const input = page.locator('input[data-answer]')
+    await input.fill((await input.getAttribute('data-answer'))!)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    await expect(page.locator('.drill-answer.phrase')).toBeVisible()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+  }
+  await playUntilDone(page)
+  const verbCards = () => page.evaluate(async () => {
+    const db: IDBDatabase = await new Promise((res) => {
+      const r = indexedDB.open('portugais-pt')
+      r.onsuccess = () => res(r.result)
+    })
+    const keys: string[] = await new Promise((res) => {
+      const r = db.transaction('cards').objectStore('cards').getAllKeys()
+      r.onsuccess = () => res(r.result as string[])
+    })
+    return keys.filter((k) => /^v[bp]:/.test(k)).length
+  })
+  expect(await verbCards()).toBe(5)
+  // Deuxième séance le même jour : plus de verbes.
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await page.getByRole('button', { name: '5 mots' }).click()
+  await playUntilDone(page)
+  expect(await verbCards()).toBe(5)
 })

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { findVerbs, personMarker, setVerbs, verbData, type VerbData } from '../../src/core/verbs'
-import { cardIdFor, diagnose, pickDrill, regularGuess, type DrillItem } from '../../src/core/verbDrill'
+import { cardIdFor, diagnose, gradeForSpeed, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
+import { Rating } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord } from '../../src/core/srs'
 
@@ -106,5 +107,55 @@ describe('corrigé qui diagnostique', () => {
   })
   it('mauvaise terminaison de personne', () => {
     expect(diagnose('falamo', item('falar', 'Présent', 3), V.falar, d)).toMatchObject({ ok: false, kind: 'personne' })
+  })
+})
+
+describe('phrases : le temps vient du repère, pas d’une étiquette', () => {
+  it('une phrase par personne pour chaque temps travaillé des irréguliers', () => {
+    for (const v of Object.values(V).filter((v) => v.kind === 'irrégulier'))
+      for (const t of data.practice!) {
+        const row = v.phrases?.[t]
+        expect(row?.length, `${v.inf} ${t}`).toBe(5)
+        row!.forEach((ph, p) => {
+          expect(ph.pt).toContain(` ${ph.ans} `)
+          expect(splitClitic(ph.ans, p).form).toBe(v.tenses[t][p])
+          expect(ph.cue).not.toMatch(/présent|passé|imparfait/i)
+        })
+      }
+  })
+  it('pronominaux en enclise, le -s de « nós » tombe', () => {
+    expect(V.levantar.phrases![PERF][3].ans).toBe('levantámo-nos')
+    expect(splitClitic('levantámo-nos', 3)).toEqual({ form: 'levantámos', clitic: 'nos' })
+    expect(V.fazer.phrases![PERF][3].pt).toMatch(/fizemos o jantar\.$/)
+  })
+  it('pronom oublié : indice sans donner la réponse', () => {
+    const it0 = { ...item('levantar', PERF, 0), phrase: V.levantar.phrases![PERF][0] }
+    expect(diagnose('levantei-me', it0, V.levantar, data)).toEqual({ ok: true })
+    const d = diagnose('levantei', it0, V.levantar, data)
+    expect(d.ok).toBe(false)
+    if (!d.ok) expect(d.hint).toContain('-me')
+  })
+  it('juste mais lent = presque', () => {
+    expect(gradeForSpeed(2000, 'oral')).toBe(Rating.Good)
+    expect(gradeForSpeed(9000, 'oral')).toBe(Rating.Hard)
+    expect(gradeForSpeed(3000, 'ecrit')).toBe(Rating.Easy)
+    expect(gradeForSpeed(15000, 'ecrit')).toBe(Rating.Hard)
+  })
+  it('séance du jour : formes dues d’abord, au plus 5, rien qui ne soit pas dû', () => {
+    const rng = mulberry32(1)
+    const now = new Date('2026-12-05T10:00:00Z')
+    const fresh = pickDaily(data, ['fazer', 'falar', 'ir'], new Map(), 5, rng, now)
+    expect(fresh).toHaveLength(5)
+    // Sans aucune carte, on commence par le présent.
+    expect(new Set(fresh.map((i) => i.tense))).toEqual(new Set(['Présent']))
+    expect(fresh.every((i) => i.phrase)).toBe(true)
+    const due = { ...newCardRecord('vb:fazer:1:0', new Date('2026-12-01')), learnedAt: new Date('2026-12-01') }
+    const later = { ...newCardRecord('vb:fazer:0:0', now), fsrs: { ...newCardRecord('x', now).fsrs, due: new Date('2026-12-20') } }
+    const cards = new Map([[due.id, due], [later.id, later]])
+    const picked = pickDaily(data, ['fazer'], cards, 5, rng, now)
+    expect(picked.map((i) => i.cardId)).toContain('vb:fazer:1:0')
+    expect(picked.map((i) => i.cardId)).not.toContain('vb:fazer:0:0')
+    // Le passé est commencé : de nouvelles formes du passé peuvent venir.
+    expect(picked.some((i) => i.tense === PERF && i.cardId !== 'vb:fazer:1:0')).toBe(true)
   })
 })

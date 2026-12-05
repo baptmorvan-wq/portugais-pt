@@ -1015,6 +1015,10 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .drill-prompt .who { font-size: 30px; font-weight: 800; }
 .drill-prompt .what { font-size: 18px; color: var(--ink-2); margin-top: 4px; }
 .drill-answer { font-size: 30px; font-weight: 800; text-align: center; }
+.drill-prompt.phrase .who { font-size: 26px; }
+.drill-blank { font-size: 20px; text-align: center; margin: 4px 0 10px; color: var(--ink-2); }
+.drill-blank .blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--sun); color: transparent; }
+.drill-answer.phrase { font-size: 22px; font-weight: 600; }
 .drill-hint { margin-top: 10px; }
 .mini-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 10px; font-size: 15px; }
 .mini-row .cell { padding: 2px 6px; border-radius: 8px; }
@@ -1665,3 +1669,4 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .pg-word-score { text-align: right; display: flex; flex-direction: column; }
 .pg-wrong { color: var(--coral-deep); text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 600; }
 .pg-right { color: var(--mint-ink); }
+.drill-answer.phrase > span[lang] { font-weight: 500; }
