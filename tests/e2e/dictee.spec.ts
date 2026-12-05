@@ -28,7 +28,7 @@ test('dicter une question au robot remplit la case, puis on l’envoie', async (
     }
   })
   await page.goto('/')
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await page.getByRole('button', { name: 'Poser une question au robot' }).first().click()
 
   await page.getByRole('button', { name: 'Dicter ma question' }).click()
