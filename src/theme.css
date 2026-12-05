@@ -1015,6 +1015,10 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .drill-prompt .who { font-size: 30px; font-weight: 800; }
 .drill-prompt .what { font-size: 18px; color: var(--ink-2); margin-top: 4px; }
 .drill-answer { font-size: 30px; font-weight: 800; text-align: center; }
+.drill-prompt.phrase .who { font-size: 26px; }
+.drill-blank { font-size: 20px; text-align: center; margin: 4px 0 10px; color: var(--ink-2); }
+.drill-blank .blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--sun); color: transparent; }
+.drill-answer.phrase { font-size: 22px; font-weight: 600; }
 .drill-hint { margin-top: 10px; }
 .mini-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 10px; font-size: 15px; }
 .mini-row .cell { padding: 2px 6px; border-radius: 8px; }
@@ -1665,3 +1669,144 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .pg-word-score { text-align: right; display: flex; flex-direction: column; }
 .pg-wrong { color: var(--coral-deep); text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 600; }
 .pg-right { color: var(--mint-ink); }
+.drill-answer.phrase > span[lang] { font-weight: 500; }
+
+/* =====================================================================
+   Parcours de l'accueil : le tram 28 avance d'arrêt en arrêt, quartier par quartier.
+   ===================================================================== */
+.hero.compact { padding: 16px 20px; }
+.hero.compact .big-number { font-size: 52px; }
+
+.route { margin-top: 22px; }
+
+.district {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(circle at 12px 12px, color-mix(in srgb, #fff 22%, transparent) 3px, transparent 4px) 0 0 / 24px 24px,
+    linear-gradient(45deg, transparent 46%, color-mix(in srgb, #fff 10%, transparent) 47% 53%, transparent 54%) 0 0 / 24px 24px,
+    linear-gradient(-45deg, transparent 46%, color-mix(in srgb, #fff 10%, transparent) 47% 53%, transparent 54%) 0 0 / 24px 24px,
+    var(--blue-deep);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--blue-deep) 70%, #000);
+}
+.district-title { flex: 1; display: grid; line-height: 1.1; }
+.district-title span { font-size: 13px; font-weight: 700; opacity: 0.85; }
+.district-title b { font-size: 22px; font-weight: 700; }
+.district-count {
+  font-weight: 700;
+  font-size: 15px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+.district-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  font-size: 24px;
+  line-height: 1;
+  color: #fff;
+  background: color-mix(in srgb, #fff 16%, transparent);
+  display: grid;
+  place-items: center;
+}
+.district-nav:disabled { opacity: 0.3; }
+
+.route-map { position: relative; margin: 8px auto 0; }
+.route-earlier {
+  display: block;
+  margin: 12px auto 0;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sun-ink);
+  background: var(--sun-soft);
+}
+@media (prefers-color-scheme: dark) { .route-earlier { color: var(--sun); } }
+.rails { position: absolute; inset: 0; overflow: visible; }
+.rails path { fill: none; stroke-linecap: round; }
+.rail-bed { stroke: var(--line); stroke-width: 16; }
+.rail-ties { stroke: var(--surface-2); stroke-width: 10; stroke-dasharray: 2 10; stroke-linecap: butt !important; }
+.rail-done { stroke: var(--sun); stroke-width: 8; opacity: 0.9; }
+
+.stop-wrap { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; }
+.stop {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  transition: transform 110ms var(--ease), box-shadow 110ms var(--ease);
+}
+.stop.done { background: var(--sun); color: var(--sun-ink); box-shadow: 0 6px 0 var(--sun-deep); }
+.stop.review { background: var(--coral); color: #fff; box-shadow: 0 6px 0 var(--coral-deep); }
+.stop.current {
+  width: 84px;
+  height: 84px;
+  background: var(--surface);
+  box-shadow: 0 6px 0 var(--line), 0 0 0 6px color-mix(in srgb, var(--sun) 25%, transparent);
+}
+.stop.locked { background: var(--surface-2); color: var(--ink-2); box-shadow: 0 6px 0 var(--line); }
+.stop.locked .stop-num { font-size: 20px; opacity: 0.8; }
+.stop:not(:disabled):active { transform: translateY(6px); box-shadow: 0 0 0 transparent; }
+.stop-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); transform: rotate(-90deg); }
+.stop-ring circle { fill: none; stroke-width: 6; }
+.stop-ring .track { stroke: transparent; }
+.stop-ring .fill { stroke: var(--mint); stroke-linecap: round; transition: stroke-dashoffset 600ms var(--ease); }
+
+.stop-bubble {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  animation: bubbleBob 1.8s var(--ease) infinite alternate;
+  z-index: 2;
+}
+.stop-bubble.right { left: calc(100% + 14px); }
+.stop-bubble.left { right: calc(100% + 14px); }
+.stop-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+.stop-bubble.right::after { left: 0; transform: translate(-50%, -50%) rotate(45deg); }
+.stop-bubble.left::after { right: 0; transform: translate(50%, -50%) rotate(-135deg); }
+@keyframes bubbleBob { from { translate: 0 -50%; } to { translate: 0 calc(-50% - 5px); } }
+
+.terminus {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop-bubble { animation: none; }
+}
+.no-anim .stop-bubble { animation: none; }

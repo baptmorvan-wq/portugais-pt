@@ -14,7 +14,7 @@ async function reachOrder(page: Page) {
     await page.goto('/')
     await page.evaluate(() => indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => indexedDB.deleteDatabase(d.name!)))))
     await page.goto('/')
-    await page.getByRole('button', { name: /mots$/ }).first().click()
+    await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
     for (let i = 0; i < 300; i++) {
       if (await line.count()) return line
       const k = await playStep(page)

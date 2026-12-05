@@ -1,9 +1,9 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getCards, recordVerbCard } from '../data/repo'
+import { dayKey, getCards, recordVerbCard } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
-import { verbData, shortTense, type VerbEntry } from '../core/verbs'
-import { diagnose, dueVerbCards, pickDrill, PERSONS_FR, type DrillItem } from '../core/verbDrill'
+import { verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
+import { diagnose, dueVerbCards, gradeForSpeed, pickDaily, pickDrill, PERSONS_FR, type DrillItem } from '../core/verbDrill'
 import { mulberry32 } from '../core/rng'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
@@ -13,10 +13,10 @@ import { ConjForm, PersonLegend, VerbTable, verbOf } from './Verbs'
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const DRILL_SIZE = 10
 
-type Mode = 'oral' | 'ecrit'
+export type Mode = 'oral' | 'ecrit'
 
 /** Verbes dont le mot a déjà été appris (la section Verbes ne fait que relier ce qu'on connaît). */
-function useKnownVerbs(cards: Map<string, CardRecord>): Set<string> {
+export function useKnownVerbs(cards: Map<string, CardRecord>): Set<string> {
   const { catalog } = useApp()
   return useMemo(() => {
     const known = new Set<string>()
@@ -289,8 +289,8 @@ function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode:
   const item = items[i]
   const done = i >= items.length
 
-  const next = async (grade: Grade, ok: boolean) => {
-    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense })
+  const next = async (grade: Grade, ok: boolean, ms: number) => {
+    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
     setResults((r) => [...r, ok])
     setI((n) => n + 1)
   }
@@ -337,29 +337,33 @@ function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode:
   )
 }
 
-function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone: (g: Grade, ok: boolean) => void }) {
+export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone: (g: Grade, ok: boolean, ms: number) => void }) {
   const data = verbData()
   const v = data.verbs[item.inf]
   const say = useSpeak()
   const pron = data.sayPronouns?.[item.person] ?? ''
+  const ph = item.phrase
   const [shown, setShown] = useState(false)
   const [value, setValue] = useState('')
   const [tries, setTries] = useState(0)
   const [hint, setHint] = useState<string | null>(null)
   const [verdict, setVerdict] = useState<null | { ok: boolean; grade: Grade }>(null)
-  const [t0] = useState(() => ({ current: Date.now() }))
+  const [t0] = useState(() => Date.now())
+  const [ms, setMs] = useState(0)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
+  const spoken = ph ? ph.pt : `${pron} ${item.answer}`
 
   const reveal = () => {
+    if (!shown) setMs(Date.now() - t0)
     setShown(true)
-    void say(`${pron} ${item.answer}`).catch(() => undefined)
+    void say(spoken).catch(() => undefined)
   }
   const check = () => {
     const d = diagnose(value, item, v, data)
-    const fast = Date.now() - t0.current < 4000
+    const took = Date.now() - t0
     if (d.ok) {
-      setVerdict({ ok: true, grade: tries === 0 ? (fast ? Rating.Easy : Rating.Good) : Rating.Hard })
+      setVerdict({ ok: true, grade: gradeForSpeed(took, 'ecrit', tries === 0) })
       reveal()
     } else if (tries === 0) {
       setTries(1)
@@ -373,19 +377,30 @@ function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone
 
   return (
     <>
-      <div className="drill-prompt">
-        <div className="who" lang="pt-PT">
-          {pron}
-          <span className="small muted" style={{ fontWeight: 500 }}>
-            {' '}
-            ({PERSONS_FR[item.person]})
-          </span>
+      {ph ? (
+        <div className="drill-prompt phrase">
+          <div className="who">{ph.cue}</div>
+          <div className="what">
+            {ph.gloss}{' '}
+            <span className="small muted" lang="pt-PT">
+              · {v.label}
+            </span>
+          </div>
         </div>
-        <div className="what">
-          <b lang="pt-PT">{item.inf}</b> ({v.fr.toLowerCase()}) · <b>{shortTense(item.tense)}</b>
+      ) : (
+        <div className="drill-prompt">
+          <div className="who" lang="pt-PT">
+            {pron}
+            <span className="small muted" style={{ fontWeight: 500 }}>
+              {' '}
+              ({PERSONS_FR[item.person]})
+            </span>
+          </div>
+          <div className="what">
+            <b lang="pt-PT">{item.inf}</b> ({v.fr.toLowerCase()}) · <b>{shortTense(item.tense)}</b>
+          </div>
         </div>
-        {item.kind === 'motif' && <div className="small muted">Cette forme suit la règle : pas besoin de l’apprendre par cœur.</div>}
-      </div>
+      )}
 
       {mode === 'ecrit' && !verdict && (
         <form
@@ -394,18 +409,19 @@ function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone
             check()
           }}
         >
+          {ph && <Blank phrase={ph} />}
           <input
             ref={ref}
             className="text-input"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="La forme conjuguée"
+            placeholder="Le verbe conjugué"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
             lang="pt-PT"
-            aria-label="La forme conjuguée"
-            data-answer={TEST ? item.answer : undefined}
+            aria-label="Le verbe conjugué"
+            data-answer={TEST ? (ph?.ans ?? item.answer) : undefined}
           />
           {hint && (
             <div className="notice info drill-hint" role="status">
@@ -419,14 +435,9 @@ function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone
       )}
 
       {mode === 'oral' && !shown && (
-        <>
-          <p className="muted small" style={{ textAlign: 'center' }}>
-            Dis la forme à voix haute, avec le pronom. Essaie vraiment avant de regarder.
-          </p>
-          <button className="btn block" onClick={reveal}>
-            Voir la réponse
-          </button>
-        </>
+        <button className="btn block" style={{ marginTop: 12 }} onClick={reveal}>
+          Voir la réponse
+        </button>
       )}
 
       {shown && (
@@ -436,11 +447,16 @@ function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone
               {verdict.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint}
             </div>
           )}
-          <div className="drill-answer row" style={{ justifyContent: 'center', gap: 10 }}>
-            <span lang="pt-PT">
-              {pron} <ConjForm form={item.answer} person={item.person} />
-            </span>
-            <AudioButton text={`${pron} ${item.answer}`} />
+          <div className={`drill-answer row${ph ? " phrase" : ""}`} style={{ justifyContent: "center", gap: 10 }}>
+            {ph ? <PhraseAnswer phrase={ph} person={item.person} /> : (
+              <span lang="pt-PT">
+                {pron} <ConjForm form={item.answer} person={item.person} />
+              </span>
+            )}
+            <AudioButton text={spoken} />
+          </div>
+          <div className="small muted" style={{ textAlign: 'center', marginTop: 6 }}>
+            {item.inf} · {shortTense(item.tense)}
           </div>
           <MiniRow v={v} tense={item.tense} person={item.person} />
           <Why v={v} item={item} />
@@ -448,30 +464,56 @@ function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone
       )}
 
       {shown && mode === 'oral' && (
-        <>
-          <div className="ex-title" style={{ marginTop: 12 }}>
-            Tu l’avais ?
-          </div>
-          <div className="choices say-grade">
-            <button className="choice" data-correct={TEST ? 'true' : undefined} onClick={() => onDone(Rating.Good, true)}>
-              ✅ Je savais
-            </button>
-            <button className="choice" onClick={() => onDone(Rating.Hard, true)}>
-              🤏 Presque
-            </button>
-            <button className="choice" onClick={() => onDone(Rating.Again, false)}>
-              ❌ Raté
-            </button>
-          </div>
-        </>
+        <div className="choices say-grade" style={{ marginTop: 12 }}>
+          <button className="choice" data-correct={TEST ? 'true' : undefined} onClick={() => onDone(gradeForSpeed(ms, 'oral'), true, ms)}>
+            ✅ Je savais
+          </button>
+          <button className="choice" onClick={() => onDone(Rating.Hard, true, ms)}>
+            🤏 Presque
+          </button>
+          <button className="choice" onClick={() => onDone(Rating.Again, false, ms)}>
+            ❌ Raté
+          </button>
+        </div>
       )}
       {verdict && mode === 'ecrit' && (
-        <button className="btn block" style={{ marginTop: 12 }} onClick={() => onDone(verdict.grade, verdict.ok)}>
+        <button className="btn block" style={{ marginTop: 12 }} onClick={() => onDone(verdict.grade, verdict.ok, ms)}>
           Continuer
         </button>
       )}
     </>
   )
+}
+
+/** La phrase pt-PT avec un trou à la place du verbe (mode écrit). */
+function Blank({ phrase }: { phrase: VerbPhrase }) {
+  const [a, b] = splitAt(phrase)
+  return (
+    <div className="drill-blank" lang="pt-PT">
+      {a}
+      <span className="blank">____</span>
+      {b}
+    </div>
+  )
+}
+
+function PhraseAnswer({ phrase, person }: { phrase: VerbPhrase; person: number }) {
+  const [a, b] = splitAt(phrase)
+  const m = /^(.+?)(-(?:me|te|se|nos))?$/.exec(phrase.ans)!
+  return (
+    <span lang="pt-PT">
+      {a}
+      <ConjForm form={m[1]} person={person} />
+      {m[2] && <b>{m[2]}</b>}
+      {b}
+    </span>
+  )
+}
+
+function splitAt(p: VerbPhrase): [string, string] {
+  const i = p.pt.indexOf(` ${p.ans} `)
+  if (i < 0) return [p.pt, '']
+  return [p.pt.slice(0, i + 1), p.pt.slice(i + 1 + p.ans.length)]
 }
 
 /** Toute la ligne du temps, la case demandée en évidence : la forme reste reliée aux autres. */
@@ -499,6 +541,80 @@ function Why({ v, item }: { v: VerbEntry; item: DrillItem }) {
     <div className="small muted" style={{ marginTop: 8, textAlign: 'center' }}>
       Forme irrégulière à retenir telle quelle.
       {v.family && families?.[v.family] ? ` Famille « ${v.family} » : ${families[v.family]}` : ''}
+    </div>
+  )
+}
+
+// ---------- Verbes dans la séance du jour ----------
+
+export const DAILY_VERBS = 5
+const DAY_KEY = 'fala.verbsDay'
+const MODE_KEY = 'fala.verbMode'
+
+/** Les phrases de verbes du jour ont-elles déjà été faites aujourd'hui ? */
+export function dailyVerbsDone(now = new Date()): boolean {
+  try {
+    return localStorage.getItem(DAY_KEY) === dayKey(now)
+  } catch {
+    return false
+  }
+}
+
+/** Fin de séance : quelques phrases de verbes (à revoir d'abord), sans passer par l'onglet. */
+export function DailyVerbs({ onDone }: { onDone: () => void }) {
+  const [cards, setCards] = useState<Map<string, CardRecord> | null>(null)
+  const known = useKnownVerbs(cards ?? new Map())
+  const [items, setItems] = useState<DrillItem[] | null>(null)
+  const [i, setI] = useState(0)
+  const [results, setResults] = useState<boolean[]>([])
+  const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
+
+  useEffect(() => void getCards().then(setCards), [])
+  useEffect(() => {
+    if (!cards || items) return
+    const picked = pickDaily(verbData(), [...known], cards, DAILY_VERBS, mulberry32(Date.now() & 0xffffffff))
+    if (!picked.length) onDone()
+    else setItems(picked)
+  }, [cards, known, items, onDone])
+
+  if (!items) return null
+  const finish = () => {
+    try {
+      localStorage.setItem(DAY_KEY, dayKey(new Date()))
+    } catch {
+      /* stockage indisponible : on reproposera demain */
+    }
+    onDone()
+  }
+  const item = items[Math.min(i, items.length - 1)]
+  const next = async (grade: Grade, ok: boolean, ms: number) => {
+    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
+    if (i + 1 >= items.length) return finish()
+    setResults((r) => [...r, ok])
+    setI((n) => n + 1)
+  }
+  const switchMode = () => {
+    const m: Mode = mode === 'oral' ? 'ecrit' : 'oral'
+    localStorage.setItem(MODE_KEY, m)
+    setMode(m)
+  }
+  return (
+    <div className="page daily-verbs">
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <button className="btn ghost small" onClick={finish}>
+          Passer
+        </button>
+        <b>Verbes du jour</b>
+        <button className="btn ghost small" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
+          {mode === 'oral' ? '⌨️' : '🗣️'}
+        </button>
+      </div>
+      <div className="progress-dots" aria-hidden="true">
+        {items.map((_, k) => (
+          <span key={k} className={k < results.length ? (results[k] ? 'done' : 'miss') : ''} />
+        ))}
+      </div>
+      <DrillCard key={`${i}-${mode}`} item={item} mode={mode} onDone={next} />
     </div>
   )
 }

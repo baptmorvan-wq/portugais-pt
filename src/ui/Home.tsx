@@ -8,6 +8,8 @@ import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { LESSON_SIZE } from '../core/practice'
+import { stopWordIds } from '../core/route'
+import { RouteMap } from './Route'
 
 interface Props {
   onReview: () => void
@@ -17,20 +19,26 @@ interface Props {
   onHard: () => void
   onShowHard: () => void
   onPractice: () => void
+  onPracticeIds: (ids: string[]) => void
   onProgress: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onProgress }: Props) {
+export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onPracticeIds, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
   const [unfinished, setUnfinished] = useState(0)
+  const [learnedOrder, setLearnedOrder] = useState<{ id: string; learnedAt: Date }[]>([])
   const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
-    getCards().then((c) => setUnfinished(unfinishedIds(c, catalog).length))
+    getCards().then((c) => {
+      const all = [...c.values()].filter((x) => catalog.byId.has(x.id))
+      setUnfinished(unfinishedIds(c, catalog).length)
+      setLearnedOrder(all.filter((x) => x.learnedAt).map((x) => ({ id: x.id, learnedAt: x.learnedAt! })))
+    })
   }, [catalog])
 
   if (!stats) return <div className="page" aria-busy="true" />
@@ -69,7 +77,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
       )}
       <QueueHomeCard />
 
-      <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
+      <section className="hero compact" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
           <div>
             <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
@@ -84,24 +92,18 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
           <DailyRing done={todayDone} goal={DAILY_GOAL} />
         </div>
 
-        {saved ? (
-          <button className="btn block cta" onClick={() => onResume(saved)}>
-            Reprendre ma session
-          </button>
-        ) : reviewCount > 0 ? (
-          <button className="btn block cta" onClick={onReview}>
-            Réviser {reviewCount} mot{reviewCount > 1 ? 's' : ''}
-          </button>
-        ) : stats.remaining === 0 && stats.learned > 0 ? (
-          <button className="btn block cta" onClick={onPractice}>
-            Lancer une leçon
-          </button>
-        ) : (
-          <button className="btn block cta" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
-            Apprendre de nouveaux mots
-          </button>
-        )}
       </section>
+
+      <RouteMap
+        learned={stats.learned}
+        total={catalog.items.length}
+        reviewCount={reviewCount}
+        resumable={!!saved}
+        onLearnStop={onLearn}
+        onReview={onReview}
+        onResume={() => saved && onResume(saved)}
+        onReplayStop={(stop) => onPracticeIds(stopWordIds(learnedOrder, stop))}
+      />
 
       <div className="stats">
         <div className="stat mint">
@@ -131,7 +133,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
             <span style={{ flex: 1 }}>
               <b style={{ fontSize: 19 }}>Lancer une leçon</b>
               <div className="small" style={{ opacity: 0.92, fontWeight: 600 }}>
-                {Math.min(LESSON_SIZE, stats.learned)} mots déjà appris, les plus fragiles d’abord. Autant de leçons que tu veux.
+                {Math.min(LESSON_SIZE, stats.learned)} mots déjà appris, les plus fragiles d’abord
               </div>
             </span>
             {lessonsToday > 0 && (
@@ -141,36 +143,7 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
               </span>
             )}
           </button>
-          {reviewCount > 0 && (
-            <p className="small muted" style={{ margin: '8px 4px 0' }}>
-              Les mots à réviser aujourd’hui n’y sont pas : ils passent par tes révisions.
-            </p>
-          )}
         </>
-      )}
-
-      {reviewCount === 0 && !saved && stats.remaining > 0 && (
-        <>
-          <h2>Combien de nouveaux mots ?</h2>
-          <div className="chips">
-            {[5, 10, 20].map((n) => (
-              <button key={n} className="chip" onClick={() => onLearn(n)}>
-                {n} mots
-              </button>
-            ))}
-            <button className="chip" onClick={() => onLearn(Infinity)}>
-              Sans limite
-            </button>
-          </div>
-        </>
-      )}
-      {reviewCount > 0 && !saved && (
-        <p className="small muted" style={{ marginTop: 12 }}>
-          Les révisions passent d’abord, en commençant par les mots qui te posent problème. Ensuite tu pourras apprendre de nouveaux mots.{' '}
-          <button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => onLearn(5)}>
-            Apprendre quand même 5 mots
-          </button>
-        </p>
       )}
 
       {stats.hard.length > 0 && (
@@ -192,9 +165,6 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
                 .filter(Boolean)
                 .join(' · ')}
               {stats.hard.length > 5 ? ' …' : ''}
-            </p>
-            <p className="small" style={{ marginTop: 0 }}>
-              Ils reviennent chaque jour dans tes révisions, et tu dois les réussir 2 fois. Tu peux aussi les travailler maintenant.
             </p>
             <button className="btn coral block" onClick={onHard}>
               Retravailler mes mots difficiles

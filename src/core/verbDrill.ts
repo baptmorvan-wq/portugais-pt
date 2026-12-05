@@ -4,8 +4,8 @@
 // - « forme » pour une case irrégulière d'un verbe (fazer, passé, eu → fiz) : elle s'apprend telle quelle ;
 // - « motif » pour une case régulière (verbes en -ar, passé, nós → -ámos) : à chaque révision,
 //   un verbe différent du même groupe, pour que la règle se généralise.
-import { isIrregularCell, personMarker, shortTense, type VerbData, type VerbEntry } from './verbs'
-import { isDue, type CardRecord } from './srs'
+import { isIrregularCell, personMarker, shortTense, type VerbData, type VerbEntry, type VerbPhrase } from './verbs'
+import { isDue, Rating, type CardRecord, type Grade } from './srs'
 import { shuffle, type Rng } from './rng'
 import { stripAccents } from './text'
 
@@ -16,6 +16,8 @@ export interface DrillItem {
   answer: string
   cardId: string
   kind: 'forme' | 'motif'
+  /** Phrase où dire la forme (absente : ancien exercice « pronom + infinitif + temps »). */
+  phrase?: VerbPhrase
 }
 
 export const PERSONS_FR = ['je', 'tu', 'il / elle', 'nous', 'ils / elles']
@@ -54,7 +56,8 @@ export function pickDrill(
         if (!answer) return
         const { id, kind } = cardIdFor(v, tense, person, data)
         const l = byCard.get(id) ?? []
-        l.push({ inf, tense, person, answer, cardId: id, kind })
+        const phrase = v.phrases?.[tense]?.[person]
+        l.push({ inf, tense, person, answer, cardId: id, kind, ...(phrase ? { phrase } : {}) })
         byCard.set(id, l)
       })
     }
@@ -67,13 +70,55 @@ export function pickDrill(
     return 2 + c.fsrs.stability / 100
   }
   const chosen = ids.sort((a, b) => score(a) - score(b)).slice(0, n)
-  return shuffle(
-    chosen.map((id) => {
-      const opts = byCard.get(id)!
-      return opts[Math.floor(rng() * opts.length)]
-    }),
-    rng,
-  )
+  return shuffle(chosen.map((id) => pickOne(byCard.get(id)!, rng)), rng)
+}
+
+/** Une carte « motif » se travaille sur un verbe au hasard, de préférence dans une phrase. */
+function pickOne(opts: DrillItem[], rng: Rng): DrillItem {
+  const withPhrase = opts.filter((o) => o.phrase)
+  const pool = withPhrase.length ? withPhrase : opts
+  return pool[Math.floor(rng() * pool.length)]
+}
+
+/**
+ * Les verbes de la séance du jour : d'abord les formes à revoir, puis quelques nouvelles
+ * dans les temps déjà commencés (le présent pour démarrer). Jamais une forme pas encore due.
+ */
+export function pickDaily(
+  data: VerbData,
+  infs: string[],
+  cards: Map<string, CardRecord>,
+  n: number,
+  rng: Rng,
+  now = new Date(),
+): DrillItem[] {
+  const tenses = data.practice ?? ['Présent']
+  const started = new Set<string>(['Présent'])
+  for (const c of cards.values()) {
+    const m = /^v[bp]:[^:]+:(\d+):/.exec(c.id)
+    if (m) started.add(data.tenses[Number(m[1])])
+  }
+  const all = pickDrill(data, infs, tenses.filter((t) => started.has(t)), cards, 10_000, rng, now)
+  const due = all.filter((i) => cards.has(i.cardId) && isDue(cards.get(i.cardId)!, now))
+  const fresh = all.filter((i) => !cards.has(i.cardId))
+  return shuffle([...due.slice(0, n), ...fresh.slice(0, Math.max(0, n - due.length))], rng)
+}
+
+/** Note FSRS d'une bonne réponse selon le temps mis : juste mais lent = « presque ». */
+export function gradeForSpeed(ms: number, mode: 'oral' | 'ecrit', firstTry = true): Grade {
+  if (!firstTry) return Rating.Hard
+  if (mode === 'oral') return ms <= ORAL_SLOW_MS ? Rating.Good : Rating.Hard
+  return ms <= WRITTEN_FAST_MS ? Rating.Easy : ms <= WRITTEN_SLOW_MS ? Rating.Good : Rating.Hard
+}
+export const ORAL_SLOW_MS = 6000
+export const WRITTEN_FAST_MS = 5000
+export const WRITTEN_SLOW_MS = 10000
+
+/** Enlève le pronom en enclise pour comparer la forme seule (levantámo-nos → levantámos). */
+export function splitClitic(chunk: string, person: number): { form: string; clitic: string } {
+  const m = /^(.+)-(me|te|se|nos)$/.exec(chunk)
+  if (!m) return { form: chunk, clitic: '' }
+  return { form: person === 3 && m[2] === 'nos' ? m[1] + 's' : m[1], clitic: m[2] }
 }
 
 /** Nombre de cartes de verbes à revoir aujourd'hui. */
@@ -131,7 +176,16 @@ function clean(s: string, pronoun: string): string {
  * pour laisser une deuxième chance (se corriger soi-même retient mieux que lire la correction).
  */
 export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: VerbData): Diagnosis {
-  const w = clean(given, data.sayPronouns?.[item.person] ?? '')
+  let w = clean(given, data.sayPronouns?.[item.person] ?? '')
+  const want = item.phrase?.ans
+  if (want && want !== item.answer) {
+    // Verbe pronominal : la forme + son pronom (levanto-me).
+    if (w === want) return { ok: true }
+    const { form, clitic } = splitClitic(w, item.person)
+    const need = splitClitic(want, item.person).clitic
+    if (form === item.answer) return { ok: false, kind: 'autre', hint: clitic ? `Bonne forme, mais le pronom est « -${need} ».` : `Bonne forme ! Il manque le pronom : « -${need} » après le verbe.` }
+    w = form
+  }
   if (w === item.answer) return { ok: true }
   if (!w) return { ok: false, kind: 'autre', hint: 'Écris la forme, même si tu n’es pas sûr : se tromper puis corriger fait retenir.' }
   const tName = shortTense(item.tense)

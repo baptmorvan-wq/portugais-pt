@@ -102,6 +102,15 @@ export default function App() {
     await saveSession(s)
     setSession(s)
   }
+  /** Rejouer un arrêt déjà fait du parcours : entraînement libre sur ses mots. */
+  const startPracticeIds = async (wanted: string[]) => {
+    const p = await getProgress()
+    const ids = wanted.filter((id) => !p.cards.get(id)?.easy)
+    if (!ids.length) return
+    const s = createPracticeSession(ids, Date.now(), new Set(hardIds(p.diff, p.cards, catalog)))
+    await saveSession(s)
+    setSession(s)
+  }
   const startLearn = async (target: number, theme?: string) => {
     const cards = await getCards()
     const ids = nextNewIds(cards, catalog, Number.isFinite(target) ? target : 10, theme ? { theme } : {})
@@ -140,6 +149,7 @@ export default function App() {
                   onReview={startReview}
                   onLearn={(n) => void startLearn(n)}
                   onPractice={() => void startPractice()}
+                  onPracticeIds={(ids) => void startPracticeIds(ids)}
                   onResume={(s) => setSession(s)}
                   onTalk={() => setTab('talk')}
                   onHard={() => void startHard()}
