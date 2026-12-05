@@ -18,19 +18,106 @@ export interface DrillItem {
   kind: 'forme' | 'motif'
   /** Phrase où dire la forme (absente : ancien exercice « pronom + infinitif + temps »). */
   phrase?: VerbPhrase
+  /** « Réponds » : une question entendue (fizeste ?), on répond en changeant de personne (fiz). */
+  reply?: boolean
+  /** « Change une chose » : la même phrase, une seule différence (« Et avec nous ? »). */
+  twist?: string
+}
+
+/** Une phrase sur deux qui s'y prête devient une question à laquelle répondre. */
+export function withReplies(items: DrillItem[], rng: Rng): DrillItem[] {
+  return items.map((i) => (i.phrase?.q && rng() < 0.5 ? { ...i, reply: true } : i))
+}
+
+const FR_WHO = ['moi', 'toi', 'lui', 'nous', 'eux']
+
+/**
+ * « Change une chose » : juste après une bonne réponse, la même action avec une seule différence,
+ * la personne ou le moment. Relie les formes entre elles plutôt que de les apprendre une à une.
+ */
+export function twistOf(item: DrillItem, data: VerbData, tenses: string[], rng: Rng): DrillItem | null {
+  const v = data.verbs[item.inf]
+  if (!v?.phrases || item.twist) return null
+  const make = (tense: string, person: number, twist: string): DrillItem | null => {
+    const phrase = v.phrases?.[tense]?.[person]
+    const answer = v.tenses[tense]?.[person] ?? phrase?.ans
+    if (!phrase || !answer) return null
+    const { id, kind } = cardIdFor(v, tense, person, data)
+    return { inf: v.inf, tense, person, answer, cardId: id, kind, phrase, twist }
+  }
+  const other = tenses.filter((t) => t !== item.tense && t !== 'Impératif' && v.phrases?.[t]?.[item.person])
+  if (other.length && rng() < 0.5) {
+    const t = other[Math.floor(rng() * other.length)]
+    const marker = v.phrases[t]![item.person]!.cue.split(',')[0]
+    return make(t, item.person, `Et ${marker.toLowerCase().replace(/….*$/, '')} ?`)
+  }
+  const persons = [0, 1, 2, 3, 4].filter((p) => p !== item.person && v.phrases?.[item.tense]?.[p])
+  if (!persons.length) return null
+  const p = persons[Math.floor(rng() * persons.length)]
+  return make(item.tense, p, `Et pour ${FR_WHO[p]} ?`)
 }
 
 export const PERSONS_FR = ['je', 'tu', 'il / elle', 'nous', 'ils / elles']
 
 /** Identifiant de carte : rangé avec les cartes de mots, mais jamais dans le catalogue. */
 export function cardIdFor(v: VerbEntry, tense: string, person: number, data: VerbData): { id: string; kind: DrillItem['kind'] } {
+  const st = data.structures?.[tense]
+  if (st) return { id: `vs:${st.key}:${person}`, kind: 'motif' }
   const t = data.tenses.indexOf(tense)
   if (isIrregularCell(v, tense, person)) return { id: `vb:${v.inf}:${t}:${person}`, kind: 'forme' }
   return { id: `vp:${v.group}:${t}:${person}`, kind: 'motif' }
 }
 
 export function isVerbCardId(id: string): boolean {
-  return id.startsWith('vb:') || id.startsWith('vp:')
+  return id.startsWith('vb:') || id.startsWith('vp:') || id.startsWith('vs:')
+}
+
+/** Temps (ou structure) d'une carte de verbe. */
+export function tenseOfCard(id: string, data: VerbData): string | undefined {
+  const s = /^vs:([^:]+):/.exec(id)
+  if (s) return Object.entries(data.structures ?? {}).find(([, x]) => x.key === s[1])?.[0]
+  const m = /^v[bp]:[^:]+:(\d+):/.exec(id)
+  return m ? data.tenses[Number(m[1])] : undefined
+}
+
+/** Un palier est ouvert dès qu'une de ses formes a été travaillée (le premier l'est toujours). */
+export function openLevels(data: VerbData, cards: Map<string, CardRecord>): number[] {
+  const levels = data.levels ?? [{ name: '', tenses: data.practice ?? ['Présent'], ex: '' }]
+  const used = new Set<string>()
+  for (const id of cards.keys()) {
+    const t = isVerbCardId(id) ? tenseOfCard(id, data) : undefined
+    if (t) used.add(t)
+  }
+  return levels.map((_, i) => i).filter((i) => i === 0 || levels[i].tenses.some((t) => used.has(t)))
+}
+
+export function openTenses(data: VerbData, cards: Map<string, CardRecord>): string[] {
+  const levels = data.levels ?? [{ name: '', tenses: data.practice ?? ['Présent'], ex: '' }]
+  return openLevels(data, cards).flatMap((i) => levels[i].tenses)
+}
+
+/** Formes « solides » : réussies au moins deux fois, la dernière juste. */
+export const SOLID_TO_UNLOCK = 8
+
+export interface NextLevel {
+  index: number
+  solid: number
+  ready: boolean
+}
+
+/** Le prochain palier à ouvrir, et s'il est prêt (assez de formes solides dans les paliers ouverts). */
+export function nextLevel(data: VerbData, cards: Map<string, CardRecord>): NextLevel | null {
+  const levels = data.levels ?? []
+  const open = openLevels(data, cards)
+  const index = levels.findIndex((_, i) => !open.includes(i))
+  if (index < 0) return null
+  const tenses = new Set(open.flatMap((i) => levels[i].tenses))
+  let solid = 0
+  for (const c of cards.values()) {
+    const t = isVerbCardId(c.id) ? tenseOfCard(c.id, data) : undefined
+    if (t && tenses.has(t) && c.correct >= 2 && c.lastCorrect !== false) solid++
+  }
+  return { index, solid, ready: solid >= SOLID_TO_UNLOCK }
 }
 
 /**
@@ -52,11 +139,15 @@ export function pickDrill(
     const v = data.verbs[inf]
     if (!v) continue
     for (const tense of tenses) {
-      v.tenses[tense]?.forEach((answer, person) => {
+      const forms = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r?.ans ?? '')
+      // Hors des temps de base, on ne travaille que dans une phrase (impératif « tu », se/quando…).
+      const needPhrase = !(data.practice ?? []).includes(tense)
+      forms?.forEach((answer, person) => {
         if (!answer) return
+        if (needPhrase && !v.phrases?.[tense]?.[person]) return
         const { id, kind } = cardIdFor(v, tense, person, data)
         const l = byCard.get(id) ?? []
-        const phrase = v.phrases?.[tense]?.[person]
+        const phrase = v.phrases?.[tense]?.[person] ?? undefined
         l.push({ inf, tense, person, answer, cardId: id, kind, ...(phrase ? { phrase } : {}) })
         byCard.set(id, l)
       })
@@ -92,13 +183,7 @@ export function pickDaily(
   rng: Rng,
   now = new Date(),
 ): DrillItem[] {
-  const tenses = data.practice ?? ['Présent']
-  const started = new Set<string>(['Présent'])
-  for (const c of cards.values()) {
-    const m = /^v[bp]:[^:]+:(\d+):/.exec(c.id)
-    if (m) started.add(data.tenses[Number(m[1])])
-  }
-  const all = pickDrill(data, infs, tenses.filter((t) => started.has(t)), cards, 10_000, rng, now)
+  const all = pickDrill(data, infs, openTenses(data, cards), cards, 10_000, rng, now)
   const due = all.filter((i) => cards.has(i.cardId) && isDue(cards.get(i.cardId)!, now))
   const fresh = all.filter((i) => !cards.has(i.cardId))
   return shuffle([...due.slice(0, n), ...fresh.slice(0, Math.max(0, n - due.length))], rng)
@@ -176,9 +261,17 @@ function clean(s: string, pronoun: string): string {
  * pour laisser une deuxième chance (se corriger soi-même retient mieux que lire la correction).
  */
 export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: VerbData): Diagnosis {
+  const st = data.structures?.[item.tense]
+  if (st) return diagnoseStructure(clean(given, data.sayPronouns?.[item.person] ?? ''), item, st, data)
   let w = clean(given, data.sayPronouns?.[item.person] ?? '')
   const want = item.phrase?.ans
-  if (want && want !== item.answer) {
+  const pro = want ? /^(me|te|se|nos) (.+)$/.exec(want) : null
+  if (want && pro) {
+    // Après se / quando, le pronom passe avant le verbe (se te levantares).
+    if (w === want) return { ok: true }
+    if (w === item.answer) return { ok: false, kind: 'autre', hint: `Bonne forme ! Après se / quando, le pronom passe avant le verbe : « ${pro[1]} … ».` }
+    w = w.replace(/^(me|te|se|nos) /, '').replace(/-(me|te|se|nos)$/, '')
+  } else if (want && want !== item.answer) {
     // Verbe pronominal : la forme + son pronom (levanto-me).
     if (w === want) return { ok: true }
     const { form, clitic } = splitClitic(w, item.person)
@@ -222,4 +315,23 @@ export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: Ver
   const [, wantMark] = personMarker(item.answer, item.person)
   if (wantMark && !w.endsWith(wantMark)) return { ok: false, kind: 'personne', hint: `Regarde la fin du mot : ${MARK_HINT[item.person]}.` }
   return { ok: false, kind: 'autre', hint: `Pas tout à fait. Indice : la forme commence par « ${item.answer.slice(0, 2)}… ».` }
+}
+
+/** vou fazer / estou a fazer : l'auxiliaire porte la personne, l'infinitif ne change pas. */
+function diagnoseStructure(w: string, item: DrillItem, st: { aux: string; link: string }, data: VerbData): Diagnosis {
+  if (w === item.answer) return { ok: true }
+  if (stripAccents(w) === stripAccents(item.answer)) return { ok: false, kind: 'accent', hint: 'Presque ! Seul un accent ne va pas.' }
+  const aux = data.verbs[st.aux]?.tenses['Présent'] ?? []
+  const [first, ...rest] = w.split(' ')
+  const tail = item.answer.split(' ').slice(1).join(' ')
+  const p = aux.indexOf(first)
+  const who = (i: number) => data.persons[i].split(' / ')[0]
+  const what = st.aux === 'ir' ? 'ir au présent + infinitif (vou fazer)' : 'estar au présent + a + infinitif (estou a fazer)'
+  if (p < 0) return { ok: false, kind: 'temps', hint: `Ici, à l’oral : ${what}.` }
+  if (p !== item.person) return { ok: false, kind: 'personne', hint: `Bonne structure ! Mais « ${first} » va avec « ${who(p)} ». Il faut celle de « ${who(item.person)} ».` }
+  if (rest.join(' ') !== tail) {
+    if (st.link && rest[0] !== 'a') return { ok: false, kind: 'autre', hint: 'N’oublie pas le « a » avant l’infinitif : estou a fazer.' }
+    return { ok: false, kind: 'autre', hint: 'Le verbe qui suit reste à l’infinitif (fazer, comer, levantar-me).' }
+  }
+  return { ok: false, kind: 'autre', hint: `Pas tout à fait : ${what}.` }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { findVerbs, personMarker, setVerbs, verbData, type VerbData } from '../../src/core/verbs'
-import { cardIdFor, diagnose, gradeForSpeed, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
+import { cardIdFor, diagnose, gradeForSpeed, nextLevel, twistOf, withReplies, openLevels, openTenses, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
 import { Rating } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord } from '../../src/core/srs'
@@ -157,5 +157,80 @@ describe('phrases : le temps vient du repère, pas d’une étiquette', () => {
     expect(picked.map((i) => i.cardId)).not.toContain('vb:fazer:0:0')
     // Le passé est commencé : de nouvelles formes du passé peuvent venir.
     expect(picked.some((i) => i.tense === PERF && i.cardId !== 'vb:fazer:1:0')).toBe(true)
+  })
+})
+
+describe('paliers et structures de l’oral', () => {
+  const FP = 'Futur proche (ir + infinitif)'
+  const EC = 'En cours (estar a + infinitif)'
+  const rec = (id: string, correct = 0) => ({ ...newCardRecord(id, new Date()), correct, lastCorrect: true })
+  it('vou fazer / estou a fazer, pronom après l’infinitif', () => {
+    expect(V.fazer.phrases![FP][3].ans).toBe('vamos fazer')
+    expect(V.fazer.phrases![EC][0].ans).toBe('estou a fazer')
+    expect(V.levantar.phrases![FP][0].ans).toBe('vou levantar-me')
+    expect(V.ir.phrases![FP]).toBeUndefined()
+    expect(V.estar.phrases![EC]).toBeUndefined()
+    expect(cardIdFor(V.fazer, FP, 2, data).id).toBe('vs:fp:2')
+  })
+  it('corrigé de structure : personne, « a » oublié, temps simple', () => {
+    const it0: DrillItem = { inf: 'fazer', tense: EC, person: 0, answer: 'estou a fazer', cardId: 'vs:ea:0', kind: 'motif' }
+    expect(diagnose('estou a fazer', it0, V.fazer, data)).toEqual({ ok: true })
+    const a = diagnose('estou fazer', it0, V.fazer, data)
+    expect(!a.ok && a.hint).toContain('« a »')
+    const b = diagnose('está a fazer', it0, V.fazer, data)
+    expect(!b.ok && b.kind).toBe('personne')
+    const c = diagnose('faço', it0, V.fazer, data)
+    expect(!c.ok && c.kind).toBe('temps')
+  })
+  it('un palier s’ouvre quand une de ses formes est travaillée', () => {
+    expect(openLevels(data, new Map())).toEqual([0])
+    expect(openTenses(data, new Map())).toEqual(['Présent'])
+    const cards = new Map([['vs:fp:0', rec('vs:fp:0')]])
+    expect(openLevels(data, cards)).toEqual([0, 1])
+    expect(openTenses(data, cards)).toContain(EC)
+  })
+  it('le palier suivant est prêt après 8 formes solides', () => {
+    const few = new Map(Array.from({ length: 7 }, (_, i) => [`vp:-ar:0:${i}`, rec(`vp:-ar:0:${i}`, 2)] as const))
+    expect(nextLevel(data, few)).toEqual({ index: 1, solid: 7, ready: false })
+    const many = new Map(Array.from({ length: 8 }, (_, i) => [`vp:-er:0:${i}`, rec(`vp:-er:0:${i}`, 2)] as const))
+    expect(nextLevel(data, many)?.ready).toBe(true)
+  })
+})
+
+describe('paliers 5 et 6, Réponds, Change une chose', () => {
+  const SF = 'Subjonctif futur'
+  it('impératif « tu » seulement, dans une phrase', () => {
+    const row = V.fazer.phrases!['Impératif']
+    expect(row[1]!.pt).toBe('Faz o jantar, por favor.')
+    expect(row[0]).toBeNull()
+    expect(V.levantar.phrases!['Impératif'][1]!.pt).toBe('Levanta-te às sete!')
+    const items = pickDrill(data, ['fazer', 'falar'], ['Impératif'], new Map(), 50, mulberry32(3))
+    expect(items.length).toBeGreaterThan(0)
+    expect(items.every((i) => i.person === 1 && i.phrase)).toBe(true)
+  })
+  it('se / quando + subjonctif futur, pronom avant le verbe', () => {
+    expect(V.fazer.phrases![SF][1]!.pt).toMatch(/^(Se|Quando) fizeres o jantar, avisa-me\.$/)
+    const it0: DrillItem = { ...item('levantar', SF, 1), phrase: V.levantar.phrases![SF][1]! }
+    expect(it0.phrase!.ans).toBe('te levantares')
+    expect(diagnose('te levantares', it0, V.levantar, data)).toEqual({ ok: true })
+    const d = diagnose('levantares', it0, V.levantar, data)
+    expect(!d.ok && d.hint).toContain('avant le verbe')
+  })
+  it('Réponds : question à « tu », réponse avec « eu »', () => {
+    const ph = V.fazer.phrases![PERF][0]!
+    expect(ph.q).toMatch(/fizeste o jantar\?$/)
+    expect(ph.a).toMatch(/^Sim, .* fiz o jantar\.$/)
+    expect(V.fazer.phrases![PERF][3]!.q).toContain('vocês fizeram')
+    const items = withReplies(pickDrill(data, ['fazer'], [PERF], new Map(), 5, mulberry32(9)), mulberry32(2))
+    expect(items.filter((i) => i.reply).every((i) => i.phrase?.q)).toBe(true)
+  })
+  it('Change une chose : même verbe, une seule différence', () => {
+    const base = { ...item('fazer', PERF, 0), phrase: V.fazer.phrases![PERF][0]! }
+    for (let k = 0; k < 20; k++) {
+      const t = twistOf(base, data, ['Présent', PERF], mulberry32(k))!
+      expect(t.inf).toBe('fazer')
+      expect(t.twist).toMatch(/^Et /)
+      expect((t.tense === PERF) !== (t.person === 0)).toBe(true)
+    }
   })
 })
