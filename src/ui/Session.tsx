@@ -151,6 +151,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
         if (settings.haptics) vibrate([60, 40, 60])
       }
       const eff = applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
+      // La réponse est enregistrée tout de suite : on sauvegarde aussi l'état qui en tient compte,
+      // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
+      saveSession(eff.state).catch((e) => setError(String(e)))
       try {
         await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), !!state.practice)
         if (eff.finished && state.practice) {
@@ -175,9 +178,18 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
     stopAudio()
     setResult(null)
     setForced(null)
-    if (pending) setState(pending)
+    if (pending) {
+      // Mots marqués « Trop facile » : ils sortent aussi de la séance en cours.
+      const easy = easyIds.current
+      setState(easy.size ? { ...pending, items: pending.items.map((i) => (easy.has(i.id) ? { ...i, done: true } : i)) } : pending)
+    }
     setPending(null)
   }, [pending])
+  const easyIds = useRef(new Set<string>())
+  const onEasy = useCallback((id: string, easy: boolean) => {
+    if (easy) easyIds.current.add(id)
+    else easyIds.current.delete(id)
+  }, [])
 
   // Avance automatiquement après une bonne réponse (réglage).
   useEffect(() => {
@@ -288,7 +300,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
           </div>
         )}
       </div>
-      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} />}
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} />}
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">

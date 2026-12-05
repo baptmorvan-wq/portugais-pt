@@ -102,6 +102,21 @@ export function distractorLevel(isNew: boolean, stability: number): DistractorLe
 
 const shareTheme = (a: Item, b: Item) => a.themes.some((t) => b.themes.includes(t))
 
+/** Sens français d'un mot (« Beau / joli » → beau, joli), sans les précisions entre parenthèses. */
+function frMeanings(i: Item): string[] {
+  return i.fr
+    .replace(/\([^)]*\)/g, '')
+    .split(/[/,;]/)
+    .map((m) => key(m.replace(/[!?.…]/g, '')))
+    .filter((m) => m.length > 1)
+}
+
+/** Même majuscule initiale que la réponse : sinon la casse trahit le bon choix. */
+function sameCase(word: string, model: string): string {
+  const up = model.charAt(0) !== model.charAt(0).toLowerCase()
+  return (up ? word.charAt(0).toUpperCase() : word.charAt(0).toLowerCase()) + word.slice(1)
+}
+
 /** Choisit des mauvaises réponses plausibles, jamais synonymes de la bonne. */
 export function distractors(
   item: Item,
@@ -124,7 +139,17 @@ export function distractors(
     out.push(v)
   }
   if (field !== 'fr') for (const d of item.distractors ?? []) add(d)
-  const candidates = pool.filter((p) => p.id !== item.id && !(p.alt ?? []).some((a) => key(a) === key(item.pt)))
+  // Jamais un synonyme comme mauvaise réponse : ni un mot donné en variante (dans un sens
+  // ou dans l'autre), ni un mot qui partage une des traductions françaises.
+  const meanings = frMeanings(item)
+  const altKeys = new Set((item.alt ?? []).map(key))
+  const candidates = pool.filter(
+    (p) =>
+      p.id !== item.id &&
+      !(p.alt ?? []).some((a) => key(a) === key(item.pt)) &&
+      !altKeys.has(key(p.pt)) &&
+      !frMeanings(p).some((m) => meanings.includes(m)),
+  )
   let sameKind = shuffle(candidates.filter((p) => p.kind === item.kind), rng)
   if (level !== 'normal') {
     const near = sameKind.filter((p) => shareTheme(p, item))
@@ -202,7 +227,7 @@ export function buildExercise(
       const choices =
         type === 'conj'
           ? conjugationChoices(item, paradigms, rng)
-          : shuffle([gap, ...distractors(item, pool.filter((p) => p.cloze), 'cloze', 3, rng, preferIds, level)], rng)
+          : shuffle([gap, ...distractors(item, pool.filter((p) => p.cloze), 'cloze', 3, rng, preferIds, level).map((d) => sameCase(d, gap))], rng)
       return { ...base, sentence, answer: gap, choices, accepted: [gap] }
     }
     case 'order': {

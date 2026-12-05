@@ -77,16 +77,17 @@ export function memoryState(learnedAt: Date | undefined, attempts: LoggedAttempt
   let produced = false
   let lastDay = learnDay
   for (const k of days) {
-    lastDay = Math.max(lastDay, k)
     if (k <= learnDay) continue
     const list = byDay.get(k)!
     // Leçon d'entraînement libre en premier ce jour-là : le mot est « vu » (l'écart repart
     // de ce jour), une erreur montre qu'il est oublié, mais une réussite ne compte pas
-    // comme rappel prouvé : seules les révisions prévues font monter de niveau.
+    // comme rappel prouvé : seules les révisions prévues font monter de niveau. Elle ne
+    // repousse pas non plus la prochaine révision prévue (lastDay inchangé).
     if (list[0].practice && list[0].correct) {
       prev = k
       continue
     }
+    lastDay = Math.max(lastDay, k)
     if (list[0].correct) {
       recalls++
       longestGap = Math.max(longestGap, k - prev)

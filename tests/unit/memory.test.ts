@@ -99,3 +99,12 @@ describe('dans l’app', () => {
     expect(stats.byMastery.long).toBe(0)
   })
 })
+
+describe('leçon d’entraînement et planning', () => {
+  it('une réussite en leçon ne repousse pas la prochaine révision prévue', () => {
+    const practice: LoggedAttempt[] = [{ at: day(3), correct: true, exercise: 'pt2fr', practice: true }]
+    const sans = memoryState(day(1), [...att(1, true), ...att(2, true)])
+    const avec = memoryState(day(1), [...att(1, true), ...att(2, true), ...practice])
+    expect(consolidationDue(avec)!.getTime()).toBe(consolidationDue(sans)!.getTime())
+  })
+})

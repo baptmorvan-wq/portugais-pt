@@ -22,8 +22,8 @@ export interface PracticeCandidate {
   lastCorrect?: boolean
   /** Probabilité de s'en souvenir maintenant, selon FSRS (0 à 1). */
   retrievability: number
-  /** Déjà travaillé aujourd'hui (révision ou leçon). */
-  seenToday: boolean
+  /** Jours depuis le dernier passage (révision ou leçon) ; 0 = aujourd'hui. */
+  daysSinceSeen?: number
   memory?: MemoryState
 }
 
@@ -38,8 +38,12 @@ export function waitsForGap(m: MemoryState | undefined): boolean {
   return false
 }
 
+/** Un mot vu récemment passe derrière les autres pendant quelques jours, pour faire tourner les leçons. */
+const RECENT_PENALTY = [8, 5, 2]
+
 function score(c: PracticeCandidate): number {
-  return (c.hard ? 5 : 0) + c.errRatio * 3 + (c.lastCorrect === false ? 3 : 0) + (1 - c.retrievability) * 5 - (c.seenToday ? 8 : 0)
+  const recent = c.daysSinceSeen === undefined ? 0 : (RECENT_PENALTY[c.daysSinceSeen] ?? 0)
+  return (c.hard ? 5 : 0) + c.errRatio * 3 + (c.lastCorrect === false ? 3 : 0) + (1 - c.retrievability) * 5 - recent
 }
 
 /**
@@ -50,7 +54,7 @@ function score(c: PracticeCandidate): number {
 export function pickPractice(candidates: PracticeCandidate[], n: number, rng: Rng): string[] {
   const ranked = (list: PracticeCandidate[]) =>
     list
-      .map((c) => ({ id: c.id, s: score(c) + rng() * 2.5 }))
+      .map((c) => ({ id: c.id, s: score(c) + rng() * 4 }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.id)
   const free = candidates.filter((c) => !waitsForGap(c.memory))

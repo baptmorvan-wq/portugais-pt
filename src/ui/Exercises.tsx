@@ -815,7 +815,7 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
 
 const PRAISE = ['Bien joué !', 'Exato !', 'Muito bem !', 'Parfait !', 'Isso mesmo !', 'Top !']
 
-export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Result; onNext: () => void }) {
+export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; result: Result; onNext: () => void; onEasy?: (id: string, easy: boolean) => void }) {
   const praise = useMemo(() => PRAISE[Math.floor(Math.random() * PRAISE.length)], [])
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -825,6 +825,7 @@ export function FeedbackSheet({ ex, result, onNext }: { ex: Exercise; result: Re
   const [easy, setEasyState] = useState(false)
   const toggleEasy = () => {
     void setEasy(ex.item.id, !easy)
+    onEasy?.(ex.item.id, !easy)
     setEasyState(!easy)
   }
   const showPt = ex.type === 'pt2fr' ? ex.item.pt : ex.type === 'cloze' || ex.type === 'conj' || ex.type === 'order' ? ex.item.ex.pt : ex.item.pt
