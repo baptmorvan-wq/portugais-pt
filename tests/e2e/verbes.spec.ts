@@ -80,7 +80,7 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir'])
   await page.reload()
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   // On joue la séance jusqu'aux verbes du jour.
   const daily = page.getByText('Verbes du jour')
   for (let i = 0; i < 400 && !(await daily.isVisible().catch(() => false)); i++) await playStep(page)
@@ -114,7 +114,7 @@ test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ p
   expect(await verbCards()).toBe(5)
   // Deuxième séance le même jour : plus de verbes.
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Commencer|Continuer) l’arrêt/ }).click()
   await playUntilDone(page)
   expect(await verbCards()).toBe(5)
 })
