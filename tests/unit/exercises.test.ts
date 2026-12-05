@@ -57,7 +57,9 @@ describe('exercices', () => {
         if (ex.tiles) expect([...ex.tiles].sort().join(' ')).toBe(ex.answer.split(' ').sort().join(' '))
       }
     }
-  })
+    // Test exhaustif (tous les mots × tous les types) : ~3 s en local, parfois plus de 5 s
+    // sur les machines de GitHub, d'où un délai plus large que les 5 s par défaut.
+  }, 30_000)
   it('accepte la réponse sans article', () => {
     expect(acceptedAnswers(cat.byId.get('n.telemovel')!)).toContain('telemóvel')
   })
