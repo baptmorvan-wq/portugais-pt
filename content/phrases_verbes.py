@@ -12,6 +12,7 @@
 P, PS, I = 'Présent', 'Passé (pretérito perfeito)', 'Imparfait'
 # Structures de l'oral : auxiliaire au présent + infinitif (vou fazer, estou a fazer).
 FP, EC = 'Futur proche (ir + infinitif)', 'En cours (estar a + infinitif)'
+IMP, SF = 'Impératif', 'Subjonctif futur'
 STRUCTURES = {FP: {'key': 'fp', 'aux': 'ir', 'link': ''}, EC: {'key': 'ea', 'aux': 'estar', 'link': 'a '}}
 # Paliers : on avance par phrases utiles, pas par tableaux. Un palier s'ouvre seul, puis se mélange aux autres.
 LEVELS = [
@@ -19,7 +20,16 @@ LEVELS = [
     {'name': 'Bientôt et en ce moment', 'tenses': [FP, EC], 'ex': 'vou fazer, estou a fazer'},
     {'name': 'Ce qui s’est passé', 'tenses': [PS], 'ex': 'fiz, fui, falámos'},
     {'name': 'Avant, et poliment', 'tenses': [I], 'ex': 'era, tinha, queria'},
+    {'name': 'Demander à un ami', 'tenses': [IMP], 'ex': 'diz-me, fecha, senta-te'},
+    {'name': 'Si, quand… plus tard', 'tenses': [SF], 'ex': 'se puderes, quando chegares'},
 ]
+# Impératif « tu » : seulement les actions qu'on demande vraiment à quelqu'un.
+IMP_NO = {'ter', 'conseguir', 'poder', 'querer', 'saber', 'perder', 'cair', 'parecer', 'achar', 'ganhar', 'sentir', 'chegar',
+          'partir', 'reparar', 'mudar', 'precisar', 'morar', 'conhecer', 'gostar', 'preferir', 'estar', 'usar', 'preocupar', 'ir'}
+# Après se / quando, le pronom passe avant le verbe (se te levantares) ; la principale répond.
+SF_MAIN = ['aviso-te', 'avisa-me', 'avisa-me', 'avisamos-te', 'avisa-me']
+SF_MARK = [('Se', 'Si'), ('Quando', 'Quand')]
+
 # Sans « en cours » naturel (estar a ter de…) : en plus des verbes d'état.
 NO_PROG = {'ter', 'conseguir', 'lembrar', 'reparar', 'mudar', 'achar', 'partir', 'ganhar', 'perceber', 'ir', 'vir', 'cair', 'sair', 'chegar', 'acordar', 'levantar', 'acabar', 'começar', 'perder', 'esquecer', 'receber', 'entrar', 'subir', 'descer', 'abrir', 'fechar', 'pagar', 'encontrar', 'ligar', 'apanhar'}
 NO_FUT = {'ir'}
@@ -179,6 +189,19 @@ def _chunk(form, p, refl):
     return f'{form}-{CLITIC[p]}'
 
 
+def _qa(row, texts):
+    """« Réponds » : la question vient de « tu » ou « vocês », on répond avec « eu » ou « nós »."""
+    for p, asker in ((0, 1), (3, 4)):
+        a_ph, me = row[asker], row[p]
+        if not a_ph or not me:
+            continue
+        q = a_ph['pt'].replace(' eles ', ' vocês ')[:-1] + '?'
+        said = a_ph['pt'].replace(f" {PT_SUBJ[asker]}{a_ph['ans']} ", f" {me['ans']} ", 1)
+        me['q'] = q
+        me['a'] = 'Sim, ' + said[0].lower() + said[1:]
+        texts += [q, me['a']]
+
+
 def build(verbs):
     """Ajoute v['phrases'][temps] = 5 phrases (une par personne). Renvoie les textes à vocaliser."""
     texts = []
@@ -203,6 +226,7 @@ def build(verbs):
                 pt = f'{m_pt} {PT_SUBJ[p]}{ans} {c}.'
                 row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
                 texts.append(pt)
+            _qa(row, texts)
             out[t] = row
         # Structures : l'auxiliaire porte la personne, l'infinitif ne bouge pas (pronom après l'infinitif).
         base = next((f for f in frames if P in f[2].get('t', _ALL)), frames[0])
@@ -221,6 +245,26 @@ def build(verbs):
                 row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
                 texts.append(pt)
                 texts.append(f"{['eu', 'tu', 'ele', 'nós', 'eles'][p]} {ans}")  # écoute : « ele vai fazer »
+            _qa(row, texts)
             out[t] = row
+        # Palier 5 : impératif « tu » (phrase sans repère : on s'adresse à quelqu'un).
+        if inf not in IMP_NO and not (opt.get('etat') and inf != 'ser'):
+            form = v['tenses'][IMP][1]
+            ans = f'{form}-te' if v['refl'] else form
+            c = _agree(comp, 1)
+            pt = f'{ans[0].upper()}{ans[1:]} {c}' + ('!' if v['refl'] else ', por favor.')
+            out[IMP] = [None, {'pt': pt, 'ans': ans, 'cue': 'Demande à un ami…', 'gloss': gloss}, None, None, None]
+            texts.append(pt)
+        # Palier 6 : subjonctif futur après se / quando (un futur, sans équivalent en français).
+        row = []
+        for p, form in enumerate(v['tenses'][SF]):
+            m_pt, m_fr = SF_MARK[(p + len(inf)) % 2]
+            ans = f'{CLITIC[p]} {form}' if v['refl'] else form
+            subj = ['eu ', '', 'ele ', '', 'eles '][p]
+            pt = f'{m_pt} {subj}{ans} {_agree(comp, p)}, {SF_MAIN[p]}.'
+            cue_fr = f'{m_fr} {FR_SUBJ[p]}'.replace('Si il', 'S’il')
+            row.append({'pt': pt, 'ans': ans, 'cue': f'{cue_fr}… (plus tard)', 'gloss': gloss})
+            texts.append(pt)
+        out[SF] = row
         v['phrases'] = out
     return texts

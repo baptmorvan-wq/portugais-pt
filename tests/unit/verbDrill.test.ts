@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { findVerbs, personMarker, setVerbs, verbData, type VerbData } from '../../src/core/verbs'
-import { cardIdFor, diagnose, gradeForSpeed, nextLevel, openLevels, openTenses, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
+import { cardIdFor, diagnose, gradeForSpeed, nextLevel, twistOf, withReplies, openLevels, openTenses, pickDaily, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
 import { Rating } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord } from '../../src/core/srs'
@@ -194,5 +194,43 @@ describe('paliers et structures de l’oral', () => {
     expect(nextLevel(data, few)).toEqual({ index: 1, solid: 7, ready: false })
     const many = new Map(Array.from({ length: 8 }, (_, i) => [`vp:-er:0:${i}`, rec(`vp:-er:0:${i}`, 2)] as const))
     expect(nextLevel(data, many)?.ready).toBe(true)
+  })
+})
+
+describe('paliers 5 et 6, Réponds, Change une chose', () => {
+  const SF = 'Subjonctif futur'
+  it('impératif « tu » seulement, dans une phrase', () => {
+    const row = V.fazer.phrases!['Impératif']
+    expect(row[1]!.pt).toBe('Faz o jantar, por favor.')
+    expect(row[0]).toBeNull()
+    expect(V.levantar.phrases!['Impératif'][1]!.pt).toBe('Levanta-te às sete!')
+    const items = pickDrill(data, ['fazer', 'falar'], ['Impératif'], new Map(), 50, mulberry32(3))
+    expect(items.length).toBeGreaterThan(0)
+    expect(items.every((i) => i.person === 1 && i.phrase)).toBe(true)
+  })
+  it('se / quando + subjonctif futur, pronom avant le verbe', () => {
+    expect(V.fazer.phrases![SF][1]!.pt).toMatch(/^(Se|Quando) fizeres o jantar, avisa-me\.$/)
+    const it0: DrillItem = { ...item('levantar', SF, 1), phrase: V.levantar.phrases![SF][1]! }
+    expect(it0.phrase!.ans).toBe('te levantares')
+    expect(diagnose('te levantares', it0, V.levantar, data)).toEqual({ ok: true })
+    const d = diagnose('levantares', it0, V.levantar, data)
+    expect(!d.ok && d.hint).toContain('avant le verbe')
+  })
+  it('Réponds : question à « tu », réponse avec « eu »', () => {
+    const ph = V.fazer.phrases![PERF][0]!
+    expect(ph.q).toMatch(/fizeste o jantar\?$/)
+    expect(ph.a).toMatch(/^Sim, .* fiz o jantar\.$/)
+    expect(V.fazer.phrases![PERF][3]!.q).toContain('vocês fizeram')
+    const items = withReplies(pickDrill(data, ['fazer'], [PERF], new Map(), 5, mulberry32(9)), mulberry32(2))
+    expect(items.filter((i) => i.reply).every((i) => i.phrase?.q)).toBe(true)
+  })
+  it('Change une chose : même verbe, une seule différence', () => {
+    const base = { ...item('fazer', PERF, 0), phrase: V.fazer.phrases![PERF][0]! }
+    for (let k = 0; k < 20; k++) {
+      const t = twistOf(base, data, ['Présent', PERF], mulberry32(k))!
+      expect(t.inf).toBe('fazer')
+      expect(t.twist).toMatch(/^Et /)
+      expect((t.tense === PERF) !== (t.person === 0)).toBe(true)
+    }
   })
 })

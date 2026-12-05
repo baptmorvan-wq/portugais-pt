@@ -18,6 +18,43 @@ export interface DrillItem {
   kind: 'forme' | 'motif'
   /** Phrase où dire la forme (absente : ancien exercice « pronom + infinitif + temps »). */
   phrase?: VerbPhrase
+  /** « Réponds » : une question entendue (fizeste ?), on répond en changeant de personne (fiz). */
+  reply?: boolean
+  /** « Change une chose » : la même phrase, une seule différence (« Et avec nous ? »). */
+  twist?: string
+}
+
+/** Une phrase sur deux qui s'y prête devient une question à laquelle répondre. */
+export function withReplies(items: DrillItem[], rng: Rng): DrillItem[] {
+  return items.map((i) => (i.phrase?.q && rng() < 0.5 ? { ...i, reply: true } : i))
+}
+
+const FR_WHO = ['moi', 'toi', 'lui', 'nous', 'eux']
+
+/**
+ * « Change une chose » : juste après une bonne réponse, la même action avec une seule différence,
+ * la personne ou le moment. Relie les formes entre elles plutôt que de les apprendre une à une.
+ */
+export function twistOf(item: DrillItem, data: VerbData, tenses: string[], rng: Rng): DrillItem | null {
+  const v = data.verbs[item.inf]
+  if (!v?.phrases || item.twist) return null
+  const make = (tense: string, person: number, twist: string): DrillItem | null => {
+    const phrase = v.phrases?.[tense]?.[person]
+    const answer = v.tenses[tense]?.[person] ?? phrase?.ans
+    if (!phrase || !answer) return null
+    const { id, kind } = cardIdFor(v, tense, person, data)
+    return { inf: v.inf, tense, person, answer, cardId: id, kind, phrase, twist }
+  }
+  const other = tenses.filter((t) => t !== item.tense && t !== 'Impératif' && v.phrases?.[t]?.[item.person])
+  if (other.length && rng() < 0.5) {
+    const t = other[Math.floor(rng() * other.length)]
+    const marker = v.phrases[t]![item.person]!.cue.split(',')[0]
+    return make(t, item.person, `Et ${marker.toLowerCase().replace(/….*$/, '')} ?`)
+  }
+  const persons = [0, 1, 2, 3, 4].filter((p) => p !== item.person && v.phrases?.[item.tense]?.[p])
+  if (!persons.length) return null
+  const p = persons[Math.floor(rng() * persons.length)]
+  return make(item.tense, p, `Et pour ${FR_WHO[p]} ?`)
 }
 
 export const PERSONS_FR = ['je', 'tu', 'il / elle', 'nous', 'ils / elles']
@@ -102,12 +139,15 @@ export function pickDrill(
     const v = data.verbs[inf]
     if (!v) continue
     for (const tense of tenses) {
-      const forms = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r.ans)
+      const forms = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r?.ans ?? '')
+      // Hors des temps de base, on ne travaille que dans une phrase (impératif « tu », se/quando…).
+      const needPhrase = !(data.practice ?? []).includes(tense)
       forms?.forEach((answer, person) => {
         if (!answer) return
+        if (needPhrase && !v.phrases?.[tense]?.[person]) return
         const { id, kind } = cardIdFor(v, tense, person, data)
         const l = byCard.get(id) ?? []
-        const phrase = v.phrases?.[tense]?.[person]
+        const phrase = v.phrases?.[tense]?.[person] ?? undefined
         l.push({ inf, tense, person, answer, cardId: id, kind, ...(phrase ? { phrase } : {}) })
         byCard.set(id, l)
       })
@@ -225,7 +265,13 @@ export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: Ver
   if (st) return diagnoseStructure(clean(given, data.sayPronouns?.[item.person] ?? ''), item, st, data)
   let w = clean(given, data.sayPronouns?.[item.person] ?? '')
   const want = item.phrase?.ans
-  if (want && want !== item.answer) {
+  const pro = want ? /^(me|te|se|nos) (.+)$/.exec(want) : null
+  if (want && pro) {
+    // Après se / quando, le pronom passe avant le verbe (se te levantares).
+    if (w === want) return { ok: true }
+    if (w === item.answer) return { ok: false, kind: 'autre', hint: `Bonne forme ! Après se / quando, le pronom passe avant le verbe : « ${pro[1]} … ».` }
+    w = w.replace(/^(me|te|se|nos) /, '').replace(/-(me|te|se|nos)$/, '')
+  } else if (want && want !== item.answer) {
     // Verbe pronominal : la forme + son pronom (levanto-me).
     if (w === want) return { ok: true }
     const { form, clitic } = splitClitic(w, item.person)

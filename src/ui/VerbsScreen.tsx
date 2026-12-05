@@ -13,6 +13,8 @@ import {
   pickDaily,
   pickDrill,
   PERSONS_FR,
+  twistOf,
+  withReplies,
   SOLID_TO_UNLOCK,
   type DrillItem,
 } from '../core/verbDrill'
@@ -64,7 +66,8 @@ export function VerbsScreen() {
 
   // Les paliers ouverts sont mélangés : plus dur sur le moment, mieux retenu.
   const start = (infs: string[], ts: string[], c = cards) => {
-    const items = pickDrill(data, infs, ts, c, DRILL_SIZE, mulberry32(Date.now() & 0xffffffff))
+    const rng = mulberry32(Date.now() & 0xffffffff)
+    const items = withReplies(pickDrill(data, infs, ts, c, DRILL_SIZE, rng), rng)
     if (items.length) setDrill(items)
   }
 
@@ -87,6 +90,7 @@ export function VerbsScreen() {
       <VerbDrill
         items={drill}
         mode={mode}
+        tenses={openTenses(data, cards)}
         onExit={() => {
           setDrill(null)
           reload()
@@ -323,7 +327,8 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
 
 // ---------- Entraînement ----------
 
-function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode: Mode; onExit: () => void; onAgain: () => void }) {
+function VerbDrill({ items: start, mode, tenses, onExit, onAgain }: { items: DrillItem[]; mode: Mode; tenses: string[]; onExit: () => void; onAgain: () => void }) {
+  const [items, setItems] = useState(start)
   const [i, setI] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
   const item = items[i]
@@ -331,6 +336,8 @@ function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode:
 
   const next = async (grade: Grade, ok: boolean, ms: number) => {
     await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
+    const tw = ok ? maybeTwist(item, tenses) : null
+    if (tw) setItems((l) => [...l.slice(0, i + 1), tw, ...l.slice(i + 1)])
     setResults((r) => [...r, ok])
     setI((n) => n + 1)
   }
@@ -344,11 +351,10 @@ function VerbDrill({ items, mode, onExit, onAgain }: { items: DrillItem[]; mode:
           <div style={{ fontSize: 40, fontWeight: 800 }}>
             {ok} / {results.length}
           </div>
-          <div className="muted">formes retrouvées</div>
-          <p className="small muted">Les formes ratées reviendront plus tôt ; les autres s’espacent.</p>
+          <div className="muted">phrases réussies</div>
         </div>
         <button className="btn block" onClick={onAgain}>
-          Encore {DRILL_SIZE} formes
+          Encore
         </button>
         <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
           Retour aux verbes
@@ -392,7 +398,11 @@ export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode;
   const [ms, setMs] = useState(0)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
-  const spoken = ph ? ph.pt : `${pron} ${item.answer}`
+  const reply = !!(item.reply && mode === 'oral' && ph?.q && ph.a)
+  const spoken = reply ? ph!.a! : ph ? ph.pt : `${pron} ${item.answer}`
+  useEffect(() => {
+    if (reply) void say(ph!.q!).catch(() => undefined)
+  }, [])
 
   const reveal = () => {
     if (!shown) setMs(Date.now() - t0)
@@ -417,7 +427,18 @@ export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode;
 
   return (
     <>
-      {ph ? (
+      {item.twist && <div className="drill-twist">{item.twist}</div>}
+      {reply ? (
+        <div className="drill-prompt phrase reply">
+          <div className="small muted">Réponds « oui »</div>
+          <div className="row" style={{ justifyContent: 'center', gap: 10, alignItems: 'center' }}>
+            <span className="who" lang="pt-PT">
+              {ph!.q}
+            </span>
+            <AudioButton text={ph!.q!} />
+          </div>
+        </div>
+      ) : ph ? (
         <div className="drill-prompt phrase">
           <div className="who">{ph.cue}</div>
           <div className="what">
@@ -488,7 +509,9 @@ export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode;
             </div>
           )}
           <div className={`drill-answer row${ph ? " phrase" : ""}`} style={{ justifyContent: "center", gap: 10 }}>
-            {ph ? <PhraseAnswer phrase={ph} person={item.person} /> : (
+            {reply ? (
+              <span lang="pt-PT">{ph!.a}</span>
+            ) : ph ? <PhraseAnswer phrase={ph} person={item.person} /> : (
               <span lang="pt-PT">
                 {pron} <ConjForm form={item.answer} person={item.person} />
               </span>
@@ -559,7 +582,9 @@ function splitAt(p: VerbPhrase): [string, string] {
 /** Toute la ligne du temps, la case demandée en évidence : la forme reste reliée aux autres. */
 function MiniRow({ v, tense, person }: { v: VerbEntry; tense: string; person: number }) {
   const pron = verbData().sayPronouns ?? []
-  const forms = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r.ans) ?? []
+  const all = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r?.ans ?? '') ?? []
+  // Impératif : seule la forme « tu » est travaillée (les autres viennent du subjonctif).
+  const forms = tense === 'Impératif' ? all.map((f, p) => (p === person ? f : '')) : all
   return (
     <div className="mini-row" aria-label={`${shortTense(tense)} de ${v.inf}`}>
       {forms.map((f, p) =>
@@ -577,6 +602,12 @@ function MiniRow({ v, tense, person }: { v: VerbEntry; tense: string; person: nu
 function Form({ form, person }: { form: string; person: number }) {
   const i = form.indexOf(' ')
   if (i < 0) return <ConjForm form={form} person={person} />
+  if (/^(me|te|se|nos) /.test(form))
+    return (
+      <>
+        <b>{form.slice(0, i)}</b> <ConjForm form={form.slice(i + 1)} person={person} />
+      </>
+    )
   return (
     <>
       <ConjForm form={form.slice(0, i)} person={person} /> <b>{form.slice(i + 1)}</b>
@@ -602,6 +633,13 @@ function Why({ v, item }: { v: VerbEntry; item: DrillItem }) {
       {v.family && families?.[v.family] ? ` Famille « ${v.family} » : ${families[v.family]}` : ''}
     </div>
   )
+}
+
+/** Une fois sur trois après une bonne réponse : la même phrase avec une seule chose qui change. */
+function maybeTwist(item: DrillItem, tenses: string[]): DrillItem | null {
+  const rng = mulberry32(Date.now() & 0xffffffff)
+  if (item.twist || rng() >= 1 / 3) return null
+  return twistOf(item, verbData(), tenses, rng)
 }
 
 // ---------- Verbes dans la séance du jour ----------
@@ -630,7 +668,8 @@ export function DailyVerbs({ onDone }: { onDone: () => void }) {
   useEffect(() => void getCards().then(setCards), [])
   useEffect(() => {
     if (!cards || items) return
-    const picked = pickDaily(verbData(), [...known], cards, DAILY_VERBS, mulberry32(Date.now() & 0xffffffff))
+    const rng = mulberry32(Date.now() & 0xffffffff)
+    const picked = withReplies(pickDaily(verbData(), [...known], cards, DAILY_VERBS, rng), rng)
     if (!picked.length) onDone()
     else setItems(picked)
   }, [cards, known, items, onDone])
@@ -647,7 +686,9 @@ export function DailyVerbs({ onDone }: { onDone: () => void }) {
   const item = items[Math.min(i, items.length - 1)]
   const next = async (grade: Grade, ok: boolean, ms: number) => {
     await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
-    if (i + 1 >= items.length) return finish()
+    const tw = ok && cards ? maybeTwist(item, openTenses(verbData(), cards)) : null
+    if (tw) setItems((l) => [...l!.slice(0, i + 1), tw, ...l!.slice(i + 1)])
+    else if (i + 1 >= items.length) return finish()
     setResults((r) => [...r, ok])
     setI((n) => n + 1)
   }
@@ -686,6 +727,8 @@ const MEANING: Record<string, string> = {
   'En cours (estar a + infinitif)': 'en ce moment même',
   'Passé (pretérito perfeito)': 'c’est fait, fini',
   'Imparfait': 'avant, ça durait',
+  'Impératif': 'une demande à quelqu’un',
+  'Subjonctif futur': 'si / quand… plus tard',
 }
 const LISTEN = 4
 const INTRO_SAY = 6
@@ -714,9 +757,12 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
       if (!vs.length) continue
       const v = data.verbs[vs[Math.floor(rng() * vs.length)]]
       const p = Math.floor(rng() * 5)
-      const form = v.phrases![tense][p].ans
+      const row = v.phrases![tense]
+      const p2 = row[p] ? p : row.findIndex(Boolean)
+      const form = row[p2]!.ans
       const others = shuffle(pool.filter((t) => t !== tense), rng).slice(0, 2)
-      listen.push({ text: `${data.sayPronouns?.[p] ?? ''} ${form}`, tense, options: shuffle([tense, ...others], rng) })
+      const pron = tense === 'Impératif' ? '' : `${data.sayPronouns?.[p2] ?? ''} `
+      listen.push({ text: `${pron}${form}`, tense, options: shuffle([tense, ...others], rng) })
     }
     return { listen, items: pickDrill(data, known, lvl.tenses, cards, INTRO_SAY, rng) }
   }, [level])
@@ -775,5 +821,5 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
         )}
       </div>
     )
-  return <VerbDrill items={items} mode={mode} onExit={onExit} onAgain={onExit} />
+  return <VerbDrill items={items} mode={mode} tenses={lvl.tenses} onExit={onExit} onAgain={onExit} />
 }

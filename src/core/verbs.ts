@@ -17,7 +17,7 @@ export interface VerbEntry {
   /** Cases qui s'écartent du modèle régulier ou de leur pont : [temps, personne]. */
   irr?: [string, number][]
   /** Phrases d'entraînement par temps, une par personne : le temps se déduit du repère (ontem…). */
-  phrases?: Record<string, VerbPhrase[]>
+  phrases?: Record<string, (VerbPhrase | null)[]>
 }
 export interface VerbPhrase {
   /** Phrase pt-PT complète (« Ontem fizemos o jantar. »). */
@@ -28,6 +28,9 @@ export interface VerbPhrase {
   cue: string
   /** Sens de l'action en français (« faire le dîner »). */
   gloss: string
+  /** « Réponds » (eu, nós) : question posée à « tu » / « vocês », et la réponse attendue. */
+  q?: string
+  a?: string
 }
 export interface Bridge {
   /** Case d'où se déduit le temps : [temps ou « infinitif », personne]. */
