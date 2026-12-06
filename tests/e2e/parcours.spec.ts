@@ -7,13 +7,15 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-test('parcours complet : apprendre 5 mots, recharger, réviser le lendemain', async ({ page }) => {
+test('parcours complet : leçon du jour, recharger, leçon du lendemain avec révisions et nouveaux mots', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
   await page.goto('/')
   expect(await bigNumber(page)).toBe(0)
+  const lesson = page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ })
+  await expect(lesson).toContainText('5 nouveaux mots')
 
   // Premier mot : fiche découverte avant toute question.
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await lesson.click()
   await expect(page.getByText('Nouveau mot')).toBeVisible()
   await expect(page.getByText('Mettre / poser (un objet)', { exact: true })).toBeVisible()
   await expect(page.getByText('Põe o casaco em cima da cadeira.')).toBeVisible()
@@ -21,42 +23,47 @@ test('parcours complet : apprendre 5 mots, recharger, réviser le lendemain', as
 
   const kinds = await playUntilDone(page, 400, 2)
   expect(kinds.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(5)
-  await expect(page.getByText(/5 nouveau\(x\) mot\(s\) appris/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Leçon terminée !' })).toBeVisible()
+  await expect(page.getByText(/5 nouveaux mots · 1re leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   expect(await bigNumber(page)).toBe(5)
+  await expect(page.locator('.streak.hot')).toContainText('1')
+  await expect(lesson).toContainText('Encore une leçon')
 
   // Fermeture de l'app : la progression est conservée.
   await page.reload()
   expect(await bigNumber(page)).toBe(5)
-  await expect(page.getByRole('button', { name: /Réviser/ })).toHaveCount(0)
 
-  // Le lendemain : l'app propose d'abord les révisions.
+  // Le lendemain : la série attend la leçon du jour, qui mêle révisions et nouveaux mots.
   await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Réviser 5 mots' })).toBeVisible()
   await expect(page.locator('.streak')).toContainText('1')
-  await page.getByRole('button', { name: 'Réviser 5 mots' }).click()
-  await playUntilDone(page)
-  await expect(page.getByRole('heading', { name: 'Révisions terminées !' })).toBeVisible()
-  // Puis elle propose de continuer avec de nouveaux mots.
-  await page.getByRole('button', { name: '5 mots' }).click()
-  await expect(page.getByText('Nouveau mot')).toBeVisible()
+  await expect(page.locator('.streak.hot')).toHaveCount(0)
+  await expect(lesson).toContainText('Leçon du jour')
+  await expect(lesson).toContainText('5 à revoir · 3 nouveaux mots')
+  await lesson.click()
+  const seen = await playUntilDone(page)
+  expect(seen.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(3)
+  await expect(page.getByText(/5 mots revus · 3 nouveaux mots · 1re leçon du jour/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await expect(page.locator('.streak.hot')).toContainText('2')
+  expect(await bigNumber(page)).toBe(8)
 })
 
 test('quitter en pleine session puis reprendre', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '10 mots' }).click()
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   for (let i = 0; i < 6; i++) await playStep(page)
   await page.getByRole('button', { name: /Quitter la session/ }).click()
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Reprendre ma session' })).toBeVisible()
-  await page.getByRole('button', { name: 'Reprendre ma session' }).click()
+  await expect(page.getByRole('button', { name: 'Reprendre ma leçon' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reprendre ma leçon' }).click()
   await expect(page.locator('.progress')).toBeVisible()
 })
 
 test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '5 mots' }).click()
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   await page.getByRole('button', { name: 'J’ai compris' }).click()
   await page.locator('.choices .choice:not([data-correct])').first().click()
   await expect(page.locator('.sheet.ko')).toBeVisible()
@@ -101,40 +108,30 @@ test('liste de vocabulaire et recherche', async ({ page }) => {
   await expect(page.getByText(/Aussi accepté : chateado/)).toBeVisible()
 })
 
-test('leçons d’entraînement à volonté après avoir appris ses mots', async ({ page }) => {
+test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bouger le planning', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
   await page.goto('/')
-  // Pas de leçon possible tant qu'aucun mot n'est appris.
-  await expect(page.getByRole('button', { name: /Lancer une leçon/ })).toHaveCount(0)
-  await page.getByRole('button', { name: '5 mots' }).click()
+  const lesson = page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ })
+  await lesson.click()
   await playUntilDone(page)
-  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
 
-  // Plus rien à réviser ce soir, mais on peut lancer une leçon.
-  await expect(page.getByRole('button', { name: /Réviser/ })).toHaveCount(0)
-  await page.getByRole('button', { name: /Lancer une leçon/ }).click()
-  await expect(page.locator('.progress')).toBeVisible()
-  await playUntilDone(page)
-  await expect(page.getByRole('heading', { name: 'Leçon terminée !' })).toBeVisible()
-  await expect(page.getByText(/5 mots retravaillés · 1re leçon du jour/)).toBeVisible()
-
-  // Et une autre, tout de suite.
+  // Rien à réviser ce soir : la leçon suivante reprend les 5 mots pour s'entraîner, plus 3 nouveaux.
   await page.getByRole('button', { name: 'Encore une leçon' }).click()
   await expect(page.locator('.progress')).toBeVisible()
   await playUntilDone(page)
-  await expect(page.getByText(/2e leçon du jour/)).toBeVisible()
+  await expect(page.getByText(/5 mots revus · 3 nouveaux mots · 2e leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
-  await expect(page.locator('.lesson-count')).toContainText('2')
+  expect(await bigNumber(page)).toBe(8)
 
-  // Le planning n'a pas bougé : les 5 mots sont à réviser le lendemain.
+  // Le planning n'a pas bougé : les 8 mots sont à revoir le lendemain (au plus 8 par leçon).
   await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Réviser 5 mots' })).toBeVisible()
+  await expect(lesson).toContainText('8 à revoir')
 })
 
 test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '10 mots' }).click()
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const panel = page.locator('.sheet .verb-panel').first()
   for (let i = 0; i < 300 && !(await panel.isVisible().catch(() => false)); i++) {
     const cont = page.locator('.sheet').getByRole('button', { name: 'Continuer' })

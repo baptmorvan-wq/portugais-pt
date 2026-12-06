@@ -32,12 +32,12 @@ interface Props {
   initial: SessionState
   onExit: () => void
   onStartLearn: (target: number) => void
-  onStartPractice: () => void
+  onStartLesson: () => void
 }
 
 let speechPausedUntil = 0
 
-export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }: Props) {
+export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: Props) {
   const { catalog, settings } = useApp()
   const [state, setState] = useState<SessionState>(initial)
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
@@ -151,8 +151,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
       // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
       saveSession(eff.state).catch((e) => setError(String(e)))
       try {
-        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), !!state.practice)
-        if (eff.finished && state.practice) {
+        const practice = isPractice(state, exercise.item.id)
+        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), practice)
+        if (eff.finished && practice) {
           // Leçon d'entraînement : le planning des révisions ne bouge pas.
           await recordPracticed()
           stats.current.practiced++
@@ -220,7 +221,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
   }
 
   if (step.kind === 'done') {
-    return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartPractice={onStartPractice} />
+    return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartLesson={onStartLesson} />
   }
 
   const p = progress(state)
@@ -245,7 +246,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
           </div>
         </div>
         <span className="small muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 700 }}>
-          {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${state.items.length}`}
+          {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${progressCount(state)}`}
         </span>
         {exercise && !result && (
           <TutorButton
@@ -277,11 +278,12 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
             items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
             onDone={async (errors) => {
               if (settings.sound) sfx.correct()
-              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0, undefined, new Date(), !!state.practice).catch(() => undefined)
+              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0, undefined, new Date(), isPractice(state, id)).catch(() => undefined)
               setState((s) => markMatchDone(s))
             }}
           />
         )}
+        {exercise && !result && state.items.find((i) => i.id === exercise.item.id)?.isNew && <div className="new-badge">Nouveau mot</div>}
         {exercise && renderExercise(exercise, !!result, onResult, () => {
           speechPausedUntil = Date.now() + 15 * 60 * 1000
           setForced('fr2pt')
@@ -311,6 +313,11 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartPractice }
   )
 }
 
+/** Mot repris pour s'entraîner (leçon libre, ou mot pas encore à réviser dans une leçon). */
+function isPractice(s: SessionState, id: string): boolean {
+  return !!s.practice || !!s.items.find((i) => i.id === id)?.practice
+}
+
 function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, onSkip: () => void, showWord: boolean) {
   switch (ex.type) {
     case 'order':
@@ -334,7 +341,7 @@ function DoneScreen({
   minutes,
   onExit,
   onStartLearn,
-  onStartPractice,
+  onStartLesson,
 }: {
   state: SessionState
   hardBefore: Set<string> | null
@@ -343,7 +350,7 @@ function DoneScreen({
   minutes: number
   onExit: () => void
   onStartLearn: (target: number) => void
-  onStartPractice: () => void
+  onStartLesson: () => void
 }) {
   const { settings, catalog } = useApp()
   const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
@@ -352,7 +359,7 @@ function DoneScreen({
   useEffect(() => {
     if (settings.sound) sfx.complete()
     saveSession(null)
-    if (state.practice) {
+    if (state.practice || state.lesson) {
       recordLesson()
         .then(() => db.days.get(dayKey(new Date())))
         .then((d) => setLessonsToday(d?.lessons ?? 0))
@@ -398,9 +405,11 @@ function DoneScreen({
             </span>
           )}
         </div>
-        <h1 className="done-title" style={{ margin: 0 }}>{state.practice ? 'Leçon terminée !' : state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
+        <h1 className="done-title" style={{ margin: 0 }}>{state.practice || state.lesson ? 'Leçon terminée !' : state.mode === 'review' ? 'Révisions terminées !' : 'Session terminée !'}</h1>
         <p className="muted" style={{ fontWeight: 600 }}>
-          {state.practice
+          {state.lesson
+            ? lessonSummary(stats, lessonsToday)
+            : state.practice
             ? `${stats.practiced} mot${stats.practiced > 1 ? 's' : ''} retravaillé${stats.practiced > 1 ? 's' : ''}${lessonsToday > 0 ? ` · ${lessonsToday}${lessonsToday > 1 ? 'e' : 're'} leçon du jour` : ''}`
             : state.mode === 'review'
             ? `${state.items.filter((i) => !i.isNew).length} mot(s) révisé(s)`
@@ -454,11 +463,12 @@ function DoneScreen({
             <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>. {hardChange.added.length > 1 ? 'Ils reviendront' : 'Il reviendra'} chaque jour jusqu’à ce que tu {hardChange.added.length > 1 ? 'les' : 'le'} réussisses.
           </div>
         )}
-        {state.practice && (
-          <button className="btn block cta" style={{ marginTop: 16 }} onClick={onStartPractice}>
+        {(state.practice || state.lesson) && (
+          <button className="btn block cta" style={{ marginTop: 16 }} onClick={onStartLesson}>
             Encore une leçon
           </button>
         )}
+        {!state.lesson && !state.practice && (
         <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
           <b>{state.practice ? 'Ou de nouveaux mots ?' : state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
           <p className="small muted" style={{ marginTop: 4 }}>
@@ -475,6 +485,7 @@ function DoneScreen({
             </button>
           </div>
         </div>
+        )}
         <div style={{ marginTop: 'auto', paddingTop: 16 }}>
           <button className="btn ghost block" onClick={onExit}>
             Retour à l’accueil
@@ -483,4 +494,20 @@ function DoneScreen({
       </div>
     </div>
   )
+}
+
+/** Nombre de mots de la séance, nouveaux mots encore à venir compris. */
+function progressCount(s: SessionState): number {
+  return s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
+}
+
+function lessonSummary(stats: { learned: number; reviewed: number; practiced: number }, lessonsToday: number): string {
+  const old = stats.reviewed + stats.practiced
+  return [
+    old > 0 ? `${old} mot${old > 1 ? 's' : ''} revu${old > 1 ? 's' : ''}` : '',
+    stats.learned > 0 ? `${stats.learned} nouveau${stats.learned > 1 ? 'x' : ''} mot${stats.learned > 1 ? 's' : ''}` : '',
+    lessonsToday > 0 ? `${lessonsToday}${lessonsToday > 1 ? 'e' : 're'} leçon du jour` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }

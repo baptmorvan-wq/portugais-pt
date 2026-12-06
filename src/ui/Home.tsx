@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
+import { getStats, loadSession, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
@@ -7,39 +7,36 @@ import { Lottie } from './Lottie'
 import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
-import { LESSON_SIZE } from '../core/practice'
+import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 
 interface Props {
-  onReview: () => void
-  onLearn: (target: number) => void
+  onLesson: () => void
   onResume: (s: SessionState) => void
   onTalk: () => void
   onHard: () => void
   onShowHard: () => void
-  onPractice: () => void
   onProgress: () => void
 }
 
-export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onProgress }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
-  const [unfinished, setUnfinished] = useState(0)
   const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
-    getCards().then((c) => setUnfinished(unfinishedIds(c, catalog).length))
   }, [catalog])
 
   if (!stats) return <div className="page" aria-busy="true" />
 
-  const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
   const hour = new Date().getHours()
   const todayDone = stats.today.learned + stats.today.reviewed + (stats.today.practiced ?? 0)
-  const lessonsToday = stats.today.lessons ?? 0
+  const lessonsToday = stats.lessonsToday
+  const reviews = Math.min(stats.due, LESSON_REVIEWS)
+  const fresh = Math.min(stats.remaining, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -56,8 +53,8 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
             <h1 style={{ margin: 0 }}>Fala</h1>
           </div>
         </div>
-        <span className={`streak${stats.streak > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)`}>
-          {stats.streak > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
+        <span className={`streak${lessonsToday > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)${lessonsToday > 0 ? '' : ', leçon du jour à faire'}`}>
+          {lessonsToday > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
           {stats.streak}
         </span>
       </div>
@@ -86,19 +83,16 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
 
         {saved ? (
           <button className="btn block cta" onClick={() => onResume(saved)}>
-            Reprendre ma session
-          </button>
-        ) : reviewCount > 0 ? (
-          <button className="btn block cta" onClick={onReview}>
-            Réviser {reviewCount} mot{reviewCount > 1 ? 's' : ''}
-          </button>
-        ) : stats.remaining === 0 && stats.learned > 0 ? (
-          <button className="btn block cta" onClick={onPractice}>
-            Lancer une leçon
+            Reprendre ma leçon
           </button>
         ) : (
-          <button className="btn block cta" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
-            Apprendre de nouveaux mots
+          <button className="btn block cta lesson-cta" onClick={onLesson} disabled={stats.learned === 0 && stats.remaining === 0}>
+            <span>{lessonsToday === 0 ? 'Leçon du jour' : 'Encore une leçon'}</span>
+            <small>
+              {[reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveaux mots` : '']
+                .filter(Boolean)
+                .join(' · ')}
+            </small>
           </button>
         )}
       </section>
@@ -120,50 +114,6 @@ export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, 
           <span>à réviser</span>
         </div>
       </div>
-
-      {stats.learned > 0 && !saved && (
-        <>
-          <h2>S’entraîner</h2>
-          <button className="lesson-card" onClick={onPractice} aria-label={`Lancer une leçon${lessonsToday > 0 ? ` (${lessonsToday} aujourd’hui)` : ''}`}>
-            <span className="emoji" aria-hidden>
-              <Lottie name="star" size={38} />
-            </span>
-            <span style={{ flex: 1 }}>
-              <b style={{ fontSize: 19 }}>Lancer une leçon</b>
-              <div className="small" style={{ opacity: 0.92, fontWeight: 600 }}>
-                {Math.min(LESSON_SIZE, stats.learned)} mots déjà appris, les plus fragiles d’abord
-              </div>
-            </span>
-            {lessonsToday > 0 && (
-              <span className="lesson-count" aria-label={`${lessonsToday} leçon${lessonsToday > 1 ? 's' : ''} aujourd’hui`}>
-                <b>{lessonsToday}</b>
-                <span>auj.</span>
-              </span>
-            )}
-          </button>
-        </>
-      )}
-
-      {reviewCount === 0 && !saved && stats.remaining > 0 && (
-        <>
-          <h2>Combien de nouveaux mots ?</h2>
-          <div className="chips">
-            {[5, 10, 20].map((n) => (
-              <button key={n} className="chip" onClick={() => onLearn(n)}>
-                {n} mots
-              </button>
-            ))}
-            <button className="chip" onClick={() => onLearn(Infinity)}>
-              Sans limite
-            </button>
-          </div>
-        </>
-      )}
-      {reviewCount > 0 && !saved && (
-        <button className="btn ghost small" style={{ marginTop: 12 }} onClick={() => onLearn(5)}>
-          Apprendre quand même 5 mots
-        </button>
-      )}
 
       {stats.hard.length > 0 && (
         <>

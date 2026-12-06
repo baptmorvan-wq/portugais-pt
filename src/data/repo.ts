@@ -291,6 +291,20 @@ export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (i
   return out
 }
 
+/** Premier jour où la série compte les leçons terminées (et non plus une simple réponse). */
+export const LESSON_STREAK_FROM = '2026-12-06'
+
+/** Les mots d'une leçon : à réviser, à retravailler, commencés, nouveaux. */
+export async function lessonParts(catalog: Catalog, now = new Date()) {
+  const p = await getProgress()
+  const hard = new Set(hardIds(p.diff, p.cards, catalog))
+  const due = dueIds(p.cards, catalog, now, hard, p.memory)
+  const practice = practiceIds(p, catalog, LESSON_SIZE, now)
+  const resume = unfinishedIds(p.cards, catalog)
+  const fresh = nextNewIds(p.cards, catalog, 5, {}, new Set(resume))
+  return { parts: { due, practice, resume, fresh }, hard }
+}
+
 export interface Stats {
   learned: number
   mastered: number
@@ -298,6 +312,8 @@ export interface Stats {
   due: number
   remaining: number
   streak: number
+  /** Leçons terminées aujourd'hui (la série est gardée dès la première). */
+  lessonsToday: number
   today: DayStat
   recent: DayStat[]
   /** Mots appris cumulés sur les 30 derniers jours (courbe). */
@@ -330,9 +346,11 @@ export async function getStats(catalog: Catalog, now = new Date()): Promise<Stat
   }
 
   let streak = 0
+  // La série tient avec au moins une leçon terminée par jour (avant ce changement : une réponse suffisait).
   const active = (k: string) => {
     const d = dayMap.get(k)
-    return !!d && d.correct + d.wrong > 0
+    if (!d) return false
+    return k >= LESSON_STREAK_FROM ? (d.lessons ?? 0) > 0 : d.correct + d.wrong > 0
   }
   const cursor = new Date(now)
   if (!active(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1)
@@ -357,6 +375,7 @@ export async function getStats(catalog: Catalog, now = new Date()): Promise<Stat
     due: dueIds(cards, catalog, now, new Set(hard), memory).length,
     remaining: catalog.items.length - valid.length,
     streak,
+    lessonsToday: dayMap.get(dayKey(now))?.lessons ?? 0,
     today: dayMap.get(dayKey(now)) ?? empty(dayKey(now)),
     recent,
     growth,

@@ -1670,3 +1670,18 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .pg-wrong { color: var(--coral-deep); text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 600; }
 .pg-right { color: var(--mint-ink); }
 .drill-answer.phrase > span[lang] { font-weight: 500; }
+
+/* Leçon : bouton principal avec son contenu, badge des nouveaux mots */
+.lesson-cta { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lesson-cta small { font-size: 14px; font-weight: 600; opacity: 0.9; }
+.new-badge {
+  align-self: flex-start;
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sun-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}

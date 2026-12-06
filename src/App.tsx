@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getDifficulties, getProgress, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, dueIds, unfinishedIds, practiceIds, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
-import { createLearnSession, createPracticeSession, createReviewSession, type SessionState } from './core/session'
+import { createLearnSession, createLesson, createReviewSession, type SessionState } from './core/session'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
@@ -82,25 +82,19 @@ export default function App() {
     )
   if (!catalog) return <div className="app" aria-busy="true" />
 
-  const startReview = async () => {
-    const { cards, diff, memory } = await getProgress()
-    const hard = new Set(hardIds(diff, cards, catalog))
-    setSession(createReviewSession(dueIds(cards, catalog, new Date(), hard, memory), unfinishedIds(cards, catalog), Date.now(), hard))
+  /** Leçon : révisions du jour + mots à retravailler + quelques nouveaux mots. */
+  const startLesson = async () => {
+    const { parts, hard } = await lessonParts(catalog)
+    const s = createLesson(parts, Date.now(), hard)
+    if (!s.items.length && !s.pending.length) return
+    await saveSession(s)
+    setSession(s)
   }
   /** Séance dédiée aux mots difficiles, même s'ils ne sont pas encore à réviser. */
   const startHard = async () => {
     const cards = await getCards()
     const ids = hardIds(await getDifficulties(), cards, catalog)
     if (ids.length) setSession(createReviewSession(ids, [], Date.now(), new Set(ids)))
-  }
-  /** Leçon d'entraînement libre : autant qu'on veut, sur des mots déjà appris. */
-  const startPractice = async () => {
-    const p = await getProgress()
-    const ids = practiceIds(p, catalog)
-    if (!ids.length) return
-    const s = createPracticeSession(ids, Date.now(), new Set(hardIds(p.diff, p.cards, catalog)))
-    await saveSession(s)
-    setSession(s)
   }
   const startLearn = async (target: number, theme?: string) => {
     const cards = await getCards()
@@ -126,7 +120,7 @@ export default function App() {
               setHomeKey((k) => k + 1)
             }}
             onStartLearn={(n) => void startLearn(n)}
-            onStartPractice={() => void startPractice()}
+            onStartLesson={() => void startLesson()}
           />
         ) : dialogue ? (
           <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
@@ -137,9 +131,7 @@ export default function App() {
               {tab === 'home' && !showProgress && (
                 <Home
                   key={homeKey}
-                  onReview={startReview}
-                  onLearn={(n) => void startLearn(n)}
-                  onPractice={() => void startPractice()}
+                  onLesson={() => void startLesson()}
                   onResume={(s) => setSession(s)}
                   onTalk={() => setTab('talk')}
                   onHard={() => void startHard()}

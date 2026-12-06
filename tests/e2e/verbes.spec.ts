@@ -125,7 +125,7 @@ test('fin de séance : plus de phrases de verbes', async ({ page }) => {
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir'])
   await page.reload()
-  await page.getByRole('button', { name: /^(5 mots|Apprendre quand même 5 mots)$/ }).click()
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   await playUntilDone(page)
   await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
   await expect(page.getByText('Verbes du jour')).toHaveCount(0)
