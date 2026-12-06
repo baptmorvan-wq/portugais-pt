@@ -61,26 +61,36 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
     return pick(opts([canCloze(item) && 'conj', canCloze(item) && 'conj', 'pt2fr', caps.audio && 'listen', caps.speech && si.correct > 0 && 'speak']), rng)
   }
 
-  // Après une erreur : revenir à une reconnaissance simple.
+  // Rappel au réveil : retrouver le mot de mémoire et le dire, sans indice.
+  if (si.wake && si.correct + si.errors === 0) return 'say'
+
+  // Après une erreur : revenir à une reconnaissance simple (le sens en QCM seulement pour un mot tout neuf).
   if (si.errors > 0 && si.lastEx && si.correct < si.errors) {
-    return pick(opts(['pt2fr', 'fr2pt', caps.audio && 'listen']), rng)
+    return pick(opts([si.isNew && 'pt2fr', 'fr2pt', caps.audio && 'listen']), rng)
   }
 
+  // Échelle de progression (rapport « Comment le cerveau apprend les mots ») : reconnaître le sens
+  // (pt→fr) seulement aux premières rencontres, puis reconnaître la forme, puis la retrouver soi-même
+  // (dire, écrire). Phrase à trou et phrase à remettre en ordre : rares, sur des mots déjà solides.
+  // La prononciation au micro reste un exercice à part, qui ne compte pas pour la mémoire.
   if (si.isNew) {
     if (si.correct === 0) return 'pt2fr'
     if (si.correct === 1) return pick(opts([caps.audio && 'listen', 'fr2pt']), rng)
-    return pick(opts(['fr2pt', 'say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+    return pick(opts(['fr2pt', 'say', 'say', caps.typing && 'type']), rng)
   }
+
+  // À chaud (appris il y a quelques heures) : le retrouver soi-même, la trace est encore fraîche.
+  if (si.hot) return pick(opts(['say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type']), rng)
 
   // Mot difficile : surtout de la production (le retrouver soi-même), pas un simple QCM.
-  if (si.hard) return pick(opts(['say', 'fr2pt', canCloze(item) && 'cloze', caps.typing && 'type', caps.audio && 'listen']), rng)
+  if (si.hard) return pick(opts(['say', 'say', 'fr2pt', caps.typing && 'type', caps.audio && 'listen']), rng)
 
   // Révisions : le rappel actif « Dis-le, puis vérifie » est l'exercice principal.
-  if (stability < 4) return pick(opts(['say', 'say', 'pt2fr', 'fr2pt', caps.audio && 'listen', canCloze(item) && 'cloze']), rng)
+  if (stability < 4) return pick(opts(['say', 'say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type']), rng)
   if (stability < 21) {
-    return pick(opts(['say', 'say', 'fr2pt', canCloze(item) && 'cloze', caps.audio && 'listen', canOrder(item) && 'order', caps.speech && 'speak']), rng)
+    return pick(opts(['say', 'say', 'say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type', canCloze(item) && 'cloze', caps.speech && 'speak']), rng)
   }
-  return pick(opts(['say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak', caps.typing && 'type', 'fr2pt']), rng)
+  return pick(opts(['say', 'say', 'say', caps.typing && 'type', caps.typing && 'type', 'fr2pt', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
 }
 
 const key = (s: string) => stripAccents(normalize(s))
