@@ -9,6 +9,7 @@ import {
   peekStep,
   progress,
   type SessionState,
+  type SItem,
   type Step,
 } from '../core/session'
 import { buildExercise, chooseType, distractorLevel, type Exercise } from '../core/exercises'
@@ -283,7 +284,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             }}
           />
         )}
-        {exercise && !result && state.items.find((i) => i.id === exercise.item.id)?.isNew && <div className="new-badge">Nouveau mot</div>}
+        {exercise && !result && <WordBadge si={state.items.find((i) => i.id === exercise.item.id)} />}
         {exercise && renderExercise(exercise, !!result, onResult, () => {
           speechPausedUntil = Date.now() + 15 * 60 * 1000
           setForced('fr2pt')
@@ -499,6 +500,15 @@ function DoneScreen({
 /** Nombre de mots de la séance, nouveaux mots encore à venir compris. */
 function progressCount(s: SessionState): number {
   return s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
+}
+
+/** Nouveau mot, révision à chaud (vu il y a quelques heures) ou premier rappel après la nuit. */
+function WordBadge({ si }: { si?: SItem }) {
+  if (!si) return null
+  if (si.isNew) return <div className="new-badge">Nouveau mot</div>
+  if (si.hot) return <div className="new-badge hot">À chaud</div>
+  if (si.wake && si.correct + si.errors === 0) return <div className="new-badge wake">Après la nuit</div>
+  return null
 }
 
 function lessonSummary(stats: { learned: number; reviewed: number; practiced: number }, lessonsToday: number): string {

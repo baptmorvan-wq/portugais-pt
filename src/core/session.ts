@@ -26,6 +26,10 @@ export interface SItem {
   hard?: boolean
   /** Mot déjà appris repris pour s'entraîner (pas à réviser) : le planning ne bouge pas. */
   practice?: boolean
+  /** Mot appris il y a quelques heures, revu « à chaud » : comme l'entraînement, le planning ne bouge pas. */
+  hot?: boolean
+  /** Premier rappel après la nuit (appris la veille) : on le retrouve de mémoire, en début de leçon. */
+  wake?: boolean
 }
 
 export interface SessionState {
@@ -93,24 +97,52 @@ export function createPracticeSession(ids: string[], now = Date.now(), hard: Set
 }
 
 export const LESSON_NEW = 3
+/** Le soir, un nouveau mot de plus : la nuit qui suit l'installe, et on le retrouve au réveil. */
+export const LESSON_NEW_EVENING = 4
+export const EVENING_HOUR = 18
 export const LESSON_REVIEWS = 8
 export const LESSON_MIN_OLD = 7
+/** Mots appris dans les dernières heures repris à chaud dans une leçon. */
+export const LESSON_HOT = 3
+
+export interface LessonParts {
+  due: string[]
+  practice: string[]
+  resume: string[]
+  fresh: string[]
+  /** Mots appris il y a quelques heures (pas encore de nuit) : révision à chaud. */
+  hot?: string[]
+  /** Parmi `due`, les mots appris la veille : premier rappel après la nuit. */
+  wake?: string[]
+}
 
 /**
- * Leçon : les mots à réviser (au plus 8), complétés par des mots déjà appris à retravailler,
- * et quelques nouveaux mots (ceux commencés et pas validés passent en premier).
+ * Leçon : les mots à réviser (au plus 8), les mots de la veille d'abord (rappel au réveil),
+ * puis les mots appris dans les dernières heures (à chaud), complétés par des mots déjà
+ * appris à retravailler, et quelques nouveaux mots (ceux commencés et pas validés en premier).
  */
-export function createLesson(
-  parts: { due: string[]; practice: string[]; resume: string[]; fresh: string[] },
-  now = Date.now(),
-  hard: Set<string> = new Set(),
-): SessionState {
-  const due = parts.due.filter((id) => !parts.resume.includes(id)).slice(0, LESSON_REVIEWS)
-  const extra = parts.practice.filter((id) => !due.includes(id) && !parts.resume.includes(id)).slice(0, Math.max(0, LESSON_MIN_OLD - due.length))
+export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<string> = new Set()): SessionState {
+  const skip = new Set(parts.resume)
+  const due = parts.due.filter((id) => !skip.has(id)).slice(0, LESSON_REVIEWS)
+  const wakeSet = new Set((parts.wake ?? []).filter((id) => due.includes(id)))
+  const hot = (parts.hot ?? []).filter((id) => !skip.has(id) && !due.includes(id)).slice(0, LESSON_HOT)
+  const extra = parts.practice
+    .filter((id) => !due.includes(id) && !skip.has(id) && !hot.includes(id))
+    .slice(0, Math.max(0, LESSON_MIN_OLD - due.length - hot.length))
   // Tout premier jour : rien à revoir, on découvre un peu plus de mots.
-  const nNew = due.length + extra.length === 0 ? 5 : LESSON_NEW
+  const evening = new Date(now).getHours() >= EVENING_HOUR
+  const nNew = due.length + extra.length + hot.length === 0 ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW
   const pending = [...parts.resume, ...parts.fresh.filter((id) => !parts.resume.includes(id))].slice(0, Math.max(nNew, parts.resume.length))
-  const items = shuffleOld([...due.map((id) => sitem(id, false, hard.has(id))), ...extra.map((id) => ({ ...sitem(id, false, hard.has(id)), practice: true }))], now)
+  const wake = due.filter((id) => wakeSet.has(id)).map((id) => ({ ...sitem(id, false, hard.has(id)), wake: true }))
+  const rest = shuffleOld(
+    [
+      ...due.filter((id) => !wakeSet.has(id)).map((id) => sitem(id, false, hard.has(id))),
+      ...hot.map((id) => ({ ...sitem(id, false), practice: true, hot: true })),
+      ...extra.map((id) => ({ ...sitem(id, false, hard.has(id)), practice: true })),
+    ],
+    now,
+  )
+  const items = [...wake, ...rest]
   return { mode: 'review', lesson: true, createdAt: now, items, pending, target: pending.length, step: 0, maxActive: 2, lastMatchStep: 0 }
 }
 
@@ -167,6 +199,10 @@ export function peekStep(s: SessionState): Step {
   // Un mot qui vient d'être présenté est vérifié tout de suite par un petit exercice.
   const fresh = open.find((i) => i.isNew && i.correct + i.errors === 0)
   if (fresh) return fresh.remind ? { kind: 'reminder', id: fresh.id } : { kind: 'exercise', id: fresh.id }
+
+  // Rappel au réveil : les mots appris la veille passent avant tout le reste.
+  const wake = open.find((i) => i.wake && i.correct + i.errors === 0)
+  if (wake) return { kind: 'exercise', id: wake.id }
 
   const ready = open.filter((i) => i.cooldown <= 0)
 

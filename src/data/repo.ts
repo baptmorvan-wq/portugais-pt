@@ -17,7 +17,7 @@ import { analyse, type Difficulty } from '../core/difficult'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
-import { effectiveDue, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
+import { effectiveDue, HOT_HOURS, isHot, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
 export function dayKey(d: Date): string {
   const y = d.getFullYear()
@@ -220,10 +220,23 @@ export function dueIds(
   // révisions du jour arrivent d'un coup au lieu de tomber au compte-gouttes dans la journée.
   const endOfDay = new Date(now)
   endOfDay.setHours(24, 0, 0, 0)
-  const due = (c: CardRecord) => !!c.learnedAt && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() < endOfDay.getTime()
+  // Un mot vu il y a moins de 6 h attend : le revoir maintenant serait une révision à chaud.
+  const recent = (c: CardRecord) => !!c.lastSeen && now.getTime() - new Date(c.lastSeen).getTime() < HOT_HOURS * 3600000
+  const due = (c: CardRecord) => !!c.learnedAt && !recent(c) && effectiveDue(c.fsrs.due, memory.get(c.id)).getTime() < endOfDay.getTime()
   return [...cards.values()]
     .filter((c) => catalog.byId.has(c.id) && !c.easy && (due(c) || (hard.has(c.id) && !!c.learnedAt && hardDue(c, now))))
     .sort((a, b) => reviewPriority(b, now) + (hard.has(b.id) ? 5 : 0) - reviewPriority(a, now) - (hard.has(a.id) ? 5 : 0))
+    .map((c) => c.id)
+}
+
+/**
+ * Mots appris dans les dernières heures (pas encore de nuit depuis) : la leçon suivante les
+ * reprend « à chaud ». Ceux revus il y a le plus longtemps d'abord, pour espacer un peu.
+ */
+export function hotIds(cards: Map<string, CardRecord>, catalog: Catalog, now = new Date()): string[] {
+  return [...cards.values()]
+    .filter((c) => c.learnedAt && !c.easy && catalog.byId.has(c.id) && isHot(new Date(c.learnedAt), now))
+    .sort((a, b) => new Date(a.lastSeen ?? a.learnedAt!).getTime() - new Date(b.lastSeen ?? b.learnedAt!).getTime())
     .map((c) => c.id)
 }
 
@@ -299,10 +312,16 @@ export async function lessonParts(catalog: Catalog, now = new Date()) {
   const p = await getProgress()
   const hard = new Set(hardIds(p.diff, p.cards, catalog))
   const due = dueIds(p.cards, catalog, now, hard, p.memory)
-  const practice = practiceIds(p, catalog, LESSON_SIZE, now)
+  const hot = hotIds(p.cards, catalog, now)
+  const practice = practiceIds(p, catalog, LESSON_SIZE, now).filter((id) => !hot.includes(id))
   const resume = unfinishedIds(p.cards, catalog)
   const fresh = nextNewIds(p.cards, catalog, 5, {}, new Set(resume))
-  return { parts: { due, practice, resume, fresh }, hard }
+  // Mots appris la veille : leur première révision est le rappel au réveil.
+  const wake = due.filter((id) => {
+    const c = p.cards.get(id)
+    return !!c?.learnedAt && memoryDay(new Date(c.learnedAt)) === memoryDay(now) - 1
+  })
+  return { parts: { due, practice, resume, fresh, hot, wake }, hard }
 }
 
 export interface Stats {

@@ -9,6 +9,9 @@
 //   (« rappel à froid »), et seulement à partir du lendemain de l'apprentissage.
 // - Une erreur au premier essai d'une journée remet la série à zéro.
 // - Leçons d'entraînement libre : le mot est vu, mais une réussite n'y compte pas comme rappel.
+// - Fala regarde l'heure : un « jour » commence à 4 h du matin (une nuit est passée), et une
+//   réponse donnée moins de 6 h après le passage précédent est une révision « à chaud »
+//   (l'hippocampe garde encore la trace) : elle ne compte pas comme rappel.
 // Tout est recalculé depuis le journal des réponses : rien à migrer.
 
 import type { Mastery } from './srs'
@@ -54,6 +57,26 @@ export function dayNumber(d: Date): number {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000)
 }
 
+/** Heure à laquelle commence un jour de Fala : avant, c'est encore la nuit d'avant. */
+export const DAY_START_HOUR = 4
+/** En dessous de cet écart, revoir un mot est une révision « à chaud » : elle ne prouve pas la mémoire à long terme. */
+export const HOT_HOURS = 6
+
+/** Jour de mémoire : comme `dayNumber`, mais le jour commence à 4 h (0 h 30 compte encore pour la veille). */
+export function memoryDay(d: Date): number {
+  return dayNumber(new Date(new Date(d).getTime() - DAY_START_HOUR * 3600000))
+}
+
+/**
+ * Le mot a été vu « à chaud » : il y a moins de 6 h, ou sans qu'une nuit soit passée depuis.
+ * Le revoir maintenant fait travailler la trace rapide (hippocampe), pas la mémoire à long terme.
+ */
+export function isHot(seen: Date | undefined, now: Date): boolean {
+  if (!seen) return false
+  const t = new Date(seen)
+  return now.getTime() - t.getTime() < HOT_HOURS * 3600000 || memoryDay(t) === memoryDay(now)
+}
+
 const NEW: MemoryState = { level: 'nouveau', recalls: 0, longestGap: 0, produced: false }
 
 /**
@@ -62,10 +85,18 @@ const NEW: MemoryState = { level: 'nouveau', recalls: 0, longestGap: 0, produced
  */
 export function memoryState(learnedAt: Date | undefined, attempts: LoggedAttempt[], hard = false): MemoryState {
   if (!learnedAt) return NEW
-  const learnDay = dayNumber(new Date(learnedAt))
+  const learnDay = memoryDay(new Date(learnedAt))
+  const sorted = [...attempts].sort((x, y) => new Date(x.at).getTime() - new Date(y.at).getTime())
+  // Passage précédent de chaque réponse (ou l'apprentissage), pour repérer les révisions à chaud.
+  const before = new Map<LoggedAttempt, number>()
+  let lastAt = new Date(learnedAt).getTime()
+  for (const a of sorted) {
+    before.set(a, lastAt)
+    lastAt = Math.max(lastAt, new Date(a.at).getTime())
+  }
   const byDay = new Map<number, LoggedAttempt[]>()
-  for (const a of [...attempts].sort((x, y) => new Date(x.at).getTime() - new Date(y.at).getTime())) {
-    const k = dayNumber(new Date(a.at))
+  for (const a of sorted) {
+    const k = memoryDay(new Date(a.at))
     const list = byDay.get(k)
     if (list) list.push(a)
     else byDay.set(k, [a])
@@ -83,7 +114,10 @@ export function memoryState(learnedAt: Date | undefined, attempts: LoggedAttempt
     // de ce jour), une erreur montre qu'il est oublié, mais une réussite ne compte pas
     // comme rappel prouvé : seules les révisions prévues font monter de niveau. Elle ne
     // repousse pas non plus la prochaine révision prévue (lastDay inchangé).
-    if (list[0].practice && list[0].correct) {
+    // Même chose pour une réussite à chaud (moins de 6 h après le passage précédent, par
+    // exemple appris à 23 h et revu à 4 h 30) : la trace est encore toute fraîche.
+    const hot = new Date(list[0].at).getTime() - before.get(list[0])! < HOT_HOURS * 3600000
+    if ((list[0].practice || hot) && list[0].correct) {
       prev = k
       continue
     }

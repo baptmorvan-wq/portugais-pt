@@ -1685,3 +1685,9 @@ details.derived > summary::-webkit-details-marker { display: none; }
   font-size: 13px;
   font-weight: 700;
 }
+.new-badge.hot {
+  background: var(--coral-soft);
+}
+.new-badge.wake {
+  background: var(--violet-soft);
+}

@@ -61,6 +61,9 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
     return pick(opts([canCloze(item) && 'conj', canCloze(item) && 'conj', 'pt2fr', caps.audio && 'listen', caps.speech && si.correct > 0 && 'speak']), rng)
   }
 
+  // Rappel au réveil : retrouver le mot de mémoire et le dire, sans indice.
+  if (si.wake && si.correct + si.errors === 0) return 'say'
+
   // Après une erreur : revenir à une reconnaissance simple.
   if (si.errors > 0 && si.lastEx && si.correct < si.errors) {
     return pick(opts(['pt2fr', 'fr2pt', caps.audio && 'listen']), rng)
@@ -71,6 +74,9 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
     if (si.correct === 1) return pick(opts([caps.audio && 'listen', 'fr2pt']), rng)
     return pick(opts(['fr2pt', 'say', canCloze(item) && 'cloze', canOrder(item) && 'order', caps.speech && 'speak']), rng)
   }
+
+  // À chaud (appris il y a quelques heures) : le retrouver soi-même, la trace est encore fraîche.
+  if (si.hot) return pick(opts(['say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type']), rng)
 
   // Mot difficile : surtout de la production (le retrouver soi-même), pas un simple QCM.
   if (si.hard) return pick(opts(['say', 'fr2pt', canCloze(item) && 'cloze', caps.typing && 'type', caps.audio && 'listen']), rng)
