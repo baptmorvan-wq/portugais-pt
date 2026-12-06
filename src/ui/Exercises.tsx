@@ -28,6 +28,8 @@ export interface Result {
   selfAssessed?: boolean
   /** Temps imposé pour la note FSRS (« Presque » = réponse lente). */
   ms?: number
+  /** Piège pour francophone : la réponse a été donnée avec assurance. */
+  confident?: boolean
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -40,6 +42,8 @@ const TYPE_LABEL: Record<string, string> = {
   speak: 'À l’oral',
   say: 'De mémoire',
   type: 'Écrire',
+  image: 'Nomme l’image',
+  trap: 'Piège pour francophone',
 }
 
 // ---------------- Fiche découverte ----------------
@@ -140,11 +144,21 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
 
+  // Piège pour francophone : on choisit, on dit si on est sûr, puis seulement la correction.
+  const [sure, setSure] = useState<boolean | null>(null)
+  useEffect(() => setSure(null), [ex])
+  const isTrap = ex.type === 'trap'
   const choose = (c: string) => {
     if (locked || picked) return
     setPicked(c)
-    onResult({ correct: c === ex.answer, given: c })
+    if (!isTrap) onResult({ correct: c === ex.answer, given: c })
   }
+  const confirm = (confident: boolean) => {
+    if (!picked || sure !== null) return
+    setSure(confident)
+    onResult({ correct: picked === ex.answer, given: picked, confident, ms: confident ? undefined : 15000 })
+  }
+  const revealed = picked && (!isTrap || sure !== null)
 
   const filled = picked && ex.sentence
   return (
@@ -152,7 +166,7 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       <div className="ex-label">{TYPE_LABEL[ex.type]}</div>
       <div className="ex-title">{ex.prompt}</div>
 
-      {ex.type === 'pt2fr' && (
+      {(ex.type === 'pt2fr' || ex.type === 'trap') && (
         <div className="row" style={{ alignItems: 'center' }}>
           <AudioButton text={ex.item.pt} />
           <div className="prompt-word" lang="pt-PT">
@@ -189,19 +203,34 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       <div className="choices" role="group" aria-label="Réponses possibles">
         {ex.choices!.map((c) => {
           let cls = 'choice'
-          if (picked) {
+          if (revealed) {
             if (c === ex.answer) cls += ' right'
             else if (c === picked) cls += ' wrong shake'
-          }
+          } else if (c === picked) cls += ' picked'
           return (
             <HapticTap key={c} onTap={() => choose(c)} disabled={!!picked || locked}>
-              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' ? 'fr' : 'pt-PT'} data-correct={TEST && c === ex.answer ? 'true' : undefined}>
+              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' || isTrap ? 'fr' : 'pt-PT'} data-correct={TEST && !picked && c === ex.answer ? 'true' : undefined}>
                 {c}
               </button>
             </HapticTap>
           )
         })}
       </div>
+      {isTrap && picked && sure === null && (
+        <>
+          <div className="ex-title" style={{ marginTop: 12 }}>
+            Tu es sûr ?
+          </div>
+          <div className="choices say-grade">
+            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => confirm(true)}>
+              💪 Sûr
+            </button>
+            <button className="choice" disabled={locked} onClick={() => confirm(false)}>
+              🤔 Pas sûr
+            </button>
+          </div>
+        </>
+      )}
     </>
   )
 }
@@ -879,7 +908,7 @@ export function FeedbackSheet({
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <span className="sheet-icon ko" aria-hidden>✕</span>}
-          {ok ? praise : 'Pas tout à fait'}
+          {ok ? praise : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
@@ -910,6 +939,9 @@ export function FeedbackSheet({
           <div>
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
           </div>
+        )}
+        {!ok && ex.type === 'trap' && ex.item.note && (
+          <div className={`note faux-ami${result.confident ? ' strong' : ''}`}>⚠️ {ex.item.note}</div>
         )}
         {!ok && chosen && (
           <div className="row chosen-note" style={{ gap: 8, alignItems: 'center' }}>
@@ -990,9 +1022,15 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
   }
   return (
     <>
-      <div className="ex-label">{TYPE_LABEL.say}</div>
-      <div className="ex-title">Dis-le en portugais, à voix haute :</div>
-      <div className="prompt-word">{ex.item.fr}</div>
+      <div className="ex-label">{ex.image ? TYPE_LABEL.image : TYPE_LABEL.say}</div>
+      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est ? Dis-le en portugais, à voix haute :' : 'Dis-le en portugais, à voix haute :'}</div>
+      {ex.image ? (
+        <div className="prompt-image" role="img" aria-label="Image à nommer">
+          {ex.image}
+        </div>
+      ) : (
+        <div className="prompt-word">{ex.item.fr}</div>
+      )}
       {!shown ? (
         <>
           <p className="muted small">Essaie vraiment de le dire avant de regarder : c’est ce qui fait retenir.</p>
@@ -1009,6 +1047,7 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
               </span>
               <AudioPair text={ex.item.pt} />
             </div>
+            {ex.image && <div className="small">{ex.item.fr}</div>}
             {ex.item.alt?.length ? <div className="small muted">Aussi : {ex.item.alt.join(', ')}</div> : null}
             <PtText text={ex.item.ex.pt} style={{ display: 'block', marginTop: 8, fontWeight: 600 }} />
             <div className="small muted">{ex.item.ex.fr}</div>

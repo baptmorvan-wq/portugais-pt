@@ -15,6 +15,7 @@ import {
 } from '../core/session'
 import { buildExercise, canCloze, canOrder, chooseType, distractorLevel, type Exercise } from '../core/exercises'
 import { mulberry32 } from '../core/rng'
+import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
 import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession } from '../data/repo'
@@ -331,6 +332,7 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
     case 'type':
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
     case 'say':
+    case 'image':
       return <SayExercise ex={ex} locked={locked} onResult={onResult} />
     case 'speak':
       return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onSkip} showWord={showWord} />
@@ -514,6 +516,8 @@ function testForcedType(item: Item): ExerciseType | undefined {
   if (!t || item.kind === 'forme') return undefined
   if (t === 'order' && !canOrder(item)) return undefined
   if (t === 'cloze' && !canCloze(item)) return undefined
+  if (t === 'image' && !imageOf(item.id)) return undefined
+  if (t === 'trap' && !trapOf(item.id)) return undefined
   return t
 }
 

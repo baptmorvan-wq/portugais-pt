@@ -1707,3 +1707,17 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .chosen-note {
   margin-top: 6px;
 }
+
+.prompt-image {
+  font-size: 96px;
+  line-height: 1.1;
+  text-align: center;
+  margin: 12px 0;
+}
+.choice.picked {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.note.faux-ami.strong {
+  font-weight: 700;
+}

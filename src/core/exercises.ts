@@ -3,6 +3,7 @@ import type { ExerciseType, Item } from './types'
 import type { SItem } from './session'
 import { type Rng, pick, shuffle } from './rng'
 import { normalize, stripAccents, tokenize } from './text'
+import { imageOf, trapOf } from './images'
 
 export interface Capabilities {
   audio: boolean
@@ -26,6 +27,10 @@ export interface Exercise {
   tiles?: string[]
   /** Autres mots du cours : les taper tels quels reste une erreur (exercice écrit). */
   others?: string[]
+  /** Image (emoji) à nommer à voix haute. */
+  image?: string
+  /** Faux ami : le sens qu'un francophone devine à tort. */
+  trap?: string
 }
 
 const PROMPTS: Record<ExerciseType, string> = {
@@ -38,6 +43,8 @@ const PROMPTS: Record<ExerciseType, string> = {
   speak: 'Dis-le à voix haute',
   say: 'Dis-le de mémoire, puis vérifie',
   type: 'Écris en portugais',
+  image: 'Nomme l’image à voix haute',
+  trap: 'Que veut dire ce mot ?',
 }
 
 export function canCloze(item: Item): boolean {
@@ -51,6 +58,15 @@ export function canOrder(item: Item): boolean {
 
 /** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
 export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
+  const t = baseType(item, si, stability, caps, rng)
+  // Faux ami : la reconnaissance du sens devient un « piège » (sûr / pas sûr), dès la 2e rencontre.
+  if (trapOf(item.id) && (t === 'pt2fr' || t === 'fr2pt') && !(si.isNew && si.correct === 0) && si.lastEx !== 'trap' && rng() < 0.7) return 'trap'
+  // Mot qu'une image dit bien : « Dis-le » se fait parfois à partir de l'image, sans le français.
+  if (imageOf(item.id) && t === 'say' && si.lastEx !== 'image' && rng() < 0.5) return 'image'
+  return t
+}
+
+function baseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
   const avoid = (list: ExerciseType[]) => {
     const filtered = list.filter((t) => t !== si.lastEx)
     return filtered.length ? filtered : list
@@ -257,5 +273,12 @@ export function buildExercise(
     case 'speak':
     case 'say':
       return { ...base, answer: item.pt }
+    case 'image':
+      return { ...base, answer: item.pt, image: imageOf(item.id) }
+    case 'trap': {
+      const trap = trapOf(item.id) ?? ''
+      const others = distractors(item, pool, 'fr', 2, rng, preferIds, 'easy').filter((d) => key(d) !== key(trap))
+      return { ...base, answer: item.fr, trap, choices: shuffle([item.fr, trap, ...others].filter(Boolean), rng) }
+    }
   }
 }

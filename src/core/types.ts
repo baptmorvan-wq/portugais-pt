@@ -55,3 +55,5 @@ export type ExerciseType =
   | 'conj' // choisir la bonne forme conjuguée
   | 'speak' // prononcer
   | 'type' // écrire (rare)
+  | 'image' // voir une image, dire le mot de mémoire, puis vérifier soi-même
+  | 'trap' // faux ami : choisir le sens, dire si on est sûr, puis la correction

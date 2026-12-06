@@ -59,3 +59,25 @@ describe('corrigé de la mauvaise réponse', () => {
     expect(chosenItem(ex2, w2, cat.items)?.fr).toBe(w2)
   })
 })
+
+describe('lot 3 : Nomme l’image et Piège pour francophone', () => {
+  const byId = (id: string) => cat.byId.get(id)!
+  it('un mot imageable est parfois à nommer depuis l’image', () => {
+    const item = byId('b.cadeira')
+    const seen = new Set(Array.from({ length: 200 }, (_, k) => chooseType(item, { ...si(), id: item.id }, 10, caps, mulberry32(k))))
+    expect(seen.has('image')).toBe(true)
+    const ex = buildExercise('image', item, cat.items, mulberry32(1))
+    expect(ex.image).toBe('🪑')
+  })
+  it('un faux ami passe par le piège, avec le faux sens parmi les choix', () => {
+    const item = byId('fa.esquisito')
+    const seen = new Set(Array.from({ length: 200 }, (_, k) => chooseType(item, { ...si(), id: item.id }, 10, caps, mulberry32(k))))
+    expect(seen.has('trap')).toBe(true)
+    const ex = buildExercise('trap', item, cat.items, mulberry32(1))
+    expect(ex.choices).toContain('Exquis')
+    expect(ex.choices).toContain(item.fr)
+    expect(ex.choices!.length).toBe(4)
+    // Jamais à la toute première rencontre.
+    expect(chooseType(item, { ...si({ isNew: true }), id: item.id }, 0, caps, mulberry32(1))).toBe('pt2fr')
+  })
+})

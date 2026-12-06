@@ -105,6 +105,8 @@ export const EXERCISE_LABEL: Record<string, string> = {
   speak: 'À l’oral',
   say: 'De mémoire',
   type: 'Écrire',
+  image: 'Nomme l’image',
+  trap: 'Piège pour francophone',
   match: 'Associer',
   'verbe-oral': 'Verbes à l’oral',
   'verbe-ecrit': 'Verbes à l’écrit',
