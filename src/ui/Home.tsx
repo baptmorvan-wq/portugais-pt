@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
+import { useEffect, useState } from 'react'
+import { getStats, loadSession, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { IconFlame } from './icons'
@@ -7,48 +7,36 @@ import { Lottie } from './Lottie'
 import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
-import { LESSON_SIZE } from '../core/practice'
-import { buildUnits, pathView } from '../core/units'
-import { PathMap } from './PathMap'
+import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 
 interface Props {
-  onReview: () => void
-  onLearnIds: (ids: string[]) => void
+  onLesson: () => void
   onResume: (s: SessionState) => void
   onTalk: () => void
   onHard: () => void
   onShowHard: () => void
-  onPractice: () => void
-  onPracticeIds: (ids: string[]) => void
   onProgress: () => void
 }
 
-export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHard, onPractice, onPracticeIds, onProgress }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
-  const [unfinished, setUnfinished] = useState(0)
-  const [known, setKnown] = useState<Set<string> | null>(null)
-  const units = useMemo(() => buildUnits(catalog.items), [catalog])
   const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
-    getCards().then((c) => {
-      // Le bouton « Réviser » ne compte que les mots que la révision reprendra vraiment.
-      setUnfinished(unfinishedIds(c, catalog).length)
-      setKnown(new Set([...c.values()].filter((x) => x.learnedAt || x.easy).map((x) => x.id)))
-    })
   }, [catalog])
 
-  if (!stats || !known) return <div className="page" aria-busy="true" />
+  if (!stats) return <div className="page" aria-busy="true" />
 
-  const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
   const hour = new Date().getHours()
   const todayDone = stats.today.learned + stats.today.reviewed + (stats.today.practiced ?? 0)
-  const lessonsToday = stats.today.lessons ?? 0
+  const lessonsToday = stats.lessonsToday
+  const reviews = Math.min(stats.due, LESSON_REVIEWS)
+  const fresh = Math.min(stats.remaining, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -65,8 +53,8 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
             <h1 style={{ margin: 0 }}>Fala</h1>
           </div>
         </div>
-        <span className={`streak${stats.streak > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)`}>
-          {stats.streak > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
+        <span className={`streak${lessonsToday > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)${lessonsToday > 0 ? '' : ', leçon du jour à faire'}`}>
+          {lessonsToday > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
           {stats.streak}
         </span>
       </div>
@@ -78,17 +66,7 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
       )}
       <QueueHomeCard />
 
-      <PathMap
-        path={pathView(units, (id) => known.has(id))}
-        reviewCount={reviewCount}
-        resumable={!!saved}
-        onLearn={onLearnIds}
-        onReplay={onPracticeIds}
-        onReview={onReview}
-        onResume={() => saved && onResume(saved)}
-      />
-
-      <section className="hero compact" style={{ marginTop: 22 }} aria-label="Ton vocabulaire">
+      <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
           <div>
             <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
@@ -102,6 +80,21 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
           </div>
           <DailyRing done={todayDone} goal={DAILY_GOAL} />
         </div>
+
+        {saved ? (
+          <button className="btn block cta" onClick={() => onResume(saved)}>
+            Reprendre ma leçon
+          </button>
+        ) : (
+          <button className="btn block cta lesson-cta" onClick={onLesson} disabled={stats.learned === 0 && stats.remaining === 0}>
+            <span>{lessonsToday === 0 ? 'Leçon du jour' : 'Encore une leçon'}</span>
+            <small>
+              {[reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveaux mots` : '']
+                .filter(Boolean)
+                .join(' · ')}
+            </small>
+          </button>
+        )}
       </section>
 
       <div className="stats">
@@ -121,29 +114,6 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
           <span>à réviser</span>
         </div>
       </div>
-
-      {stats.learned > 0 && !saved && (
-        <>
-          <h2>S’entraîner</h2>
-          <button className="lesson-card" onClick={onPractice} aria-label={`Lancer une leçon${lessonsToday > 0 ? ` (${lessonsToday} aujourd’hui)` : ''}`}>
-            <span className="emoji" aria-hidden>
-              <Lottie name="star" size={38} />
-            </span>
-            <span style={{ flex: 1 }}>
-              <b style={{ fontSize: 19 }}>Lancer une leçon</b>
-              <div className="small" style={{ opacity: 0.92, fontWeight: 600 }}>
-                {Math.min(LESSON_SIZE, stats.learned)} mots déjà appris, les plus fragiles d’abord
-              </div>
-            </span>
-            {lessonsToday > 0 && (
-              <span className="lesson-count" aria-label={`${lessonsToday} leçon${lessonsToday > 1 ? 's' : ''} aujourd’hui`}>
-                <b>{lessonsToday}</b>
-                <span>auj.</span>
-              </span>
-            )}
-          </button>
-        </>
-      )}
 
       {stats.hard.length > 0 && (
         <>

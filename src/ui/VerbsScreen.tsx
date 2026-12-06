@@ -1,6 +1,6 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { dayKey, getCards, recordVerbCard } from '../data/repo'
+import { getCards, recordVerbCard } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
 import { verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
 import {
@@ -10,7 +10,6 @@ import {
   nextLevel,
   openLevels,
   openTenses,
-  pickDaily,
   pickDrill,
   PERSONS_FR,
   twistOf,
@@ -640,82 +639,6 @@ function maybeTwist(item: DrillItem, tenses: string[]): DrillItem | null {
   const rng = mulberry32(Date.now() & 0xffffffff)
   if (item.twist || rng() >= 1 / 3) return null
   return twistOf(item, verbData(), tenses, rng)
-}
-
-// ---------- Verbes dans la séance du jour ----------
-
-export const DAILY_VERBS = 5
-const DAY_KEY = 'fala.verbsDay'
-
-/** Les phrases de verbes du jour ont-elles déjà été faites aujourd'hui ? */
-export function dailyVerbsDone(now = new Date()): boolean {
-  try {
-    return localStorage.getItem(DAY_KEY) === dayKey(now)
-  } catch {
-    return false
-  }
-}
-
-/** Fin de séance : quelques phrases de verbes (à revoir d'abord), sans passer par l'onglet. */
-export function DailyVerbs({ onDone }: { onDone: () => void }) {
-  const [cards, setCards] = useState<Map<string, CardRecord> | null>(null)
-  const known = useKnownVerbs(cards ?? new Map())
-  const [items, setItems] = useState<DrillItem[] | null>(null)
-  const [i, setI] = useState(0)
-  const [results, setResults] = useState<boolean[]>([])
-  const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
-
-  useEffect(() => void getCards().then(setCards), [])
-  useEffect(() => {
-    if (!cards || items) return
-    const rng = mulberry32(Date.now() & 0xffffffff)
-    const picked = withReplies(pickDaily(verbData(), [...known], cards, DAILY_VERBS, rng), rng)
-    if (!picked.length) onDone()
-    else setItems(picked)
-  }, [cards, known, items, onDone])
-
-  if (!items) return null
-  const finish = () => {
-    try {
-      localStorage.setItem(DAY_KEY, dayKey(new Date()))
-    } catch {
-      /* stockage indisponible : on reproposera demain */
-    }
-    onDone()
-  }
-  const item = items[Math.min(i, items.length - 1)]
-  const next = async (grade: Grade, ok: boolean, ms: number) => {
-    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
-    const tw = ok && cards ? maybeTwist(item, openTenses(verbData(), cards)) : null
-    if (tw) setItems((l) => [...l!.slice(0, i + 1), tw, ...l!.slice(i + 1)])
-    else if (i + 1 >= items.length) return finish()
-    setResults((r) => [...r, ok])
-    setI((n) => n + 1)
-  }
-  const switchMode = () => {
-    const m: Mode = mode === 'oral' ? 'ecrit' : 'oral'
-    localStorage.setItem(MODE_KEY, m)
-    setMode(m)
-  }
-  return (
-    <div className="page daily-verbs">
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <button className="btn ghost small" onClick={finish}>
-          Passer
-        </button>
-        <b>Verbes du jour</b>
-        <button className="btn ghost small" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
-          {mode === 'oral' ? '⌨️' : '🗣️'}
-        </button>
-      </div>
-      <div className="progress-dots" aria-hidden="true">
-        {items.map((_, k) => (
-          <span key={k} className={k < results.length ? (results[k] ? 'done' : 'miss') : ''} />
-        ))}
-      </div>
-      <DrillCard key={`${i}-${mode}`} item={item} mode={mode} onDone={next} />
-    </div>
-  )
 }
 
 // ---------- Ouvrir un palier ----------

@@ -24,12 +24,16 @@ export interface SItem {
   lastEx?: string
   /** Mot difficile : il doit être réussi 2 fois, sous des formes différentes. */
   hard?: boolean
+  /** Mot déjà appris repris pour s'entraîner (pas à réviser) : le planning ne bouge pas. */
+  practice?: boolean
 }
 
 export interface SessionState {
   mode: SessionMode
   /** Leçon d'entraînement libre (mode « review ») : ne modifie pas le planning des révisions. */
   practice?: boolean
+  /** Leçon du jour : révisions + entraînement + quelques nouveaux mots. */
+  lesson?: boolean
   createdAt: number
   items: SItem[]
   /** Nouveaux mots pas encore introduits (ordre de priorité). */
@@ -86,6 +90,40 @@ export function createReviewSession(dueIds: string[], resumeNew: string[] = [], 
 /** Leçon d'entraînement libre sur des mots déjà appris (voir core/practice.ts). */
 export function createPracticeSession(ids: string[], now = Date.now(), hard: Set<string> = new Set()): SessionState {
   return { ...createReviewSession(ids, [], now, hard), practice: true }
+}
+
+export const LESSON_NEW = 3
+export const LESSON_REVIEWS = 8
+export const LESSON_MIN_OLD = 7
+
+/**
+ * Leçon : les mots à réviser (au plus 8), complétés par des mots déjà appris à retravailler,
+ * et quelques nouveaux mots (ceux commencés et pas validés passent en premier).
+ */
+export function createLesson(
+  parts: { due: string[]; practice: string[]; resume: string[]; fresh: string[] },
+  now = Date.now(),
+  hard: Set<string> = new Set(),
+): SessionState {
+  const due = parts.due.filter((id) => !parts.resume.includes(id)).slice(0, LESSON_REVIEWS)
+  const extra = parts.practice.filter((id) => !due.includes(id) && !parts.resume.includes(id)).slice(0, Math.max(0, LESSON_MIN_OLD - due.length))
+  // Tout premier jour : rien à revoir, on découvre un peu plus de mots.
+  const nNew = due.length + extra.length === 0 ? 5 : LESSON_NEW
+  const pending = [...parts.resume, ...parts.fresh.filter((id) => !parts.resume.includes(id))].slice(0, Math.max(nNew, parts.resume.length))
+  const items = shuffleOld([...due.map((id) => sitem(id, false, hard.has(id))), ...extra.map((id) => ({ ...sitem(id, false, hard.has(id)), practice: true }))], now)
+  return { mode: 'review', lesson: true, createdAt: now, items, pending, target: pending.length, step: 0, maxActive: 2, lastMatchStep: 0 }
+}
+
+/** Mélange déterministe (révisions et entraînement entremêlés). */
+function shuffleOld(items: SItem[], seed: number): SItem[] {
+  let x = seed % 2147483647 || 1
+  const out = [...items]
+  for (let i = out.length - 1; i > 0; i--) {
+    x = (x * 48271) % 2147483647
+    const j = x % (i + 1)
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
 }
 
 export function createLearnSession(newIds: string[], target: number, now = Date.now()): SessionState {
@@ -227,7 +265,7 @@ export function isFinished(s: SessionState): boolean {
 }
 
 export function progress(s: SessionState): { done: number; total: number } {
-  const totalItems = s.mode === 'learn' ? Math.min(s.target, s.items.length + s.pending.length) : s.items.length
+  const totalItems = s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
   const units = (i: SItem) => (i.isNew ? NEW_REPS : i.hard ? HARD_REPS : REVIEW_REPS)
   const total = s.items.reduce((n, i) => n + units(i) + i.errors, 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
   const done = s.items.reduce((n, i) => n + i.correct, 0)
