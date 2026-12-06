@@ -12,7 +12,7 @@ import {
   type CardRecord,
   type Grade,
 } from '../core/srs'
-import type { SessionState, SItem } from '../core/session'
+import { LESSON_HOT, type SessionState, type SItem } from '../core/session'
 import { analyse, type Difficulty } from '../core/difficult'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
@@ -312,7 +312,7 @@ export async function lessonParts(catalog: Catalog, now = new Date()) {
   const p = await getProgress()
   const hard = new Set(hardIds(p.diff, p.cards, catalog))
   const due = dueIds(p.cards, catalog, now, hard, p.memory)
-  const hot = hotIds(p.cards, catalog, now)
+  const hot = hotIds(p.cards, catalog, now).slice(0, LESSON_HOT)
   const practice = practiceIds(p, catalog, LESSON_SIZE, now).filter((id) => !hot.includes(id))
   const resume = unfinishedIds(p.cards, catalog)
   const fresh = nextNewIds(p.cards, catalog, 5, {}, new Set(resume))

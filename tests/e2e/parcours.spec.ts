@@ -115,15 +115,16 @@ test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bo
   await lesson.click()
   await playUntilDone(page)
 
-  // Rien à réviser ce soir : la leçon suivante reprend les 5 mots pour s'entraîner, plus 3 nouveaux.
+  // Rien à réviser ce soir : la leçon suivante reprend les 5 mots (dont 3 à chaud) pour s'entraîner,
+  // plus 4 nouveaux (le soir, un de plus).
   await page.getByRole('button', { name: 'Encore une leçon' }).click()
   await expect(page.locator('.progress')).toBeVisible()
   await playUntilDone(page)
-  await expect(page.getByText(/5 mots revus · 3 nouveaux mots · 2e leçon du jour/)).toBeVisible()
+  await expect(page.getByText(/5 mots revus · 4 nouveaux mots · 2e leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
-  expect(await bigNumber(page)).toBe(8)
+  expect(await bigNumber(page)).toBe(9)
 
-  // Le planning n'a pas bougé : les 8 mots sont à revoir le lendemain (au plus 8 par leçon).
+  // Le planning n'a pas bougé : les 9 mots sont à revoir le lendemain (au plus 8 par leçon).
   await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
   await page.reload()
   await expect(lesson).toContainText('8 à revoir')
