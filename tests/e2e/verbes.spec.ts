@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { playStep, playUntilDone, startLesson } from './helpers'
+import { playUntilDone } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -121,50 +121,12 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
   await expect(page.locator('.level.open')).toHaveCount(2)
 })
 
-test('fin de séance : phrases de verbes du jour, une fois par jour', async ({ page }) => {
+test('fin de séance : plus de phrases de verbes', async ({ page }) => {
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir'])
   await page.reload()
-  await startLesson(page)
-  // On joue la séance jusqu'aux verbes du jour.
-  const daily = page.getByText('Verbes du jour')
-  for (let i = 0; i < 400 && !(await daily.isVisible().catch(() => false)); i++) await playStep(page)
-  await expect(daily).toBeVisible()
-  // Indice = un repère de temps et une personne, jamais le nom du temps.
-  const cue = (await page.locator('.drill-prompt.phrase .who').textContent())!
-  expect(cue).toMatch(/…$|\?$/)
-  expect(cue).not.toMatch(/présent|passé|imparfait/i)
-  // Écrit : la phrase à trous, puis la phrase entière au corrigé.
-  await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
-  await expect(page.locator('.drill-blank .blank')).toBeVisible()
-  let k = 0
-  while (await daily.isVisible().catch(() => false)) {
-    const input = page.locator('input[data-answer]')
-    await input.fill((await input.getAttribute('data-answer'))!)
-    await page.getByRole('button', { name: 'Vérifier' }).click()
-    await expect(page.locator('.drill-answer.phrase')).toBeVisible()
-    await page.getByRole('button', { name: 'Continuer' }).click()
-    await expect(page.locator('input[data-answer]').or(page.getByRole('heading', { name: /terminée/ }))).toBeVisible()
-    k++
-  }
-  expect(k).toBeGreaterThanOrEqual(5)
+  await page.getByRole('button', { name: /^(5 mots|Apprendre quand même 5 mots)$/ }).click()
   await playUntilDone(page)
-  const verbCards = () => page.evaluate(async () => {
-    const db: IDBDatabase = await new Promise((res) => {
-      const r = indexedDB.open('portugais-pt')
-      r.onsuccess = () => res(r.result)
-    })
-    const keys: string[] = await new Promise((res) => {
-      const r = db.transaction('cards').objectStore('cards').getAllKeys()
-      r.onsuccess = () => res(r.result as string[])
-    })
-    return keys.filter((k) => /^v[bp]:/.test(k)).length
-  })
-  const before = await verbCards()
-  expect(before).toBeGreaterThanOrEqual(5)
-  // Deuxième séance le même jour : plus de verbes.
-  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
-  await startLesson(page)
-  await playUntilDone(page)
-  expect(await verbCards()).toBe(before)
+  await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
+  await expect(page.getByText('Verbes du jour')).toHaveCount(0)
 })

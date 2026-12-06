@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getCards, getStats, loadSession, unfinishedIds, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
@@ -8,41 +8,32 @@ import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { LESSON_SIZE } from '../core/practice'
-import { buildUnits, pathView } from '../core/units'
-import { PathMap } from './PathMap'
 
 interface Props {
   onReview: () => void
-  onLearnIds: (ids: string[]) => void
+  onLearn: (target: number) => void
   onResume: (s: SessionState) => void
   onTalk: () => void
   onHard: () => void
   onShowHard: () => void
   onPractice: () => void
-  onPracticeIds: (ids: string[]) => void
   onProgress: () => void
 }
 
-export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHard, onPractice, onPracticeIds, onProgress }: Props) {
+export function Home({ onReview, onLearn, onResume, onTalk, onHard, onShowHard, onPractice, onProgress }: Props) {
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
   const [unfinished, setUnfinished] = useState(0)
-  const [known, setKnown] = useState<Set<string> | null>(null)
-  const units = useMemo(() => buildUnits(catalog.items), [catalog])
   const online = useOnline()
 
   useEffect(() => {
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
-    getCards().then((c) => {
-      // Le bouton « Réviser » ne compte que les mots que la révision reprendra vraiment.
-      setUnfinished(unfinishedIds(c, catalog).length)
-      setKnown(new Set([...c.values()].filter((x) => x.learnedAt || x.easy).map((x) => x.id)))
-    })
+    getCards().then((c) => setUnfinished(unfinishedIds(c, catalog).length))
   }, [catalog])
 
-  if (!stats || !known) return <div className="page" aria-busy="true" />
+  if (!stats) return <div className="page" aria-busy="true" />
 
   const reviewCount = stats.due + unfinished
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
@@ -78,17 +69,7 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
       )}
       <QueueHomeCard />
 
-      <PathMap
-        path={pathView(units, (id) => known.has(id))}
-        reviewCount={reviewCount}
-        resumable={!!saved}
-        onLearn={onLearnIds}
-        onReplay={onPracticeIds}
-        onReview={onReview}
-        onResume={() => saved && onResume(saved)}
-      />
-
-      <section className="hero compact" style={{ marginTop: 22 }} aria-label="Ton vocabulaire">
+      <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
           <div>
             <div className="small" style={{ fontWeight: 800, opacity: 0.9 }}>
@@ -102,6 +83,24 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
           </div>
           <DailyRing done={todayDone} goal={DAILY_GOAL} />
         </div>
+
+        {saved ? (
+          <button className="btn block cta" onClick={() => onResume(saved)}>
+            Reprendre ma session
+          </button>
+        ) : reviewCount > 0 ? (
+          <button className="btn block cta" onClick={onReview}>
+            Réviser {reviewCount} mot{reviewCount > 1 ? 's' : ''}
+          </button>
+        ) : stats.remaining === 0 && stats.learned > 0 ? (
+          <button className="btn block cta" onClick={onPractice}>
+            Lancer une leçon
+          </button>
+        ) : (
+          <button className="btn block cta" onClick={() => onLearn(5)} disabled={stats.remaining === 0}>
+            Apprendre de nouveaux mots
+          </button>
+        )}
       </section>
 
       <div className="stats">
@@ -143,6 +142,27 @@ export function Home({ onReview, onLearnIds, onResume, onTalk, onHard, onShowHar
             )}
           </button>
         </>
+      )}
+
+      {reviewCount === 0 && !saved && stats.remaining > 0 && (
+        <>
+          <h2>Combien de nouveaux mots ?</h2>
+          <div className="chips">
+            {[5, 10, 20].map((n) => (
+              <button key={n} className="chip" onClick={() => onLearn(n)}>
+                {n} mots
+              </button>
+            ))}
+            <button className="chip" onClick={() => onLearn(Infinity)}>
+              Sans limite
+            </button>
+          </div>
+        </>
+      )}
+      {reviewCount > 0 && !saved && (
+        <button className="btn ghost small" style={{ marginTop: 12 }} onClick={() => onLearn(5)}>
+          Apprendre quand même 5 mots
+        </button>
       )}
 
       {stats.hard.length > 0 && (

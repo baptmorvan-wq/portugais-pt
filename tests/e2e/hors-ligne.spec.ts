@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { audioHashes, DIST, startServer, type TestServer } from './offline-server'
-import { bigNumber, playUntilDone, startLesson } from './helpers'
+import { bigNumber, playUntilDone } from './helpers'
 
 const PORT = 4190
 const iphone = devices['iPhone 13']
@@ -110,7 +110,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   expect(await within(page.evaluate(async () => (await fetch('anim/party.json')).status), 'animation')).toBe(200)
 
   await tab(page, 'Accueil')
-  await startLesson(page)
+  await page.getByRole('button', { name: '5 mots' }).click()
   await expect(page.getByText('Nouveau mot')).toBeVisible()
 
   // Question écrite au robot, sans réseau.
@@ -219,7 +219,7 @@ test('5. nouvelle relance en mode avion après la mise à jour : tout marche enc
   await expect(page.getByText(`ses ${allAudio.length} enregistrements`, { exact: false })).toBeVisible()
   expect(await within(page.evaluate(async (h) => (await fetch(`audio/${h}.mp3`)).status, allAudio[allAudio.length - 1]), 'nouvel audio')).toBe(200)
   await tab(page, 'Accueil')
-  await startLesson(page)
+  await page.getByRole('button', { name: '5 mots' }).click()
   await playUntilDone(page)
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   expect(await bigNumber(page)).toBe(10)

@@ -171,24 +171,6 @@ function pickOne(opts: DrillItem[], rng: Rng): DrillItem {
   return pool[Math.floor(rng() * pool.length)]
 }
 
-/**
- * Les verbes de la séance du jour : d'abord les formes à revoir, puis quelques nouvelles
- * dans les temps déjà commencés (le présent pour démarrer). Jamais une forme pas encore due.
- */
-export function pickDaily(
-  data: VerbData,
-  infs: string[],
-  cards: Map<string, CardRecord>,
-  n: number,
-  rng: Rng,
-  now = new Date(),
-): DrillItem[] {
-  const all = pickDrill(data, infs, openTenses(data, cards), cards, 10_000, rng, now)
-  const due = all.filter((i) => cards.has(i.cardId) && isDue(cards.get(i.cardId)!, now))
-  const fresh = all.filter((i) => !cards.has(i.cardId))
-  return shuffle([...due.slice(0, n), ...fresh.slice(0, Math.max(0, n - due.length))], rng)
-}
-
 /** Note FSRS d'une bonne réponse selon le temps mis : juste mais lent = « presque ». */
 export function gradeForSpeed(ms: number, mode: 'oral' | 'ecrit', firstTry = true): Grade {
   if (!firstTry) return Rating.Hard
