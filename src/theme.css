@@ -1691,3 +1691,19 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .new-badge.wake {
   background: var(--violet-soft);
 }
+
+.prompt-word.listen-first {
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0;
+}
+.say-hint {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.chosen-note {
+  margin-top: 6px;
+}

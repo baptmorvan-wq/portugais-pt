@@ -87,7 +87,7 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
       firstCorrect: si.firstCorrect ?? true,
       errors: si.errors,
       ms: si.firstMs ?? 5000,
-      recall: ['fr2pt', 'type', 'speak', 'order', 'say'].includes(si.firstType ?? ''),
+      recall: ['fr2pt', 'type', 'order', 'say'].includes(si.firstType ?? ''),
     })
     let next = applyGrade(rec, grade, now)
     // Mot difficile : il revient dès le lendemain, quel que soit l'intervalle FSRS,

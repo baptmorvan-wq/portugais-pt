@@ -52,10 +52,25 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     nextBtn.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [item.id])
+  // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
+  // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
+  const [shown, setShown] = useState(!!reminder)
   useEffect(() => {
+    setShown(!!reminder)
     // Tentative de lecture automatique (peut être bloquée par iOS sans toucher).
-    const t = setTimeout(() => void say(item.pt).catch(() => undefined), 250)
-    return () => clearTimeout(t)
+    let reveal: ReturnType<typeof setTimeout> | undefined
+    const t = setTimeout(() => {
+      void say(item.pt)
+        .catch(() => undefined)
+        .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
+    }, 250)
+    // Au pire, le mot s'affiche tout seul après quelques secondes.
+    const fallback = setTimeout(() => setShown(true), 3500)
+    return () => {
+      clearTimeout(t)
+      clearTimeout(fallback)
+      if (reveal) clearTimeout(reveal)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
   return (
@@ -73,9 +88,15 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>{item.fr}</div>
         </div>
         <div className="pt">
-          <div className="prompt-word" lang="pt-PT">
-            {item.pt}
-          </div>
+          {shown ? (
+            <div className="prompt-word" lang="pt-PT">
+              {item.pt}
+            </div>
+          ) : (
+            <button className="prompt-word listen-first" onClick={() => setShown(true)} aria-label="Afficher le mot">
+              🔊 …
+            </button>
+          )}
           {item.alt?.length ? <div className="small" style={{ opacity: 0.85, marginTop: 4 }}>Aussi : {item.alt.join(', ')}</div> : null}
           <div className="row" style={{ marginTop: 12, gap: 8 }}>
             <AudioButton text={item.pt} label="Écouter" />
@@ -96,8 +117,9 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami">⚠️ {item.note}</div> : <div className="note">💡 {item.note}</div>)}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+        {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
         <button className="btn block" onClick={onNext} ref={nextBtn}>
-          {reminder ? 'C’est noté' : 'J’ai compris'}
+          {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
       </div>
     </>
@@ -815,7 +837,29 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
 
 const PRAISE = ['Bien joué !', 'Exato !', 'Muito bem !', 'Parfait !', 'Isso mesmo !', 'Top !']
 
-export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; result: Result; onNext: () => void; onEasy?: (id: string, easy: boolean) => void }) {
+/** Mot du cours correspondant à une mauvaise réponse choisie dans un QCM (pour expliquer le piège). */
+export function chosenItem(ex: Exercise, given: string | undefined, pool: Item[]): Item | undefined {
+  if (!given || given === ex.answer) return undefined
+  if (ex.type === 'pt2fr') return pool.find((i) => i.fr === given && i.id !== ex.item.id)
+  if (ex.type === 'fr2pt' || ex.type === 'listen') return pool.find((i) => i.pt === given && i.id !== ex.item.id)
+  if (ex.type === 'cloze') return pool.find((i) => !!i.cloze && normalize(i.cloze) === normalize(given) && i.id !== ex.item.id)
+  return undefined
+}
+
+export function FeedbackSheet({
+  ex,
+  result,
+  onNext,
+  onEasy,
+  chosen,
+}: {
+  ex: Exercise
+  result: Result
+  onNext: () => void
+  onEasy?: (id: string, easy: boolean) => void
+  /** Mauvaise réponse choisie (QCM) : on montre ce qu'elle veut dire, pour que l'erreur apprenne quelque chose. */
+  chosen?: Item
+}) {
   const praise = useMemo(() => PRAISE[Math.floor(Math.random() * PRAISE.length)], [])
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -865,6 +909,14 @@ export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; re
         {!ok && !result.speech && (
           <div>
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
+          </div>
+        )}
+        {!ok && chosen && (
+          <div className="row chosen-note" style={{ gap: 8, alignItems: 'center' }}>
+            <AudioButton text={chosen.pt} />
+            <div className="small">
+              Tu as choisi <b lang="pt-PT">{chosen.pt}</b> : ça veut dire « {chosen.fr} ».
+            </div>
           </div>
         )}
         <div className="row" style={{ marginTop: 8, gap: 8, alignItems: 'center' }}>

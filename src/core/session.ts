@@ -62,6 +62,8 @@ export const REVIEW_REPS = 1
 export const COOLDOWN_OK = 2
 export const COOLDOWN_KO = 2
 export const HARD_REPS = 2
+/** Écart minimal entre deux exercices de paires. */
+export const MATCH_EVERY = 14
 
 function sitem(id: string, isNew: boolean, hard = false): SItem {
   return {
@@ -206,14 +208,21 @@ export function peekStep(s: SessionState): Step {
 
   const ready = open.filter((i) => i.cooldown <= 0)
 
+  // Paires à associer : de la reconnaissance facile, utile surtout comme échauffement. En début de
+  // leçon, sur des mots à retravailler (jamais sur un mot à réviser : ce serait lui souffler la
+  // réponse avant son vrai rappel), puis de temps en temps sur des mots déjà travaillés ici.
+  const warm = s.items.filter((i) => i.practice && !i.hot && i.correct + i.errors === 0)
+  const started = s.items.some((i) => i.isNew || (!i.wake && i.correct + i.errors > 0))
+  if (s.lastMatchStep === 0 && !started && warm.length >= 4) return { kind: 'match', ids: warm.slice(0, 4).map((i) => i.id) }
+
   // Introduire un nouveau mot quand il y a de la place, ou que rien n'est prêt.
   if (canIntroduce(s) && (activeNew(s) < s.maxActive || ready.length === 0)) {
     return { kind: 'intro', id: s.pending[0] }
   }
 
-  // Exercice d'association de temps en temps, pour varier.
-  const seen = s.items.filter((i) => i.introduced)
-  if (seen.length >= 4 && s.step - s.lastMatchStep >= 9 && ready.length > 0) {
+  // Paires à associer de temps en temps, sur des mots déjà travaillés dans la leçon.
+  const seen = s.items.filter((i) => (i.isNew ? i.introduced : i.correct + i.errors > 0))
+  if (seen.length >= 4 && s.step - s.lastMatchStep >= MATCH_EVERY && ready.length > 0) {
     const ids = [...seen].sort((a, b) => a.correct - a.errors - (b.correct - b.errors)).slice(0, 4).map((i) => i.id)
     return { kind: 'match', ids }
   }
@@ -294,6 +303,14 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
     return u
   })
   return { state: next, finished }
+}
+
+/**
+ * Exercice qui ne compte pas pour la mémoire (prononciation au micro) : la séance avance,
+ * le mot attend un peu, mais ni réussite ni erreur ne sont comptées.
+ */
+export function skipStep(s: SessionState, id: string, exType?: string): SessionState {
+  return update(tick(s), id, (i) => ({ ...i, lastEx: exType ?? i.lastEx, cooldown: COOLDOWN_OK }))
 }
 
 export function isFinished(s: SessionState): boolean {

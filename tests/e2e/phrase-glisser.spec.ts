@@ -4,6 +4,8 @@ import { playStep } from './helpers'
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     ;(window as unknown as { __FALA_TEST__: boolean }).__FALA_TEST__ = true
+    // « Construire la phrase » est devenu rare : on le force pour ce test.
+    ;(window as unknown as { __FALA_FORCE_EX__: string }).__FALA_FORCE_EX__ = 'order'
   })
 })
 

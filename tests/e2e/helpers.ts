@@ -5,7 +5,7 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
   const done = page.getByRole('heading', { name: /terminées|terminée/ })
   if (await done.isVisible().catch(() => false)) return 'done'
 
-  const intro = page.getByRole('button', { name: /J’ai compris|C’est noté/ })
+  const intro = page.getByRole('button', { name: /Je l’ai dit|C’est noté/ })
   if (await intro.isVisible().catch(() => false)) {
     await intro.click({ timeout: 2000 }).catch(() => undefined)
     return 'intro'

@@ -30,7 +30,7 @@ export const MASTER_GAP = 21
 export const CONSOLIDATION_CAPS = [1, 3, 7]
 
 /** Exercices où le mot doit être retrouvé et produit, pas seulement reconnu. */
-export const PRODUCTION_EXERCISES = new Set(['fr2pt', 'type', 'speak', 'order', 'say'])
+export const PRODUCTION_EXERCISES = new Set(['fr2pt', 'type', 'order', 'say'])
 
 export interface LoggedAttempt {
   at: Date

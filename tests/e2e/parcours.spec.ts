@@ -64,7 +64,7 @@ test('quitter en pleine session puis reprendre', async ({ page }) => {
 test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
-  await page.getByRole('button', { name: 'J’ai compris' }).click()
+  await page.getByRole('button', { name: 'Je l’ai dit' }).click()
   await page.locator('.choices .choice:not([data-correct])').first().click()
   await expect(page.locator('.sheet.ko')).toBeVisible()
   await expect(page.locator('.sheet.ko')).toContainText('Bonne réponse')
@@ -131,6 +131,10 @@ test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bo
 })
 
 test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {
+  // La phrase à trou est devenue rare : on la force pour retrouver une phrase avec un verbe.
+  await page.addInitScript(() => {
+    ;(window as unknown as { __FALA_FORCE_EX__: string }).__FALA_FORCE_EX__ = 'cloze'
+  })
   await page.goto('/')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const panel = page.locator('.sheet .verb-panel').first()
