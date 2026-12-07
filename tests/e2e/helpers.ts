@@ -15,15 +15,15 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     await cont.click({ timeout: 2000 }).catch(() => undefined)
     return 'continue'
   }
-  const skipSpeak = page.getByRole('button', { name: 'Je ne peux pas parler maintenant' })
-  if (await skipSpeak.isVisible().catch(() => false)) {
-    await skipSpeak.click()
-    return 'skip-speak'
-  }
   const reveal = page.getByRole('button', { name: 'Voir la réponse' })
   if (await reveal.isVisible().catch(() => false)) {
     await reveal.click({ timeout: 2000 }).catch(() => undefined)
     return 'reveal'
+  }
+  const skipSpeak = page.getByRole('button', { name: 'Je ne peux pas parler maintenant' })
+  if (await skipSpeak.isVisible().catch(() => false)) {
+    await skipSpeak.click()
+    return 'skip-speak'
   }
   const correct = page.locator('[data-correct="true"]')
   if (await correct.count()) {

@@ -21,7 +21,12 @@ import { mulberry32, shuffle } from '../core/rng'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
-import { ConjForm, PersonLegend, VerbTable, verbOf } from './Verbs'
+import { VerbQuestion } from './VerbQuestion'
+import { Flash, type FlashScore } from './Flash'
+import { flashQuestions, knownVerbs } from '../core/lessonVerbs'
+import { isPaused, pause } from '../platform/pause'
+import { canSpeak } from '../platform/tts'
+import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const DRILL_SIZE = 10
@@ -32,16 +37,7 @@ export type Mode = 'oral' | 'ecrit'
 /** Verbes dont le mot a déjà été appris (la section Verbes ne fait que relier ce qu'on connaît). */
 export function useKnownVerbs(cards: Map<string, CardRecord>): Set<string> {
   const { catalog } = useApp()
-  return useMemo(() => {
-    const known = new Set<string>()
-    const verbs = verbData().verbs
-    for (const it of catalog.items) {
-      if (it.kind !== 'verbe' && it.kind !== 'forme') continue
-      const inf = verbOf(it)
-      if (inf && verbs[inf] && cards.get(it.id)?.learnedAt) known.add(inf)
-    }
-    return known
-  }, [catalog, cards])
+  return useMemo(() => new Set(knownVerbs(catalog.items, cards, verbData(), verbOf)), [catalog, cards])
 }
 
 export function VerbsScreen() {
@@ -49,6 +45,7 @@ export function VerbsScreen() {
   const [open, setOpen] = useState<string | null>(null)
   const [drill, setDrill] = useState<DrillItem[] | null>(null)
   const [intro, setIntro] = useState<number | null>(null)
+  const [flash, setFlash] = useState(false)
   const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
   const data = verbData()
   const [q, setQ] = useState('')
@@ -69,6 +66,8 @@ export function VerbsScreen() {
     const items = withReplies(pickDrill(data, infs, ts, c, DRILL_SIZE, rng), rng)
     if (items.length) setDrill(items)
   }
+
+  if (flash) return <FlashGame known={[...known]} onExit={() => setFlash(false)} />
 
   if (intro !== null)
     return (
@@ -134,6 +133,9 @@ export function VerbsScreen() {
           S’entraîner{due ? ` · ${due} à revoir` : ''}
         </button>
       )}
+      <button className="btn ghost block flash-go" style={{ marginTop: 8 }} onClick={() => setFlash(true)}>
+        ⚡ Écoute éclair · 1 minute{flashBest() ? ` · record ${flashBest()}` : ''}
+      </button>
 
       {levels.length > 0 && (
         <ol className="levels" aria-label="Paliers">
@@ -326,7 +328,9 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
 
 // ---------- Entraînement ----------
 
-function VerbDrill({ items: start, mode, tenses, onExit, onAgain }: { items: DrillItem[]; mode: Mode; tenses: string[]; onExit: () => void; onAgain: () => void }) {
+function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { items: DrillItem[]; mode: Mode; tenses: string[]; onExit: () => void; onAgain: () => void }) {
+  // « Je ne peux pas parler » : la suite de l'entraînement passe à l'écrit (comme pendant 15 min partout).
+  const [mode, setMode] = useState<Mode>(chosen === 'oral' && isPaused('mic') ? 'ecrit' : chosen)
   const [items, setItems] = useState(start)
   const [i, setI] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
@@ -377,12 +381,25 @@ function VerbDrill({ items: start, mode, tenses, onExit, onAgain }: { items: Dri
           <span key={k} className={k < results.length ? (results[k] ? 'done' : 'miss') : ''} />
         ))}
       </div>
-      <DrillCard key={i} item={item} mode={mode} onDone={next} />
+      {item.reply && mode === 'oral' && item.phrase?.q && item.phrase.a ? (
+        <VerbQuestion key={i} item={item} onDone={(a) => void next(a.grade, a.ok, a.ms)} />
+      ) : (
+        <DrillCard
+          key={`${i}-${mode}`}
+          item={item}
+          mode={mode}
+          onDone={next}
+          onNoVoice={() => {
+            pause('mic')
+            setMode('ecrit')
+          }}
+        />
+      )}
     </div>
   )
 }
 
-export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode; onDone: (g: Grade, ok: boolean, ms: number) => void }) {
+export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; mode: Mode; onDone: (g: Grade, ok: boolean, ms: number) => void; onNoVoice?: () => void }) {
   const data = verbData()
   const v = data.verbs[item.inf]
   const say = useSpeak()
@@ -495,9 +512,16 @@ export function DrillCard({ item, mode, onDone }: { item: DrillItem; mode: Mode;
       )}
 
       {mode === 'oral' && !shown && (
-        <button className="btn block" style={{ marginTop: 12 }} onClick={reveal}>
-          Voir la réponse
-        </button>
+        <>
+          <button className="btn block" style={{ marginTop: 12 }} onClick={reveal}>
+            Voir la réponse
+          </button>
+          {onNoVoice && (
+            <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onNoVoice}>
+              Je ne peux pas parler maintenant
+            </button>
+          )}
+        </>
       )}
 
       {shown && (
@@ -578,42 +602,6 @@ function splitAt(p: VerbPhrase): [string, string] {
   return [p.pt.slice(0, i + 1), p.pt.slice(i + 1 + p.ans.length)]
 }
 
-/** Toute la ligne du temps, la case demandée en évidence : la forme reste reliée aux autres. */
-function MiniRow({ v, tense, person }: { v: VerbEntry; tense: string; person: number }) {
-  const pron = verbData().sayPronouns ?? []
-  const all = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r?.ans ?? '') ?? []
-  // Impératif : seule la forme « tu » est travaillée (les autres viennent du subjonctif).
-  const forms = tense === 'Impératif' ? all.map((f, p) => (p === person ? f : '')) : all
-  return (
-    <div className="mini-row" aria-label={`${shortTense(tense)} de ${v.inf}`}>
-      {forms.map((f, p) =>
-        f ? (
-          <span key={p} className={`cell${p === person ? ' target' : ''}`} lang="pt-PT">
-            <span className="muted">{pron[p]}</span> <Form form={f} person={p} />
-          </span>
-        ) : null,
-      )}
-    </div>
-  )
-}
-
-/** Forme colorée ; pour « vou fazer », seul l'auxiliaire porte la personne. */
-function Form({ form, person }: { form: string; person: number }) {
-  const i = form.indexOf(' ')
-  if (i < 0) return <ConjForm form={form} person={person} />
-  if (/^(me|te|se|nos) /.test(form))
-    return (
-      <>
-        <b>{form.slice(0, i)}</b> <ConjForm form={form.slice(i + 1)} person={person} />
-      </>
-    )
-  return (
-    <>
-      <ConjForm form={form.slice(0, i)} person={person} /> <b>{form.slice(i + 1)}</b>
-    </>
-  )
-}
-
 /** Pourquoi cette forme : la règle (motif régulier), la famille ou l'irrégularité. */
 function Why({ v, item }: { v: VerbEntry; item: DrillItem }) {
   const { families } = verbData()
@@ -655,6 +643,8 @@ const MEANING: Record<string, string> = {
 }
 const LISTEN = 4
 const INTRO_SAY = 6
+/** Formes du nouveau palier dans sa découverte ; le reste vient des paliers déjà ouverts. */
+const INTRO_NEW = 4
 
 interface ListenQ {
   text: string
@@ -668,6 +658,7 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
   const lvl = data.levels![level]
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState<string | null>(null)
+  const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const say = useSpeak()
   const { listen, items } = useMemo(() => {
     const rng = mulberry32(Date.now() & 0xffffffff)
@@ -687,11 +678,16 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
       const pron = tense === 'Impératif' ? '' : `${data.sayPronouns?.[p2] ?? ''} `
       listen.push({ text: `${pron}${form}`, tense, options: shuffle([tense, ...others], rng) })
     }
-    return { listen, items: pickDrill(data, known, lvl.tenses, cards, INTRO_SAY, rng) }
+    // Le nouveau temps est tout de suite mélangé aux temps déjà vus (mieux retenu qu'un temps seul).
+    const old = before.filter((t) => !lvl.tenses.includes(t))
+    const fresh = pickDrill(data, known, lvl.tenses, cards, old.length ? INTRO_NEW : INTRO_SAY, rng)
+    const mixed = old.length ? pickDrill(data, known, old, cards, INTRO_SAY - fresh.length, rng) : []
+    return { listen, items: shuffle([...fresh, ...mixed], rng) }
   }, [level])
   const q = listen[step]
   useEffect(() => {
-    if (q) void say(q.text).catch(() => undefined)
+    if (q && !noAudio) void say(q.text).catch(() => undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step])
 
   if (q)
@@ -708,9 +704,15 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
         </div>
         <div className="drill-prompt">
           <div className="who">C’est quand ?</div>
-          <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
-            <AudioButton text={q.text} />
-          </div>
+          {noAudio ? (
+            <div className="vq-text" lang="pt-PT">
+              {q.text}
+            </div>
+          ) : (
+            <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
+              <AudioButton text={q.text} />
+            </div>
+          )}
         </div>
         <div className="choices">
           {q.options.map((t) => (
@@ -742,7 +744,85 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
             </button>
           </>
         )}
+        {!picked && !noAudio && (
+          <button
+            className="btn ghost block"
+            style={{ marginTop: 16 }}
+            onClick={() => {
+              pause('audio')
+              setNoAudio(true)
+            }}
+          >
+            Je ne peux pas écouter maintenant
+          </button>
+        )}
       </div>
     )
   return <VerbDrill items={items} mode={mode} tenses={lvl.tenses} onExit={onExit} onAgain={onExit} />
+}
+
+// ---------- Écoute éclair (1 minute) ----------
+
+const FLASH_KEY = 'fala.flashBest'
+const FLASH_SECONDS = 60
+
+function flashBest(): number {
+  return Number(localStorage.getItem(FLASH_KEY) ?? 0) || 0
+}
+
+/** Une minute pour classer le plus de phrases possible : avant, maintenant ou bientôt. */
+function FlashGame({ known, onExit }: { known: string[]; onExit: () => void }) {
+  const [round, setRound] = useState(0)
+  const [score, setScore] = useState<FlashScore | null>(null)
+  const [record, setRecord] = useState(false)
+  const [best, setBest] = useState(flashBest)
+  const queue = useMemo(() => {
+    const qs = flashQuestions(verbData(), known, 80, mulberry32((Date.now() + round) & 0xffffffff))
+    let k = 0
+    return () => qs[k++] ?? null
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round])
+  const done = (s: FlashScore) => {
+    setScore(s)
+    setRecord(s.ok > best)
+    if (s.ok > best) {
+      localStorage.setItem(FLASH_KEY, String(s.ok))
+      setBest(s.ok)
+    }
+  }
+  return (
+    <div className="page session-like">
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <button className="btn ghost small" onClick={onExit}>
+          ✕ Arrêter
+        </button>
+        <span className="small muted">{best ? `Record : ${best}` : ''}</span>
+      </div>
+      {score ? (
+        <>
+          <h1>{record ? 'Nouveau record !' : 'Temps écoulé'}</h1>
+          <div className="card" style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 40, fontWeight: 800 }}>{score.ok}</div>
+            <div className="muted">
+              bonne{score.ok > 1 ? 's' : ''} réponse{score.ok > 1 ? 's' : ''} sur {score.total}
+            </div>
+          </div>
+          <button
+            className="btn block"
+            onClick={() => {
+              setScore(null)
+              setRound((r) => r + 1)
+            }}
+          >
+            Rejouer
+          </button>
+          <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
+            Retour aux verbes
+          </button>
+        </>
+      ) : (
+        <Flash key={round} next={queue} seconds={FLASH_SECONDS} onDone={done} />
+      )}
+    </div>
+  )
 }

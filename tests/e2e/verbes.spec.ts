@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { playUntilDone } from './helpers'
+import { playStep, playUntilDone } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -57,11 +57,22 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
   const doneText = page.getByText('phrases réussies')
   let n = 0
   while (!(await doneText.isVisible().catch(() => false))) {
-    await expect(page.locator('.drill-prompt.phrase .who')).toHaveText(/…$|\?$/)
-    await page.getByRole('button', { name: 'Voir la réponse' }).click()
-    await expect(page.locator('.mini-row .cell.target')).toBeVisible()
-    await page.locator('[data-correct="true"]').click()
-    await expect(page.getByRole('button', { name: 'Voir la réponse' }).or(doneText)).toBeVisible()
+    await expect(page.locator('.drill-prompt.phrase .who').or(page.locator('.vq'))).toBeVisible()
+    const counter = page.getByText(/^\d+ \/ \d+$/)
+    const at = await counter.textContent()
+    if (await page.locator('.vq').isVisible()) {
+      // « Réponds » : une question entendue, la réponse dite au micro (simulée ici).
+      await expect(page.locator('.vq-question')).toBeVisible()
+      await page.getByRole('button', { name: '(test) juste' }).click()
+      await expect(page.locator('.mini-row .cell.target')).toBeVisible()
+      await page.getByRole('button', { name: 'Continuer' }).click()
+    } else {
+      await expect(page.locator('.drill-prompt.phrase .who')).toHaveText(/…$/)
+      await page.getByRole('button', { name: 'Voir la réponse' }).click()
+      await expect(page.locator('.mini-row .cell.target')).toBeVisible()
+      await page.locator('[data-correct="true"]').click()
+    }
+    await expect(counter.filter({ hasNotText: at! }).or(doneText)).toBeVisible()
     n++
   }
   expect(n).toBeGreaterThanOrEqual(10)
@@ -105,20 +116,89 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
     await page.locator('[data-correct="true"]').click()
     await page.getByRole('button', { name: 'Continuer' }).click()
   }
-  // Puis le palier seul, à l'écrit : vou fazer / estou a fazer.
+  // Puis le nouveau palier, déjà mélangé aux temps vus (vou fazer / estou a fazer + présent), à l'écrit.
   const back = page.getByRole('button', { name: 'Retour aux verbes' })
+  const answers: string[] = []
   while (!(await back.isVisible().catch(() => false))) {
     const inp = page.locator('input[data-answer]')
     const ans = (await inp.getAttribute('data-answer'))!
-    // Le palier seul (une variante « Change une chose » peut ramener un temps déjà vu).
-    if (!(await page.locator('.drill-twist').isVisible())) expect(ans).toMatch(/^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /)
+    answers.push(ans)
     await inp.fill(ans)
     await page.getByRole('button', { name: 'Vérifier' }).click()
     await page.getByRole('button', { name: 'Continuer' }).click()
     await expect(page.locator('input[data-answer]').or(back)).toBeVisible()
   }
+  const isNew = (a: string) => /^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /.test(a)
+  expect(answers.filter(isNew).length).toBeGreaterThanOrEqual(3)
+  expect(answers.some((a) => !isNew(a))).toBe(true)
   await back.click()
   await expect(page.locator('.level.open')).toHaveCount(2)
+})
+
+test('leçon du jour : une question de verbe entendue, réponse au micro ou sans micro', async ({ page }) => {
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'v.ir', 'v.comer'])
+  await page.reload()
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
+  let sawVerb = false
+  for (let i = 0; i < 400; i++) {
+    if (await page.getByRole('heading', { name: /terminée/ }).isVisible().catch(() => false)) break
+    if (!sawVerb && (await page.locator('.vq').isVisible().catch(() => false))) {
+      sawVerb = true
+      // Forme jamais vue : d'abord montrée.
+      await expect(page.getByText('Nouvelle forme')).toBeVisible()
+      await page.getByRole('button', { name: 'À moi' }).click()
+      // Pas de micro : la même question, on choisit la forme dans la réponse écrite.
+      await page.getByRole('button', { name: 'Je ne peux pas parler' }).click()
+      await expect(page.getByText('Complète la réponse')).toBeVisible()
+      await expect(page.locator('.pause-chip', { hasText: 'Sans micro' })).toBeVisible()
+      await page.locator('.vq [data-correct="true"]').first().click()
+      await expect(page.getByText('Exact !')).toBeVisible()
+      await page.getByRole('button', { name: 'Continuer' }).click()
+      continue
+    }
+    await playStep(page)
+  }
+  expect(sawVerb).toBe(true)
+  await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
+  // La forme est enregistrée dans les cartes de verbes : l'onglet Verbes la compte.
+  const n = await page.evaluate(async () => {
+    const db: IDBDatabase = await new Promise((res) => {
+      const r = indexedDB.open('portugais-pt')
+      r.onsuccess = () => res(r.result)
+    })
+    const all: { id: string }[] = await new Promise((res) => {
+      const r = db.transaction('cards').objectStore('cards').getAll()
+      r.onsuccess = () => res(r.result)
+    })
+    return all.filter((c) => /^v[bps]:/.test(c.id)).length
+  })
+  expect(n).toBeGreaterThanOrEqual(1)
+})
+
+test('écoute éclair : une minute, avant / maintenant / bientôt, et version sans son', async ({ page }) => {
+  // Une voix pt-PT factice : sans elle, le navigateur de test n'a aucun son (la phrase serait déjà écrite).
+  await page.addInitScript(() => {
+    const voice = { lang: 'pt-PT', name: 'Joana', voiceURI: 'joana', default: true, localService: true }
+    speechSynthesis.getVoices = () => [voice as unknown as SpeechSynthesisVoice]
+    speechSynthesis.speak = (u: SpeechSynthesisUtterance) => void setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 20)
+  })
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'v.ir', 'v.comer', 'v.falar'])
+  await page.reload()
+  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: /Écoute éclair/ }).click()
+  await expect(page.locator('.flash-timer')).toBeVisible()
+  // Avec du son, la phrase n'est pas écrite avant la réponse : on l'écoute.
+  await expect(page.locator('.flash .vq-text')).toHaveCount(0)
+  for (let i = 0; i < 3; i++) {
+    await page.locator('.flash [data-correct="true"]').click()
+    await page.waitForTimeout(800)
+  }
+  await page.getByRole('button', { name: 'Je ne peux pas écouter' }).click()
+  await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
+  await page.locator('.flash [data-correct="true"]').click()
+  await page.getByRole('button', { name: '✕ Arrêter' }).click()
 })
 
 test('fin de séance : plus de phrases de verbes', async ({ page }) => {

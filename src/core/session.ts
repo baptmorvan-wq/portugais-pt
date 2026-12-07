@@ -2,7 +2,15 @@
 // sous plusieurs formes et fait revenir plus vite ceux qui posent problème.
 // État 100 % sérialisable pour pouvoir reprendre une session interrompue.
 
+import type { DrillItem } from './verbDrill'
+import type { FlashQ } from './lessonVerbs'
+
 export type SessionMode = 'review' | 'learn'
+
+/** Exercices de verbes glissés dans la leçon (hors catalogue de mots) : question entendue ou écoute éclair. */
+export type LessonExtra =
+  | { kind: 'verb'; item: DrillItem; isNew: boolean; at: number; done: boolean }
+  | { kind: 'flash'; qs: FlashQ[]; at: number; done: boolean }
 
 export interface SItem {
   id: string
@@ -48,6 +56,8 @@ export interface SessionState {
   /** Nombre maximum de nouveaux mots « en cours » en même temps. */
   maxActive: number
   lastMatchStep: number
+  /** Verbes de la leçon du jour : chacun arrive quand la leçon atteint son étape `at`. */
+  extras?: LessonExtra[]
 }
 
 export type Step =
@@ -55,6 +65,7 @@ export type Step =
   | { kind: 'reminder'; id: string }
   | { kind: 'exercise'; id: string }
   | { kind: 'match'; ids: string[] }
+  | { kind: 'extra'; index: number }
   | { kind: 'done' }
 
 export const NEW_REPS = 3 // un nouveau mot doit être réussi 3 fois, sous des formes différentes
@@ -206,6 +217,10 @@ export function peekStep(s: SessionState): Step {
   const wake = open.find((i) => i.wake && i.correct + i.errors === 0)
   if (wake) return { kind: 'exercise', id: wake.id }
 
+  // Verbes de la leçon : à leur tour, entre deux mots.
+  const extra = (s.extras ?? []).findIndex((e) => !e.done && s.step >= e.at)
+  if (extra >= 0) return { kind: 'extra', index: extra }
+
   const ready = open.filter((i) => i.cooldown <= 0)
 
   // Paires à associer : de la reconnaissance facile, utile surtout comme échauffement. En début de
@@ -228,7 +243,11 @@ export function peekStep(s: SessionState): Step {
   }
 
   const pool = ready.length ? ready : open
-  if (!pool.length) return { kind: 'done' }
+  if (!pool.length) {
+    // Les mots sont finis : les verbes pas encore faits passent avant la fin.
+    const left = (s.extras ?? []).findIndex((e) => !e.done)
+    return left >= 0 ? { kind: 'extra', index: left } : { kind: 'done' }
+  }
   // Priorité : ceux qui posent le plus de problèmes, puis ceux qui attendent depuis le plus longtemps.
   const sorted = [...pool].sort((a, b) => {
     const pa = a.errors * 2 - a.correct + a.cooldown
@@ -261,6 +280,23 @@ export function markIntroduced(s: SessionState, id: string): SessionState {
 
 export function markReminded(s: SessionState, id: string): SessionState {
   return update(s, id, (i) => ({ ...i, remind: false }))
+}
+
+/** Un exercice de verbe de la leçon est fini (sa réponse est enregistrée à part, dans les cartes de verbes). */
+export function markExtraDone(s: SessionState, index: number): SessionState {
+  const next = tick(s)
+  return { ...next, extras: (next.extras ?? []).map((e, i) => (i === index ? { ...e, done: true } : e)) }
+}
+
+/** Ajoute les verbes à une leçon, répartis entre les mots (le premier après quelques mots). */
+export function withExtras(s: SessionState, verbs: { item: DrillItem; isNew: boolean }[], flash: FlashQ[] | null): SessionState {
+  const extras: LessonExtra[] = []
+  const span = Math.max(6, s.items.length + s.pending.length * 3)
+  verbs.forEach((v, k) => extras.push({ kind: 'verb', item: v.item, isNew: v.isNew, at: 2 + Math.round(((k + 0.5) * span) / (verbs.length + 1)), done: false }))
+  if (flash?.length) extras.push({ kind: 'flash', qs: flash, at: Math.round(span * 0.6) + 1, done: false })
+  extras.sort((a, b) => a.at - b.at)
+  for (let k = 1; k < extras.length; k++) if (extras[k].at - extras[k - 1].at < 3) extras[k] = { ...extras[k], at: extras[k - 1].at + 3 }
+  return extras.length ? { ...s, extras } : s
 }
 
 export function markMatchDone(s: SessionState): SessionState {
