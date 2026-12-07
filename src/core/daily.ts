@@ -5,9 +5,9 @@
 // d'Anki, rapport « Fala face à Anki ») : 10 nouveaux mots par jour, moins si la veille a été
 // difficile, et aucun tant que trop de révisions attendent.
 
-/** Nouveaux mots par jour. */
+/** Nouveaux mots par jour par défaut (réglable dans Réglages). */
 export const DAILY_NEW = 10
-/** Plafond réduit le lendemain d'une journée à moins de 80 % de réussite. */
+/** Plafond réduit (pour 10 par jour) le lendemain d'une journée à moins de 80 % de réussite. */
 export const DAILY_NEW_LOW = 6
 /** Au-delà de ce nombre de révisions en attente, plus de nouveaux mots tant qu'elles ne sont pas faites. */
 export const BACKLOG = 30
@@ -48,11 +48,12 @@ const rate = (d?: DayCounts) => (d && d.correct + d.wrong > 0 ? d.correct / (d.c
 /**
  * `due` : révisions encore à faire aujourd'hui ; `remaining` : mots du catalogue jamais vus.
  */
-export function dailyGoal(today: DayCounts | undefined, yesterday: DayCounts | undefined, due: number, remaining: number): DailyGoal {
+export function dailyGoal(today: DayCounts | undefined, yesterday: DayCounts | undefined, due: number, remaining: number, newPerDay = DAILY_NEW): DailyGoal {
   const t = today ?? { learned: 0, reviewed: 0, correct: 0, wrong: 0 }
   const y = rate(yesterday)
   const reduced = y !== null && y < SUCCESS_GOAL && yesterday!.correct + yesterday!.wrong >= SUCCESS_MIN_ANSWERS
-  const newCap = reduced ? DAILY_NEW_LOW : DAILY_NEW
+  // Plafond choisi dans Réglages (10 par défaut) ; réduit d'environ 40 % après une veille difficile.
+  const newCap = reduced ? Math.min(newPerDay, Math.max(3, Math.round((newPerDay * DAILY_NEW_LOW) / DAILY_NEW))) : newPerDay
   const newDone = Math.max(0, t.learned - (t.known ?? 0))
   const paused = due > BACKLOG
   const newLeft = paused ? 0 : Math.max(0, Math.min(newCap - newDone, remaining))
