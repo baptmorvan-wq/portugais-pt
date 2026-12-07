@@ -8,12 +8,15 @@ import {
   markReminded,
   peekStep,
   progress,
+  skipStep,
   type SessionState,
+  type SItem,
   type Step,
 } from '../core/session'
-import { buildExercise, chooseType, distractorLevel, type Exercise } from '../core/exercises'
+import { buildExercise, canCloze, canOrder, chooseType, distractorLevel, type Exercise } from '../core/exercises'
 import { mulberry32 } from '../core/rng'
-import type { ExerciseType } from '../core/types'
+import { imageOf, trapOf } from '../core/images'
+import type { ExerciseType, Item } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
 import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession } from '../data/repo'
 import { db } from '../data/db'
@@ -22,7 +25,7 @@ import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { sfx, vibrate } from '../platform/feedback'
 import { useApp } from './context'
-import { ChoiceExercise, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
+import { ChoiceExercise, chosenItem, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
 import { Lottie, preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, TramIcon, useMotion } from './Motion'
@@ -107,7 +110,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     if (!item || !si) return null
     const rng = mulberry32(state.createdAt + state.step * 101)
     const stability = cards.get(item.id)?.fsrs.stability ?? 0
-    const type = forced ?? chooseType(item, si, stability, caps, rng)
+    const type = forced ?? testForcedType(item) ?? chooseType(item, si, stability, caps, rng)
     const learned = new Set([...cards.values()].filter((c) => c.learnedAt).map((c) => c.id))
     return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned, distractorLevel(si.isNew, stability))
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -146,18 +149,22 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         if (settings.sound) sfx.wrong()
         if (settings.haptics) vibrate([60, 40, 60])
       }
-      const eff = applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
+      // Prononciation au micro : un objectif à part, qui ne compte pas pour la mémoire du mot.
+      const neutral = exercise.type === 'speak'
+      const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
       // La réponse est enregistrée tout de suite : on sauvegarde aussi l'état qui en tient compte,
       // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
       saveSession(eff.state).catch((e) => setError(String(e)))
       try {
-        const practice = isPractice(state, exercise.item.id)
+        const practice = neutral || isPractice(state, exercise.item.id)
         await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), practice)
-        if (eff.finished && practice) {
+        if (!('finished' in eff) || !eff.finished) {
+          // rien à enregistrer de plus
+        } else if (practice) {
           // Leçon d'entraînement : le planning des révisions ne bouge pas.
           await recordPracticed()
           stats.current.practiced++
-        } else if (eff.finished) {
+        } else {
           const rec = await recordFinished(eff.finished)
           setCards((m) => new Map(m).set(rec.id, rec))
           if (eff.finished.isNew) stats.current.learned++
@@ -283,7 +290,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             }}
           />
         )}
-        {exercise && !result && state.items.find((i) => i.id === exercise.item.id)?.isNew && <div className="new-badge">Nouveau mot</div>}
+        {exercise && !result && <WordBadge si={state.items.find((i) => i.id === exercise.item.id)} />}
         {exercise && renderExercise(exercise, !!result, onResult, () => {
           speechPausedUntil = Date.now() + 15 * 60 * 1000
           setForced('fr2pt')
@@ -297,7 +304,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           </div>
         )}
       </div>
-      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} />}
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} chosen={chosenItem(exercise, result.given, catalog.items)} />}
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">
@@ -325,6 +332,7 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
     case 'type':
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
     case 'say':
+    case 'image':
       return <SayExercise ex={ex} locked={locked} onResult={onResult} />
     case 'speak':
       return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onSkip} showWord={showWord} />
@@ -499,6 +507,27 @@ function DoneScreen({
 /** Nombre de mots de la séance, nouveaux mots encore à venir compris. */
 function progressCount(s: SessionState): number {
   return s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
+}
+
+/** Tests de bout en bout : forcer un type d'exercice (rare en vrai) quand le mot s'y prête. */
+function testForcedType(item: Item): ExerciseType | undefined {
+  const w = window as unknown as { __FALA_TEST__?: boolean; __FALA_FORCE_EX__?: ExerciseType }
+  const t = w.__FALA_TEST__ ? w.__FALA_FORCE_EX__ : undefined
+  if (!t || item.kind === 'forme') return undefined
+  if (t === 'order' && !canOrder(item)) return undefined
+  if (t === 'cloze' && !canCloze(item)) return undefined
+  if (t === 'image' && !imageOf(item.id)) return undefined
+  if (t === 'trap' && !trapOf(item.id)) return undefined
+  return t
+}
+
+/** Nouveau mot, révision à chaud (vu il y a quelques heures) ou premier rappel après la nuit. */
+function WordBadge({ si }: { si?: SItem }) {
+  if (!si) return null
+  if (si.isNew) return <div className="new-badge">Nouveau mot</div>
+  if (si.hot) return <div className="new-badge hot">À chaud</div>
+  if (si.wake && si.correct + si.errors === 0) return <div className="new-badge wake">Après la nuit</div>
+  return null
 }
 
 function lessonSummary(stats: { learned: number; reviewed: number; practiced: number }, lessonsToday: number): string {

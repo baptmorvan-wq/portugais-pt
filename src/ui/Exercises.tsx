@@ -28,6 +28,8 @@ export interface Result {
   selfAssessed?: boolean
   /** Temps imposé pour la note FSRS (« Presque » = réponse lente). */
   ms?: number
+  /** Piège pour francophone : la réponse a été donnée avec assurance. */
+  confident?: boolean
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -40,6 +42,8 @@ const TYPE_LABEL: Record<string, string> = {
   speak: 'À l’oral',
   say: 'De mémoire',
   type: 'Écrire',
+  image: 'Nomme l’image',
+  trap: 'Piège pour francophone',
 }
 
 // ---------------- Fiche découverte ----------------
@@ -52,10 +56,25 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     nextBtn.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [item.id])
+  // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
+  // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
+  const [shown, setShown] = useState(!!reminder)
   useEffect(() => {
+    setShown(!!reminder)
     // Tentative de lecture automatique (peut être bloquée par iOS sans toucher).
-    const t = setTimeout(() => void say(item.pt).catch(() => undefined), 250)
-    return () => clearTimeout(t)
+    let reveal: ReturnType<typeof setTimeout> | undefined
+    const t = setTimeout(() => {
+      void say(item.pt)
+        .catch(() => undefined)
+        .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
+    }, 250)
+    // Au pire, le mot s'affiche tout seul après quelques secondes.
+    const fallback = setTimeout(() => setShown(true), 3500)
+    return () => {
+      clearTimeout(t)
+      clearTimeout(fallback)
+      if (reveal) clearTimeout(reveal)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
   return (
@@ -73,9 +92,15 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>{item.fr}</div>
         </div>
         <div className="pt">
-          <div className="prompt-word" lang="pt-PT">
-            {item.pt}
-          </div>
+          {shown ? (
+            <div className="prompt-word" lang="pt-PT">
+              {item.pt}
+            </div>
+          ) : (
+            <button className="prompt-word listen-first" onClick={() => setShown(true)} aria-label="Afficher le mot">
+              🔊 …
+            </button>
+          )}
           {item.alt?.length ? <div className="small" style={{ opacity: 0.85, marginTop: 4 }}>Aussi : {item.alt.join(', ')}</div> : null}
           <div className="row" style={{ marginTop: 12, gap: 8 }}>
             <AudioButton text={item.pt} label="Écouter" />
@@ -96,8 +121,9 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami">⚠️ {item.note}</div> : <div className="note">💡 {item.note}</div>)}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+        {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
         <button className="btn block" onClick={onNext} ref={nextBtn}>
-          {reminder ? 'C’est noté' : 'J’ai compris'}
+          {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
       </div>
     </>
@@ -118,11 +144,21 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
 
+  // Piège pour francophone : on choisit, on dit si on est sûr, puis seulement la correction.
+  const [sure, setSure] = useState<boolean | null>(null)
+  useEffect(() => setSure(null), [ex])
+  const isTrap = ex.type === 'trap'
   const choose = (c: string) => {
     if (locked || picked) return
     setPicked(c)
-    onResult({ correct: c === ex.answer, given: c })
+    if (!isTrap) onResult({ correct: c === ex.answer, given: c })
   }
+  const confirm = (confident: boolean) => {
+    if (!picked || sure !== null) return
+    setSure(confident)
+    onResult({ correct: picked === ex.answer, given: picked, confident, ms: confident ? undefined : 15000 })
+  }
+  const revealed = picked && (!isTrap || sure !== null)
 
   const filled = picked && ex.sentence
   return (
@@ -130,7 +166,7 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       <div className="ex-label">{TYPE_LABEL[ex.type]}</div>
       <div className="ex-title">{ex.prompt}</div>
 
-      {ex.type === 'pt2fr' && (
+      {(ex.type === 'pt2fr' || ex.type === 'trap') && (
         <div className="row" style={{ alignItems: 'center' }}>
           <AudioButton text={ex.item.pt} />
           <div className="prompt-word" lang="pt-PT">
@@ -167,19 +203,34 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       <div className="choices" role="group" aria-label="Réponses possibles">
         {ex.choices!.map((c) => {
           let cls = 'choice'
-          if (picked) {
+          if (revealed) {
             if (c === ex.answer) cls += ' right'
             else if (c === picked) cls += ' wrong shake'
-          }
+          } else if (c === picked) cls += ' picked'
           return (
             <HapticTap key={c} onTap={() => choose(c)} disabled={!!picked || locked}>
-              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' ? 'fr' : 'pt-PT'} data-correct={TEST && c === ex.answer ? 'true' : undefined}>
+              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' || isTrap ? 'fr' : 'pt-PT'} data-correct={TEST && !picked && c === ex.answer ? 'true' : undefined}>
                 {c}
               </button>
             </HapticTap>
           )
         })}
       </div>
+      {isTrap && picked && sure === null && (
+        <>
+          <div className="ex-title" style={{ marginTop: 12 }}>
+            Tu es sûr ?
+          </div>
+          <div className="choices say-grade">
+            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => confirm(true)}>
+              💪 Sûr
+            </button>
+            <button className="choice" disabled={locked} onClick={() => confirm(false)}>
+              🤔 Pas sûr
+            </button>
+          </div>
+        </>
+      )}
     </>
   )
 }
@@ -815,7 +866,29 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
 
 const PRAISE = ['Bien joué !', 'Exato !', 'Muito bem !', 'Parfait !', 'Isso mesmo !', 'Top !']
 
-export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; result: Result; onNext: () => void; onEasy?: (id: string, easy: boolean) => void }) {
+/** Mot du cours correspondant à une mauvaise réponse choisie dans un QCM (pour expliquer le piège). */
+export function chosenItem(ex: Exercise, given: string | undefined, pool: Item[]): Item | undefined {
+  if (!given || given === ex.answer) return undefined
+  if (ex.type === 'pt2fr') return pool.find((i) => i.fr === given && i.id !== ex.item.id)
+  if (ex.type === 'fr2pt' || ex.type === 'listen') return pool.find((i) => i.pt === given && i.id !== ex.item.id)
+  if (ex.type === 'cloze') return pool.find((i) => !!i.cloze && normalize(i.cloze) === normalize(given) && i.id !== ex.item.id)
+  return undefined
+}
+
+export function FeedbackSheet({
+  ex,
+  result,
+  onNext,
+  onEasy,
+  chosen,
+}: {
+  ex: Exercise
+  result: Result
+  onNext: () => void
+  onEasy?: (id: string, easy: boolean) => void
+  /** Mauvaise réponse choisie (QCM) : on montre ce qu'elle veut dire, pour que l'erreur apprenne quelque chose. */
+  chosen?: Item
+}) {
   const praise = useMemo(() => PRAISE[Math.floor(Math.random() * PRAISE.length)], [])
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -835,7 +908,7 @@ export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; re
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <span className="sheet-icon ko" aria-hidden>✕</span>}
-          {ok ? praise : 'Pas tout à fait'}
+          {ok ? praise : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
@@ -865,6 +938,17 @@ export function FeedbackSheet({ ex, result, onNext, onEasy }: { ex: Exercise; re
         {!ok && !result.speech && (
           <div>
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
+          </div>
+        )}
+        {!ok && ex.type === 'trap' && ex.item.note && (
+          <div className={`note faux-ami${result.confident ? ' strong' : ''}`}>⚠️ {ex.item.note}</div>
+        )}
+        {!ok && chosen && (
+          <div className="row chosen-note" style={{ gap: 8, alignItems: 'center' }}>
+            <AudioButton text={chosen.pt} />
+            <div className="small">
+              Tu as choisi <b lang="pt-PT">{chosen.pt}</b> : ça veut dire « {chosen.fr} ».
+            </div>
           </div>
         )}
         <div className="row" style={{ marginTop: 8, gap: 8, alignItems: 'center' }}>
@@ -938,9 +1022,15 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
   }
   return (
     <>
-      <div className="ex-label">{TYPE_LABEL.say}</div>
-      <div className="ex-title">Dis-le en portugais, à voix haute :</div>
-      <div className="prompt-word">{ex.item.fr}</div>
+      <div className="ex-label">{ex.image ? TYPE_LABEL.image : TYPE_LABEL.say}</div>
+      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est ? Dis-le en portugais, à voix haute :' : 'Dis-le en portugais, à voix haute :'}</div>
+      {ex.image ? (
+        <div className="prompt-image" role="img" aria-label="Image à nommer">
+          {ex.image}
+        </div>
+      ) : (
+        <div className="prompt-word">{ex.item.fr}</div>
+      )}
       {!shown ? (
         <>
           <p className="muted small">Essaie vraiment de le dire avant de regarder : c’est ce qui fait retenir.</p>
@@ -957,6 +1047,7 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
               </span>
               <AudioPair text={ex.item.pt} />
             </div>
+            {ex.image && <div className="small">{ex.item.fr}</div>}
             {ex.item.alt?.length ? <div className="small muted">Aussi : {ex.item.alt.join(', ')}</div> : null}
             <PtText text={ex.item.ex.pt} style={{ display: 'block', marginTop: 8, fontWeight: 600 }} />
             <div className="small muted">{ex.item.ex.fr}</div>

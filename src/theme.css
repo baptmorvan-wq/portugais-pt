@@ -1685,3 +1685,39 @@ details.derived > summary::-webkit-details-marker { display: none; }
   font-size: 13px;
   font-weight: 700;
 }
+.new-badge.hot {
+  background: var(--coral-soft);
+}
+.new-badge.wake {
+  background: var(--violet-soft);
+}
+
+.prompt-word.listen-first {
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0;
+}
+.say-hint {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.chosen-note {
+  margin-top: 6px;
+}
+
+.prompt-image {
+  font-size: 96px;
+  line-height: 1.1;
+  text-align: center;
+  margin: 12px 0;
+}
+.choice.picked {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.note.faux-ami.strong {
+  font-weight: 700;
+}

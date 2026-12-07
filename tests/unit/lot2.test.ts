@@ -1,0 +1,83 @@
+// Lot 2 du rapport « Comment le cerveau apprend les mots » : échelle de progression des exercices,
+// paires en échauffement, prononciation hors mémoire, corrigé de la mauvaise réponse choisie.
+import { describe, expect, it } from 'vitest'
+import { chooseType, buildExercise } from '../../src/core/exercises'
+import { createLesson, peekStep, skipStep, type SItem } from '../../src/core/session'
+import { mulberry32 } from '../../src/core/rng'
+import { chosenItem } from '../../src/ui/Exercises'
+import { realCatalog } from './helpers'
+
+const cat = realCatalog()
+const word = cat.items.find((i) => i.kind !== 'forme' && i.cloze && i.ex.pt.split(' ').length >= 4)!
+const caps = { audio: true, speech: true, typing: true }
+const si = (o: Partial<SItem> = {}): SItem => ({ id: word.id, isNew: false, needed: 1, correct: 0, errors: 0, cooldown: 0, introduced: true, done: false, remind: false, ...o })
+const types = (s: SItem, stab: number) => new Set(Array.from({ length: 300 }, (_, k) => chooseType(word, s, stab, caps, mulberry32(k))))
+
+describe('échelle de progression', () => {
+  it('pt→fr seulement pour un mot tout neuf', () => {
+    expect(chooseType(word, si({ isNew: true }), 0, caps, mulberry32(1))).toBe('pt2fr')
+    for (const stab of [1, 10, 40]) expect(types(si(), stab).has('pt2fr')).toBe(false)
+  })
+  it('phrase à trou et phrase en ordre : jamais sur un mot neuf ou fragile', () => {
+    const fresh = types(si({ isNew: true, correct: 2 }), 0)
+    expect(fresh.has('cloze') || fresh.has('order')).toBe(false)
+    const weak = types(si(), 2)
+    expect(weak.has('cloze') || weak.has('order')).toBe(false)
+  })
+  it('« Dis-le » reste l’exercice principal des révisions', () => {
+    const n = Array.from({ length: 300 }, (_, k) => chooseType(word, si(), 10, caps, mulberry32(k))).filter((t) => t === 'say').length
+    expect(n).toBeGreaterThan(80)
+  })
+})
+
+describe('paires et micro', () => {
+  const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`)
+  it('paires en échauffement, sur les mots à retravailler, après le rappel au réveil', () => {
+    const s = createLesson({ due: ['w0', 'd0'], practice: ids('p', 5), resume: [], fresh: ids('n', 3), wake: ['w0'] }, 1)
+    expect(peekStep(s)).toEqual({ kind: 'exercise', id: 'w0' })
+    const after = { ...s, step: 1, items: s.items.map((i) => (i.id === 'w0' ? { ...i, correct: 1, needed: 0, done: true } : i)) }
+    const st = peekStep(after)
+    expect(st.kind).toBe('match')
+    if (st.kind === 'match') expect(st.ids.every((id) => id.startsWith('p'))).toBe(true)
+  })
+  it('la prononciation au micro ne compte ni comme réussite ni comme erreur', () => {
+    const s = createLesson({ due: ['d0'], practice: [], resume: [], fresh: [] }, 1)
+    const n = skipStep(s, 'd0', 'speak')
+    const i = n.items.find((x) => x.id === 'd0')!
+    expect([i.correct, i.errors, i.done, i.lastEx]).toEqual([0, 0, false, 'speak'])
+  })
+})
+
+describe('corrigé de la mauvaise réponse', () => {
+  it('montre le mot choisi par erreur', () => {
+    const ex = buildExercise('fr2pt', word, cat.items, mulberry32(3))
+    const wrong = ex.choices!.find((c) => c !== ex.answer)!
+    expect(chosenItem(ex, wrong, cat.items)?.pt).toBe(wrong)
+    expect(chosenItem(ex, ex.answer, cat.items)).toBeUndefined()
+    const ex2 = buildExercise('pt2fr', word, cat.items, mulberry32(3))
+    const w2 = ex2.choices!.find((c) => c !== ex2.answer)!
+    expect(chosenItem(ex2, w2, cat.items)?.fr).toBe(w2)
+  })
+})
+
+describe('lot 3 : Nomme l’image et Piège pour francophone', () => {
+  const byId = (id: string) => cat.byId.get(id)!
+  it('un mot imageable est parfois à nommer depuis l’image', () => {
+    const item = byId('b.cadeira')
+    const seen = new Set(Array.from({ length: 200 }, (_, k) => chooseType(item, { ...si(), id: item.id }, 10, caps, mulberry32(k))))
+    expect(seen.has('image')).toBe(true)
+    const ex = buildExercise('image', item, cat.items, mulberry32(1))
+    expect(ex.image).toBe('🪑')
+  })
+  it('un faux ami passe par le piège, avec le faux sens parmi les choix', () => {
+    const item = byId('fa.esquisito')
+    const seen = new Set(Array.from({ length: 200 }, (_, k) => chooseType(item, { ...si(), id: item.id }, 10, caps, mulberry32(k))))
+    expect(seen.has('trap')).toBe(true)
+    const ex = buildExercise('trap', item, cat.items, mulberry32(1))
+    expect(ex.choices).toContain('Exquis')
+    expect(ex.choices).toContain(item.fr)
+    expect(ex.choices!.length).toBe(4)
+    // Jamais à la toute première rencontre.
+    expect(chooseType(item, { ...si({ isNew: true }), id: item.id }, 0, caps, mulberry32(1))).toBe('pt2fr')
+  })
+})

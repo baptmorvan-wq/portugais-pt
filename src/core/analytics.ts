@@ -9,7 +9,7 @@
 // - Erreurs : toutes les réponses (y compris pendant l'apprentissage), regroupées par exercice,
 //   nature du mot, thème, temps verbal et mot.
 
-import { dayNumber, effectiveDue, memoryState, type LoggedAttempt, type MemoryState } from './memory'
+import { dayNumber, effectiveDue, HOT_HOURS, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from './memory'
 import { retrievability, type CardRecord, type Mastery } from './srs'
 import type { Item, Kind } from './types'
 import { shortTense } from './verbs'
@@ -105,6 +105,8 @@ export const EXERCISE_LABEL: Record<string, string> = {
   speak: 'À l’oral',
   say: 'De mémoire',
   type: 'Écrire',
+  image: 'Nomme l’image',
+  trap: 'Piège pour francophone',
   match: 'Associer',
   'verbe-oral': 'Verbes à l’oral',
   'verbe-ecrit': 'Verbes à l’écrit',
@@ -223,13 +225,18 @@ export function computeAnalytics(
   for (const [id, list] of byItem) {
     const learnedAt = cards.get(id)?.learnedAt
     if (!learnedAt) continue
-    const learnDay = dayNumber(new Date(learnedAt))
+    // Même horloge que les niveaux : jour qui commence à 4 h, et rien de moins de 6 h après le passage précédent.
+    const learnDay = memoryDay(new Date(learnedAt))
     const seen = new Set<number>()
-    for (const l of list) {
-      const k = dayNumber(new Date(l.at))
+    let prevAt = new Date(learnedAt).getTime()
+    for (const l of [...list].sort((x, y) => new Date(x.at).getTime() - new Date(y.at).getTime())) {
+      const t = new Date(l.at).getTime()
+      const k = memoryDay(new Date(l.at))
+      const hot = t - prevAt < HOT_HOURS * 3600000
+      prevAt = Math.max(prevAt, t)
       if (k <= learnDay || seen.has(k)) continue
       seen.add(k)
-      coldRecalls.push(l)
+      if (!hot) coldRecalls.push(l)
     }
   }
   const inWindow = (at: Date, from: number, to: number) => {
