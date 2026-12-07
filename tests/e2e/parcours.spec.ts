@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { bigNumber, playStep, playUntilDone } from './helpers'
+import { bigNumber, playStep, playUntilDone, skipTriage } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -16,6 +16,7 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
 
   // Premier mot : fiche découverte avant toute question.
   await lesson.click()
+  await skipTriage(page)
   await expect(page.getByText('Nouveau mot')).toBeVisible()
   await expect(page.getByText('Mettre / poser (un objet)', { exact: true })).toBeVisible()
   await expect(page.getByText('Põe o casaco em cima da cadeira.')).toBeVisible()
@@ -64,6 +65,7 @@ test('quitter en pleine session puis reprendre', async ({ page }) => {
 test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
+  await skipTriage(page)
   await page.getByRole('button', { name: 'Je l’ai dit' }).click()
   await page.locator('.choices .choice:not([data-correct])').first().click()
   await expect(page.locator('.sheet.ko')).toBeVisible()

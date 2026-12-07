@@ -10,12 +10,13 @@ import { realCatalog } from './helpers'
 const cat = realCatalog()
 const word = cat.items.find((i) => i.kind !== 'forme' && i.cloze && i.ex.pt.split(' ').length >= 4)!
 const caps = { audio: true, speech: true, typing: true }
-const si = (o: Partial<SItem> = {}): SItem => ({ id: word.id, isNew: false, needed: 1, correct: 0, errors: 0, cooldown: 0, introduced: true, done: false, remind: false, ...o })
+// Par défaut : un mot révisé, après son premier exercice (le premier est toujours un rappel, voir plus bas).
+const si = (o: Partial<SItem> = {}): SItem => ({ id: word.id, isNew: false, needed: 2, correct: 1, errors: 0, cooldown: 0, introduced: true, done: false, remind: false, ...o })
 const types = (s: SItem, stab: number) => new Set(Array.from({ length: 300 }, (_, k) => chooseType(word, s, stab, caps, mulberry32(k))))
 
 describe('échelle de progression', () => {
   it('pt→fr seulement pour un mot tout neuf', () => {
-    expect(chooseType(word, si({ isNew: true }), 0, caps, mulberry32(1))).toBe('pt2fr')
+    expect(chooseType(word, si({ isNew: true, correct: 0 }), 0, caps, mulberry32(1))).toBe('pt2fr')
     for (const stab of [1, 10, 40]) expect(types(si(), stab).has('pt2fr')).toBe(false)
   })
   it('phrase à trou et phrase en ordre : jamais le jour de la découverte', () => {
@@ -31,6 +32,21 @@ describe('échelle de progression', () => {
   it('« Dis-le » reste l’exercice principal des révisions', () => {
     const n = Array.from({ length: 300 }, (_, k) => chooseType(word, si(), 10, caps, mulberry32(k))).filter((t) => t === 'say').length
     expect(n).toBeGreaterThan(80)
+  })
+})
+
+describe('premier exercice d’un mot à réviser (rapport « Fala face à Anki »)', () => {
+  const first = (o: Partial<SItem> = {}) => si({ correct: 0, needed: 1, ...o })
+  it('toujours un rappel (dire, écrire, nommer l’image), jamais un QCM : c’est lui qui note FSRS', () => {
+    for (const stab of [1, 5, 30]) {
+      const seen = types(first(), stab)
+      expect([...seen].every((t) => t === 'say' || t === 'type' || t === 'image')).toBe(true)
+    }
+    expect([...types(first({ hard: true }), 5)].every((t) => t === 'say' || t === 'type' || t === 'image')).toBe(true)
+  })
+  it('l’entraînement et les mots à chaud gardent la rotation habituelle', () => {
+    expect(types(first({ practice: true }), 10).has('fr2pt')).toBe(true)
+    expect(types(first({ hot: true }), 0).has('fr2pt')).toBe(true)
   })
 })
 
@@ -82,6 +98,6 @@ describe('lot 3 : Nomme l’image et Piège pour francophone', () => {
     expect(ex.choices).toContain(item.fr)
     expect(ex.choices!.length).toBe(4)
     // Jamais à la toute première rencontre.
-    expect(chooseType(item, { ...si({ isNew: true }), id: item.id }, 0, caps, mulberry32(1))).toBe('pt2fr')
+    expect(chooseType(item, { ...si({ isNew: true, correct: 0 }), id: item.id }, 0, caps, mulberry32(1))).toBe('pt2fr')
   })
 })

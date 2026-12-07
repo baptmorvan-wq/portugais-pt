@@ -5,6 +5,12 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
   const done = page.getByRole('heading', { name: /terminées|terminée/ })
   if (await done.isVisible().catch(() => false)) return 'done'
 
+  // Tri « Je connais déjà » : par défaut, on ne connaît aucun des prochains mots.
+  const triage = page.getByRole('button', { name: 'Je ne les connais pas, on continue' })
+  if (await triage.isVisible().catch(() => false)) {
+    await triage.click({ timeout: 2000 }).catch(() => undefined)
+    return 'triage'
+  }
   const intro = page.getByRole('button', { name: /Je l’ai dit|C’est noté/ })
   if (await intro.isVisible().catch(() => false)) {
     await intro.click({ timeout: 2000 }).catch(() => undefined)
@@ -82,4 +88,9 @@ export async function bigNumber(page: Page) {
   await expect(page.locator('.big-number')).toBeVisible()
   // Valeur finale (le nombre affiché défile pendant une seconde).
   return Number(await page.locator('.big-number').getAttribute('data-value'))
+}
+
+/** Écran « Tes prochains mots » au début d'une leçon : on ne coche rien. */
+export async function skipTriage(page: Page) {
+  await page.getByRole('button', { name: 'Je ne les connais pas, on continue' }).click()
 }

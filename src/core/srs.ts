@@ -31,6 +31,11 @@ export interface CardRecord {
   lastSeen?: Date
   /** « Trop facile » : le mot n'est plus proposé (ni révision, ni apprentissage). Réversible. */
   easy?: boolean
+  /**
+   * « Je connais déjà » : le mot était connu avant Fala, et un rappel de mémoire l'a confirmé.
+   * Pour les niveaux de mémoire, il compte comme appris la veille : ce rappel est déjà le premier.
+   */
+  known?: boolean
 }
 
 export function newCardRecord(id: string, now: Date): CardRecord {
@@ -84,6 +89,28 @@ export function applyGrade(rec: CardRecord, grade: Grade, now: Date): CardRecord
     next = { ...card, due, scheduled_days: 1 }
   }
   return { ...rec, fsrs: next, learnedAt: rec.learnedAt ?? now }
+}
+
+/** Écart avant la première révision d'un mot déjà connu, confirmé par un rappel. */
+export const KNOWN_FIRST_GAP = 3
+
+/**
+ * Mot déjà connu (« Je connais déjà », confirmé par un rappel réussi) : pas d'apprentissage,
+ * note « Facile », et première révision dans 3 jours au lieu du lendemain.
+ */
+export function applyKnown(rec: CardRecord, now: Date): CardRecord {
+  const { card } = scheduler.next(rec.fsrs, now, Rating.Easy)
+  const due = tomorrowMorning(now)
+  due.setDate(due.getDate() + KNOWN_FIRST_GAP - 1)
+  return { ...rec, fsrs: { ...card, due, scheduled_days: KNOWN_FIRST_GAP }, learnedAt: rec.learnedAt ?? now, known: true }
+}
+
+/** Date d'apprentissage vue par les niveaux de mémoire (un mot déjà connu compte comme appris la veille). */
+export function memoryLearnedAt(rec: Pick<CardRecord, 'learnedAt' | 'known'>): Date | undefined {
+  if (!rec.learnedAt) return undefined
+  const d = new Date(rec.learnedAt)
+  if (rec.known) d.setDate(d.getDate() - 1)
+  return d
 }
 
 export function retrievability(rec: CardRecord, now: Date): number {

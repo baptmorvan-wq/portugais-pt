@@ -91,8 +91,9 @@ export default function App() {
 
   /** Leçon : révisions du jour + mots à retravailler + quelques nouveaux mots. */
   const startLesson = async () => {
-    const { parts, hard } = await lessonParts(catalog)
-    let s = createLesson(parts, Date.now(), hard)
+    const { parts, hard, goal } = await lessonParts(catalog)
+    // Plafond du jour : au-delà, les leçons sont de l'entraînement, sans nouveaux mots.
+    let s = createLesson(parts, Date.now(), hard, goal.newLeft)
     if (!s.items.length && !s.pending.length) return
     // Verbes : jusqu'à 2 questions entendues, et une écoute éclair une leçon sur deux.
     const cards = await getCards()

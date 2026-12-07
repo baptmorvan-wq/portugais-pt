@@ -60,6 +60,8 @@ export function canOrder(item: Item): boolean {
 
 /** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
 export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
+  // « Je connais déjà » : le prouver en le retrouvant de mémoire, sans indice.
+  if (si.known && item.kind !== 'forme') return quietType('say', caps)
   const t = quietType(baseType(item, si, stability, caps, rng), caps)
   // Faux ami : la reconnaissance du sens devient un « piège » (sûr / pas sûr), dès la 2e rencontre.
   if (trapOf(item.id) && (t === 'pt2fr' || t === 'fr2pt') && !(si.isNew && si.correct === 0) && si.lastEx !== 'trap' && rng() < 0.7) return 'trap'
@@ -91,6 +93,14 @@ function baseType(item: Item, si: SItem, stability: number, caps: Capabilities, 
 
   // Rappel au réveil : retrouver le mot de mémoire et le dire, sans indice.
   if (si.wake && si.correct + si.errors === 0) return 'say'
+
+  // Mot à réviser (comme le premier passage d'une carte Anki) : c'est ce premier exercice qui donne
+  // la note au moteur FSRS. Il doit prouver qu'on retrouve le mot soi-même, pas qu'on le reconnaît
+  // dans un QCM (rapport « Fala face à Anki », 07/12). Les QCM restent pour la suite de la séance,
+  // l'entraînement libre et les mots appris il y a quelques heures.
+  if (!si.isNew && !si.practice && !si.hot && si.correct + si.errors === 0) {
+    return pick(opts(['say', 'say', caps.typing && 'type']), rng)
+  }
 
   // Après une erreur : revenir à une reconnaissance simple (le sens en QCM seulement pour un mot tout neuf).
   if (si.errors > 0 && si.lastEx && si.correct < si.errors) {

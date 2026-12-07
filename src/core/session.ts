@@ -38,6 +38,8 @@ export interface SItem {
   hot?: boolean
   /** Premier rappel après la nuit (appris la veille) : on le retrouve de mémoire, en début de leçon. */
   wake?: boolean
+  /** « Je connais déjà » : un seul rappel pour le confirmer ; raté, il redevient un mot nouveau. */
+  known?: boolean
 }
 
 export interface SessionState {
@@ -58,6 +60,11 @@ export interface SessionState {
   lastMatchStep: number
   /** Verbes de la leçon du jour : chacun arrive quand la leçon atteint son étape `at`. */
   extras?: LessonExtra[]
+  /**
+   * Prochains mots nouveaux proposés au tri « Je connais déjà » avant la leçon
+   * (vidé une fois le tri fait ou passé).
+   */
+  triage?: string[]
 }
 
 export type Step =
@@ -66,6 +73,7 @@ export type Step =
   | { kind: 'exercise'; id: string }
   | { kind: 'match'; ids: string[] }
   | { kind: 'extra'; index: number }
+  | { kind: 'triage'; ids: string[] }
   | { kind: 'done' }
 
 export const NEW_REPS = 3 // un nouveau mot doit être réussi 3 fois, sous des formes différentes
@@ -127,14 +135,19 @@ export interface LessonParts {
   hot?: string[]
   /** Parmi `due`, les mots appris la veille : premier rappel après la nuit. */
   wake?: string[]
+  /** Prochains mots nouveaux, plus nombreux que `fresh`, proposés au tri « Je connais déjà ». */
+  triage?: string[]
 }
+
+/** Mots proposés au tri « Je connais déjà ». */
+export const TRIAGE_SIZE = 8
 
 /**
  * Leçon : les mots à réviser (au plus 8), les mots de la veille d'abord (rappel au réveil),
  * puis les mots appris dans les dernières heures (à chaud), complétés par des mots déjà
  * appris à retravailler, et quelques nouveaux mots (ceux commencés et pas validés en premier).
  */
-export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<string> = new Set()): SessionState {
+export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<string> = new Set(), maxNew = Infinity): SessionState {
   const skip = new Set(parts.resume)
   const due = parts.due.filter((id) => !skip.has(id)).slice(0, LESSON_REVIEWS)
   const wakeSet = new Set((parts.wake ?? []).filter((id) => due.includes(id)))
@@ -144,8 +157,10 @@ export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<str
     .slice(0, Math.max(0, LESSON_MIN_OLD - due.length - hot.length))
   // Tout premier jour : rien à revoir, on découvre un peu plus de mots.
   const evening = new Date(now).getHours() >= EVENING_HOUR
-  const nNew = due.length + extra.length + hot.length === 0 ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW
+  // Plafond du jour (core/daily.ts) : les mots commencés et pas validés passent toujours.
+  const nNew = Math.min(due.length + extra.length + hot.length === 0 ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW, Math.max(0, maxNew))
   const pending = [...parts.resume, ...parts.fresh.filter((id) => !parts.resume.includes(id))].slice(0, Math.max(nNew, parts.resume.length))
+  const triage = nNew > 0 ? (parts.triage ?? []).filter((id) => !skip.has(id)).slice(0, TRIAGE_SIZE) : []
   const wake = due.filter((id) => wakeSet.has(id)).map((id) => ({ ...sitem(id, false, hard.has(id)), wake: true }))
   const rest = shuffleOld(
     [
@@ -156,7 +171,35 @@ export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<str
     now,
   )
   const items = [...wake, ...rest]
-  return { mode: 'review', lesson: true, createdAt: now, items, pending, target: pending.length, step: 0, maxActive: 2, lastMatchStep: 0 }
+  return {
+    mode: 'review',
+    lesson: true,
+    createdAt: now,
+    items,
+    pending,
+    target: pending.length,
+    step: 0,
+    maxActive: 2,
+    lastMatchStep: 0,
+    ...(triage.length ? { triage } : {}),
+  }
+}
+
+/**
+ * Tri « Je connais déjà » fait : chaque mot coché devient un rappel de mémoire à réussir
+ * (« Dis-le »), et les nouveaux mots de la leçon sont pris parmi ceux qui restent.
+ * `known` vide : tri passé, la leçon garde ses nouveaux mots.
+ */
+export function applyTriage(s: SessionState, known: string[]): SessionState {
+  const list = s.triage ?? []
+  const k = new Set(known.filter((id) => list.includes(id)))
+  if (!k.size) return { ...s, triage: undefined }
+  const resume = s.pending.filter((id) => !list.includes(id))
+  const fresh = s.pending.filter((id) => list.includes(id)).length
+  const replaced = list.filter((id) => !k.has(id) && !resume.includes(id)).slice(0, fresh)
+  const checks = list.filter((id) => k.has(id)).map((id) => ({ ...sitem(id, true), introduced: true, needed: 1, known: true }))
+  const pending = [...resume, ...replaced]
+  return { ...s, triage: undefined, items: [...checks, ...s.items], pending, target: pending.length + checks.length }
 }
 
 /** Mélange déterministe (révisions et entraînement entremêlés). */
@@ -204,6 +247,7 @@ function canIntroduce(s: SessionState): boolean {
 
 /** Calcule la prochaine étape sans modifier l'état. */
 export function peekStep(s: SessionState): Step {
+  if (s.triage?.length) return { kind: 'triage', ids: s.triage }
   const open = s.items.filter((i) => !i.done)
   // Mots repris d'une session interrompue : on remontre la fiche.
   const notIntro = open.find((i) => !i.introduced)
@@ -332,6 +376,10 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
       u.cooldown = COOLDOWN_KO
       u.remind = u.errors >= 2
     }
+    // « Je connais déjà » raté : c'est un mot nouveau comme les autres (fiche, puis exercices).
+    if (!correct && i.known) {
+      return { ...sitem(id, true), introduced: false }
+    }
     if (u.needed === 0) {
       u.done = true
       finished = u
@@ -355,7 +403,7 @@ export function isFinished(s: SessionState): boolean {
 
 export function progress(s: SessionState): { done: number; total: number } {
   const totalItems = s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
-  const units = (i: SItem) => (i.isNew ? NEW_REPS : i.hard ? HARD_REPS : REVIEW_REPS)
+  const units = (i: SItem) => (i.known ? 1 : i.isNew ? NEW_REPS : i.hard ? HARD_REPS : REVIEW_REPS)
   const total = s.items.reduce((n, i) => n + units(i) + i.errors, 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
   const done = s.items.reduce((n, i) => n + i.correct, 0)
   return { done: Math.min(done, total), total: Math.max(total, 1) }

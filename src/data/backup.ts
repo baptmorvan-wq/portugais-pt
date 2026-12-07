@@ -15,6 +15,7 @@ export async function exportJSON(): Promise<string> {
     exportedAt: new Date().toISOString(),
     cards: await db.cards.toArray(),
     logs: await db.logs.toArray(),
+    reviews: await db.reviews.toArray(),
     days: await db.days.toArray(),
     settings: await db.settings.toArray(),
     custom: await db.custom.toArray(),
@@ -50,15 +51,17 @@ export async function importJSON(text: string): Promise<ImportSummary> {
   const d = reviveDates(data) as unknown as {
     cards: CardRecord[]
     logs: never[]
+    reviews?: never[]
     days: never[]
     settings: never[]
     custom: Item[]
     dialogues: never[]
   }
-  await db.transaction('rw', [db.cards, db.logs, db.days, db.settings, db.custom, db.dialogues, db.meta], async () => {
-    await Promise.all([db.cards.clear(), db.logs.clear(), db.days.clear(), db.custom.clear(), db.dialogues.clear(), db.meta.clear()])
+  await db.transaction('rw', [db.cards, db.logs, db.reviews, db.days, db.settings, db.custom, db.dialogues, db.meta], async () => {
+    await Promise.all([db.cards.clear(), db.logs.clear(), db.reviews.clear(), db.days.clear(), db.custom.clear(), db.dialogues.clear(), db.meta.clear()])
     await db.cards.bulkPut(d.cards)
     await db.logs.bulkPut(d.logs ?? [])
+    await db.reviews.bulkPut(d.reviews ?? [])
     await db.days.bulkPut(d.days ?? [])
     if (d.settings?.length) await db.settings.bulkPut(d.settings)
     await db.custom.bulkPut(d.custom ?? [])
