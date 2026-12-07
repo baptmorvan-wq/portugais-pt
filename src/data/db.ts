@@ -28,6 +28,8 @@ export interface DayStat {
   practiced?: number
   /** Leçons d'entraînement terminées. */
   lessons?: number
+  /** Mots déjà connus confirmés par un rappel (comptés aussi dans `learned`). */
+  known?: number
 }
 
 export interface KV {

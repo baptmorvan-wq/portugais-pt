@@ -10,7 +10,7 @@
 //   nature du mot, thème, temps verbal et mot.
 
 import { dayNumber, effectiveDue, HOT_HOURS, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from './memory'
-import { retrievability, type CardRecord, type Mastery } from './srs'
+import { memoryLearnedAt, retrievability, type CardRecord, type Mastery } from './srs'
 import type { Item, Kind } from './types'
 import { shortTense } from './verbs'
 
@@ -201,7 +201,7 @@ export function computeAnalytics(
   const memory = new Map<string, MemoryState>()
   const levels = { nouveau: 0, court: 0, long: 0, maitrise: 0, aDecouvrir: Math.max(0, totalItems - valid.length), enCours: valid.length - learnedCards.length }
   for (const c of learnedCards) {
-    const m = memoryState(c.learnedAt, (byItem.get(c.id) ?? []) as LoggedAttempt[], hard.has(c.id))
+    const m = memoryState(memoryLearnedAt(c), (byItem.get(c.id) ?? []) as LoggedAttempt[], hard.has(c.id))
     memory.set(c.id, m)
     levels[m.level]++
   }
@@ -289,7 +289,7 @@ export function computeAnalytics(
     let solid = 0
     for (const c of learnedCards) {
       if (dayNumber(new Date(c.learnedAt!)) > k) continue
-      const m = i === 0 ? memory.get(c.id) : memoryState(c.learnedAt, ((byItem.get(c.id) ?? []) as LoggedAttempt[]).filter((a) => new Date(a.at) <= end), false)
+      const m = i === 0 ? memory.get(c.id) : memoryState(memoryLearnedAt(c), ((byItem.get(c.id) ?? []) as LoggedAttempt[]).filter((a) => new Date(a.at) <= end), false)
       if (m && (m.level === 'long' || m.level === 'maitrise')) solid++
     }
     growth.push({ day: dayKeyOf(d), learned: learnedDays.filter((x) => x <= k).length, solid })

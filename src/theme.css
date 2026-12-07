@@ -1721,3 +1721,118 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .note.faux-ami.strong {
   font-weight: 700;
 }
+
+/* Objectif du jour : trois jauges sous le compteur (core/daily.ts). */
+.goal-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 2px;
+}
+.gauge-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.gauge-head span {
+  opacity: 0.85;
+}
+.gauge-head b {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.gauge-bar {
+  position: relative;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.gauge-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--sun);
+  transition: width 1s var(--ease);
+}
+.gauge.full .gauge-bar i {
+  background: var(--mint);
+}
+.gauge.low .gauge-bar i {
+  background: var(--coral);
+}
+.gauge-bar em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Tri « Je connais déjà » avant les nouveaux mots d'une leçon. */
+.triage-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.triage-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease);
+}
+.triage-item:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.triage-item.on {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  box-shadow: 0 3px 0 var(--mint-deep);
+}
+.triage-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  font-weight: 800;
+  color: #fff;
+}
+.triage-item.on .triage-check {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.triage-words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.triage-words b {
+  font-size: 18px;
+}
+.triage-words span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.new-badge.known {
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+}

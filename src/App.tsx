@@ -84,8 +84,9 @@ export default function App() {
 
   /** Leçon : révisions du jour + mots à retravailler + quelques nouveaux mots. */
   const startLesson = async () => {
-    const { parts, hard } = await lessonParts(catalog)
-    const s = createLesson(parts, Date.now(), hard)
+    const { parts, hard, goal } = await lessonParts(catalog)
+    // Plafond du jour : au-delà, les leçons sont de l'entraînement, sans nouveaux mots.
+    const s = createLesson(parts, Date.now(), hard, goal.newLeft)
     if (!s.items.length && !s.pending.length) return
     await saveSession(s)
     setSession(s)
