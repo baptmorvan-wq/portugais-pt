@@ -87,7 +87,9 @@ function baseType(item: Item, si: SItem, stability: number, caps: Capabilities, 
 
   // Échelle de progression (rapport « Comment le cerveau apprend les mots ») : reconnaître le sens
   // (pt→fr) seulement aux premières rencontres, puis reconnaître la forme, puis la retrouver soi-même
-  // (dire, écrire). Phrase à trou et phrase à remettre en ordre : rares, sur des mots déjà solides.
+  // (dire, écrire). Dès le court terme (le lendemain), écrire et la phrase à trou entrent dans la
+  // rotation : retrouver le mot soi-même, et le revoir dans son contexte (demande de Baptiste, 07/12).
+  // Phrase à remettre en ordre : sur des mots déjà solides (elle fait surtout travailler la phrase).
   // La prononciation au micro reste un exercice à part, qui ne compte pas pour la mémoire.
   if (si.isNew) {
     if (si.correct === 0) return 'pt2fr'
@@ -96,13 +98,13 @@ function baseType(item: Item, si: SItem, stability: number, caps: Capabilities, 
   }
 
   // À chaud (appris il y a quelques heures) : le retrouver soi-même, la trace est encore fraîche.
-  if (si.hot) return pick(opts(['say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type']), rng)
+  if (si.hot) return pick(opts(['say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type', canCloze(item) && 'cloze']), rng)
 
   // Mot difficile : surtout de la production (le retrouver soi-même), pas un simple QCM.
   if (si.hard) return pick(opts(['say', 'say', 'fr2pt', caps.typing && 'type', caps.audio && 'listen']), rng)
 
   // Révisions : le rappel actif « Dis-le, puis vérifie » est l'exercice principal.
-  if (stability < 4) return pick(opts(['say', 'say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type']), rng)
+  if (stability < 4) return pick(opts(['say', 'say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type', caps.typing && 'type', canCloze(item) && 'cloze']), rng)
   if (stability < 21) {
     return pick(opts(['say', 'say', 'say', 'fr2pt', caps.audio && 'listen', caps.typing && 'type', canCloze(item) && 'cloze', caps.speech && 'speak']), rng)
   }

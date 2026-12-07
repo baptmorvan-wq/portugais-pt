@@ -7,6 +7,7 @@ import { Lottie } from './Lottie'
 import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
+import { backupDue, saveFullBackup } from '../data/backupFile'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 
 interface Props {
@@ -23,6 +24,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
   const online = useOnline()
+  const [backupHidden, setBackupHidden] = useState(false)
 
   useEffect(() => {
     getStats(catalog).then(setStats)
@@ -114,6 +116,23 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           <span>à réviser</span>
         </div>
       </div>
+
+      {!backupHidden && backupDue(stats.learned) && (
+        <div className="card backup-card row spread" style={{ gap: 10, flexWrap: 'wrap' }}>
+          <div>
+            <b>Sauvegarde de la semaine</b>
+            <div className="small muted">Tes progrès dans un fichier, au cas où.</div>
+          </div>
+          <div className="row" style={{ gap: 8 }}>
+            <button className="btn ghost small" onClick={() => setBackupHidden(true)}>
+              Plus tard
+            </button>
+            <button className="btn small" onClick={() => void saveFullBackup().then((ok) => ok && setBackupHidden(true))}>
+              Sauvegarder
+            </button>
+          </div>
+        </div>
+      )}
 
       {stats.hard.length > 0 && (
         <>

@@ -902,12 +902,15 @@ export function FeedbackSheet({
   result,
   onNext,
   onEasy,
+  onUndo,
   chosen,
 }: {
   ex: Exercise
   result: Result
   onNext: () => void
   onEasy?: (id: string, easy: boolean) => void
+  /** Efface la réponse fausse (erreur de manip, micro qui a mal compris). */
+  onUndo?: () => Promise<void>
   /** Mauvaise réponse choisie (QCM) : on montre ce qu'elle veut dire, pour que l'erreur apprenne quelque chose. */
   chosen?: Item
 }) {
@@ -918,6 +921,7 @@ export function FeedbackSheet({
   }, [])
   const ok = result.correct
   const [easy, setEasyState] = useState(false)
+  const [undone, setUndone] = useState(false)
   const toggleEasy = () => {
     void setEasy(ex.item.id, !easy)
     onEasy?.(ex.item.id, !easy)
@@ -981,6 +985,11 @@ export function FeedbackSheet({
             {showPt !== ex.item.pt && <SentenceVerbs text={showPt} prefer={verbOf(ex.item)} />}
           </div>
         </div>
+        {!ok && onUndo && (
+          <button className="linkish small" disabled={undone} onClick={() => void onUndo().then(() => setUndone(true))}>
+            {undone ? 'Pas compté' : result.speech ? 'Le micro m’a mal compris ? Ne pas compter' : 'Erreur de manip ? Ne pas compter'}
+          </button>
+        )}
         {ok && (
           <button className="linkish small" onClick={toggleEasy}>
             {easy ? 'Écarté : il ne reviendra plus (annuler)' : 'Trop facile ? Ne plus me proposer ce mot'}

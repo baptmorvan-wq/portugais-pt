@@ -18,11 +18,15 @@ describe('échelle de progression', () => {
     expect(chooseType(word, si({ isNew: true }), 0, caps, mulberry32(1))).toBe('pt2fr')
     for (const stab of [1, 10, 40]) expect(types(si(), stab).has('pt2fr')).toBe(false)
   })
-  it('phrase à trou et phrase en ordre : jamais sur un mot neuf ou fragile', () => {
+  it('phrase à trou et phrase en ordre : jamais le jour de la découverte', () => {
     const fresh = types(si({ isNew: true, correct: 2 }), 0)
     expect(fresh.has('cloze') || fresh.has('order')).toBe(false)
+  })
+  it('court terme : écrire et phrase à trou dans la rotation, pas encore la phrase en ordre', () => {
     const weak = types(si(), 2)
-    expect(weak.has('cloze') || weak.has('order')).toBe(false)
+    expect(weak.has('type') && weak.has('cloze')).toBe(true)
+    expect(weak.has('order')).toBe(false)
+    expect(types(si({ hot: true }), 0).has('cloze')).toBe(true)
   })
   it('« Dis-le » reste l’exercice principal des révisions', () => {
     const n = Array.from({ length: 300 }, (_, k) => chooseType(word, si(), 10, caps, mulberry32(k))).filter((t) => t === 'say').length
