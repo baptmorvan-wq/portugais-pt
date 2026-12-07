@@ -132,7 +132,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
 
 // ---------------- Choix multiples ----------------
 
-export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
+export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void; onNoAudio?: () => void }) {
   const [picked, setPicked] = useState<string | null>(null)
   const say = useSpeak()
   useEffect(() => {
@@ -230,6 +230,13 @@ export function ChoiceExercise({ ex, locked, onResult }: { ex: Exercise; locked:
             </button>
           </div>
         </>
+      )}
+      {onNoAudio && !picked && !locked && (
+        <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+          <button className="btn ghost block" onClick={onNoAudio}>
+            Je ne peux pas écouter maintenant
+          </button>
+        </div>
       )}
     </>
   )
@@ -1043,7 +1050,7 @@ export function itemContext(item: Item, where: string): string {
 
 // ---------------- Dis-le, puis vérifie ----------------
 
-export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
+export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void; onNoVoice?: () => void }) {
   const say = useSpeak()
   const [shown, setShown] = useState(false)
   // Chrono arrêté quand on touche « Voir la réponse » : le temps de lire la réponse ne compte pas.
@@ -1078,6 +1085,11 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
           <button className="btn block" style={{ marginTop: 'auto' }} onClick={reveal}>
             Voir la réponse
           </button>
+          {onNoVoice && !locked && (
+            <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onNoVoice}>
+              Je ne peux pas parler maintenant
+            </button>
+          )}
         </>
       ) : (
         <>

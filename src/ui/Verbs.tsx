@@ -1,5 +1,5 @@
 import type { Item } from '../core/types'
-import { findVerbs, INDICATIVE, isIrregularCell, personMarker, verbData, type VerbEntry, type VerbHit } from '../core/verbs'
+import { findVerbs, INDICATIVE, isIrregularCell, personMarker, shortTense, verbData, type VerbEntry, type VerbHit } from '../core/verbs'
 import { tenseInfo } from '../core/tenses'
 
 /** Quand utiliser ce temps, avec un exemple pt-PT et sa traduction. */
@@ -159,3 +159,40 @@ export function verbOf(item: Item): string | undefined {
   if (item.kind === 'verbe') return item.pt.split(/[\s-]/)[0]
   return undefined
 }
+
+/** Toute la ligne du temps, la case demandée en évidence : la forme reste reliée aux autres. */
+export function MiniRow({ v, tense, person }: { v: VerbEntry; tense: string; person: number }) {
+  const pron = verbData().sayPronouns ?? []
+  const all = v.tenses[tense] ?? v.phrases?.[tense]?.map((r) => r?.ans ?? '') ?? []
+  // Impératif : seule la forme « tu » est travaillée (les autres viennent du subjonctif).
+  const forms = tense === 'Impératif' ? all.map((f, p) => (p === person ? f : '')) : all
+  return (
+    <div className="mini-row" aria-label={`${shortTense(tense)} de ${v.inf}`}>
+      {forms.map((f, p) =>
+        f ? (
+          <span key={p} className={`cell${p === person ? ' target' : ''}`} lang="pt-PT">
+            <span className="muted">{pron[p]}</span> <Form form={f} person={p} />
+          </span>
+        ) : null,
+      )}
+    </div>
+  )
+}
+
+/** Forme colorée ; pour « vou fazer », seul l'auxiliaire porte la personne. */
+export function Form({ form, person }: { form: string; person: number }) {
+  const i = form.indexOf(' ')
+  if (i < 0) return <ConjForm form={form} person={person} />
+  if (/^(me|te|se|nos) /.test(form))
+    return (
+      <>
+        <b>{form.slice(0, i)}</b> <ConjForm form={form.slice(i + 1)} person={person} />
+      </>
+    )
+  return (
+    <>
+      <ConjForm form={form.slice(0, i)} person={person} /> <b>{form.slice(i + 1)}</b>
+    </>
+  )
+}
+

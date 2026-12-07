@@ -9,6 +9,8 @@ export interface Capabilities {
   audio: boolean
   speech: boolean
   typing: boolean
+  /** Parler à voix haute est possible (faux après « Je ne peux pas parler »). */
+  voice?: boolean
 }
 
 export interface Exercise {
@@ -59,12 +61,22 @@ export function canOrder(item: Item): boolean {
 /** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
 export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
   // « Je connais déjà » : le prouver en le retrouvant de mémoire, sans indice.
-  if (si.known && item.kind !== 'forme') return 'say'
-  const t = baseType(item, si, stability, caps, rng)
+  if (si.known && item.kind !== 'forme') return quietType('say', caps)
+  const t = quietType(baseType(item, si, stability, caps, rng), caps)
   // Faux ami : la reconnaissance du sens devient un « piège » (sûr / pas sûr), dès la 2e rencontre.
   if (trapOf(item.id) && (t === 'pt2fr' || t === 'fr2pt') && !(si.isNew && si.correct === 0) && si.lastEx !== 'trap' && rng() < 0.7) return 'trap'
   // Mot qu'une image dit bien : « Dis-le » se fait parfois à partir de l'image, sans le français.
   if (imageOf(item.id) && t === 'say' && si.lastEx !== 'image' && rng() < 0.5) return 'image'
+  return t
+}
+
+/**
+ * Version du même exercice sans son ou sans voix (« Je ne peux pas écouter / parler ») :
+ * l'écoute devient « retrouver le mot », dire à voix haute devient l'écrire (ou le retrouver).
+ */
+export function quietType(t: ExerciseType, caps: Capabilities): ExerciseType {
+  if (t === 'listen' && !caps.audio) return 'fr2pt'
+  if ((t === 'say' || t === 'image' || t === 'speak') && caps.voice === false) return caps.typing ? 'type' : 'fr2pt'
   return t
 }
 

@@ -164,6 +164,50 @@ FRAMES = {
     'reparar': [('num pormenor', 'remarquer un détail', {'t': (PS,)})],
 }
 # Sans phrase naturelle à toutes les personnes : chamar-se, acontecer, chover, alinhar.
+# Autres situations pour les verbes les plus courants (présent, passé, imparfait) : la question
+# entendue change d'une fois à l'autre, plutôt que toujours « faire le dîner ».
+MORE = {
+    'fazer': [('compras no mercado', 'faire les courses au marché'), ('desporto', 'faire du sport')],
+    'ir': [('ao cinema', 'aller au cinéma'), ('ao supermercado', 'aller au supermarché')],
+    'ter': [('aulas de português', 'avoir des cours de portugais')],
+    'vir': [('a pé', 'venir à pied')],
+    'dizer': [('olá aos vizinhos', 'dire bonjour aux voisins')],
+    'ver': [('um filme', 'regarder un film'), ('os amigos', 'voir les amis')],
+    'dar': [('um passeio', 'faire une promenade')],
+    'sair': [('cedo de casa', 'partir tôt de la maison')],
+    'trazer': [('o almoço de casa', 'apporter son déjeuner de la maison')],
+    'pôr': [('a loiça na máquina', 'mettre la vaisselle dans la machine')],
+    'pedir': [('um café', 'commander un café')],
+    'perder': [('as chaves', 'perdre les clés')],
+    'ler': [('um livro', 'lire un livre')],
+    'ouvir': [('rádio no carro', 'écouter la radio dans la voiture')],
+    'comer': [('peixe grelhado', 'manger du poisson grillé'), ('fora', 'manger dehors')],
+    'beber': [('vinho ao jantar', 'boire du vin au dîner')],
+    'falar': [('português com os colegas', 'parler portugais avec les collègues'), ('ao telefone', 'parler au téléphone')],
+    'comprar': [('fruta no mercado', 'acheter des fruits au marché'), ('o jornal', 'acheter le journal')],
+    'trabalhar': [('até tarde', 'travailler tard')],
+    'estudar': [('à noite', 'étudier le soir')],
+    'chegar': [('cedo ao trabalho', 'arriver tôt au travail')],
+    'voltar': [('de autocarro', 'rentrer en bus')],
+    'ligar': [('ao meu irmão', 'appeler mon frère')],
+    'apanhar': [('o metro', 'prendre le métro')],
+    'levar': [('os miúdos à escola', 'emmener les enfants à l’école')],
+    'pagar': [('com cartão', 'payer par carte')],
+    'encontrar': [('os amigos na esplanada', 'retrouver les amis en terrasse')],
+    'jantar': [('em casa', 'dîner à la maison')],
+    'almoçar': [('com os colegas', 'déjeuner avec les collègues')],
+    'escrever': [('mensagens', 'écrire des messages')],
+    'tomar': [('o pequeno-almoço', 'prendre le petit-déjeuner')],
+    'lavar': [('o carro', 'laver la voiture')],
+    'cozinhar': [('o almoço', 'cuisiner le déjeuner')],
+    'jogar': [('às cartas', 'jouer aux cartes')],
+    'andar': [('de bicicleta', 'faire du vélo')],
+    'esperar': [('pelos amigos', 'attendre les amis')],
+    'dormir': [('a sesta', 'faire la sieste')],
+}
+# Écoute éclair : la phrase sans repère de temps (Ele fez o jantar.), pour « eu », « ele » et « nós ».
+BARE_PERSONS = (0, 2, 3)
+BARE_SUBJ = ['Eu', 'Tu', 'Ele', 'Nós', 'Eles']
 
 
 def _agree(s, p):
@@ -202,6 +246,46 @@ def _qa(row, texts):
         texts += [q, me['a']]
 
 
+def _rows(v, inf, t, k, comp, gloss, marks, texts):
+    """Une phrase par personne pour un temps : repère + forme + complément, et la question « Réponds »."""
+    row = []
+    for p, form in enumerate(v['tenses'][t]):
+        m_pt, m_fr = marks[(p + k + len(inf)) % len(marks)]
+        ans = _chunk(form, p, v['refl'])
+        c = _agree(comp, p)
+        pt = f'{m_pt} {PT_SUBJ[p]}{ans} {c}.'
+        row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
+        texts.append(pt)
+    _qa(row, texts)
+    return row
+
+
+WHEN = {P: 'maintenant', EC: 'maintenant', PS: 'avant', I: 'avant', FP: 'bientot'}
+
+
+def _bare(v, texts):
+    """Écoute éclair : « Ele fez o jantar. » sans repère. Une forme identique dans deux moments
+    différents (comemos = présent et passé) est écartée : on ne pourrait pas l'entendre."""
+    ph = v['phrases']
+    for t, when in WHEN.items():
+        row = ph.get(t)
+        # « Vou à praia » se comprend aussi comme « je vais aller » : pas assez net pour l'écoute.
+        if not row or (v['inf'] == 'ir' and t == P):
+            continue
+        for p in BARE_PERSONS:
+            r = row[p]
+            if not r:
+                continue
+            clash = any(ph.get(o) and ph[o][p] and ph[o][p]['ans'] == r['ans'] and w2 != when for o, w2 in WHEN.items())
+            if clash:
+                continue
+            i = r['pt'].find(f" {PT_SUBJ[p]}{r['ans']} ")
+            assert i >= 0, (v['inf'], t, p, r['pt'])
+            rest = r['pt'][i + 1 + len(PT_SUBJ[p]):]
+            r['bare'] = f'{BARE_SUBJ[p]} {rest}'
+            texts.append(r['bare'])
+
+
 def build(verbs):
     """Ajoute v['phrases'][temps] = 5 phrases (une par personne). Renvoie les textes à vocaliser."""
     texts = []
@@ -218,16 +302,15 @@ def build(verbs):
                 continue
             comp, gloss, opt = fr_t[0]
             marks = opt.get('m', {}).get(t) or (MARKERS['etat'] if t == P and opt.get('etat') else MARKERS[t])
-            row = []
-            for p, form in enumerate(v['tenses'][t]):
-                m_pt, m_fr = marks[(p + k + len(inf)) % len(marks)]
-                ans = _chunk(form, p, v['refl'])
-                c = _agree(comp, p)
-                pt = f'{m_pt} {PT_SUBJ[p]}{ans} {c}.'
-                row.append({'pt': pt, 'ans': ans, 'cue': f'{m_fr}, {FR_SUBJ[p]}…', 'gloss': gloss})
-                texts.append(pt)
-            _qa(row, texts)
-            out[t] = row
+            out[t] = _rows(v, inf, t, k, comp, gloss, marks, texts)
+        # Autres situations (mêmes repères) : seulement pour les verbes d'action.
+        extra = {}
+        if inf in MORE:
+            base_opt = frames[0][2]
+            assert not base_opt.get('etat') and 't' not in base_opt, inf
+            for t in _ALL:
+                k = _ALL.index(t)
+                extra[t] = [_rows(v, inf, t, k + 1 + j, comp, gloss, MARKERS[t], texts) for j, (comp, gloss) in enumerate(MORE[inf])]
         # Structures : l'auxiliaire porte la personne, l'infinitif ne bouge pas (pronom après l'infinitif).
         base = next((f for f in frames if P in f[2].get('t', _ALL)), frames[0])
         comp, gloss, opt = base
@@ -267,4 +350,7 @@ def build(verbs):
             texts.append(pt)
         out[SF] = row
         v['phrases'] = out
+        if extra:
+            v['more'] = extra
+        _bare(v, texts)
     return texts

@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
 import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
-import { createLearnSession, createLesson, createReviewSession, type SessionState } from './core/session'
+import { createLearnSession, createLesson, createReviewSession, withExtras, type SessionState } from './core/session'
+import { flashQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
+import { verbData } from './core/verbs'
+import { mulberry32 } from './core/rng'
+import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
@@ -20,6 +24,9 @@ import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
+
+/** Phrases de l'écoute éclair glissée dans une leçon (la partie complète est dans l'onglet Verbes). */
+const FLASH_IN_LESSON = 4
 
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -86,8 +93,15 @@ export default function App() {
   const startLesson = async () => {
     const { parts, hard, goal } = await lessonParts(catalog)
     // Plafond du jour : au-delà, les leçons sont de l'entraînement, sans nouveaux mots.
-    const s = createLesson(parts, Date.now(), hard, goal.newLeft)
+    let s = createLesson(parts, Date.now(), hard, goal.newLeft)
     if (!s.items.length && !s.pending.length) return
+    // Verbes : jusqu'à 2 questions entendues, et une écoute éclair une leçon sur deux.
+    const cards = await getCards()
+    const data = verbData()
+    const known = knownVerbs(catalog.items, cards, data, verbOf)
+    const rng = mulberry32(s.createdAt & 0xffffffff)
+    const flash = known.length >= 2 && rng() < 0.5 ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
+    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash)
     await saveSession(s)
     setSession(s)
   }

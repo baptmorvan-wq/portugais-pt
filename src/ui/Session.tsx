@@ -5,12 +5,14 @@ import {
   applyTriage,
   introducedCount,
   markIntroduced,
+  markExtraDone,
   markMatchDone,
   markReminded,
   peekStep,
   progress,
   skipStep,
   type SessionState,
+  type LessonExtra,
   type SItem,
   type Step,
 } from '../core/session'
@@ -18,8 +20,12 @@ import { buildExercise, canCloze, canOrder, chooseType, distractorLevel, type Ex
 import { mulberry32 } from '../core/rng'
 import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
+import type { FlashQ } from '../core/lessonVerbs'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, recordVerbCard, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
+import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
+import { Flash, type FlashScore } from './Flash'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -38,8 +44,6 @@ interface Props {
   onStartLearn: (target: number) => void
   onStartLesson: () => void
 }
-
-let speechPausedUntil = 0
 
 export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: Props) {
   const { catalog, settings } = useApp()
@@ -94,14 +98,19 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   const step: Step = useMemo(() => peekStep(state), [state])
 
+  // « Je ne peux pas écouter / parler » : 15 minutes sans son ou sans micro (bandeau pour réactiver).
+  const [pauses, setPauses] = useState(0)
+  useEffect(() => onPauseChange(() => setPauses((n) => n + 1)), [])
+
   const caps = useMemo(
     () => ({
-      audio: canSpeak(),
-      speech: settings.speechExercises && (sttSupported() || recorderSupported()) && Date.now() > speechPausedUntil,
+      audio: canSpeak() && !isPaused('audio'),
+      speech: settings.speechExercises && (sttSupported() || recorderSupported()) && !isPaused('mic'),
       typing: settings.typingExercises,
+      voice: !isPaused('mic'),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [settings, state.step],
+    [settings, state.step, pauses],
   )
 
   const exercise: Exercise | null = useMemo(() => {
@@ -127,12 +136,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     shownAt.current = Date.now()
   }, [exercise])
 
-  const onResult = useCallback(
-    async (r: Result) => {
-      if (!exercise) return
-      const ms = r.ms ?? Date.now() - shownAt.current
-      setResult(r)
-      if (r.correct) {
+  /** Points, série de bonnes réponses et sons (même habillage pour les mots et les verbes). */
+  const award = (correct: boolean) => {
+      if (correct) {
         stats.current.correct++
         const c = combo + 1
         const pts = 10 + (c >= 3 ? 5 : 0)
@@ -155,6 +161,14 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         if (settings.sound) sfx.wrong()
         if (settings.haptics) vibrate([60, 40, 60])
       }
+  }
+
+  const onResult = useCallback(
+    async (r: Result) => {
+      if (!exercise) return
+      const ms = r.ms ?? Date.now() - shownAt.current
+      setResult(r)
+      award(r.correct)
       // Prononciation au micro : un objectif à part, qui ne compte pas pour la mémoire du mot.
       const neutral = exercise.type === 'speak'
       const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
@@ -251,6 +265,30 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     onExit()
   }
 
+  /** Question de verbe de la leçon : enregistrée dans les cartes de verbes (planning partagé avec l'onglet Verbes). */
+  const onVerbDone = async (index: number, e: Extract<LessonExtra, { kind: 'verb' }>, a: VerbAnswer) => {
+    award(a.ok)
+    try {
+      await recordVerbCard(e.item.cardId, a.grade, a.ok, new Date(), { mode: a.mode === 'choix' ? 'choix' : 'oral', tense: e.item.tense, given: a.given, ms: a.ms })
+    } catch (err) {
+      setError('Erreur d’enregistrement : ' + String(err))
+    }
+    stopAudio()
+    setState((s) => markExtraDone(s, index))
+  }
+  const onFlashDone = (index: number, sc: FlashScore) => {
+    stats.current.correct += sc.ok
+    stats.current.wrong += sc.total - sc.ok
+    stats.current.xp += sc.ok * 5
+    setXp((x) => x + sc.ok * 5)
+    setState((s) => markExtraDone(s, index))
+  }
+  const flashAt = useRef<{ index: number; k: number }>({ index: -1, k: 0 })
+  const nextFlash = (index: number, qs: FlashQ[]) => () => {
+    if (flashAt.current.index !== index) flashAt.current = { index, k: 0 }
+    return qs[flashAt.current.k++] ?? null
+  }
+
   if (step.kind === 'done') {
     return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartLesson={onStartLesson} />
   }
@@ -296,6 +334,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         </span>
       </div>
       {error && <div className="notice err">{error}</div>}
+      <PauseBanner key={pauses} />
       <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>
         {(step.kind === 'intro' || step.kind === 'reminder') && catalog.byId.get(step.id) && (
           <IntroCard
@@ -321,9 +360,23 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             }}
           />
         )}
+        {step.kind === 'extra' &&
+          state.extras?.[step.index] &&
+          (() => {
+            const e = state.extras![step.index]
+            return e.kind === 'verb' ? (
+              <VerbQuestion item={e.item} isNew={e.isNew} onDone={(a) => void onVerbDone(step.index, e, a)} />
+            ) : (
+              <Flash next={nextFlash(step.index, e.qs)} onDone={(sc) => onFlashDone(step.index, sc)} />
+            )
+          })()}
         {exercise && !result && <WordBadge si={state.items.find((i) => i.id === exercise.item.id)} />}
         {exercise && renderExercise(exercise, !!result, onResult, () => {
-          speechPausedUntil = Date.now() + 15 * 60 * 1000
+          pause('mic')
+          setForced(settings.typingExercises ? 'type' : 'fr2pt')
+        }, () => {
+          pause('audio')
+          stopAudio()
           setForced('fr2pt')
         }, (state.items.find((i) => i.id === exercise.item.id)?.correct ?? 0) < 2 && !cards.get(exercise.item.id)?.learnedAt)}
         {step.kind === 'exercise' && !exercise && (
@@ -356,7 +409,7 @@ function isPractice(s: SessionState, id: string): boolean {
   return !!s.practice || !!s.items.find((i) => i.id === id)?.practice
 }
 
-function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, onSkip: () => void, showWord: boolean) {
+function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, onNoVoice: () => void, onNoAudio: () => void, showWord: boolean) {
   switch (ex.type) {
     case 'order':
       return <OrderExercise ex={ex} locked={locked} onResult={onResult} />
@@ -364,11 +417,11 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
     case 'say':
     case 'image':
-      return <SayExercise ex={ex} locked={locked} onResult={onResult} />
+      return <SayExercise ex={ex} locked={locked} onResult={onResult} onNoVoice={onNoVoice} />
     case 'speak':
-      return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onSkip} showWord={showWord} />
+      return <SpeakExercise ex={ex} locked={locked} onResult={onResult} onSkip={onNoVoice} showWord={showWord} />
     default:
-      return <ChoiceExercise ex={ex} locked={locked} onResult={onResult} />
+      return <ChoiceExercise ex={ex} locked={locked} onResult={onResult} onNoAudio={ex.type === 'listen' ? onNoAudio : undefined} />
   }
 }
 
@@ -578,6 +631,21 @@ function lessonSummary(stats: { learned: number; reviewed: number; practiced: nu
   ]
     .filter(Boolean)
     .join(' · ')
+}
+
+/** Son ou micro coupés pour 15 minutes : on peut les réactiver d'un toucher. */
+function PauseBanner() {
+  const off = (['audio', 'mic'] as const).filter((k) => isPaused(k))
+  if (!off.length) return null
+  return (
+    <div className="pause-banner" role="status">
+      {off.map((k) => (
+        <button key={k} className="pause-chip" onClick={() => resume(k)}>
+          {k === 'audio' ? '🔇 Sans son' : '🤫 Sans micro'} · <u>Réactiver</u>
+        </button>
+      ))}
+    </div>
+  )
 }
 
 /**

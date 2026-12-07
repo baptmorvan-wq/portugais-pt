@@ -18,6 +18,8 @@ export interface VerbEntry {
   irr?: [string, number][]
   /** Phrases d'entraînement par temps, une par personne : le temps se déduit du repère (ontem…). */
   phrases?: Record<string, (VerbPhrase | null)[]>
+  /** Autres situations pour les verbes courants (même temps, même personne) : la question change d'une fois à l'autre. */
+  more?: Record<string, (VerbPhrase | null)[][]>
 }
 export interface VerbPhrase {
   /** Phrase pt-PT complète (« Ontem fizemos o jantar. »). */
@@ -31,6 +33,8 @@ export interface VerbPhrase {
   /** « Réponds » (eu, nós) : question posée à « tu » / « vocês », et la réponse attendue. */
   q?: string
   a?: string
+  /** Écoute éclair : la même phrase sans repère de temps (« Ele fez o jantar. »). */
+  bare?: string
 }
 export interface Bridge {
   /** Case d'où se déduit le temps : [temps ou « infinitif », personne]. */
@@ -151,4 +155,13 @@ export function findVerbs(text: string, prefer?: string): VerbHit[] {
     if (ind.length) h.cells = ind
   }
   return [...hits.values()]
+}
+
+/** Toutes les phrases d'une case (temps × personne) : la situation de base puis les autres. */
+export function phrasesFor(v: VerbEntry, tense: string, person: number): VerbPhrase[] {
+  const out: VerbPhrase[] = []
+  const base = v.phrases?.[tense]?.[person]
+  if (base) out.push(base)
+  for (const row of v.more?.[tense] ?? []) if (row[person]) out.push(row[person]!)
+  return out
 }

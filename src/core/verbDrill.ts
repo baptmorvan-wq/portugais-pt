@@ -4,7 +4,7 @@
 // - « forme » pour une case irrégulière d'un verbe (fazer, passé, eu → fiz) : elle s'apprend telle quelle ;
 // - « motif » pour une case régulière (verbes en -ar, passé, nós → -ámos) : à chaque révision,
 //   un verbe différent du même groupe, pour que la règle se généralise.
-import { isIrregularCell, personMarker, shortTense, type VerbData, type VerbEntry, type VerbPhrase } from './verbs'
+import { isIrregularCell, personMarker, phrasesFor, shortTense, type VerbData, type VerbEntry, type VerbPhrase } from './verbs'
 import { isDue, Rating, type CardRecord, type Grade } from './srs'
 import { shuffle, type Rng } from './rng'
 import { stripAccents } from './text'
@@ -147,7 +147,9 @@ export function pickDrill(
         if (needPhrase && !v.phrases?.[tense]?.[person]) return
         const { id, kind } = cardIdFor(v, tense, person, data)
         const l = byCard.get(id) ?? []
-        const phrase = v.phrases?.[tense]?.[person] ?? undefined
+        // Une situation au hasard parmi celles du verbe : pas toujours la même phrase.
+        const all = phrasesFor(v, tense, person)
+        const phrase = all.length ? all[Math.floor(rng() * all.length)] : undefined
         l.push({ inf, tense, person, answer, cardId: id, kind, ...(phrase ? { phrase } : {}) })
         byCard.set(id, l)
       })
