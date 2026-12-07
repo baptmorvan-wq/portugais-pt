@@ -72,12 +72,23 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
       a.playbackRate = rate
       current = a
       a.onended = () => resolve()
-      a.onerror = () => {
-        // Fichier indisponible : on bascule sur la voix de l'appareil.
-        audioFiles.delete(h)
+      let fellBack = false
+      const fallback = () => {
+        if (fellBack) return
+        fellBack = true
         speakDevice(text, rate, opts.voiceURI).then(resolve)
       }
-      a.play().catch(() => speakDevice(text, rate, opts.voiceURI).then(resolve))
+      // Fichier momentanément indisponible : la voix de l'appareil prend le relais cette fois-ci
+      // (on ne l'écarte pas pour la suite : le réseau ou le cache peuvent revenir).
+      a.onerror = fallback
+      // iOS refuse parfois la lecture juste après le micro (le temps de rendre le haut-parleur) :
+      // on réessaie une fois avant de passer à la voix de l'appareil.
+      a.play().catch(() =>
+        setTimeout(() => {
+          if (current !== a) return resolve()
+          a.play().catch(fallback)
+        }, 250),
+      )
     })
   }
   return speakDevice(text, rate, opts.voiceURI)

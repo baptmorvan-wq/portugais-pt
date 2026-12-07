@@ -3,6 +3,11 @@
 // le micro après plus d'une minute sans l'utiliser. Tant qu'une capture reste ouverte, il ne
 // redemande pas : on garde donc le même flux (mis en sourdine entre deux usages) tant que l'app
 // est au premier plan, et on le ferme après un long moment sans s'en servir.
+//
+// Session audio d'iOS : pendant qu'on écoute, elle doit être en « lecture + enregistrement ».
+// Mais si on la laisse ainsi, l'iPhone joue ensuite les sons par l'écouteur du haut (très faible,
+// on croit qu'il n'y a plus de son) et peut bloquer les sons de l'app. On la remet donc en
+// « lecture » dès que plus personne n'écoute, puis on réveille les sons (voir feedback.ts).
 
 const KEEP_MS = 15 * 60 * 1000
 
@@ -10,19 +15,54 @@ let stream: MediaStream | null = null
 let pending: Promise<MediaStream> | null = null
 let idle: ReturnType<typeof setTimeout> | undefined
 let users = 0
+/** Écoutes en cours (micro partagé ou reconnaissance vocale). */
+let capturing = 0
+const restoredListeners = new Set<() => void>()
 
 type AudioSessionNav = { audioSession?: { type: string } }
 function setAudioSession(type: string) {
   try {
     const nav = navigator as unknown as AudioSessionNav
-    if (nav.audioSession) nav.audioSession.type = type
+    if (nav.audioSession && nav.audioSession.type !== type) nav.audioSession.type = type
   } catch {
     /* rien */
   }
 }
 
-function alive(s: MediaStream | null): s is MediaStream {
-  return !!s && s.getAudioTracks().some((t) => t.readyState === 'live')
+/** Vrai tant que quelque chose écoute le micro. */
+export function captureActive(): boolean {
+  return capturing > 0
+}
+
+/** Appelé chaque fois que la session audio repasse en « lecture » après une écoute. */
+export function onPlaybackRestored(cb: () => void): () => void {
+  restoredListeners.add(cb)
+  return () => restoredListeners.delete(cb)
+}
+
+/** Début d'une écoute : session audio en lecture + enregistrement. */
+export function beginCapture() {
+  capturing++
+  setAudioSession('play-and-record')
+}
+
+/** Fin d'une écoute : dès que plus rien n'écoute, on rend le son normal (haut-parleur). */
+export function endCapture() {
+  capturing = Math.max(0, capturing - 1)
+  if (capturing) return
+  setAudioSession('playback')
+  restoredListeners.forEach((cb) => {
+    try {
+      cb()
+    } catch {
+      /* rien */
+    }
+  })
+}
+
+function alive(s: MediaStream | null): boolean {
+  // Un flux « muted » a été coupé par iOS (appel, autre app, session audio…) : il n'enregistre plus rien.
+  return !!s && s.getAudioTracks().some((t) => t.readyState === 'live' && !t.muted)
 }
 
 /** Coupe vraiment le micro (le voyant orange s'éteint). */
@@ -30,15 +70,19 @@ export function closeMic() {
   clearTimeout(idle)
   stream?.getTracks().forEach((t) => t.stop())
   stream = null
-  users = 0
-  setAudioSession('playback')
+  if (users) {
+    users = 0
+    capturing = 0
+    endCapture()
+  }
 }
 
 /** Ouvre (ou réutilise) le micro. À rendre avec releaseMic() après usage. */
 export async function acquireMic(): Promise<MediaStream> {
   clearTimeout(idle)
-  setAudioSession('play-and-record')
+  beginCapture()
   if (!alive(stream)) {
+    stream?.getTracks().forEach((t) => t.stop())
     stream = null
     pending ??= navigator.mediaDevices
       .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
@@ -48,18 +92,21 @@ export async function acquireMic(): Promise<MediaStream> {
     try {
       stream = await pending
     } catch (e) {
-      if (!users) setAudioSession('playback')
+      endCapture()
       throw e
     }
   }
   users++
-  stream.getAudioTracks().forEach((t) => (t.enabled = true))
-  return stream
+  const s = stream as MediaStream
+  s.getAudioTracks().forEach((t) => (t.enabled = true))
+  return s
 }
 
 /** Fin d'usage : le micro passe en sourdine mais reste ouvert un moment. */
 export function releaseMic() {
-  users = Math.max(0, users - 1)
+  if (!users) return
+  users--
+  endCapture()
   if (users || !stream) return
   stream.getAudioTracks().forEach((t) => (t.enabled = false))
   clearTimeout(idle)

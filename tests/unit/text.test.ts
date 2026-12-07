@@ -50,6 +50,12 @@ describe('comparaison des réponses', () => {
     expect(bad.ok).toBe(false)
     expect(bad.words.find((w) => !w.found)?.word).toBe('certeza')
   })
+  it('accepte une dictée qui coupe ou colle les mots autrement', () => {
+    expect(compareSpeech(['guarda chuva'], ['guarda-chuva']).ok).toBe(true)
+    expect(compareSpeech(['Lembrar-se.'], ['lembrar-se']).ok).toBe(true)
+    expect(compareSpeech(['fim de semana'], ['fim-de-semana']).ok).toBe(true)
+    expect(compareSpeech(['guarda roupa'], ['guarda-chuva']).ok).toBe(false)
+  })
   it('découpe une phrase en tuiles', () => {
     expect(tokenize('Acho que vai chover.')).toEqual(['Acho', 'que', 'vai', 'chover'])
   })
