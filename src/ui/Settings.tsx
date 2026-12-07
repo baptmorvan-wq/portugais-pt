@@ -1,6 +1,7 @@
 import { TutorKeySetting } from './Tutor'
 import { useEffect, useRef, useState } from 'react'
-import { exportCSV, exportJSON, importCustomCSV, importJSON } from '../data/backup'
+import { exportCSV, importCustomCSV, importJSON } from '../data/backup'
+import { saveFile, saveFullBackup } from '../data/backupFile'
 import { db, requestPersistence } from '../data/db'
 import type { Settings as S } from '../data/repo'
 import { audioStatus, ptVoices, speak } from '../platform/tts'
@@ -126,24 +127,6 @@ function OfflineSetting() {
       )}
     </>
   )
-}
-
-async function saveFile(name: string, content: string, type: string) {
-  const file = new File([content], name, { type })
-  const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean }
-  if (nav.canShare?.({ files: [file] })) {
-    try {
-      await nav.share({ files: [file], title: name })
-      return
-    } catch {
-      /* annulé : on tente le téléchargement */
-    }
-  }
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(file)
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 
 function Toggle({ label, desc, value, onChange }: { label: string; desc?: string; value: boolean; onChange: (v: boolean) => void }) {
@@ -287,7 +270,7 @@ export function SettingsScreen() {
           {persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
           {!standalone && ' Attention : Safari et l’app installée ont chacun leurs données.'}
         </div>
-        <button className="btn ghost small" onClick={async () => saveFile(`fala-sauvegarde-${today}.json`, await exportJSON(), 'application/json')}>
+        <button className="btn ghost small" onClick={() => void saveFullBackup()}>
           Exporter une sauvegarde complète (JSON)
         </button>
         <button className="btn ghost small" onClick={async () => saveFile(`fala-vocabulaire-${today}.csv`, await exportCSV(catalog), 'text/csv')}>

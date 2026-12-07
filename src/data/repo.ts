@@ -63,10 +63,11 @@ export async function recordAnswer(
   given?: string,
   now = new Date(),
   practice = false,
-): Promise<void> {
-  await db.transaction('rw', db.cards, db.logs, db.days, async () => {
-    await db.logs.add({ itemId, at: now, exercise, correct, ms, given, ...(practice ? { practice: true } : {}) })
-    const rec = (await db.cards.get(itemId)) ?? newCardRecord(itemId, now)
+): Promise<AnswerUndo> {
+  return db.transaction('rw', db.cards, db.logs, db.days, async () => {
+    const logId = (await db.logs.add({ itemId, at: now, exercise, correct, ms, given, ...(practice ? { practice: true } : {}) })) as number
+    const prev = await db.cards.get(itemId)
+    const rec = prev ?? newCardRecord(itemId, now)
     await db.cards.put({
       ...rec,
       correct: rec.correct + (correct ? 1 : 0),
@@ -75,6 +76,27 @@ export async function recordAnswer(
       lastSeen: now,
     })
     await bumpDay(now, correct ? { correct: 1 } : { wrong: 1 })
+    return { logId, itemId, at: now, correct, prev }
+  })
+}
+
+/** De quoi effacer une réponse qui vient d'être enregistrée (erreur de manip, micro qui a mal compris). */
+export interface AnswerUndo {
+  logId: number
+  itemId: string
+  at: Date
+  correct: boolean
+  /** Le mot tel qu'il était avant cette réponse (absent : il n'existait pas encore). */
+  prev?: CardRecord
+}
+
+/** Efface une réponse : elle ne compte plus nulle part (mots difficiles, niveaux, statistiques, jour). */
+export async function undoAnswer(u: AnswerUndo): Promise<void> {
+  await db.transaction('rw', db.cards, db.logs, db.days, async () => {
+    await db.logs.delete(u.logId)
+    if (u.prev) await db.cards.put(u.prev)
+    else await db.cards.delete(u.itemId)
+    await bumpDay(u.at, u.correct ? { correct: -1 } : { wrong: -1 })
   })
 }
 

@@ -18,7 +18,7 @@ import { mulberry32 } from '../core/rng'
 import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -116,6 +116,11 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, forced, catalog])
 
+  // Dernière erreur enregistrée, qu'on peut encore effacer (« Erreur de manip »).
+  // Promesse : l'enregistrement de la réponse peut ne pas être fini quand on touche le bouton.
+  type Wrong = { undo: AnswerUndo; before: SessionState; id: string; type: string }
+  const lastWrong = useRef<Promise<Wrong | null>>(Promise.resolve(null))
+
   const shownAt = useRef(Date.now())
   useEffect(() => {
     shownAt.current = Date.now()
@@ -155,9 +160,14 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       // La réponse est enregistrée tout de suite : on sauvegarde aussi l'état qui en tient compte,
       // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
       saveSession(eff.state).catch((e) => setError(String(e)))
+      let settle: (w: Wrong | null) => void = () => undefined
+      lastWrong.current = new Promise((res) => (settle = res))
+      let wrong: Wrong | null = null
       try {
         const practice = neutral || isPractice(state, exercise.item.id)
-        await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), practice)
+        const undo = await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), practice)
+        // Une erreur que l'on n'a pas jugée soi-même peut être une erreur de manip ou un micro qui a mal compris.
+        if (!r.correct && !r.selfAssessed) wrong = { undo, before: state, id: exercise.item.id, type: exercise.type }
         if (!('finished' in eff) || !eff.finished) {
           // rien à enregistrer de plus
         } else if (practice) {
@@ -174,9 +184,22 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         setError('Erreur d’enregistrement : ' + String(e))
       }
       setPending(eff.state)
+      settle(wrong)
     },
     [exercise, state, settings, combo],
   )
+
+  /** « Erreur de manip » : la réponse fausse est effacée, le mot attend juste un peu. */
+  const undoWrong = useCallback(async () => {
+    const w = await lastWrong.current
+    if (!w) return
+    lastWrong.current = Promise.resolve(null)
+    await undoAnswer(w.undo).catch((e) => setError('Erreur d’enregistrement : ' + String(e)))
+    stats.current.wrong = Math.max(0, stats.current.wrong - 1)
+    const st = skipStep(w.before, w.id, w.type)
+    saveSession(st).catch((e) => setError(String(e)))
+    setPending(st)
+  }, [])
 
   const next = useCallback(() => {
     stopAudio()
@@ -285,7 +308,8 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
             onDone={async (errors) => {
               if (settings.sound) sfx.correct()
-              for (const id of step.ids) await recordAnswer(id, 'match', !errors.get(id), 0, undefined, new Date(), isPractice(state, id)).catch(() => undefined)
+              // Une erreur dans les paires est souvent un mauvais toucher : on ne la compte pas contre le mot.
+              for (const id of step.ids) if (!errors.get(id)) await recordAnswer(id, 'match', true, 0, undefined, new Date(), isPractice(state, id)).catch(() => undefined)
               setState((s) => markMatchDone(s))
             }}
           />
@@ -304,7 +328,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           </div>
         )}
       </div>
-      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} chosen={chosenItem(exercise, result.given, catalog.items)} />}
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} onUndo={!result.correct && !result.selfAssessed ? undoWrong : undefined} chosen={chosenItem(exercise, result.given, catalog.items)} />}
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">
