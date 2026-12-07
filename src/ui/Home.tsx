@@ -9,6 +9,7 @@ import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
+import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 
 interface Props {
   onLesson: () => void
@@ -35,10 +36,10 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
 
   const maxBar = Math.max(1, ...stats.recent.map((d) => d.learned + d.reviewed))
   const hour = new Date().getHours()
-  const todayDone = stats.today.learned + stats.today.reviewed + (stats.today.practiced ?? 0)
   const lessonsToday = stats.lessonsToday
+  const goal = stats.goal
   const reviews = Math.min(stats.due, LESSON_REVIEWS)
-  const fresh = Math.min(stats.remaining, stats.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
+  const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -80,8 +81,9 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
               {stats.remaining} à découvrir
             </div>
           </div>
-          <DailyRing done={todayDone} goal={DAILY_GOAL} />
+          <DailyRing goal={goal} />
         </div>
+        <GoalGauges goal={goal} />
 
         {saved ? (
           <button className="btn block cta" onClick={() => onResume(saved)}>
@@ -89,9 +91,9 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           </button>
         ) : (
           <button className="btn block cta lesson-cta" onClick={onLesson} disabled={stats.learned === 0 && stats.remaining === 0}>
-            <span>{lessonsToday === 0 ? 'Leçon du jour' : 'Encore une leçon'}</span>
+            <span>{lessonsToday === 0 && !goal.done ? 'Leçon du jour' : 'Encore une leçon'}</span>
             <small>
-              {[reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveaux mots` : '']
+              {[reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}` : '']
                 .filter(Boolean)
                 .join(' · ')}
             </small>
@@ -200,23 +202,73 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   )
 }
 
-/** Objectif quotidien indicatif (mots appris ou révisés), purement visuel. */
-const DAILY_GOAL = 20
-
-function DailyRing({ done, goal }: { done: number; goal: number }) {
+/**
+ * Objectif du jour (core/daily.ts) : l'anneau se remplit avec les révisions faites et les
+ * nouveaux mots appris, et se ferme quand la journée est finie.
+ */
+function DailyRing({ goal }: { goal: DailyGoal }) {
   const r = 40
   const c = 2 * Math.PI * r
-  const ratio = Math.min(1, done / goal)
+  const total = goal.reviewsTotal + goal.newDone + goal.newLeft
+  const ratio = goal.done || total === 0 ? 1 : Math.min(1, (goal.reviewsDone + goal.newDone) / total)
   return (
-    <div className={`ring${ratio >= 1 ? ' full' : ''}`} role="img" aria-label={`Aujourd’hui : ${done} mots travaillés sur un objectif de ${goal}`}>
+    <div className={`ring${goal.done ? ' full' : ''}`} role="img" aria-label={goal.done ? 'Objectif du jour atteint' : `Objectif du jour : ${Math.round(ratio * 100)} %`}>
       <svg viewBox="0 0 92 92">
         <circle className="track" cx="46" cy="46" r={r} fill="none" strokeWidth="9" />
         <circle className="fill" cx="46" cy="46" r={r} fill="none" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} />
       </svg>
       <div className="ring-label">
-        <b>{ratio >= 1 ? '✓' : done}</b>
-        <span>{ratio >= 1 ? 'objectif' : `/ ${goal} auj.`}</span>
+        <b>{goal.done ? '✓' : `${Math.round(ratio * 100)}%`}</b>
+        <span>{goal.done ? 'journée finie' : 'objectif'}</span>
       </div>
+    </div>
+  )
+}
+
+/** Les trois jauges de l'objectif du jour : révisions, nouveaux mots, réussite. */
+function GoalGauges({ goal }: { goal: DailyGoal }) {
+  const pct = goal.success === null ? null : Math.round(goal.success * 100)
+  const reviewsFull = goal.reviewsDone >= goal.reviewsTotal
+  const newFull = goal.newLeft === 0 && !goal.paused
+  const rows: { label: string; value: string; ratio: number; full: boolean; low?: boolean; mark?: number }[] = [
+    {
+      label: 'Révisions',
+      value: goal.reviewsTotal === 0 ? 'aucune' : `${goal.reviewsDone}/${goal.reviewsTotal}`,
+      ratio: goal.reviewsTotal === 0 ? 1 : goal.reviewsDone / goal.reviewsTotal,
+      full: reviewsFull,
+    },
+    {
+      label: 'Nouveaux mots',
+      value: goal.paused ? 'en pause' : `${goal.newDone}/${goal.newDone + goal.newLeft}`,
+      ratio: goal.paused ? 0 : goal.newDone + goal.newLeft === 0 ? 1 : goal.newDone / (goal.newDone + goal.newLeft),
+      full: newFull,
+    },
+    {
+      label: 'Réussite',
+      value: pct === null ? '–' : `${pct} %`,
+      ratio: pct === null ? 0 : pct / 100,
+      full: pct !== null && pct >= SUCCESS_GOAL * 100,
+      low: pct !== null && pct < SUCCESS_GOAL * 100,
+      mark: SUCCESS_GOAL,
+    },
+  ]
+  return (
+    <div className="goal-gauges" aria-label="Objectif du jour">
+      {rows.map((r) => (
+        <div key={r.label} className={`gauge${r.full ? ' full' : ''}${r.low ? ' low' : ''}`}>
+          <div className="gauge-head">
+            <span>{r.label}</span>
+            <b>
+              {r.value}
+              {r.full && r.label !== 'Réussite' ? ' ✓' : ''}
+            </b>
+          </div>
+          <div className="gauge-bar">
+            <i style={{ width: `${Math.round(Math.min(1, r.ratio) * 100)}%` }} />
+            {r.mark !== undefined && <em style={{ left: `${r.mark * 100}%` }} aria-hidden />}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

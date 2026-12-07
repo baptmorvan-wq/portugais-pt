@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { skipTriage } from './helpers'
 
 // Micro simulé par Chromium (bip de test) et Gemini simulé : on vérifie le parcours de la dictée.
 test.use({
@@ -29,6 +30,7 @@ test('dicter une question au robot remplit la case, puis on l’envoie', async (
   })
   await page.goto('/')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
+  await skipTriage(page)
   await page.getByRole('button', { name: 'Poser une question au robot' }).first().click()
 
   await page.getByRole('button', { name: 'Dicter ma question' }).click()

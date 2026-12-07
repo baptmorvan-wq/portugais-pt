@@ -58,6 +58,8 @@ export function canOrder(item: Item): boolean {
 
 /** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
 export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
+  // « Je connais déjà » : le prouver en le retrouvant de mémoire, sans indice.
+  if (si.known && item.kind !== 'forme') return 'say'
   const t = baseType(item, si, stability, caps, rng)
   // Faux ami : la reconnaissance du sens devient un « piège » (sûr / pas sûr), dès la 2e rencontre.
   if (trapOf(item.id) && (t === 'pt2fr' || t === 'fr2pt') && !(si.isNew && si.correct === 0) && si.lastEx !== 'trap' && rng() < 0.7) return 'trap'

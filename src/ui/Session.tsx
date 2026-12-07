@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   addPending,
   answer as applyAnswer,
+  applyTriage,
   introducedCount,
   markIntroduced,
   markMatchDone,
@@ -18,7 +19,7 @@ import { mulberry32 } from '../core/rng'
 import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -303,6 +304,12 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             onNext={() => (step.kind === 'intro' ? onIntro(step.id) : setState((s) => markReminded(s, step.id)))}
           />
         )}
+        {step.kind === 'triage' && (
+          <TriageScreen
+            items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
+            onDone={(known) => setState((s) => applyTriage(s, known))}
+          />
+        )}
         {step.kind === 'match' && (
           <MatchExercise
             items={step.ids.map((id) => catalog.byId.get(id)!).filter(Boolean)}
@@ -388,6 +395,7 @@ function DoneScreen({
   const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
   const [promoted, setPromoted] = useState<{ long: string[]; maitrise: string[] }>({ long: [], maitrise: [] })
   const [lessonsToday, setLessonsToday] = useState(0)
+  const [goalDone, setGoalDone] = useState(false)
   const [newLeft, setNewLeft] = useState(0)
   useEffect(() => {
     newWordsLeft(catalog).then(setNewLeft).catch(() => undefined)
@@ -400,6 +408,8 @@ function DoneScreen({
       recordLesson()
         .then(() => db.days.get(dayKey(new Date())))
         .then((d) => setLessonsToday(d?.lessons ?? 0))
+        .then(() => getStats(catalog))
+        .then((st) => setGoalDone(st.goal.done))
         .catch(() => undefined)
     }
     const ids = new Set(state.items.map((i) => i.id))
@@ -500,6 +510,11 @@ function DoneScreen({
             <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>. {hardChange.added.length > 1 ? 'Ils reviendront' : 'Il reviendra'} chaque jour jusqu’à ce que tu {hardChange.added.length > 1 ? 'les' : 'le'} réussisses.
           </div>
         )}
+        {goalDone && (
+          <div className="notice ok promo" style={{ marginTop: 16 }} role="status">
+            <b>Objectif du jour atteint.</b> Les prochaines leçons sont de l’entraînement, sans nouveaux mots.
+          </div>
+        )}
         {(state.practice || state.lesson) && (
           <button className="btn block cta" style={{ marginTop: 16 }} onClick={onStartLesson}>
             Encore une leçon
@@ -547,6 +562,7 @@ function testForcedType(item: Item): ExerciseType | undefined {
 /** Nouveau mot, révision à chaud (vu il y a quelques heures) ou premier rappel après la nuit. */
 function WordBadge({ si }: { si?: SItem }) {
   if (!si) return null
+  if (si.known) return <div className="new-badge known">Déjà connu ?</div>
   if (si.isNew) return <div className="new-badge">Nouveau mot</div>
   if (si.hot) return <div className="new-badge hot">À chaud</div>
   if (si.wake && si.correct + si.errors === 0) return <div className="new-badge wake">Après la nuit</div>
@@ -562,4 +578,44 @@ function lessonSummary(stats: { learned: number; reviewed: number; practiced: nu
   ]
     .filter(Boolean)
     .join(' · ')
+}
+
+/**
+ * « Je connais déjà » : avant les nouveaux mots de la leçon, on coche ceux qu'on sait déjà.
+ * Chacun sera vérifié par un rappel de mémoire ; les autres sont appris normalement.
+ */
+function TriageScreen({ items, onDone }: { items: Item[]; onDone: (known: string[]) => void }) {
+  const [known, setKnown] = useState<Set<string>>(new Set())
+  const toggle = (id: string) =>
+    setKnown((k) => {
+      const n = new Set(k)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
+  return (
+    <>
+      <div className="ex-label">Tes prochains mots</div>
+      <div className="ex-title">Touche ceux que tu connais déjà.</div>
+      <div className="triage-list" role="group" aria-label="Prochains mots">
+        {items.map((it) => {
+          const on = known.has(it.id)
+          return (
+            <button key={it.id} className={`triage-item${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggle(it.id)}>
+              <span className="triage-check" aria-hidden>
+                {on ? '✓' : ''}
+              </span>
+              <span className="triage-words">
+                <b lang="pt-PT">{it.pt}</b>
+                <span>{it.fr}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      <button className="btn block" style={{ marginTop: 'auto' }} onClick={() => onDone([...known])}>
+        {known.size ? `Vérifier ${known.size} mot${known.size > 1 ? 's' : ''} et continuer` : 'Je ne les connais pas, on continue'}
+      </button>
+    </>
+  )
 }
