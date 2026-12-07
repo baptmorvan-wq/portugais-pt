@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { exportCSV, importCustomCSV, importJSON } from '../data/backup'
 import { saveFile, saveFullBackup } from '../data/backupFile'
 import { db, requestPersistence } from '../data/db'
-import type { Settings as S } from '../data/repo'
+import { NEW_PER_DAY_CHOICES, type Settings as S } from '../data/repo'
 import { audioStatus, ptVoices, speak } from '../platform/tts'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -207,6 +207,18 @@ export function SettingsScreen() {
         <Toggle label="Avancer automatiquement" desc="Passe tout seul à la suite après une bonne réponse simple (jamais quand il y a une explication à lire). Désactivé : tu appuies sur Continuer." value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
         <Toggle label="Exercices à l’oral" desc="Prononcer des mots (micro)" value={settings.speechExercises} onChange={(v) => set({ speechExercises: v })} />
         <Toggle label="Exercices au clavier" desc="Rares, seulement pour les mots bien connus" value={settings.typingExercises} onChange={(v) => set({ typingExercises: v })} />
+        <div className="setting">
+          <div>
+            <div style={{ fontWeight: 700 }}>Nouveaux mots par jour</div>
+            <div className="chips" style={{ marginTop: 6 }}>
+              {NEW_PER_DAY_CHOICES.map((n) => (
+                <button key={n} className="chip" aria-pressed={settings.newPerDay === n} onClick={() => set({ newPerDay: n })}>
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <h2>Audio</h2>

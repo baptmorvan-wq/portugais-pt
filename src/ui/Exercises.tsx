@@ -1046,8 +1046,18 @@ export function itemContext(item: Item, where: string): string {
 export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
   const say = useSpeak()
   const [shown, setShown] = useState(false)
-  useEffect(() => setShown(false), [ex])
+  // Chrono arrêté quand on touche « Voir la réponse » : le temps de lire la réponse ne compte pas.
+  const startedAt = useRef(Date.now())
+  const thinkMs = useRef<number | undefined>(undefined)
+  useEffect(() => {
+    setShown(false)
+    startedAt.current = Date.now()
+    thinkMs.current = undefined
+  }, [ex])
   const reveal = () => {
+    // Au moins 2,5 s : une auto-évaluation ne donne jamais « Facile » au moteur (seule une réponse
+    // écrite, vérifiée par l'app, le peut).
+    thinkMs.current = Math.max(2500, Date.now() - startedAt.current)
     setShown(true)
     void say(ex.item.pt).catch(() => undefined)
   }
@@ -1087,13 +1097,13 @@ export function SayExercise({ ex, locked, onResult }: { ex: Exercise; locked: bo
             Tu l’avais ?
           </div>
           <div className="choices say-grade">
-            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true })}>
+            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true, ms: thinkMs.current })}>
               ✅ Je savais
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: true, given: 'presque', selfAssessed: true, ms: 15000 })}>
               🤏 Presque
             </button>
-            <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true })}>
+            <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true, ms: thinkMs.current })}>
               ❌ Raté
             </button>
           </div>

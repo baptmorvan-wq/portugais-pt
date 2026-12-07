@@ -92,8 +92,10 @@ export interface AnswerUndo {
 
 /** Efface une réponse : elle ne compte plus nulle part (mots difficiles, niveaux, statistiques, jour). */
 export async function undoAnswer(u: AnswerUndo): Promise<void> {
-  await db.transaction('rw', db.cards, db.logs, db.days, async () => {
+  await db.transaction('rw', [db.cards, db.logs, db.days, db.reviews], async () => {
     await db.logs.delete(u.logId)
+    // Si la réponse avait déjà changé le planning, la note FSRS disparaît aussi.
+    await db.reviews.where('itemId').equals(u.itemId).filter((r) => new Date(r.at).getTime() >= new Date(u.at).getTime()).delete()
     if (u.prev) await db.cards.put(u.prev)
     else await db.cards.delete(u.itemId)
     await bumpDay(u.at, u.correct ? { correct: -1 } : { wrong: -1 })
@@ -102,7 +104,7 @@ export async function undoAnswer(u: AnswerUndo): Promise<void> {
 
 /** Le mot est validé pour la session : mise à jour de son planning FSRS. */
 export async function recordFinished(si: SItem, now = new Date()): Promise<CardRecord> {
-  return db.transaction('rw', db.cards, db.days, db.logs, async () => {
+  return db.transaction('rw', [db.cards, db.days, db.logs, db.reviews], async () => {
     const rec = (await db.cards.get(si.id)) ?? newCardRecord(si.id, now)
     const wasLearned = !!rec.learnedAt
     const grade = gradeFromOutcome(!wasLearned, {
@@ -112,6 +114,7 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
       recall: ['fr2pt', 'type', 'order', 'say', 'image'].includes(si.firstType ?? ''),
     })
     let next = applyGrade(rec, grade, now)
+    await db.reviews.add({ itemId: si.id, at: now, rating: grade, state: rec.fsrs.state })
     // Mot difficile : il revient dès le lendemain, quel que soit l'intervalle FSRS,
     // jusqu'à ce qu'il sorte de la liste des mots difficiles.
     if (wasLearned && (await isHard(si.id))) {
@@ -326,6 +329,25 @@ export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (i
   return out
 }
 
+export const NEW_PER_DAY_CHOICES = [5, 10, 15, 20]
+/** Au-delà de ce nombre de révisions à faire, plus de nouveaux mots : on rattrape d'abord (règle d'Anki). */
+export const BACKLOG_STOP = 30
+
+/** Nouveaux mots encore permis aujourd'hui (0 si trop de révisions attendent). */
+export function newWordsAllowed(learnedToday: number, due: number, newPerDay: number): number {
+  if (due > BACKLOG_STOP) return 0
+  return Math.max(0, newPerDay - learnedToday)
+}
+
+/** Nouveaux mots encore permis aujourd'hui, d'après la base. */
+export async function newWordsLeft(catalog: Catalog, now = new Date()): Promise<number> {
+  const p = await getProgress()
+  const hard = new Set(hardIds(p.diff, p.cards, catalog))
+  const due = dueIds(p.cards, catalog, now, hard, p.memory).length
+  const today = await db.days.get(dayKey(now))
+  return newWordsAllowed(today?.learned ?? 0, due, (await getSettings()).newPerDay)
+}
+
 /** Premier jour où la série compte les leçons terminées (et non plus une simple réponse). */
 export const LESSON_STREAK_FROM = '2026-12-06'
 
@@ -337,7 +359,9 @@ export async function lessonParts(catalog: Catalog, now = new Date()) {
   const hot = hotIds(p.cards, catalog, now).slice(0, LESSON_HOT)
   const practice = practiceIds(p, catalog, LESSON_SIZE, now).filter((id) => !hot.includes(id))
   const resume = unfinishedIds(p.cards, catalog)
-  const fresh = nextNewIds(p.cards, catalog, 5, {}, new Set(resume))
+  const today = await db.days.get(dayKey(now))
+  const allowed = newWordsAllowed(today?.learned ?? 0, due.length, (await getSettings()).newPerDay)
+  const fresh = allowed > 0 ? nextNewIds(p.cards, catalog, Math.min(5, allowed), {}, new Set(resume)) : []
   // Mots appris la veille : leur première révision est le rappel au réveil.
   const wake = due.filter((id) => {
     const c = p.cards.get(id)
@@ -362,6 +386,8 @@ export interface Stats {
   byMastery: Record<string, number>
   /** Mots difficiles (beaucoup d'erreurs récentes), les moins réussis d'abord. */
   hard: string[]
+  /** Nouveaux mots encore permis aujourd'hui. */
+  newLeft: number
 }
 
 export async function getStats(catalog: Catalog, now = new Date()): Promise<Stats> {
@@ -409,11 +435,14 @@ export async function getStats(catalog: Catalog, now = new Date()): Promise<Stat
     growth.push({ day: k, total: learnedDates.filter((x) => x <= k).length })
   }
 
+  const due = dueIds(cards, catalog, now, new Set(hard), memory).length
+  const newLeft = newWordsAllowed(dayMap.get(dayKey(now))?.learned ?? 0, due, (await getSettings()).newPerDay)
   return {
     learned: learnedCards.length,
     mastered: byMastery.maitrise,
     learning: learnedCards.length - byMastery.maitrise,
-    due: dueIds(cards, catalog, now, new Set(hard), memory).length,
+    due,
+    newLeft,
     remaining: catalog.items.length - valid.length,
     streak,
     lessonsToday: dayMap.get(dayKey(now))?.lessons ?? 0,
@@ -463,6 +492,8 @@ export interface Settings {
   successSound: string
   /** Petit son « paire trouvée » (exercice Associer). */
   pairSound: string
+  /** Nombre maximum de nouveaux mots par jour (comme Anki : la charge de révisions suit ce rythme). */
+  newPerDay: number
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -478,6 +509,7 @@ export const DEFAULT_SETTINGS: Settings = {
   slowRate: 0.7,
   successSound: 'snd-notif',
   pairSound: 'snd-toggle',
+  newPerDay: 10,
 }
 
 export async function getSettings(): Promise<Settings> {
@@ -525,8 +557,9 @@ export async function recordVerbCard(
   now = new Date(),
   log?: { mode: string; tense: string; given?: string; ms?: number },
 ): Promise<CardRecord> {
-  return db.transaction('rw', db.cards, db.logs, db.days, async () => {
+  return db.transaction('rw', [db.cards, db.logs, db.days, db.reviews], async () => {
     const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
+    await db.reviews.add({ itemId: id, at: now, rating: grade, state: rec.fsrs.state })
     const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now }, grade, now)
     await db.cards.put(next)
     // Journal : sert aux statistiques (réussite par temps verbal) et compte pour la série du jour.

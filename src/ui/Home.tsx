@@ -38,7 +38,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const todayDone = stats.today.learned + stats.today.reviewed + (stats.today.practiced ?? 0)
   const lessonsToday = stats.lessonsToday
   const reviews = Math.min(stats.due, LESSON_REVIEWS)
-  const fresh = Math.min(stats.remaining, stats.learned === 0 ? 5 : LESSON_NEW)
+  const fresh = Math.min(stats.remaining, stats.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
