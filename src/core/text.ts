@@ -137,15 +137,20 @@ export interface SpeechResult {
  */
 export function compareSpeech(transcripts: string[], accepted: string[]): SpeechResult {
   let best: SpeechResult = { ok: false, score: 0, words: [], closest: accepted[0] ?? '' }
+  // La dictée coupe ou colle parfois les mots autrement (« guarda chuva », « lembrarse ») :
+  // tirets = espaces, et une phrase identique une fois les espaces retirés compte juste.
+  const toWords = (s: string) => stripAccents(normalize(s)).replace(/-/g, ' ').split(' ').filter(Boolean)
   for (const a of accepted) {
-    const expWords = stripAccents(normalize(a)).split(' ').filter(Boolean)
+    const expWords = toWords(a)
+    const shown = normalize(a).replace(/-/g, ' ').split(' ').filter(Boolean)
     for (const t of transcripts) {
-      const said = stripAccents(normalize(t)).split(' ').filter(Boolean)
+      if (loose(t) && loose(t) === loose(a)) return { ok: true, score: 1, words: shown.map((w) => ({ word: w, found: true })), closest: a }
+      const said = toWords(t)
       const pool = [...said]
       const words: WordDiff[] = expWords.map((w, i) => {
         const idx = pool.findIndex((s) => s === w || (w.length >= 5 && levenshtein(s, w) <= 1))
         if (idx >= 0) pool.splice(idx, 1)
-        return { word: normalize(a).split(' ').filter(Boolean)[i] ?? w, found: idx >= 0 }
+        return { word: shown[i] ?? w, found: idx >= 0 }
       })
       const score = expWords.length ? words.filter((w) => w.found).length / expWords.length : 0
       if (score > best.score) best = { ok: score >= 0.8, score, words, closest: a }

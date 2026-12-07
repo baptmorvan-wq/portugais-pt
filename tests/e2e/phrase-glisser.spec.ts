@@ -18,7 +18,8 @@ async function reachOrder(page: Page) {
     await page.goto('/')
     await page.getByRole('button', { name: /mots$/ }).first().click()
     for (let i = 0; i < 300; i++) {
-      if (await line.count()) return line
+      // Une phrase pas encore corrigée (playStep peut en avoir résolu une juste avant).
+      if ((await line.count()) && !(await page.locator('.sheet').count())) return line
       const k = await playStep(page)
       if (k === 'done') break
     }

@@ -1,19 +1,33 @@
 // Sons (Web Audio, générés : aucun fichier) et vibrations.
 // Les vibrations n'existent pas dans Safari sur iPhone : on ne les simule pas.
 
+import { captureActive, onPlaybackRestored } from './mic'
+
 let ctx: AudioContext | null = null
+
+type AudioSessionNav = { audioSession?: { type: string } }
+/** iOS 17+ : session « lecture » = haut-parleur à plein volume, et le bouton silencieux ne coupe pas les sons. */
+function playbackSession() {
+  try {
+    const nav = navigator as unknown as AudioSessionNav
+    // Pendant une écoute, on n'y touche pas (sinon le micro serait coupé).
+    if (nav.audioSession && !captureActive() && nav.audioSession.type !== 'playback') nav.audioSession.type = 'playback'
+  } catch {
+    /* rien */
+  }
+}
+
+function newContext(): AudioContext {
+  const C = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  return new C()
+}
 
 function audio(): AudioContext | null {
   try {
     // iOS peut fermer le contexte audio (rare) : on en recrée un.
     if (ctx && (ctx.state as string) === 'closed') ctx = null
-    if (!ctx) {
-      const nav = navigator as unknown as { audioSession?: { type: string } }
-      // iOS 17+ : évite que le bouton silencieux coupe les sons de l'app.
-      if (nav.audioSession) nav.audioSession.type = 'playback'
-      const C = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-      ctx = new C()
-    }
+    playbackSession()
+    if (!ctx) ctx = newContext()
     // iOS met le contexte en pause (« suspended ») ou l'« interrompt » (« interrupted ») après la
     // lecture d'un enregistrement, un appel ou un passage en arrière-plan : on le relance à chaque fois.
     if (ctx.state !== 'running') void ctx.resume().catch(() => undefined)
@@ -184,6 +198,43 @@ export function soundDiagnostics() {
   }
 }
 
+/**
+ * Après le micro, iOS laisse souvent le contexte audio bloqué (« interrupted ») : plus aucun son
+ * jusqu'à la relance de l'app. On le relance, et s'il reste bloqué on en crée un neuf (les sons
+ * déjà décodés restent utilisables).
+ */
+let stuck = false
+function wakeAudio() {
+  if (!ctx) return
+  playbackSession()
+  const old = ctx
+  if (old.state === 'running') {
+    // Même « running », iOS peut avoir perdu la sortie : un son vide la reconnecte.
+    silentKick(old)
+    return
+  }
+  stuck = true
+  void old.resume().catch(() => undefined)
+  setTimeout(() => {
+    if (ctx !== old || old.state === 'running' || captureActive()) {
+      stuck = false
+      return
+    }
+    try {
+      void old.close().catch(() => undefined)
+    } catch {
+      /* rien */
+    }
+    try {
+      ctx = newContext()
+    } catch {
+      ctx = null
+    }
+    stuck = false
+  }, 400)
+}
+if (typeof window !== 'undefined') onPlaybackRestored(wakeAudio)
+
 // Retour au premier plan : on relance le contexte audio pour le prochain son.
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
@@ -232,7 +283,11 @@ export const sfx = {
   unlock() {
     const c = audio()
     if (!c) return
-    if (c.state !== 'running') silentKick(c)
+    if (c.state !== 'running') {
+      silentKick(c)
+      // « interrupted » : état bloqué d'iOS, que resume() ne débloque pas toujours.
+      if ((c.state as string) === 'interrupted' && !stuck && !captureActive()) wakeAudio()
+    }
     preload()
   },
 }

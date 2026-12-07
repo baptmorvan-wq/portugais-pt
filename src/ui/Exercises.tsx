@@ -642,24 +642,37 @@ export function SpeakExercise({
   const [fallback, setFallback] = useState<string | null>(sttSupported() ? null : 'Ton navigateur ne propose pas la reconnaissance vocale.')
   const [recUrl, setRecUrl] = useState<string | null>(null)
   const recorder = useRef<{ stop: () => Promise<string> } | null>(null)
+  /** Ce que la reconnaissance a compris au premier essai raté (on laisse réessayer une fois). */
+  const [misheard, setMisheard] = useState<string | null>(null)
+  /** La reconnaissance peut être relancée (échec passager, pas un refus ni une absence). */
+  const [canRetry, setCanRetry] = useState(false)
 
   useEffect(() => {
     setPhase('idle')
     setHint(showWord)
     setRecUrl(null)
+    setMisheard(null)
     return () => cancelListening()
   }, [ex, showWord])
 
   const listen = async () => {
     setPhase('listening')
+    setFallback(null)
     const out = await listenOnce({ timeoutMs: 10000, accept: (t) => compareSpeech(t, ex.accepted).score >= 1 })
     if (out.kind === 'result') {
       const res = compareSpeech(out.transcripts, ex.accepted)
+      // La dictée se trompe souvent sur un mot isolé : un premier raté donne droit à un second essai.
+      if (!res.ok && misheard === null) {
+        setMisheard(out.transcripts[0] ?? '')
+        setPhase('idle')
+        return
+      }
       setPhase('result')
       onResult({ correct: res.ok, given: out.transcripts[0], speech: res })
       return
     }
     setPhase('idle')
+    setCanRetry(out.kind === 'nothing' || out.kind === 'timeout' || out.kind === 'error')
     if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie en parlant juste après avoir touché le micro, ou enregistre-toi ci-dessous.')
     else if (out.kind === 'timeout')
       setFallback('La reconnaissance vocale de l’iPhone n’a rien renvoyé (problème connu d’iOS). Utilise l’enregistrement ci-dessous.')
@@ -717,7 +730,11 @@ export function SpeakExercise({
             {phase === 'listening' ? '■' : <IconMic />}
           </button>
           <p className="muted small" style={{ textAlign: 'center' }}>
-            {phase === 'listening' ? 'Je t’écoute… je valide dès que tu as fini' : 'Touche le micro puis parle'}
+            {phase === 'listening'
+              ? 'Je t’écoute… je valide dès que tu as fini'
+              : misheard !== null
+                ? `J’ai compris « ${misheard} ». Réessaie une fois, en articulant.`
+                : 'Touche le micro puis parle'}
           </p>
         </>
       )}
@@ -725,6 +742,11 @@ export function SpeakExercise({
       {fallback && (
         <div className="stack" style={{ marginTop: 8 }}>
           <div className="notice">{fallback}</div>
+          {canRetry && sttSupported() && phase !== 'recording' && (
+            <button className="btn ghost small" onClick={listen} disabled={locked}>
+              Réessayer avec le micro
+            </button>
+          )}
           {recorderSupported() ? (
             <>
               <p className="small muted" style={{ margin: 0 }}>
