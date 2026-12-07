@@ -18,7 +18,7 @@ import { mulberry32 } from '../core/rng'
 import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -388,6 +388,11 @@ function DoneScreen({
   const [hardChange, setHardChange] = useState<{ cleared: string[]; added: string[] }>({ cleared: [], added: [] })
   const [promoted, setPromoted] = useState<{ long: string[]; maitrise: string[] }>({ long: [], maitrise: [] })
   const [lessonsToday, setLessonsToday] = useState(0)
+  const [newLeft, setNewLeft] = useState(0)
+  useEffect(() => {
+    newWordsLeft(catalog).then(setNewLeft).catch(() => undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useEffect(() => {
     if (settings.sound) sfx.complete()
     saveSession(null)
@@ -500,21 +505,15 @@ function DoneScreen({
             Encore une leçon
           </button>
         )}
-        {!state.lesson && !state.practice && (
+        {!state.lesson && !state.practice && newLeft > 0 && (
         <div className="card" style={{ textAlign: 'left', marginTop: 16 }}>
-          <b>{state.practice ? 'Ou de nouveaux mots ?' : state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
-          <p className="small muted" style={{ marginTop: 4 }}>
-            Pas de quota : choisis combien tu veux en découvrir. Tu peux t’arrêter à tout moment.
-          </p>
+          <b>{state.mode === 'review' ? 'On continue avec de nouveaux mots ?' : 'Encore quelques mots ?'}</b>
           <div className="chips" style={{ marginTop: 8 }}>
-            {[5, 10, 20].map((n) => (
+            {[...[5, 10].filter((n) => n < newLeft), newLeft].map((n) => (
               <button key={n} className="chip" onClick={() => onStartLearn(n)}>
                 {n} mots
               </button>
             ))}
-            <button className="chip" onClick={() => onStartLearn(Infinity)}>
-              Sans limite
-            </button>
           </div>
         </div>
         )}

@@ -17,6 +17,20 @@ export interface AnswerLog {
   tense?: string
 }
 
+/**
+ * Note donnée au moteur FSRS (une ligne chaque fois que le planning d'un mot change).
+ * Sert plus tard à ajuster FSRS à la mémoire de l'utilisateur (optimiseur).
+ */
+export interface ReviewLog {
+  id?: number
+  itemId: string
+  at: Date
+  /** 1 À revoir, 2 Difficile, 3 Correct, 4 Facile. */
+  rating: number
+  /** État FSRS avant la note : 0 nouveau, 1 apprentissage, 2 révision, 3 réapprentissage. */
+  state: number
+}
+
 export interface DayStat {
   /** AAAA-MM-JJ (heure locale) */
   day: string
@@ -69,6 +83,7 @@ export class AppDB extends Dexie {
   custom!: Table<Item, string>
   dialogues!: Table<{ id: string; completedAt: Date; score: number; best: number }, string>
   tutorQueue!: Table<QueuedQuestion, number>
+  reviews!: Table<ReviewLog, number>
 
   constructor(name = 'portugais-pt') {
     super(name)
@@ -83,6 +98,8 @@ export class AppDB extends Dexie {
     })
     // Version 2 : file d'attente des questions au robot (hors ligne).
     this.version(2).stores({ tutorQueue: '++id, status, conv' })
+    // Version 3 : journal des notes FSRS (pour ajuster le moteur plus tard).
+    this.version(3).stores({ reviews: '++id, itemId, at' })
   }
 }
 
