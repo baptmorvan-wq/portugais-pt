@@ -29,6 +29,8 @@ export interface Exercise {
   tiles?: string[]
   /** Autres mots du cours : les taper tels quels reste une erreur (exercice écrit). */
   others?: string[]
+  /** Réponses « presque » : proches du sens, comptées justes avec un rappel du mot attendu. */
+  near?: string[]
   /** Image (emoji) à nommer à voix haute. */
   image?: string
   /** Faux ami : le sens qu'un francophone devine à tort. */
@@ -293,7 +295,7 @@ export function buildExercise(
       return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
     }
     case 'type':
-      return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers) }
+      return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers), near: item.near ?? [] }
     case 'speak':
     case 'say':
       return { ...base, answer: item.pt }

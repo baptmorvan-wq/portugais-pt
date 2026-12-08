@@ -16,6 +16,10 @@
     "fr": "Pose ton manteau sur la chaise."
    },
    "cloze": "Põe",
+   "near": [
+    "colocar",
+    "meter"
+   ],
    "note": "Irrégulier : eu ponho, tu pões, ele põe. Passé : pus, pôs. « Pôr a mesa » = mettre la table."
   },
   {
@@ -52,6 +56,9 @@
     "fr": "Tu veux prendre un café ?"
    },
    "cloze": "Queres",
+   "near": [
+    "desejar"
+   ],
    "note": "Pour commander poliment : « Queria um café, se faz favor » (je voudrais)."
   },
   {
@@ -92,6 +99,10 @@
    "alt": [
     "ter que"
    ],
+   "near": [
+    "dever",
+    "precisar de"
+   ],
    "note": "Au Portugal, « ter de » est la forme correcte ; « ter que » s’entend aussi à l’oral."
   },
   {
@@ -111,6 +122,11 @@
     "fr": "J’ai besoin de te parler."
    },
    "cloze": "Preciso de",
+   "near": [
+    "necessitar",
+    "necessitar de",
+    "ter de"
+   ],
    "note": "Au Portugal, on garde « de », même devant un verbe : preciso de sair. Sans « de », c’est brésilien."
   },
   {
@@ -129,6 +145,9 @@
     "fr": "Je vais essayer d’arriver à l’heure."
    },
    "cloze": "tentar",
+   "near": [
+    "experimentar"
+   ],
    "note": "« A horas » = à l’heure. Essayer un vêtement se dit « experimentar »."
   },
   {
@@ -147,6 +166,10 @@
     "fr": "Je n’arrive pas à dormir avec ce bruit."
    },
    "cloze": "consigo",
+   "near": [
+    "ser capaz de",
+    "poder"
+   ],
    "note": "Très fréquent à l’oral. Irrégulier : eu consigo, tu consegues."
   },
   {
@@ -168,6 +191,12 @@
    "alt": [
     "pensar que"
    ],
+   "near": [
+    "achar",
+    "pensar",
+    "julgar que",
+    "acreditar que"
+   ],
    "note": "« Acho que sim » = je pense que oui. « O que é que achas? » = qu’en penses-tu ?"
   },
   {
@@ -186,6 +215,9 @@
     "fr": "Attends-moi, j’arrive !"
    },
    "cloze": "Espera",
+   "alt": [
+    "aguardar"
+   ],
    "note": "On dit « esperar por alguém ». « Estou à espera » = j’attends. Esperar veut aussi dire « espérer »."
   },
   {
@@ -240,6 +272,12 @@
     "fr": "Enlève tes chaussures avant d’entrer."
    },
    "cloze": "Tira",
+   "alt": [
+    "retirar"
+   ],
+   "near": [
+    "remover"
+   ],
    "note": "Aussi : tirar uma fotografia (prendre une photo), tirar um curso (faire des études)."
   },
   {
@@ -258,6 +296,9 @@
     "fr": "J’ai laissé les clés à la maison."
    },
    "cloze": "Deixei",
+   "near": [
+    "largar"
+   ],
    "note": "« Deixar de » + verbe = arrêter de : deixei de fumar."
   },
   {
@@ -277,7 +318,12 @@
    },
    "cloze": "Lembras-te",
    "alt": [
-    "lembrar-se"
+    "lembrar-se",
+    "recordar-se"
+   ],
+   "near": [
+    "lembrar",
+    "recordar"
    ],
    "note": "Au Portugal, le pronom se met après le verbe : lembro-me, lembras-te. Mais avec « não » : não me lembro."
   },
@@ -324,6 +370,10 @@
     "irritado",
     "furioso"
    ],
+   "near": [
+    "aborrecido",
+    "enervado"
+   ],
    "note": "Avec estar (état passager) : estar zangado com alguém. « Chateado » est aussi très courant."
   },
   {
@@ -346,6 +396,10 @@
     "chateada",
     "irritada",
     "furiosa"
+   ],
+   "near": [
+    "aborrecida",
+    "enervada"
    ]
   },
   {
@@ -367,6 +421,10 @@
    "alt": [
     "estafado"
    ],
+   "near": [
+    "exausto",
+    "esgotado"
+   ],
    "note": "Féminin : cansada. Épuisé : estafado, ou « estou morto de cansaço »."
   },
   {
@@ -387,6 +445,11 @@
    "cloze": "Não tenho a certeza",
    "alt": [
     "não tenho bem a certeza"
+   ],
+   "near": [
+    "não sei",
+    "não estou certo",
+    "não estou seguro"
    ],
    "note": "Au Portugal : « ter a certeza », avec l’article (au Brésil : ter certeza). « Tens a certeza? » = tu es sûr ?"
   },
@@ -544,6 +607,11 @@
    "alt": [
     "gostar"
    ],
+   "near": [
+    "adorar",
+    "amar",
+    "gostar muito de"
+   ],
    "note": "Toujours avec « de » : gosto de café. « Gostava de… » = j’aimerais."
   },
   {
@@ -583,6 +651,10 @@
     "fr": "Tu me donnes ton numéro ?"
    },
    "cloze": "Dás-me",
+   "near": [
+    "oferecer",
+    "entregar"
+   ],
    "note": "« Dá para… » = c’est possible de… : dá para ir a pé (on peut y aller à pied)."
   },
   {
@@ -599,7 +671,13 @@
     "pt": "Viste o jogo ontem?",
     "fr": "Tu as vu le match hier ?"
    },
-   "cloze": "Viste"
+   "cloze": "Viste",
+   "alt": [
+    "olhar"
+   ],
+   "near": [
+    "observar"
+   ]
   },
   {
    "id": "v.ficar",
@@ -616,6 +694,9 @@
     "fr": "Où sont les toilettes ?"
    },
    "cloze": "fica",
+   "near": [
+    "permanecer"
+   ],
    "note": "Fica em… = se trouve à. Fico em casa = je reste chez moi. Fiquei contente = j’ai été content."
   },
   {
@@ -634,7 +715,11 @@
    },
    "cloze": "Pensava que",
    "alt": [
-    "achava que"
+    "achava que",
+    "julgava que"
+   ],
+   "near": [
+    "acreditava que"
    ]
   },
   {
@@ -652,6 +737,9 @@
     "fr": "Je viens de rentrer à la maison."
    },
    "cloze": "Acabei de",
+   "near": [
+    "terminei de"
+   ],
    "note": "Acabar de + infinitif = venir de. « Acabámos de jantar » = on vient de dîner."
   },
   {
@@ -669,7 +757,11 @@
     "pt": "Vou contigo? Depende da hora.",
     "fr": "Je viens avec toi ? Ça dépend de l’heure."
    },
-   "cloze": "Depende"
+   "cloze": "Depende",
+   "near": [
+    "depende de",
+    "é relativo"
+   ]
   },
   {
    "id": "e.naotivetempo",
@@ -686,7 +778,11 @@
     "pt": "Desculpa, não tive tempo de te ligar.",
     "fr": "Désolé, je n’ai pas eu le temps de t’appeler."
    },
-   "cloze": "não tive tempo"
+   "cloze": "não tive tempo",
+   "near": [
+    "não tenho tempo",
+    "não tive oportunidade"
+   ]
   },
   {
    "id": "e.oquequeresdizer",
@@ -727,6 +823,11 @@
    "alt": [
     "talvez"
    ],
+   "near": [
+    "provavelmente",
+    "possivelmente",
+    "quiçá"
+   ],
    "note": "Typiquement portugais et très fréquent à l’oral, plus que « talvez »."
   },
   {
@@ -745,6 +846,10 @@
     "fr": "À quelle heure tu sors du travail ?"
    },
    "cloze": "sais",
+   "near": [
+    "ir embora",
+    "partir"
+   ],
    "note": "Irrégulier : eu saio, tu sais, ele sai."
   },
   {
@@ -780,6 +885,9 @@
     "fr": "Je reviens tout de suite !"
    },
    "cloze": "Volto",
+   "alt": [
+    "regressar"
+   ],
    "note": "Voltar a + infinitif = refaire : voltei a ligar (j’ai rappelé)."
   },
   {
@@ -802,6 +910,11 @@
     "tá bem",
     "combinado"
    ],
+   "near": [
+    "de acordo",
+    "pode ser",
+    "certo"
+   ],
    "note": "À l’oral : « tá bem ». « Combinado! » = c’est entendu !"
   },
   {
@@ -823,6 +936,12 @@
     "com certeza",
     "claro que sim"
    ],
+   "near": [
+    "sem dúvida",
+    "obviamente",
+    "evidentemente",
+    "pois claro"
+   ],
    "note": "« Com certeza » est très utilisé au Portugal, surtout dans les commerces."
   },
   {
@@ -843,6 +962,11 @@
    "alt": [
     "pois"
    ],
+   "near": [
+    "é verdade",
+    "exatamente",
+    "exato"
+   ],
    "note": "« Pois » et « pois é » ponctuent toutes les conversations au Portugal."
   },
   {
@@ -861,6 +985,10 @@
     "fr": "Bon, alors on se voit demain."
    },
    "cloze": "Pronto",
+   "near": [
+    "então",
+    "bem"
+   ],
    "note": "Aussi adjectif : estou pronto = je suis prêt."
   },
   {
@@ -879,7 +1007,8 @@
    },
    "cloze": "não percebi",
    "alt": [
-    "não entendi"
+    "não entendi",
+    "não compreendi"
    ]
   },
   {
@@ -901,6 +1030,10 @@
    "alt": [
     "pode repetir?"
    ],
+   "near": [
+    "podes dizer outra vez?",
+    "repete"
+   ],
    "note": "Au vouvoiement : pode repetir?"
   },
   {
@@ -921,6 +1054,10 @@
    "cloze": "Como é que se diz",
    "alt": [
     "como se diz?"
+   ],
+   "near": [
+    "como é que se chama?",
+    "como se chama?"
    ]
   },
   {
@@ -941,6 +1078,9 @@
    "cloze": "O que quer dizer",
    "alt": [
     "o que significa?"
+   ],
+   "near": [
+    "o que é isso?"
    ]
   },
   {
@@ -961,6 +1101,10 @@
    "alt": [
     "como estás?"
    ],
+   "near": [
+    "como vai?",
+    "como está?"
+   ],
    "note": "Réponse typique : « Tudo, e contigo? » (Oui, et toi ?)."
   },
   {
@@ -977,7 +1121,14 @@
     "pt": "Como correu o exame? Mais ou menos.",
     "fr": "Comment s’est passé l’examen ? Bof."
    },
-   "cloze": "Mais ou menos"
+   "cloze": "Mais ou menos",
+   "alt": [
+    "assim-assim"
+   ],
+   "near": [
+    "nem por isso",
+    "razoável"
+   ]
   },
   {
    "id": "e.comocorreu",
@@ -995,6 +1146,10 @@
     "fr": "Comment s’est passé l’entretien ?"
    },
    "cloze": "Como correu",
+   "alt": [
+    "como foi?",
+    "como é que foi?"
+   ],
    "note": "Correr bem / mal = bien / mal se passer : correu tudo bem."
   },
   {
@@ -1014,7 +1169,8 @@
    },
    "cloze": "se faz favor",
    "alt": [
-    "por favor"
+    "por favor",
+    "faz favor"
    ],
    "note": "Typique du Portugal. À l’oral, ça sonne comme « s’fáfavor »."
   },
@@ -1036,6 +1192,10 @@
    "alt": [
     "muito obrigado"
    ],
+   "near": [
+    "obrigada",
+    "agradecido"
+   ],
    "note": "Une femme dit « obrigada ». Réponse : « de nada »."
   },
   {
@@ -1056,6 +1216,12 @@
    "alt": [
     "desculpe"
    ],
+   "near": [
+    "perdão",
+    "lamento",
+    "peço desculpa",
+    "com licença"
+   ],
    "note": "Au vouvoiement : desculpe. Pour passer : com licença."
   },
   {
@@ -1073,6 +1239,10 @@
     "fr": "Je peux m’asseoir ici ? Je vous en prie."
    },
    "cloze": "Faça favor",
+   "near": [
+    "à vontade",
+    "esteja à vontade"
+   ],
    "note": "Aussi pour attirer l’attention d’un serveur."
   },
   {
@@ -1093,6 +1263,11 @@
    "alt": [
     "até depois"
    ],
+   "near": [
+    "até amanhã",
+    "até breve",
+    "adeus"
+   ],
    "note": "« Até já » = à tout de suite."
   },
   {
@@ -1109,7 +1284,11 @@
     "pt": "Estou a chegar, até já!",
     "fr": "J’arrive, à tout de suite !"
    },
-   "cloze": "até já"
+   "cloze": "até já",
+   "near": [
+    "até logo",
+    "até breve"
+   ]
   },
   {
    "id": "m.onde",
@@ -1126,6 +1305,9 @@
     "fr": "Où se trouve la gare ?"
    },
    "cloze": "Onde",
+   "near": [
+    "aonde"
+   ],
    "note": "Avec un mouvement : aonde / para onde vais?"
   },
   {
@@ -1231,6 +1413,10 @@
    "cloze": "Quanto custa",
    "alt": [
     "quanto é?"
+   ],
+   "near": [
+    "qual é o preço?",
+    "quanto fica?"
    ]
   },
   {
@@ -1248,7 +1434,11 @@
     "pt": "A que horas abre o museu?",
     "fr": "À quelle heure ouvre le musée ?"
    },
-   "cloze": "A que horas"
+   "cloze": "A que horas",
+   "near": [
+    "que horas?",
+    "quando?"
+   ]
   },
   {
    "id": "e.oque",
@@ -1268,6 +1458,10 @@
    "cloze": "O quê",
    "alt": [
     "como?"
+   ],
+   "near": [
+    "desculpa?",
+    "diga?"
    ]
   },
   {
@@ -1285,6 +1479,11 @@
     "fr": "Il vient à la fête ? Je pense que oui."
    },
    "cloze": "Acho que sim",
+   "alt": [
+    "penso que sim",
+    "julgo que sim",
+    "creio que sim"
+   ],
    "note": "Le contraire : acho que não."
   },
   {
@@ -1302,6 +1501,10 @@
     "fr": "Alors, on y va ?"
    },
    "cloze": "Então",
+   "near": [
+    "portanto",
+    "por isso"
+   ],
    "note": "Le mot de liaison le plus fréquent à l’oral au Portugal."
   },
   {
@@ -1318,7 +1521,12 @@
     "pt": "Queria ir, mas não posso.",
     "fr": "Je voudrais y aller, mais je ne peux pas."
    },
-   "cloze": "mas"
+   "cloze": "mas",
+   "near": [
+    "porém",
+    "contudo",
+    "só que"
+   ]
   },
   {
    "id": "m.porque2",
@@ -1334,7 +1542,12 @@
     "pt": "Não fui porque estava doente.",
     "fr": "Je n’y suis pas allé parce que j’étais malade."
    },
-   "cloze": "porque"
+   "cloze": "porque",
+   "near": [
+    "pois",
+    "visto que",
+    "já que"
+   ]
   },
   {
    "id": "m.ja",
@@ -1351,6 +1564,10 @@
     "fr": "Tu as déjà fini ?"
    },
    "cloze": "Já",
+   "near": [
+    "agora",
+    "imediatamente"
+   ],
    "note": "« Já vou! » = j’arrive ! « Já não » = ne… plus."
   },
   {
@@ -1384,7 +1601,10 @@
     "pt": "Eu também gosto de jazz.",
     "fr": "Moi aussi j’aime le jazz."
    },
-   "cloze": "também"
+   "cloze": "também",
+   "near": [
+    "igualmente"
+   ]
   },
   {
    "id": "e.tambemnao",
@@ -1400,7 +1620,10 @@
     "pt": "Não gosto de peixe. Eu também não.",
     "fr": "Je n’aime pas le poisson. Moi non plus."
    },
-   "cloze": "também não"
+   "cloze": "também não",
+   "alt": [
+    "nem eu"
+   ]
   },
   {
    "id": "e.naofazmal",
@@ -1419,7 +1642,12 @@
    },
    "cloze": "Não faz mal",
    "alt": [
-    "não há problema"
+    "não há problema",
+    "não é grave",
+    "não tem mal"
+   ],
+   "near": [
+    "não tem importância"
    ]
   },
   {
@@ -1440,7 +1668,12 @@
    "cloze": "Tanto faz",
    "alt": [
     "é igual",
-    "é-me igual"
+    "é-me igual",
+    "tanto me faz"
+   ],
+   "near": [
+    "não importa",
+    "como quiseres"
    ]
   },
   {
@@ -1457,7 +1690,12 @@
     "pt": "Vou mudar-me para o Porto. A sério?",
     "fr": "Je vais déménager à Porto. Sérieux ?"
    },
-   "cloze": "A sério"
+   "cloze": "A sério",
+   "near": [
+    "verdade?",
+    "mesmo?",
+    "não acredito"
+   ]
   },
   {
    "id": "e.japgora",
@@ -1475,6 +1713,10 @@
     "fr": "Au fait, tu sais où se trouve la pharmacie ?"
    },
    "cloze": "Já agora",
+   "near": [
+    "a propósito",
+    "por falar nisso"
+   ],
    "note": "Très portugais, pour enchaîner sur un autre sujet."
   },
   {
@@ -1495,6 +1737,10 @@
    "alt": [
     "olhe"
    ],
+   "near": [
+    "ouve",
+    "escuta"
+   ],
    "note": "Au vouvoiement : olhe. Littéralement « regarde »."
   },
   {
@@ -1511,7 +1757,11 @@
     "pt": "Chego na sexta, ou seja, daqui a três dias.",
     "fr": "J’arrive vendredi, c’est-à-dire dans trois jours."
    },
-   "cloze": "ou seja"
+   "cloze": "ou seja",
+   "near": [
+    "isto é",
+    "quer dizer"
+   ]
   },
   {
    "id": "e.querdizer",
@@ -1528,7 +1778,12 @@
     "pt": "Ele chega amanhã… quer dizer, depois de amanhã.",
     "fr": "Il arrive demain… enfin, après-demain."
    },
-   "cloze": "quer dizer"
+   "cloze": "quer dizer",
+   "near": [
+    "ou seja",
+    "isto é",
+    "ou melhor"
+   ]
   },
   {
    "id": "e.apeteceme",
@@ -1548,6 +1803,10 @@
    "cloze": "Apetece-me",
    "alt": [
     "tenho vontade de"
+   ],
+   "near": [
+    "quero",
+    "gostava de"
    ],
    "note": "Tournure très portugaise. « Não me apetece » = je n’ai pas envie. « Apetece-te? » = ça te dit ?"
   },
@@ -1570,6 +1829,10 @@
    "alt": [
     "gostaria de"
    ],
+   "near": [
+    "queria",
+    "adorava"
+   ],
    "note": "Au Portugal on utilise l’imparfait pour exprimer un souhait poli."
   },
   {
@@ -1587,6 +1850,13 @@
     "fr": "Tu me manques."
    },
    "cloze": "Tenho saudades",
+   "alt": [
+    "sinto saudades",
+    "estou com saudades"
+   ],
+   "near": [
+    "sinto a tua falta"
+   ],
    "note": "« Ter saudades de » : regretter l’absence de quelqu’un ou de quelque chose."
   },
   {
@@ -1607,6 +1877,12 @@
    "alt": [
     "estou farta"
    ],
+   "near": [
+    "estou cansado",
+    "estou saturado",
+    "já chega",
+    "estou cheio"
+   ],
    "note": "Au féminin : estou farta."
   },
   {
@@ -1625,6 +1901,10 @@
     "fr": "Je suis en train de travailler, je te rappelle après."
    },
    "cloze": "Estou a trabalhar",
+   "near": [
+    "trabalho",
+    "ando a trabalhar"
+   ],
    "note": "Au Portugal : estar a + infinitif pour une action en cours (au Brésil : estou trabalhando)."
   },
   {
@@ -1641,7 +1921,13 @@
     "pt": "Estou à espera do autocarro.",
     "fr": "J’attends le bus."
    },
-   "cloze": "Estou à espera"
+   "cloze": "Estou à espera",
+   "alt": [
+    "estou a esperar"
+   ],
+   "near": [
+    "espero"
+   ]
   },
   {
    "id": "e.temrazao",
@@ -1658,6 +1944,11 @@
     "fr": "Tu as raison, il vaut mieux y aller en métro."
    },
    "cloze": "Tens razão",
+   "near": [
+    "é verdade",
+    "concordo",
+    "tens toda a razão"
+   ],
    "note": "Au vouvoiement : tem razão."
   },
   {
@@ -1678,6 +1969,11 @@
    "alt": [
     "estou de acordo"
    ],
+   "near": [
+    "de acordo",
+    "tens razão",
+    "é verdade"
+   ],
    "note": "Pas d’accord : não concordo."
   },
   {
@@ -1694,7 +1990,11 @@
     "pt": "Onde está o Pedro? Não faço ideia.",
     "fr": "Où est Pedro ? Aucune idée."
    },
-   "cloze": "Não faço ideia"
+   "cloze": "Não faço ideia",
+   "near": [
+    "não sei",
+    "sei lá"
+   ]
   },
   {
    "id": "e.naovalepena",
@@ -1711,6 +2011,10 @@
     "fr": "Ça ne vaut pas la peine d’y aller en voiture, il y a beaucoup de circulation."
    },
    "cloze": "Não vale a pena",
+   "near": [
+    "não compensa",
+    "não interessa"
+   ],
    "note": "Positif : vale a pena (ça vaut le coup)."
   },
   {
@@ -1729,7 +2033,12 @@
    },
    "cloze": "Na minha opinião",
    "alt": [
-    "acho que"
+    "acho que",
+    "a meu ver"
+   ],
+   "near": [
+    "para mim",
+    "penso que"
    ]
   },
   {
@@ -1746,7 +2055,12 @@
     "pt": "Parece-me que vai chover.",
     "fr": "Il me semble qu’il va pleuvoir."
    },
-   "cloze": "Parece-me que"
+   "cloze": "Parece-me que",
+   "near": [
+    "acho que",
+    "parece que",
+    "penso que"
+   ]
   },
   {
    "id": "e.eprecis",
@@ -1763,6 +2077,13 @@
     "fr": "Il faut réserver à l’avance."
    },
    "cloze": "É preciso",
+   "alt": [
+    "é necessário"
+   ],
+   "near": [
+    "temos de",
+    "tenho de"
+   ],
    "note": "« Não é preciso » = ce n’est pas la peine / pas nécessaire."
   },
   {
@@ -1784,6 +2105,10 @@
    "alt": [
     "deveria"
    ],
+   "near": [
+    "devo",
+    "tenho de"
+   ],
    "note": "Conseil ou regret. « Devias descansar » = tu devrais te reposer."
   },
   {
@@ -1802,6 +2127,9 @@
     "fr": "J’ai une de ces faims ! On va manger ?"
    },
    "cloze": "Tenho uma fome",
+   "alt": [
+    "estou com fome"
+   ],
    "note": "Soif : tenho sede. Sommeil : tenho sono. Peur : tenho medo."
   },
   {
@@ -1818,7 +2146,13 @@
     "pt": "Vou deitar-me, tenho imenso sono.",
     "fr": "Je vais me coucher, j’ai très sommeil."
    },
-   "cloze": "tenho imenso sono"
+   "cloze": "tenho imenso sono",
+   "alt": [
+    "estou com sono"
+   ],
+   "near": [
+    "estou cansado"
+   ]
   },
   {
    "id": "e.estoucompressa",
@@ -1837,6 +2171,10 @@
    "cloze": "estou com pressa",
    "alt": [
     "tenho pressa"
+   ],
+   "near": [
+    "estou atrasado",
+    "estou apressado"
    ]
   },
   {
@@ -1855,7 +2193,11 @@
    },
    "cloze": "De vez em quando",
    "alt": [
-    "às vezes"
+    "às vezes",
+    "por vezes"
+   ],
+   "near": [
+    "ocasionalmente"
    ]
   },
   {
@@ -1872,7 +2214,13 @@
     "pt": "Às vezes trabalho a partir de casa.",
     "fr": "Parfois je travaille depuis la maison."
    },
-   "cloze": "Às vezes"
+   "cloze": "Às vezes",
+   "alt": [
+    "por vezes"
+   ],
+   "near": [
+    "de vez em quando"
+   ]
   },
   {
    "id": "m.nunca",
@@ -1888,7 +2236,10 @@
     "pt": "Nunca fui aos Açores.",
     "fr": "Je ne suis jamais allé aux Açores."
    },
-   "cloze": "Nunca"
+   "cloze": "Nunca",
+   "alt": [
+    "jamais"
+   ]
   },
   {
    "id": "m.sempre",
@@ -1905,6 +2256,9 @@
     "fr": "Il arrive toujours en retard."
    },
    "cloze": "sempre",
+   "near": [
+    "constantemente"
+   ],
    "note": "« Sempre em frente » = tout droit."
   },
   {
@@ -1921,7 +2275,10 @@
     "pt": "Já não moro em Paris.",
     "fr": "Je n’habite plus à Paris."
    },
-   "cloze": "Já não"
+   "cloze": "Já não",
+   "near": [
+    "nunca mais"
+   ]
   },
   {
    "id": "e.daquia",
@@ -1940,6 +2297,10 @@
    "cloze": "daqui a",
    "alt": [
     "dentro de"
+   ],
+   "near": [
+    "em",
+    "depois de"
    ]
   },
   {
@@ -1957,6 +2318,9 @@
     "fr": "J’habite ici depuis deux ans."
    },
    "cloze": "há",
+   "near": [
+    "desde"
+   ],
    "note": "« Há » vient du verbe haver. « Há um mês » = il y a un mois."
   },
   {
@@ -2023,7 +2387,11 @@
     "pt": "Agora não posso, estou ocupado.",
     "fr": "Là je ne peux pas, je suis occupé."
    },
-   "cloze": "Agora"
+   "cloze": "Agora",
+   "near": [
+    "já",
+    "neste momento"
+   ]
   },
   {
    "id": "m.depois",
@@ -2040,7 +2408,14 @@
     "pt": "Primeiro jantamos e depois vamos ao cinema.",
     "fr": "D’abord on dîne et ensuite on va au cinéma."
    },
-   "cloze": "depois"
+   "cloze": "depois",
+   "alt": [
+    "a seguir"
+   ],
+   "near": [
+    "em seguida",
+    "mais tarde"
+   ]
   },
   {
    "id": "m.cedo",
@@ -2107,7 +2482,10 @@
     "pt": "A aula começa às nove.",
     "fr": "Le cours commence à neuf heures."
    },
-   "cloze": "começa"
+   "cloze": "começa",
+   "near": [
+    "iniciar"
+   ]
   },
   {
    "id": "v.acabar",
@@ -2126,6 +2504,10 @@
    "cloze": "acabei",
    "alt": [
     "terminar"
+   ],
+   "near": [
+    "concluir",
+    "finalizar"
    ]
   },
   {
@@ -2143,6 +2525,11 @@
     "fr": "Je pense à déménager."
    },
    "cloze": "pensar",
+   "near": [
+    "achar",
+    "refletir",
+    "considerar"
+   ],
    "note": "Pensar em = penser à."
   },
   {
@@ -2161,6 +2548,9 @@
     "fr": "Je ne t’entends pas bien, il y a beaucoup de bruit."
    },
    "cloze": "ouço",
+   "alt": [
+    "escutar"
+   ],
    "note": "Irrégulier : eu ouço."
   },
   {
@@ -2179,6 +2569,9 @@
     "fr": "Je me sens beaucoup mieux aujourd’hui."
    },
    "cloze": "Sinto-me",
+   "near": [
+    "sentir"
+   ],
    "note": "Irrégulier : eu sinto. « Sinto muito » = je suis désolé."
   },
   {
@@ -2196,6 +2589,10 @@
     "fr": "Je ne trouve pas mes clés."
    },
    "cloze": "encontro",
+   "near": [
+    "achar",
+    "descobrir"
+   ],
    "note": "Encontrar-se com alguém = retrouver quelqu’un."
   },
   {
@@ -2214,6 +2611,10 @@
     "fr": "Je vais commander une francesinha."
    },
    "cloze": "pedir",
+   "near": [
+    "encomendar",
+    "solicitar"
+   ],
    "note": "Pedir = demander quelque chose. Poser une question = perguntar. Irrégulier : eu peço."
   },
   {
@@ -2230,7 +2631,10 @@
     "pt": "Pergunta ao empregado onde é a saída.",
     "fr": "Demande au serveur où est la sortie."
    },
-   "cloze": "Pergunta"
+   "cloze": "Pergunta",
+   "near": [
+    "questionar"
+   ]
   },
   {
    "id": "v.pagar",
@@ -2263,7 +2667,10 @@
     "pt": "Tenho de comprar pão.",
     "fr": "Je dois acheter du pain."
    },
-   "cloze": "comprar"
+   "cloze": "comprar",
+   "near": [
+    "adquirir"
+   ]
   },
   {
    "id": "v.trabalhar",
@@ -2295,7 +2702,10 @@
     "pt": "Estudo engenharia na universidade.",
     "fr": "J’étudie l’ingénierie à l’université."
    },
-   "cloze": "Estudo"
+   "cloze": "Estudo",
+   "near": [
+    "aprender"
+   ]
   },
   {
    "id": "v.morar",
@@ -2314,6 +2724,9 @@
    "cloze": "Moro",
    "alt": [
     "viver"
+   ],
+   "near": [
+    "residir"
    ]
   },
   {
@@ -2347,7 +2760,10 @@
     "pt": "Pareces cansado.",
     "fr": "Tu as l’air fatigué."
    },
-   "cloze": "Pareces"
+   "cloze": "Pareces",
+   "near": [
+    "aparentar"
+   ]
   },
   {
    "id": "v.ajudar",
@@ -2363,7 +2779,11 @@
     "pt": "Podes ajudar-me com as malas?",
     "fr": "Tu peux m’aider avec les valises ?"
    },
-   "cloze": "ajudar-me"
+   "cloze": "ajudar-me",
+   "near": [
+    "apoiar",
+    "auxiliar"
+   ]
   },
   {
    "id": "v.ligar",
@@ -2383,6 +2803,9 @@
    "alt": [
     "telefonar"
    ],
+   "near": [
+    "chamar"
+   ],
    "note": "Au Portugal : ligar a alguém. Aussi « allumer » : ligar a luz."
   },
   {
@@ -2400,6 +2823,10 @@
     "fr": "Je vais prendre le bus de huit heures."
    },
    "cloze": "apanhar",
+   "near": [
+    "tomar",
+    "agarrar"
+   ],
    "note": "Au Portugal on « attrape » les transports : apanhar o comboio, o metro."
   },
   {
@@ -2416,7 +2843,10 @@
     "pt": "Passo pela tua casa às sete.",
     "fr": "Je passe chez toi à sept heures."
    },
-   "cloze": "Passo"
+   "cloze": "Passo",
+   "near": [
+    "atravessar"
+   ]
   },
   {
    "id": "v.perder",
@@ -2432,7 +2862,10 @@
     "pt": "Perdi o comboio!",
     "fr": "J’ai raté le train !"
    },
-   "cloze": "Perdi"
+   "cloze": "Perdi",
+   "near": [
+    "falhar"
+   ]
   },
   {
    "id": "v.jantar",
@@ -2450,6 +2883,9 @@
     "fr": "On dîne dehors ce soir ?"
    },
    "cloze": "jantar",
+   "near": [
+    "comer"
+   ],
    "note": "Déjeuner : almoçar. Petit-déjeuner : tomar o pequeno-almoço."
   },
   {
@@ -2466,7 +2902,10 @@
     "pt": "Já almoçaste?",
     "fr": "Tu as déjà déjeuné ?"
    },
-   "cloze": "almoçaste"
+   "cloze": "almoçaste",
+   "near": [
+    "comer"
+   ]
   },
   {
    "id": "v.beber",
@@ -2483,7 +2922,10 @@
     "pt": "Vamos beber um copo?",
     "fr": "On va boire un verre ?"
    },
-   "cloze": "beber"
+   "cloze": "beber",
+   "near": [
+    "tomar"
+   ]
   },
   {
    "id": "v.comer",
@@ -2516,6 +2958,9 @@
     "fr": "Tu as bien dormi ?"
    },
    "cloze": "Dormiste",
+   "near": [
+    "descansar"
+   ],
    "note": "Irrégulier : eu durmo."
   },
   {
@@ -2532,7 +2977,11 @@
     "pt": "Acordo todos os dias às sete.",
     "fr": "Je me réveille tous les jours à sept heures."
    },
-   "cloze": "Acordo"
+   "cloze": "Acordo",
+   "near": [
+    "despertar",
+    "levantar-se"
+   ]
   },
   {
    "id": "v.levantarse",
@@ -2548,7 +2997,11 @@
     "pt": "Hoje levantei-me tarde.",
     "fr": "Aujourd’hui je me suis levé tard."
    },
-   "cloze": "levantei-me"
+   "cloze": "levantei-me",
+   "near": [
+    "levantar",
+    "acordar"
+   ]
   },
   {
    "id": "v.abrir",
@@ -2597,6 +3050,9 @@
     "fr": "Je n’aime pas conduire à Lisbonne."
    },
    "cloze": "conduzir",
+   "alt": [
+    "guiar"
+   ],
    "note": "Au Brésil on dit « dirigir » : à éviter au Portugal."
   },
   {
@@ -2615,6 +3071,12 @@
     "fr": "Elle a trouvé un nouveau travail."
    },
    "cloze": "arranjou",
+   "near": [
+    "encontrar",
+    "obter",
+    "reparar",
+    "consertar"
+   ],
    "note": "Très portugais : arranjar trabalho (trouver), arranjar o carro (réparer), arranjar-se (se préparer)."
   },
   {
@@ -2636,6 +3098,10 @@
    "alt": [
     "reservar"
    ],
+   "near": [
+    "agendar",
+    "combinar"
+   ],
    "note": "Marcar uma mesa = réserver une table."
   },
   {
@@ -2654,6 +3120,10 @@
     "fr": "On a prévu de dîner à huit heures."
    },
    "cloze": "Combinámos",
+   "near": [
+    "marcar",
+    "acertar"
+   ],
    "note": "« Está combinado! » = c’est entendu ! Au passé, nós prend un accent au Portugal : combinámos."
   },
   {
@@ -2670,7 +3140,11 @@
     "pt": "Aproveita as férias!",
     "fr": "Profite de tes vacances !"
    },
-   "cloze": "Aproveita"
+   "cloze": "Aproveita",
+   "near": [
+    "desfrutar",
+    "gozar"
+   ]
   },
   {
    "id": "v.mudar",
@@ -2688,6 +3162,10 @@
     "fr": "J’ai déménagé le mois dernier."
    },
    "cloze": "Mudei",
+   "near": [
+    "alterar",
+    "trocar"
+   ],
    "note": "Mudar de casa = déménager. Mudar de ideias = changer d’avis."
   },
   {
@@ -2704,7 +3182,12 @@
     "pt": "Não te preocupes, vai correr bem.",
     "fr": "Ne t’inquiète pas, ça va bien se passer."
    },
-   "cloze": "Não te preocupes"
+   "cloze": "Não te preocupes",
+   "near": [
+    "preocupar",
+    "ralar-se",
+    "inquietar-se"
+   ]
   },
   {
    "id": "v.divertirse",
@@ -2722,6 +3205,10 @@
     "fr": "On s’est super bien amusés à la fête."
    },
    "cloze": "Divertimo-nos",
+   "near": [
+    "divertir",
+    "brincar"
+   ],
    "note": "« Imenso » = énormément, très portugais."
   },
   {
@@ -2771,6 +3258,9 @@
     "fr": "Tu joues au foot le week-end ?"
    },
    "cloze": "Jogas",
+   "near": [
+    "brincar"
+   ],
    "note": "Jouer d’un instrument : tocar."
   },
   {
@@ -2788,7 +3278,10 @@
     "pt": "Alugámos um carro para ir ao Algarve.",
     "fr": "On a loué une voiture pour aller en Algarve."
    },
-   "cloze": "Alugámos"
+   "cloze": "Alugámos",
+   "near": [
+    "arrendar"
+   ]
   },
   {
    "id": "v.ganhar",
@@ -2805,7 +3298,10 @@
     "pt": "Quem ganhou o jogo?",
     "fr": "Qui a gagné le match ?"
    },
-   "cloze": "ganhou"
+   "cloze": "ganhou",
+   "near": [
+    "vencer"
+   ]
   },
   {
    "id": "v.buscar",
@@ -2843,6 +3339,9 @@
     "fr": "On va au cinéma tout à l’heure. Tu es partant ?"
    },
    "cloze": "Alinhas",
+   "near": [
+    "aceitar"
+   ],
    "note": "Familier, très portugais. « Alinho! » = je suis partant !"
   },
   {
@@ -2861,6 +3360,13 @@
     "fr": "Excusez-moi, où sont les toilettes ?"
    },
    "cloze": "casa de banho",
+   "alt": [
+    "o quarto de banho"
+   ],
+   "near": [
+    "o wc",
+    "a sanita"
+   ],
    "note": "Au Brésil : banheiro. À éviter au Portugal."
   },
   {
@@ -2878,6 +3384,9 @@
     "fr": "Mon portable n’a plus de batterie."
    },
    "cloze": "telemóvel",
+   "near": [
+    "o telefone"
+   ],
    "note": "Au Brésil : celular. Au Portugal : telemóvel."
   },
   {
@@ -2929,6 +3438,9 @@
     "fr": "L’arrêt est juste en face."
    },
    "cloze": "paragem",
+   "near": [
+    "a estação"
+   ],
    "note": "Au Brésil : ponto de ônibus."
   },
   {
@@ -2946,7 +3458,11 @@
     "pt": "Já compraste os bilhetes para o concerto?",
     "fr": "Tu as déjà acheté les billets pour le concert ?"
    },
-   "cloze": "bilhetes"
+   "cloze": "bilhetes",
+   "near": [
+    "a entrada",
+    "o passe"
+   ]
   },
   {
    "id": "n.pequenoalmoco",
@@ -2979,7 +3495,10 @@
     "pt": "O almoço está pronto!",
     "fr": "Le déjeuner est prêt !"
    },
-   "cloze": "almoço"
+   "cloze": "almoço",
+   "near": [
+    "a refeição"
+   ]
   },
   {
    "id": "n.empregado",
@@ -2999,6 +3518,9 @@
    "alt": [
     "o empregado de mesa"
    ],
+   "near": [
+    "o funcionário"
+   ],
    "note": "Serveuse : a empregada."
   },
   {
@@ -3016,6 +3538,10 @@
     "fr": "L’addition, s’il vous plaît."
    },
    "cloze": "conta",
+   "near": [
+    "a fatura",
+    "o talão"
+   ],
    "note": "Aussi : le compte (bancaire)."
   },
   {
@@ -3033,6 +3559,10 @@
     "fr": "Vous pouvez apporter la carte, s’il vous plaît ?"
    },
    "cloze": "ementa",
+   "near": [
+    "o menu",
+    "a carta"
+   ],
    "note": "Au Brésil : cardápio."
   },
   {
@@ -3055,6 +3585,9 @@
     "um café",
     "um cimbalino"
    ],
+   "near": [
+    "um expresso"
+   ],
    "note": "À Porto on dit « um cimbalino », ailleurs simplement « um café »."
   },
   {
@@ -3072,7 +3605,11 @@
     "pt": "Ao pequeno-almoço tomo sempre um galão.",
     "fr": "Au petit-déjeuner je prends toujours un galão."
    },
-   "cloze": "galão"
+   "cloze": "galão",
+   "near": [
+    "um café com leite",
+    "uma meia de leite"
+   ]
   },
   {
    "id": "n.imperial",
@@ -3092,6 +3629,9 @@
    "cloze": "imperiais",
    "alt": [
     "um fino"
+   ],
+   "near": [
+    "uma cerveja"
    ],
    "note": "À Lisbonne : imperial. À Porto : fino."
   },
@@ -3211,6 +3751,10 @@
     "fr": "Il y a un distributeur près d’ici ?"
    },
    "cloze": "multibanco",
+   "near": [
+    "o cartão",
+    "a caixa automática"
+   ],
    "note": "Spécifique au Portugal : le réseau des distributeurs et le paiement par carte."
   },
   {
@@ -3228,6 +3772,10 @@
     "fr": "Je vais sortir avec des amis."
    },
    "cloze": "amigos",
+   "near": [
+    "o colega",
+    "o companheiro"
+   ],
    "note": "Amie : a amiga."
   },
   {
@@ -3245,6 +3793,9 @@
     "fr": "Son copain est très sympa."
    },
    "cloze": "namorado",
+   "near": [
+    "o companheiro"
+   ],
    "note": "Copine : a namorada."
   },
   {
@@ -3262,6 +3813,12 @@
     "fr": "Cette fille, c’est ma cousine."
    },
    "cloze": "rapariga",
+   "near": [
+    "a miúda",
+    "a jovem",
+    "a menina",
+    "a moça"
+   ],
    "note": "Neutre au Portugal, mais vulgaire au Brésil (où l’on dit moça)."
   },
   {
@@ -3278,7 +3835,12 @@
     "pt": "O rapaz do café é muito simpático.",
     "fr": "Le garçon du café est très sympa."
    },
-   "cloze": "rapaz"
+   "cloze": "rapaz",
+   "near": [
+    "o miúdo",
+    "o jovem",
+    "o moço"
+   ]
   },
   {
    "id": "n.miudo",
@@ -3298,6 +3860,11 @@
    "alt": [
     "a criança"
    ],
+   "near": [
+    "o garoto",
+    "o menino",
+    "o rapaz"
+   ],
    "note": "Très courant au Portugal (familier)."
   },
   {
@@ -3315,6 +3882,9 @@
     "fr": "Mes parents vivent à Bordeaux."
    },
    "cloze": "pais",
+   "near": [
+    "a família"
+   ],
    "note": "Attention : o país = le pays."
   },
   {
@@ -3332,6 +3902,9 @@
     "fr": "On se voit demain !"
    },
    "cloze": "A gente",
+   "near": [
+    "nós"
+   ],
    "note": "Familier. Au Portugal on utilise aussi beaucoup « nós »."
   },
   {
@@ -3348,7 +3921,10 @@
     "pt": "Tenho muito trabalho esta semana.",
     "fr": "J’ai beaucoup de travail cette semaine."
    },
-   "cloze": "trabalho"
+   "cloze": "trabalho",
+   "near": [
+    "o emprego"
+   ]
   },
   {
    "id": "n.emprego",
@@ -3365,6 +3941,10 @@
     "fr": "Je cherche un emploi."
    },
    "cloze": "emprego",
+   "near": [
+    "o trabalho",
+    "o cargo"
+   ],
    "note": "« À procura de » = à la recherche de."
   },
   {
@@ -3381,7 +3961,10 @@
     "pt": "A reunião foi adiada para amanhã.",
     "fr": "La réunion a été reportée à demain."
    },
-   "cloze": "reunião"
+   "cloze": "reunião",
+   "near": [
+    "o encontro"
+   ]
   },
   {
    "id": "n.aula",
@@ -3397,7 +3980,11 @@
     "pt": "Hoje não tenho aulas.",
     "fr": "Aujourd’hui je n’ai pas cours."
    },
-   "cloze": "aulas"
+   "cloze": "aulas",
+   "near": [
+    "o curso",
+    "a lição"
+   ]
   },
   {
    "id": "n.faculdade",
@@ -3413,7 +4000,10 @@
     "pt": "Vou almoçar na faculdade.",
     "fr": "Je vais déjeuner à la fac."
    },
-   "cloze": "faculdade"
+   "cloze": "faculdade",
+   "near": [
+    "a universidade"
+   ]
   },
   {
    "id": "n.exame",
@@ -3429,7 +4019,11 @@
     "pt": "Tenho um exame na segunda-feira.",
     "fr": "J’ai un examen lundi."
    },
-   "cloze": "exame"
+   "cloze": "exame",
+   "near": [
+    "o teste",
+    "a prova"
+   ]
   },
   {
    "id": "n.ferias",
@@ -3446,7 +4040,11 @@
     "pt": "Onde é que vais passar as férias?",
     "fr": "Où est-ce que tu vas passer les vacances ?"
    },
-   "cloze": "férias"
+   "cloze": "férias",
+   "near": [
+    "a folga",
+    "o feriado"
+   ]
   },
   {
    "id": "n.praia",
@@ -3478,7 +4076,10 @@
     "pt": "Vais à festa da Joana?",
     "fr": "Tu vas à la fête de Joana ?"
    },
-   "cloze": "festa"
+   "cloze": "festa",
+   "near": [
+    "a celebração"
+   ]
   },
   {
    "id": "n.jogo",
@@ -3494,7 +4095,10 @@
     "pt": "Vamos ver o jogo do Benfica?",
     "fr": "On va voir le match du Benfica ?"
    },
-   "cloze": "jogo"
+   "cloze": "jogo",
+   "near": [
+    "a partida"
+   ]
   },
   {
    "id": "n.tempo",
@@ -3511,6 +4115,9 @@
     "fr": "Il fait beau aujourd’hui."
    },
    "cloze": "tempo",
+   "near": [
+    "o clima"
+   ],
    "note": "« Não tenho tempo » = je n’ai pas le temps."
   },
   {
@@ -3564,6 +4171,9 @@
    "alt": [
     "um pouco"
    ],
+   "near": [
+    "um pedaço"
+   ],
    "note": "Très fréquent au Portugal : « um bocadinho » = un tout petit peu."
   },
   {
@@ -3581,6 +4191,9 @@
     "fr": "Tu as besoin de quelque chose ?"
    },
    "cloze": "coisa",
+   "near": [
+    "o objeto"
+   ],
    "note": "« Alguma coisa » = quelque chose. « Nada » = rien."
   },
   {
@@ -3597,7 +4210,11 @@
     "pt": "Não há problema nenhum.",
     "fr": "Il n’y a aucun problème."
    },
-   "cloze": "problema"
+   "cloze": "problema",
+   "near": [
+    "a questão",
+    "a dificuldade"
+   ]
   },
   {
    "id": "n.ideia",
@@ -3630,7 +4247,11 @@
     "pt": "Há muito barulho nesta rua.",
     "fr": "Il y a beaucoup de bruit dans cette rue."
    },
-   "cloze": "barulho"
+   "cloze": "barulho",
+   "near": [
+    "o ruído",
+    "o som"
+   ]
   },
   {
    "id": "n.transito",
@@ -3647,7 +4268,11 @@
     "pt": "Apanhei imenso trânsito.",
     "fr": "J’ai eu énormément de circulation."
    },
-   "cloze": "trânsito"
+   "cloze": "trânsito",
+   "near": [
+    "a circulação",
+    "a fila"
+   ]
   },
   {
    "id": "n.chave",
@@ -3697,6 +4322,10 @@
     "fr": "Il y a de la bière dans le frigo."
    },
    "cloze": "frigorífico",
+   "near": [
+    "o frigo",
+    "a geleira"
+   ],
    "note": "Au Brésil : geladeira."
   },
   {
@@ -3714,6 +4343,9 @@
     "fr": "L’écran de mon ordinateur s’est cassé."
    },
    "cloze": "ecrã",
+   "near": [
+    "o monitor"
+   ],
    "note": "Au Brésil : tela."
   },
   {
@@ -3730,7 +4362,10 @@
     "pt": "Tenho de ir ao médico.",
     "fr": "Je dois aller chez le médecin."
    },
-   "cloze": "médico"
+   "cloze": "médico",
+   "near": [
+    "o doutor"
+   ]
   },
   {
    "id": "n.constipacao",
@@ -3747,6 +4382,9 @@
     "fr": "J’ai attrapé un rhume."
    },
    "cloze": "constipação",
+   "near": [
+    "a gripe"
+   ],
    "note": "Faux ami ! Au Portugal, constipação = rhume (constipé = com prisão de ventre)."
   },
   {
@@ -3766,6 +4404,9 @@
    "cloze": "Dói-me",
    "alt": [
     "tenho dores de"
+   ],
+   "near": [
+    "tenho dor de"
    ],
    "note": "Pluriel : doem-me as costas (j’ai mal au dos)."
   },
@@ -3802,6 +4443,10 @@
     "fr": "On se retrouve à la pâtisserie du coin."
    },
    "cloze": "pastelaria",
+   "near": [
+    "o café",
+    "a padaria"
+   ],
    "note": "Lieu central de la vie quotidienne au Portugal."
   },
   {
@@ -3819,6 +4464,10 @@
     "fr": "Ce vin est très bon."
    },
    "cloze": "bom",
+   "near": [
+    "ótimo",
+    "excelente"
+   ],
    "note": "Féminin : boa. « Boa! » = super !"
   },
   {
@@ -3841,6 +4490,11 @@
     "bonito",
     "gira"
    ],
+   "near": [
+    "lindo",
+    "fixe",
+    "engraçado"
+   ],
    "note": "Très portugais et très fréquent. Féminin : gira."
   },
   {
@@ -3861,6 +4515,16 @@
    "cloze": "fixe",
    "alt": [
     "porreiro"
+   ],
+   "near": [
+    "ótimo",
+    "excelente",
+    "giro",
+    "simpático",
+    "bestial",
+    "espetacular",
+    "brutal",
+    "baril"
    ],
    "note": "Familier, typique du Portugal. « Porreiro » est un synonyme."
   },
@@ -3883,6 +4547,12 @@
    "alt": [
     "simpática",
     "querido"
+   ],
+   "near": [
+    "amável",
+    "gentil",
+    "fixe",
+    "porreiro"
    ]
   },
   {
@@ -3901,6 +4571,11 @@
     "fr": "Quelle barbe, le match a été annulé."
    },
    "cloze": "chato",
+   "near": [
+    "aborrecido",
+    "maçador",
+    "irritante"
+   ],
    "note": "Chateado = contrarié, fâché."
   },
   {
@@ -3921,6 +4596,11 @@
    "alt": [
     "é chato"
    ],
+   "near": [
+    "é aborrecido",
+    "é maçador",
+    "que seca"
+   ],
    "note": "Familier, typiquement portugais."
   },
   {
@@ -3937,7 +4617,12 @@
     "pt": "O teu amigo é tão engraçado!",
     "fr": "Ton ami est tellement drôle !"
    },
-   "cloze": "engraçado"
+   "cloze": "engraçado",
+   "near": [
+    "divertido",
+    "cómico",
+    "giro"
+   ]
   },
   {
    "id": "a.caro",
@@ -3955,6 +4640,9 @@
     "fr": "Ce restaurant est un peu cher."
    },
    "cloze": "caro",
+   "near": [
+    "dispendioso"
+   ],
    "note": "Pas cher : barato."
   },
   {
@@ -3972,7 +4660,11 @@
     "pt": "Em Portugal o café é muito barato.",
     "fr": "Au Portugal le café est très bon marché."
    },
-   "cloze": "barato"
+   "cloze": "barato",
+   "near": [
+    "económico",
+    "em conta"
+   ]
   },
   {
    "id": "a.facil",
@@ -3988,7 +4680,10 @@
     "pt": "O exame foi mais fácil do que pensava.",
     "fr": "L’examen était plus facile que je ne le pensais."
    },
-   "cloze": "fácil"
+   "cloze": "fácil",
+   "near": [
+    "simples"
+   ]
   },
   {
    "id": "a.dificil",
@@ -4004,7 +4699,10 @@
     "pt": "A pronúncia é difícil, mas vou conseguir.",
     "fr": "La prononciation est difficile, mais je vais y arriver."
    },
-   "cloze": "difícil"
+   "cloze": "difícil",
+   "near": [
+    "complicado"
+   ]
   },
   {
    "id": "a.cheio",
@@ -4021,6 +4719,10 @@
     "fr": "Le métro était bondé."
    },
    "cloze": "cheio",
+   "near": [
+    "lotado",
+    "completo"
+   ],
    "note": "« Estou cheio » = je n’ai plus faim."
   },
   {
@@ -4038,7 +4740,10 @@
     "pt": "Agora estou ocupado, falamos depois?",
     "fr": "Là je suis occupé, on en parle après ?"
    },
-   "cloze": "ocupado"
+   "cloze": "ocupado",
+   "near": [
+    "atarefado"
+   ]
   },
   {
    "id": "a.livre",
@@ -4054,7 +4759,11 @@
     "pt": "Estás livre no sábado?",
     "fr": "Tu es libre samedi ?"
    },
-   "cloze": "livre"
+   "cloze": "livre",
+   "near": [
+    "disponível",
+    "vago"
+   ]
   },
   {
    "id": "a.contente",
@@ -4074,6 +4783,10 @@
    "cloze": "contente",
    "alt": [
     "feliz"
+   ],
+   "near": [
+    "alegre",
+    "satisfeito"
    ]
   },
   {
@@ -4091,7 +4804,12 @@
     "pt": "Estou preocupado com o exame.",
     "fr": "Je suis inquiet pour l’examen."
    },
-   "cloze": "preocupado"
+   "cloze": "preocupado",
+   "near": [
+    "nervoso",
+    "ansioso",
+    "inquieto"
+   ]
   },
   {
    "id": "a.doente",
@@ -4108,7 +4826,11 @@
     "pt": "Hoje não vou trabalhar, estou doente.",
     "fr": "Aujourd’hui je ne vais pas travailler, je suis malade."
    },
-   "cloze": "doente"
+   "cloze": "doente",
+   "near": [
+    "maldisposto",
+    "indisposto"
+   ]
   },
   {
    "id": "a.certo",
@@ -4125,6 +4847,10 @@
     "fr": "C’est juste, c’est par ici."
    },
    "cloze": "certo",
+   "near": [
+    "correto",
+    "exato"
+   ],
    "note": "« Certo? » en fin de phrase = d’accord ? / c’est ça ?"
   },
   {
@@ -4142,6 +4868,10 @@
     "fr": "La gare est près d’ici ?"
    },
    "cloze": "perto",
+   "near": [
+    "próximo",
+    "ao pé"
+   ],
    "note": "Loin : longe."
   },
   {
@@ -4158,7 +4888,10 @@
     "pt": "É muito longe para ir a pé.",
     "fr": "C’est trop loin pour y aller à pied."
    },
-   "cloze": "longe"
+   "cloze": "longe",
+   "near": [
+    "distante"
+   ]
   },
   {
    "id": "a.quente",
@@ -4191,7 +4924,11 @@
     "pt": "Está frio, leva um casaco.",
     "fr": "Il fait froid, prends une veste."
    },
-   "cloze": "frio"
+   "cloze": "frio",
+   "near": [
+    "fresco",
+    "gelado"
+   ]
   },
   {
    "id": "a.proximo",
@@ -4208,7 +4945,10 @@
     "pt": "O próximo comboio é às cinco.",
     "fr": "Le prochain train est à cinq heures."
    },
-   "cloze": "próximo"
+   "cloze": "próximo",
+   "near": [
+    "seguinte"
+   ]
   },
   {
    "id": "a.ultimo",
@@ -4228,6 +4968,9 @@
    "cloze": "última",
    "alt": [
     "última"
+   ],
+   "near": [
+    "final"
    ]
   },
   {
@@ -4265,6 +5008,10 @@
    "alt": [
     "muito"
    ],
+   "near": [
+    "bastante",
+    "tanto"
+   ],
    "note": "Très portugais. En argot jeune : bué (« bué fixe »)."
   },
   {
@@ -4281,7 +5028,12 @@
     "pt": "Comi demasiado!",
     "fr": "J’ai trop mangé !"
    },
-   "cloze": "demasiado"
+   "cloze": "demasiado",
+   "near": [
+    "de mais",
+    "demais",
+    "muito"
+   ]
   },
   {
    "id": "m.bastante",
@@ -4297,7 +5049,10 @@
     "pt": "O exame foi bastante difícil.",
     "fr": "L’examen était assez difficile."
    },
-   "cloze": "bastante"
+   "cloze": "bastante",
+   "near": [
+    "suficiente"
+   ]
   },
   {
    "id": "b.sim",
@@ -4346,7 +5101,11 @@
     "pt": "Olá, tudo bem?",
     "fr": "Salut, ça va ?"
    },
-   "cloze": "Olá"
+   "cloze": "Olá",
+   "near": [
+    "bom dia",
+    "boas"
+   ]
   },
   {
    "id": "b.bomdia",
@@ -4363,6 +5122,9 @@
     "fr": "Bonjour ! Un café, s’il vous plaît."
    },
    "cloze": "Bom dia",
+   "near": [
+    "olá"
+   ],
    "note": "Jusqu’à midi environ. Ensuite : boa tarde ; le soir : boa noite."
   },
   {
@@ -4379,7 +5141,10 @@
     "pt": "Boa tarde, posso ajudar?",
     "fr": "Bonjour, je peux vous aider ?"
    },
-   "cloze": "Boa tarde"
+   "cloze": "Boa tarde",
+   "near": [
+    "olá"
+   ]
   },
   {
    "id": "b.boanoite",
@@ -4415,6 +5180,11 @@
    "alt": [
     "tchau"
    ],
+   "near": [
+    "até logo",
+    "até já",
+    "até amanhã"
+   ],
    "note": "Entre amis, on dit souvent « tchau » ou « até já »."
   },
   {
@@ -4431,7 +5201,11 @@
     "pt": "Obrigado pela ajuda! — De nada.",
     "fr": "Merci pour l’aide ! — De rien."
    },
-   "cloze": "De nada"
+   "cloze": "De nada",
+   "alt": [
+    "não tem de quê",
+    "não há de quê"
+   ]
   },
   {
    "id": "b.desculpe",
@@ -4450,6 +5224,10 @@
    "cloze": "Desculpe",
    "alt": [
     "com licença"
+   ],
+   "near": [
+    "desculpa",
+    "perdão"
    ],
    "note": "Desculpa (tu) / desculpe (vous). « Com licença » pour passer devant quelqu’un."
   },
@@ -4470,6 +5248,10 @@
    "cloze": "Muito prazer",
    "alt": [
     "prazer"
+   ],
+   "near": [
+    "encantado",
+    "encantada"
    ]
   },
   {
@@ -5230,6 +6012,9 @@
     "fr": "Mon père travaille dans une banque."
    },
    "cloze": "pai",
+   "near": [
+    "o papá"
+   ],
    "note": "Os pais = les parents."
   },
   {
@@ -5246,7 +6031,10 @@
     "pt": "A minha mãe faz um bacalhau ótimo.",
     "fr": "Ma mère fait une morue excellente."
    },
-   "cloze": "mãe"
+   "cloze": "mãe",
+   "near": [
+    "a mamã"
+   ]
   },
   {
    "id": "b.irmao",
@@ -5362,7 +6150,10 @@
     "pt": "O marido dela é francês.",
     "fr": "Son mari est français."
    },
-   "cloze": "marido"
+   "cloze": "marido",
+   "near": [
+    "o companheiro"
+   ]
   },
   {
    "id": "b.mulher",
@@ -5381,6 +6172,10 @@
    "cloze": "mulher",
    "alt": [
     "esposa"
+   ],
+   "near": [
+    "a companheira",
+    "a senhora"
    ]
   },
   {
@@ -5418,6 +6213,10 @@
    "alt": [
     "o miúdo"
    ],
+   "near": [
+    "o menino",
+    "a menina"
+   ],
    "note": "À l’oral : os miúdos."
   },
   {
@@ -5452,6 +6251,10 @@
     "fr": "Je rentre à la maison."
    },
    "cloze": "casa",
+   "near": [
+    "o lar",
+    "o apartamento"
+   ],
    "note": "« Em casa » = à la maison ; « ir para casa » = rentrer."
   },
   {
@@ -5484,7 +6287,10 @@
     "pt": "Vemos televisão na sala.",
     "fr": "Nous regardons la télé dans le salon."
    },
-   "cloze": "sala"
+   "cloze": "sala",
+   "near": [
+    "a sala de estar"
+   ]
   },
   {
    "id": "b.porta",
@@ -5548,7 +6354,10 @@
     "pt": "Esta cadeira está partida.",
     "fr": "Cette chaise est cassée."
    },
-   "cloze": "cadeira"
+   "cloze": "cadeira",
+   "near": [
+    "o banco"
+   ]
   },
   {
    "id": "b.cama",
@@ -5597,6 +6406,10 @@
     "fr": "J’habite au troisième étage."
    },
    "cloze": "andar",
+   "near": [
+    "o apartamento",
+    "o piso"
+   ],
    "note": "Um andar = aussi un appartement. Le verbe andar = marcher."
   },
   {
@@ -5649,7 +6462,10 @@
     "pt": "A comida portuguesa é ótima.",
     "fr": "La cuisine portugaise est excellente."
    },
-   "cloze": "comida"
+   "cloze": "comida",
+   "near": [
+    "a refeição"
+   ]
   },
   {
    "id": "b.carne",
@@ -5826,7 +6642,10 @@
     "pt": "Os miúdos comem o lanche às cinco.",
     "fr": "Les enfants prennent le goûter à cinq heures."
    },
-   "cloze": "lanche"
+   "cloze": "lanche",
+   "near": [
+    "o petisco"
+   ]
   },
   {
    "id": "b.sandes",
@@ -5928,7 +6747,10 @@
     "pt": "Dói-me a barriga.",
     "fr": "J’ai mal au ventre."
    },
-   "cloze": "barriga"
+   "cloze": "barriga",
+   "near": [
+    "o estômago"
+   ]
   },
   {
    "id": "b.dente",
@@ -6188,7 +7010,10 @@
     "pt": "O Porto é a minha cidade preferida.",
     "fr": "Porto est ma ville préférée."
    },
-   "cloze": "cidade"
+   "cloze": "cidade",
+   "near": [
+    "a vila"
+   ]
   },
   {
    "id": "b.rua",
@@ -6204,7 +7029,11 @@
     "pt": "Moro nesta rua.",
     "fr": "J’habite dans cette rue."
    },
-   "cloze": "rua"
+   "cloze": "rua",
+   "near": [
+    "a avenida",
+    "a estrada"
+   ]
   },
   {
    "id": "b.banco",
@@ -6252,7 +7081,10 @@
     "pt": "Compro fruta no mercado.",
     "fr": "J’achète des fruits au marché."
    },
-   "cloze": "mercado"
+   "cloze": "mercado",
+   "near": [
+    "o supermercado"
+   ]
   },
   {
    "id": "b.praca",
@@ -6284,7 +7116,10 @@
     "pt": "Os miúdos estão na escola.",
     "fr": "Les enfants sont à l’école."
    },
-   "cloze": "escola"
+   "cloze": "escola",
+   "near": [
+    "o colégio"
+   ]
   },
   {
    "id": "b.hospital",
@@ -6348,7 +7183,10 @@
     "pt": "Os meus avós vivem numa aldeia.",
     "fr": "Mes grands-parents vivent dans un village."
    },
-   "cloze": "aldeia"
+   "cloze": "aldeia",
+   "near": [
+    "a vila"
+   ]
   },
   {
    "id": "b.pais",
@@ -6365,6 +7203,10 @@
     "fr": "Le Portugal est un petit pays."
    },
    "cloze": "país",
+   "near": [
+    "a nação",
+    "a terra"
+   ],
    "note": "País (pays) ≠ pais (parents)."
   },
   {
@@ -6413,7 +7255,10 @@
     "pt": "Deixei o carro à porta.",
     "fr": "J’ai laissé la voiture devant la porte."
    },
-   "cloze": "carro"
+   "cloze": "carro",
+   "near": [
+    "o automóvel"
+   ]
   },
   {
    "id": "b.camisola",
@@ -6430,6 +7275,9 @@
     "fr": "Prends un pull, le soir il fait froid."
    },
    "cloze": "camisola",
+   "near": [
+    "o casaco"
+   ],
    "note": "Au Brésil, « camisola » = chemise de nuit."
   },
   {
@@ -6496,6 +7344,9 @@
     "fr": "Leur maison est très grande."
    },
    "cloze": "grande",
+   "near": [
+    "enorme"
+   ],
    "note": "Pour la taille d’une personne : alto."
   },
   {
@@ -6515,6 +7366,9 @@
    "cloze": "pequeno",
    "alt": [
     "pequena"
+   ],
+   "near": [
+    "baixo"
    ]
   },
   {
@@ -6535,6 +7389,10 @@
    "alt": [
     "nova"
    ],
+   "near": [
+    "jovem",
+    "moderno"
+   ],
    "note": "Mais novo = plus jeune."
   },
   {
@@ -6554,6 +7412,10 @@
    "cloze": "velho",
    "alt": [
     "velha"
+   ],
+   "near": [
+    "idoso",
+    "antigo"
    ],
    "note": "Pour une personne, plus poli : « mais velho » (plus âgé) ou idoso."
   },
@@ -6576,6 +7438,10 @@
     "bonita",
     "lindo",
     "linda"
+   ],
+   "near": [
+    "giro",
+    "gira"
    ]
   },
   {
@@ -6615,6 +7481,9 @@
    "alt": [
     "má"
    ],
+   "near": [
+    "péssimo"
+   ],
    "note": "Féminin : má. « Mal » est l’adverbe : estou mal."
   },
   {
@@ -6653,6 +7522,9 @@
    "cloze": "alto",
    "alt": [
     "alta"
+   ],
+   "near": [
+    "grande"
    ]
   },
   {
@@ -6672,6 +7544,9 @@
    "cloze": "baixo",
    "alt": [
     "baixa"
+   ],
+   "near": [
+    "pequeno"
    ]
   },
   {
@@ -6691,6 +7566,10 @@
    "cloze": "rápido",
    "alt": [
     "rápida"
+   ],
+   "near": [
+    "veloz",
+    "depressa"
    ]
   },
   {
@@ -6710,6 +7589,9 @@
    "cloze": "lenta",
    "alt": [
     "lenta"
+   ],
+   "near": [
+    "devagar"
    ]
   },
   {
@@ -6802,7 +7684,11 @@
     "pt": "Estou muito feliz por te ver.",
     "fr": "Je suis très heureux de te voir."
    },
-   "cloze": "feliz"
+   "cloze": "feliz",
+   "near": [
+    "contente",
+    "alegre"
+   ]
   },
   {
    "id": "b.triste",
@@ -6834,7 +7720,10 @@
     "pt": "É muito importante para mim.",
     "fr": "C’est très important pour moi."
    },
-   "cloze": "importante"
+   "cloze": "importante",
+   "near": [
+    "essencial"
+   ]
   },
   {
    "id": "b.pior",
@@ -6889,6 +7778,9 @@
    "alt": [
     "mesma"
    ],
+   "near": [
+    "igual"
+   ],
    "note": "À l’oral, « mesmo » = aussi « vraiment » : é mesmo bom."
   },
   {
@@ -6928,6 +7820,9 @@
    "cloze": "sozinho",
    "alt": [
     "sozinha"
+   ],
+   "near": [
+    "só"
    ]
   },
   {
@@ -6945,6 +7840,10 @@
     "fr": "J’aime marcher."
    },
    "cloze": "andar",
+   "near": [
+    "caminhar",
+    "ir a pé"
+   ],
    "note": "« Andar a » + infinitif = être en train de (sur la durée) : ando a estudar muito."
   },
   {
@@ -6962,6 +7861,10 @@
     "fr": "On va prendre un café ?"
    },
    "cloze": "tomar",
+   "near": [
+    "beber",
+    "apanhar"
+   ],
    "note": "Tomar o pequeno-almoço, tomar banho, tomar o autocarro."
   },
   {
@@ -7011,7 +7914,10 @@
     "pt": "Lava a loiça, se faz favor.",
     "fr": "Fais la vaisselle, s’il te plaît."
    },
-   "cloze": "Lava"
+   "cloze": "Lava",
+   "near": [
+    "limpar"
+   ]
   },
   {
    "id": "b.cozinhar",
@@ -7043,7 +7949,10 @@
     "pt": "Hoje tenho de limpar a casa.",
     "fr": "Aujourd’hui, je dois nettoyer la maison."
    },
-   "cloze": "limpar"
+   "cloze": "limpar",
+   "near": [
+    "lavar"
+   ]
   },
   {
    "id": "b.entrar",
@@ -7108,7 +8017,11 @@
     "pt": "Mostra-me as fotografias!",
     "fr": "Montre-moi les photos !"
    },
-   "cloze": "Mostra-me"
+   "cloze": "Mostra-me",
+   "near": [
+    "indicar",
+    "apresentar"
+   ]
   },
   {
    "id": "b.usar",
@@ -7124,7 +8037,10 @@
     "pt": "Uso o telemóvel para tudo.",
     "fr": "J’utilise mon portable pour tout."
    },
-   "cloze": "Uso"
+   "cloze": "Uso",
+   "near": [
+    "utilizar"
+   ]
   },
   {
    "id": "b.vestir",
@@ -7144,6 +8060,9 @@
    "cloze": "vestir",
    "alt": [
     "pôr"
+   ],
+   "near": [
+    "usar"
    ],
    "note": "Irrégulier : eu visto. Vestir-se = s’habiller."
   },
@@ -7242,6 +8161,9 @@
     "fr": "J’apprends le portugais."
    },
    "cloze": "aprender",
+   "near": [
+    "estudar"
+   ],
    "note": "« Estou a » + infinitif = je suis en train de."
   },
   {
@@ -7258,7 +8180,10 @@
     "pt": "Ensinas-me a fazer isto?",
     "fr": "Tu m’apprends à faire ça ?"
    },
-   "cloze": "Ensinas-me"
+   "cloze": "Ensinas-me",
+   "near": [
+    "explicar"
+   ]
   },
   {
    "id": "b.responder",
@@ -7274,7 +8199,10 @@
     "pt": "Ainda não me respondeste.",
     "fr": "Tu ne m’as pas encore répondu."
    },
-   "cloze": "respondeste"
+   "cloze": "respondeste",
+   "near": [
+    "atender"
+   ]
   },
   {
    "id": "b.receber",
@@ -7306,7 +8234,10 @@
     "pt": "O que é que aconteceu?",
     "fr": "Qu’est-ce qui s’est passé ?"
    },
-   "cloze": "aconteceu"
+   "cloze": "aconteceu",
+   "near": [
+    "passar-se"
+   ]
   },
   {
    "id": "b.cair",
@@ -7342,6 +8273,10 @@
    "cloze": "Parti",
    "alt": [
     "estragar"
+   ],
+   "near": [
+    "quebrar",
+    "avariar"
    ],
    "note": "Au Portugal, partir = surtout casser (partiu-se = ça s’est cassé). S’en aller : ir embora."
   },
@@ -7396,6 +8331,9 @@
     "fr": "Je préfère rester à la maison."
    },
    "cloze": "Prefiro",
+   "near": [
+    "gostar mais de"
+   ],
    "note": "Irrégulier : eu prefiro, tu preferes."
   },
   {
@@ -7413,6 +8351,9 @@
     "fr": "Je cherche un appartement près du centre."
    },
    "cloze": "Procuro",
+   "near": [
+    "buscar"
+   ],
    "note": "« Estar à procura de » = être à la recherche de."
   },
   {
@@ -7432,6 +8373,9 @@
    "cloze": "pouco",
    "alt": [
     "um bocadinho"
+   ],
+   "near": [
+    "um pouco"
    ]
   },
   {
@@ -7555,6 +8499,9 @@
    "alt": [
     "se calhar"
    ],
+   "near": [
+    "possivelmente"
+   ],
    "note": "« Se calhar » est plus courant à l’oral."
   },
   {
@@ -7574,6 +8521,9 @@
    "cloze": "ali",
    "alt": [
     "lá"
+   ],
+   "near": [
+    "aí"
    ]
   },
   {
@@ -7606,7 +8556,10 @@
     "pt": "O gato está debaixo da mesa.",
     "fr": "Le chat est sous la table."
    },
-   "cloze": "debaixo"
+   "cloze": "debaixo",
+   "near": [
+    "por baixo"
+   ]
   },
   {
    "id": "b.aolado",
@@ -7622,7 +8575,11 @@
     "pt": "A farmácia fica ao lado do banco.",
     "fr": "La pharmacie est à côté de la banque."
    },
-   "cloze": "ao lado"
+   "cloze": "ao lado",
+   "near": [
+    "perto",
+    "junto"
+   ]
   },
   {
    "id": "b.muito",
@@ -7639,6 +8596,10 @@
     "fr": "J’aime beaucoup Lisbonne."
    },
    "cloze": "muito",
+   "near": [
+    "imenso",
+    "bastante"
+   ],
    "note": "Muito bom = très bon ; muitos amigos = beaucoup d’amis."
   },
   {
@@ -7813,6 +8774,9 @@
     "fr": "Tu peux répondre au téléphone ?"
    },
    "cloze": "atender",
+   "near": [
+    "responder"
+   ],
    "note": "Faux ami : « atender » = répondre / servir. Attendre = esperar."
   },
   {
@@ -7921,6 +8885,9 @@
     "fr": "Il reste des chambres libres à l’hôtel ?"
    },
    "cloze": "vagas",
+   "near": [
+    "o lugar"
+   ],
    "note": "Faux ami : « vaga » = place libre (poste, chambre, parking). Une vague = uma onda."
   },
   {
@@ -7978,6 +8945,9 @@
    "alt": [
     "o salário"
    ],
+   "near": [
+    "o vencimento"
+   ],
    "note": "Faux ami : au Portugal, « o ordenado » = le salaire (synonyme : o salário)."
   },
   {
@@ -7996,6 +8966,9 @@
     "fr": "Tu as remarqué le nouveau café ?"
    },
    "cloze": "Reparaste",
+   "near": [
+    "notar"
+   ],
    "note": "Faux ami : « reparar em » = remarquer. Réparer = arranjar."
   },
   {

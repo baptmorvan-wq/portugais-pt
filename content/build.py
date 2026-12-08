@@ -7,6 +7,7 @@ from vocab_base2 import BASE2
 from vocab_fauxamis import FAUX
 from conjugaisons import F, VERB_ITEM
 from dialogues import D
+from vocab_proches import NEAR, SYN
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
 os.makedirs(OUT, exist_ok=True)
@@ -17,12 +18,18 @@ rank_of = {}
 ALL = [(e, (i + 1) * 10) for i, e in enumerate(BASE)] + [(e, 205 + j * 20) for j, e in enumerate(BASE2)]
 # Faux amis : un toutes les ~6 places à partir du 30e mot, pour ne pas tous les voir d'un coup.
 ALL += [(e, 305 + k * 60) for k, e in enumerate(FAUX)]
+_ids = {e[0] for e, _ in ALL}
+assert not (set(NEAR) | set(SYN)) - _ids, (set(NEAR) | set(SYN)) - _ids
 for (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note), r in ALL:
     rank_of[id_] = r
     it = {'id': id_, 'fr': fr, 'pt': pt, 'kind': kind, 'rank': r, 'level': level, 'themes': themes,
           'ex': {'pt': ex_pt, 'fr': ex_fr}}
     if cloze: it['cloze'] = cloze
+    alt = list(alt) + [w for w in SYN.get(id_, []) if w not in alt]
     if alt: it['alt'] = alt
+    # Réponses « presque » : proches du sens, comptées justes avec un rappel du mot attendu.
+    near = [w for w in NEAR.get(id_, []) if w != pt and w not in alt]
+    if near: it['near'] = near
     if note: it['note'] = note
     items.append(it)
 

@@ -2,6 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { compareSpeech, matchAnswer, normalize, tokenize } from '../../src/core/text'
 
 describe('comparaison des réponses', () => {
+  it('compte « presque » un mot proche du sens, même sans accent ni article', () => {
+    const r = matchAnswer('otimo', ['fixe'], ['giro', 'simpático'], ['ótimo', 'giro'])
+    expect(r).toMatchObject({ ok: true, quality: 'near', closest: 'fixe', near: 'ótimo' })
+    // Un autre mot du cours, s'il est proche du sens, devient « presque » au lieu de faux.
+    expect(matchAnswer('giro', ['fixe'], ['giro'], ['giro']).quality).toBe('near')
+    expect(matchAnswer('frigo', ['o frigorífico', 'frigorífico'], [], ['o frigo']).quality).toBe('near')
+    expect(matchAnswer('excelnte', ['fixe'], [], ['excelente']).quality).toBe('near')
+    // Le mot attendu reste prioritaire, et un mot sans rapport reste faux.
+    expect(matchAnswer('fixe', ['fixe'], [], ['ótimo']).quality).toBe('exact')
+    expect(matchAnswer('casa', ['fixe'], [], ['ótimo']).ok).toBe(false)
+  })
   it('accepte la réponse exacte et les synonymes', () => {
     expect(matchAnswer('zangado', ['zangado', 'chateado']).ok).toBe(true)
     expect(matchAnswer('Chateado', ['zangado', 'chateado']).ok).toBe(true)

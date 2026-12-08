@@ -17,6 +17,8 @@ export interface Item {
   cloze?: string
   /** Autres réponses portugaises acceptées (synonymes, variantes). */
   alt?: string[]
+  /** Mots proches du sens mais pas attendus : comptés justes (« presque ») avec un rappel. */
+  near?: string[]
   note?: string
   /** Pour les formes conjuguées. */
   verb?: string
