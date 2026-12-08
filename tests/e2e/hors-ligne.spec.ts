@@ -115,7 +115,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   await expect(page.getByText('Nouveau mot')).toBeVisible()
 
   // Question écrite au robot, sans réseau.
-  await page.getByRole('button', { name: 'Poser une question à Sardi' }).first().click()
+  await page.getByRole('button', { name: /à Sardi/ }).first().click()
   const sheet = page.getByRole('dialog', { name: 'Sardi, ta tutrice' })
   await expect(sheet.getByText(/Pas de réseau : pose quand même tes questions/)).toBeVisible()
   await sheet.getByPlaceholder(/Écris ou dicte/).fill('Comment retenir ce mot ?')
@@ -150,7 +150,7 @@ test('3. relance avec un réseau « fantôme » (connecté mais rien ne passe)',
   // Le robot n'arrive pas à joindre Google : la question est gardée au lieu d'être perdue.
   await tab(page, 'Mots')
   await page.locator('.word-row').first().click()
-  await page.getByRole('button', { name: 'Poser une question à Sardi' }).first().click()
+  await page.getByRole('button', { name: /à Sardi/ }).first().click()
   const sheet = page.getByRole('dialog', { name: 'Sardi, ta tutrice' })
   await sheet.getByPlaceholder(/Écris ou dicte/).fill('Un autre exemple ?')
   await sheet.locator('form').getByRole('button', { name: 'Envoyer' }).click()

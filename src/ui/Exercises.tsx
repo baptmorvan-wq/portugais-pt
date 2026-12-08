@@ -88,7 +88,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
             <span className="badge soft">{item.level}</span>
             <span className="row" style={{ gap: 8 }}>
               <span className="muted small">{item.themes.find((t) => t !== 'ma liste') ?? ''}</span>
-              <TutorButton context={itemContext(item, 'Nouveau mot (fiche de découverte)')} />
+              <TutorButton context={itemContext(item, 'Nouveau mot (fiche de découverte)')} label="Demander à Sardi (IA)" />
             </span>
           </div>
           <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>{item.fr}</div>

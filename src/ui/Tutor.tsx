@@ -14,7 +14,7 @@ type Msg = ChatMsg & { queued?: boolean; voice?: number }
 /** Petit bouton Sardi à placer à côté d'un mot, d'une phrase ou d'un exercice. */
 export function TutorButton({ context, label }: { context: string; label?: string }) {
   return (
-    <button type="button" className="tutor-btn" onClick={() => openTutor(context)} aria-label={label ? `${label} Demander à Sardi` : 'Poser une question à Sardi'}>
+    <button type="button" className="tutor-btn" onClick={() => openTutor(context)} aria-label={label ? (label.includes('Sardi') ? label : `${label} Demander à Sardi (IA)`) : 'Poser une question à Sardi (IA)'}>
       <Sardi size={34} />
       {label && <span>{label}</span>}
     </button>
@@ -24,8 +24,13 @@ export function TutorButton({ context, label }: { context: string; label?: strin
 /** Sardi toujours visible sur les écrans principaux : ouvre la tutrice avec l'écran affiché. */
 export function SardiFab({ context }: { context: string }) {
   return (
-    <button type="button" className="sardi-fab" onClick={() => openTutor(context)} aria-label="Poser une question à Sardi">
-      <Sardi size={68} />
+    <button type="button" className="sardi-fab" onClick={() => openTutor(context)}>
+      <span className="sardi-fab-disc">
+        <Sardi size={68} />
+      </span>
+      <span className="sardi-fab-label">
+        Demander à Sardi <small>(IA)</small>
+      </span>
     </button>
   )
 }
@@ -190,7 +195,7 @@ export function TutorSheet() {
             <Sardi size={58} mood={busy || voice === 'stt' ? 'think' : 'idle'} />
             <div>
               <b>Sardi</b>
-              <small>Ta tutrice de portugais</small>
+              <small>Ta tutrice de portugais (IA)</small>
             </div>
           </div>
           <button className="icon-btn" onClick={closeTutor} aria-label="Fermer">
