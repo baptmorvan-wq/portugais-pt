@@ -112,7 +112,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   await tab(page, 'Accueil')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   await skipTriage(page)
-  await expect(page.getByText('Nouveau mot')).toBeVisible()
+  await expect(page.locator('.ex-label', { hasText: 'Nouveau mot' })).toBeVisible()
 
   // Question écrite au robot, sans réseau.
   await page.getByRole('button', { name: /à Sardi/ }).first().click()

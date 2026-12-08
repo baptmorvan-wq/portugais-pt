@@ -37,8 +37,13 @@ function audio(): AudioContext | null {
   }
 }
 
+/** Contexte Web Audio partagé (sons et voix), relancé si besoin. */
+export function sharedAudioContext(): AudioContext | null {
+  return typeof window === 'undefined' ? null : audio()
+}
+
 /** Joue `play` dès que le contexte audio tourne (iOS peut mettre un instant à le relancer). */
-function whenRunning(c: AudioContext, play: () => void) {
+export function whenRunning(c: AudioContext, play: () => void) {
   if (c.state === 'running') return play()
   let done = false
   const go = () => {

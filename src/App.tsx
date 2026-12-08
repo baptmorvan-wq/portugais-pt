@@ -10,6 +10,7 @@ import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
+import { hideSplash } from './platform/splash'
 import { setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
@@ -46,7 +47,7 @@ export default function App() {
   const [showProgress, setShowProgress] = useState(false)
 
   const reloadCatalog = useCallback(async () => {
-    const c = await loadCatalog(await getCustomItems())
+    const c = await loadCatalog(getCustomItems())
     setAudioFiles(c.audio)
     setCatalog(c)
   }, [])
@@ -63,6 +64,12 @@ export default function App() {
     evts.forEach((e) => window.addEventListener(e, unlock, { passive: true }))
     return () => evts.forEach((e) => window.removeEventListener(e, unlock))
   }, [reloadCatalog])
+
+  // L'accueil retire l'écran de lancement dès qu'il est affiché ; filet de sécurité pour les autres cas.
+  useEffect(() => {
+    if (error) hideSplash()
+    else if (catalog) setTimeout(hideSplash, 1500)
+  }, [catalog, error])
 
   useEffect(() => {
     setSoundChoices({ success: settings.successSound, pair: settings.pairSound })

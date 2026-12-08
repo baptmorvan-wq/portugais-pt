@@ -1,11 +1,159 @@
 // Audio : fichiers MP3 pré-générés (voix neuronale pt-PT) en priorité,
 // sinon synthèse vocale de l'appareil avec une voix pt-PT si elle existe.
 import { hashText } from '../core/text'
+import { lastCaptureEnd } from './mic'
+import { sharedAudioContext, whenRunning } from './feedback'
 
 let audioFiles = new Set<string>()
-let current: HTMLAudioElement | null = null
 let voices: SpeechSynthesisVoice[] = []
 
+// iPhone : une voix lancée sans toucher juste avant (nouveau mot affiché, question qui
+// s'enchaîne, réponse après la question) est refusée si on crée un nouvel élément audio à
+// chaque fois. Un élément audio déjà « débloqué » par un toucher, lui, peut rejouer ensuite
+// n'importe quand. On garde donc un seul lecteur, débloqué au premier toucher dans l'app.
+let player: HTMLAudioElement | null = null
+let unlocked = false
+/** Lecture en cours (pour savoir si une fin ou une erreur concerne encore la phrase actuelle). */
+let playId = 0
+let silentUrl: string | null = null
+
+// Voix par Web Audio, le même chemin que les sons de validation : sur iPhone, quand l'élément
+// audio reste muet (après le micro, session audio bloquée), les sons Web Audio passent encore.
+let source: AudioBufferSourceNode | null = null
+let endSource: (() => void) | null = null
+const decoded = new Map<string, Promise<AudioBuffer>>()
+
+function loadBuffer(c: AudioContext, url: string): Promise<AudioBuffer> {
+  let p = decoded.get(url)
+  if (!p) {
+    p = fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        return r.arrayBuffer()
+      })
+      .then((b) => new Promise<AudioBuffer>((res, rej) => c.decodeAudioData(b, res, rej)))
+    p.catch(() => decoded.delete(url))
+    decoded.set(url, p)
+    // On ne garde que les derniers mots entendus.
+    if (decoded.size > 40) decoded.delete(decoded.keys().next().value as string)
+  }
+  return p
+}
+
+/** Lit le fichier par Web Audio. Résout « false » si ce chemin n'a pas marché (on passe à l'élément audio). */
+async function playWebAudio(url: string, id: number): Promise<boolean> {
+  const c = sharedAudioContext()
+  if (!c) return false
+  let buf: AudioBuffer
+  try {
+    buf = await loadBuffer(c, url)
+  } catch {
+    return false
+  }
+  if (playId !== id) return true
+  return new Promise<boolean>((resolve) => {
+    whenRunning(c, () => {
+      if (playId !== id) return resolve(true)
+      if (c.state !== 'running') return resolve(false)
+      try {
+        const src = c.createBufferSource()
+        src.buffer = buf
+        src.connect(c.destination)
+        source = src
+        const done = () => {
+          if (source === src) source = null
+          if (endSource === done) endSource = null
+          resolve(true)
+        }
+        endSource = done
+        src.onended = done
+        src.start()
+      } catch {
+        resolve(false)
+      }
+    })
+  })
+}
+
+function getPlayer(): HTMLAudioElement {
+  if (!player) {
+    player = new Audio()
+    player.preload = 'auto'
+    player.setAttribute('playsinline', '')
+  }
+  return player
+}
+
+/** Un dixième de seconde de silence (WAV), pour débloquer le lecteur sans bruit. */
+function silence(): string {
+  if (silentUrl) return silentUrl
+  const rate = 8000
+  const n = rate / 10
+  const buf = new ArrayBuffer(44 + n)
+  const v = new DataView(buf)
+  const str = (o: number, t: string) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+  str(0, 'RIFF')
+  v.setUint32(4, 36 + n, true)
+  str(8, 'WAVE')
+  str(12, 'fmt ')
+  v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true)
+  v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true)
+  v.setUint32(28, rate, true)
+  v.setUint16(32, 1, true)
+  v.setUint16(34, 8, true)
+  str(36, 'data')
+  v.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128)
+  silentUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
+  return silentUrl
+}
+
+/** À appeler pendant un toucher : débloque la lecture des voix pour la suite. */
+export function unlockVoices() {
+  if (unlocked) return
+  try {
+    const a = getPlayer()
+    // Une voix est déjà en cours (lancée par ce même toucher) : elle suffit à débloquer.
+    if (!a.paused) {
+      unlocked = true
+      return
+    }
+    const id = playId
+    a.src = silence()
+    a.play()
+      .then(() => {
+        unlocked = true
+        if (playId === id) a.pause()
+      })
+      .catch(() => undefined)
+  } catch {
+    /* rien */
+  }
+  // Voix de l'appareil (secours) : iOS la bloque aussi tant qu'aucun toucher ne l'a lancée.
+  try {
+    if (typeof speechSynthesis !== 'undefined' && !speechSynthesis.speaking) {
+      const u = new SpeechSynthesisUtterance(' ')
+      u.volume = 0
+      speechSynthesis.speak(u)
+    }
+  } catch {
+    /* rien */
+  }
+}
+
+if (typeof document !== 'undefined') {
+  const onTouch = () => {
+    unlockVoices()
+    if (unlocked) {
+      document.removeEventListener('touchend', onTouch, true)
+      document.removeEventListener('click', onTouch, true)
+    }
+  }
+  document.addEventListener('touchend', onTouch, true)
+  document.addEventListener('click', onTouch, true)
+}
 export function setAudioFiles(files: Set<string>) {
   audioFiles = files
 }
@@ -46,10 +194,19 @@ export function canSpeak(text?: string): boolean {
 }
 
 export function stop() {
-  if (current) {
-    current.pause()
-    current = null
+  playId++
+  if (player && !player.paused) player.pause()
+  if (source) {
+    try {
+      source.onended = null
+      source.stop()
+    } catch {
+      /* rien */
+    }
+    source = null
   }
+  endSource?.()
+  endSource = null
   // iOS : appeler cancel() juste avant speak() peut faire taire la phrase suivante.
   if (typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel()
 }
@@ -65,33 +222,75 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   stop()
   const rate = opts.slow ? (opts.slowRate ?? 0.7) : 1
   const h = hashText(text)
-  if (audioFiles.has(h)) {
-    return new Promise((resolve) => {
-      const a = new Audio(`${import.meta.env.BASE_URL}audio/${h}.mp3`)
-      a.preservesPitch = true
-      a.playbackRate = rate
-      current = a
-      a.onended = () => resolve()
-      let fellBack = false
-      const fallback = () => {
-        if (fellBack) return
-        fellBack = true
-        speakDevice(text, rate, opts.voiceURI).then(resolve)
-      }
-      // Fichier momentanément indisponible : la voix de l'appareil prend le relais cette fois-ci
-      // (on ne l'écarte pas pour la suite : le réseau ou le cache peuvent revenir).
-      a.onerror = fallback
-      // iOS refuse parfois la lecture juste après le micro (le temps de rendre le haut-parleur) :
-      // on réessaie une fois avant de passer à la voix de l'appareil.
-      a.play().catch(() =>
-        setTimeout(() => {
-          if (current !== a) return resolve()
-          a.play().catch(fallback)
-        }, 250),
-      )
-    })
+  if (audioFiles.has(h) && rate === 1) {
+    const id = playId
+    const url = `${import.meta.env.BASE_URL}audio/${h}.mp3`
+    return waitSpeaker().then(() =>
+      playWebAudio(url, id).then((ok) => {
+        if (ok || playId !== id) return
+        return playElement(text, h, rate, opts, id)
+      }),
+    )
   }
+  if (audioFiles.has(h)) return waitSpeaker().then(() => playElement(text, h, rate, opts, playId))
   return speakDevice(text, rate, opts.voiceURI)
+}
+
+/** Juste après le micro, l'iPhone rend le haut-parleur en quelques centaines de millisecondes. */
+function waitSpeaker(): Promise<void> {
+  const wait = 450 - (Date.now() - lastCaptureEnd())
+  return wait > 0 ? new Promise((r) => setTimeout(r, wait)) : Promise.resolve()
+}
+
+/** Voix ralentie (et secours) : élément audio, qui garde la hauteur de la voix. */
+function playElement(text: string, h: string, rate: number, opts: SpeakOptions, id: number): Promise<void> {
+  return new Promise((resolve) => {
+    const a = getPlayer()
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      a.removeEventListener('ended', finish)
+      a.removeEventListener('error', fallback)
+      resolve()
+    }
+    // Fichier momentanément indisponible : la voix de l'appareil prend le relais cette fois-ci
+    // (on ne l'écarte pas pour la suite : le réseau ou le cache peuvent revenir).
+    const fallback = () => {
+      if (done) return
+      done = true
+      a.removeEventListener('ended', finish)
+      a.removeEventListener('error', fallback)
+      if (playId !== id) return resolve()
+      speakDevice(text, rate, opts.voiceURI).then(resolve)
+    }
+    a.addEventListener('ended', finish)
+    a.addEventListener('error', fallback)
+    a.src = `${import.meta.env.BASE_URL}audio/${h}.mp3`
+    a.preservesPitch = true
+    a.defaultPlaybackRate = rate
+    a.playbackRate = rate
+    // Coupée par une autre lecture ou par stop() : on n'attend pas la fin.
+    a.addEventListener('pause', () => playId !== id && finish(), {
+      once: true,
+    })
+    const start = () => {
+      if (playId !== id) return finish()
+      a.play().then(
+        () => {
+          unlocked = true
+        },
+        // iOS refuse parfois la lecture juste après le micro (le temps de rendre le haut-parleur) :
+        // on réessaie une fois avant de passer à la voix de l'appareil.
+        () =>
+          setTimeout(() => {
+            if (playId !== id) return finish()
+            a.play().catch(fallback)
+          }, 250),
+      )
+    }
+    start()
+  })
 }
 
 function speakDevice(text: string, rate: number, voiceURI?: string): Promise<void> {
