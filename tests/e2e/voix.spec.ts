@@ -1,0 +1,88 @@
+import { expect, test } from '@playwright/test'
+
+// Voix des mots : un seul lecteur audio, débloqué au premier toucher, rejoue ensuite tout seul
+// (nouveau mot affiché, question qui s'enchaîne) sans être refusé.
+
+/** Une seconde de silence au format WAV (servie à la place des fichiers MP3). */
+function wav(): Buffer {
+  const rate = 8000
+  const n = rate
+  const b = Buffer.alloc(44 + n, 128)
+  b.write('RIFF', 0)
+  b.writeUInt32LE(36 + n, 4)
+  b.write('WAVEfmt ', 8)
+  b.writeUInt32LE(16, 16)
+  b.writeUInt16LE(1, 20)
+  b.writeUInt16LE(1, 22)
+  b.writeUInt32LE(rate, 24)
+  b.writeUInt32LE(rate, 28)
+  b.writeUInt16LE(1, 32)
+  b.writeUInt16LE(8, 34)
+  b.write('data', 36)
+  b.writeUInt32LE(n, 40)
+  return b
+}
+
+test.use({ serviceWorkers: 'block', launchOptions: { args: ['--autoplay-policy=user-gesture-required'] } })
+
+test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as unknown as { __FALA_TEST__: boolean }).__FALA_TEST__ = true
+    const w = window as unknown as { __plays: string[]; __players: Set<HTMLMediaElement> }
+    w.__plays = []
+    w.__players = new Set()
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__players.add(this)
+      const src = this.src
+      const p = play.call(this)
+      p.then(
+        () => w.__plays.push('ok ' + src.split('/').pop()),
+        (e: Error) => w.__plays.push('refus ' + e.name + ' ' + src.split('/').pop()),
+      )
+      return p
+    }
+  })
+  // Tous les textes du catalogue ont « leur » fichier audio.
+  await page.route('**/audio/index.json', async (route) => {
+    const hashes = await page.evaluate(async () => {
+      const h = (s: string) => {
+        let x = 0x811c9dc5
+        const t = s.trim()
+        for (let i = 0; i < t.length; i++) {
+          x ^= t.charCodeAt(i)
+          x = Math.imul(x, 0x01000193)
+        }
+        return (x >>> 0).toString(16).padStart(8, '0')
+      }
+      const r = await fetch('./data/vocabulaire.json').then((x) => x.json())
+      return r.items.flatMap((i: { pt: string; ex: { pt: string } }) => [h(i.pt), h(i.ex.pt)])
+    })
+    await route.fulfill({ json: hashes })
+  })
+  await page.route('**/audio/*.mp3', (route) => route.fulfill({ body: wav(), contentType: 'audio/wav' }))
+
+  await page.goto('/')
+  await page.getByRole('button', { name: /^Leçon du jour/ }).click()
+  await page.getByRole('button', { name: 'Je ne les connais pas, on continue' }).click()
+  await expect(page.getByText('Nouveau mot', { exact: true })).toBeVisible()
+
+  const plays = () => page.evaluate(() => (window as unknown as { __plays: string[] }).__plays)
+  // Le mot se fait entendre tout seul, sans refus du navigateur.
+  await expect.poll(async () => (await plays()).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBeGreaterThan(0)
+  expect((await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))).toEqual([])
+
+  // Bouton Écouter : rejoue.
+  const before = (await plays()).length
+  await page.getByRole('button', { name: /^Écouter : / }).first().click()
+  await expect.poll(async () => (await plays()).slice(before).some((p) => p.startsWith('ok ') && p.endsWith('.mp3'))).toBe(true)
+
+  // Lentement, puis la phrase d'exemple : toujours le même lecteur, jamais refusé.
+  const n = (await plays()).length
+  await page.getByRole('button', { name: /^Écouter lentement : / }).first().click()
+  await page.getByRole('button', { name: /^Écouter : / }).nth(1).click()
+  await expect.poll(async () => (await plays()).slice(n).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBeGreaterThan(1)
+  expect((await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))).toEqual([])
+  const players = await page.evaluate(() => [...(window as unknown as { __players: Set<HTMLMediaElement> }).__players].filter((a) => a.src.endsWith('.mp3')).length)
+  expect(players).toBe(1)
+})
