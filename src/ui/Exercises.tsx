@@ -13,6 +13,7 @@ import { IconMic, IconPlay } from './icons'
 import { HapticTap } from './Haptic'
 import { Lottie } from './Lottie'
 import { useApp } from './context'
+import { useMotion } from './Motion'
 import { sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
 
@@ -79,10 +80,23 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
+  // Annonce « Nouveau mot ! » (moins d'une seconde) avant la fiche, si les animations sont permises.
+  const motion = useMotion()
+  const [splash, setSplash] = useState(!reminder && motion)
+  useEffect(() => {
+    const on = !reminder && motion
+    setSplash(on)
+    if (!on) return
+    const t = setTimeout(() => setSplash(false), NEW_WORD_SPLASH_MS)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.id])
+  const after = splash ? ' after-splash' : ''
   return (
     <>
-      <div className="ex-label">{reminder ? 'Rappel' : 'Nouveau mot'}</div>
-      <div className="learn-card" style={{ marginTop: 10 }}>
+      {splash && <NewWordSplash />}
+      <div className={`ex-label${after}`}>{reminder ? 'Rappel' : 'Nouveau mot'}</div>
+      <div className={`learn-card${after}`} style={{ marginTop: 10 }}>
         <div className="top">
           <div className="row spread">
             <span className="badge soft">{item.level}</span>
@@ -122,13 +136,34 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         </div>
         {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami">⚠️ {item.note}</div> : <div className="note">💡 {item.note}</div>)}
       </div>
-      <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+      <div className={after.trim() || undefined} style={{ marginTop: 'auto', paddingTop: 16 }}>
         {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
         <button className="btn block" onClick={onNext} ref={nextBtn}>
           {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
       </div>
     </>
+  )
+}
+
+/** Durée de l'annonce « Nouveau mot ! » : la fiche monte pendant que l'annonce s'efface. */
+const NEW_WORD_SPLASH_MS = 950
+
+/** Annonce éclair d'un nouveau mot : étiquette jaune qui surgit, halo, reflet, puis s'envole. */
+function NewWordSplash() {
+  return (
+    <div className="nw-splash" aria-hidden>
+      <div className="nw-halo" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className="nw-spark" style={{ ['--a' as string]: `${i * 60 + 30}deg` }} />
+      ))}
+      <div className="nw-pill">
+        <svg className="nw-star" width="22" height="22" viewBox="0 0 24 24" aria-hidden>
+          <path d="M12 1.5c.6 4.9 2.6 8.3 10.5 10.5-7.9 2.2-9.9 5.6-10.5 10.5-.6-4.9-2.6-8.3-10.5-10.5C9.4 9.8 11.4 6.4 12 1.5z" fill="currentColor" />
+        </svg>
+        Nouveau mot
+      </div>
+    </div>
   )
 }
 
