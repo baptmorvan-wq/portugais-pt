@@ -138,7 +138,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   }, [exercise])
 
   /** Points, série de bonnes réponses et sons (même habillage pour les mots et les verbes). */
-  const award = (correct: boolean) => {
+  const award = (correct: boolean, near = false) => {
       if (correct) {
         stats.current.correct++
         const c = combo + 1
@@ -153,6 +153,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         if (milestone) setComboShow({ n: c, key: Date.now() })
         if (settings.sound) {
           if (milestone) sfx.combo()
+          else if (near) sfx.almost()
           else sfx.correct(c)
         }
         if (settings.haptics) vibrate(30)
@@ -169,7 +170,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       if (!exercise) return
       const ms = r.ms ?? Date.now() - shownAt.current
       setResult(r)
-      award(r.correct)
+      award(r.correct, r.quality === 'near')
       // Prononciation au micro : un objectif à part, qui ne compte pas pour la mémoire du mot.
       const neutral = exercise.type === 'speak'
       const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)

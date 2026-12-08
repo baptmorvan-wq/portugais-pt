@@ -3,7 +3,10 @@
 
 Sources libres uniquement :
 - kit SND, paquet npm snd-lib 1.2.4 (licence MIT) : téléchargé avec `npm pack` ;
-- sons de synthèse (cloche, marimba, goutte) calculés ici avec numpy.
+- sons de synthèse (cloche, marimba, goutte) calculés ici avec numpy ;
+- sons choisis par Baptiste le 08/12/2026 (après écoute critique par Gemini, voir
+  /mnt/project-files/sons/) : UI SFX, paquet npm uisfx 0.4.0 (sons CC0), et SFX Kit de
+  Wyzowl, paquet npm @fastmotion/sfx 0.6.0 (sons CC0). `python3 gen_sfx.py --choix` ne refait que ceux-là.
 Chaque son est coupé au début (aucun silence) pour partir au moment exact du toucher.
 """
 import json, os, subprocess, sys, tarfile, tempfile, wave
@@ -29,6 +32,46 @@ SND = {
     'pair-snd-tap': ('02', 'tap_02', 0.25),
     'pair-snd-bulle': ('03', 'toggle_on', 0.3),
 }
+
+
+# nom de fichier -> (paquet npm, fichier dans le paquet, volume moyen visé en dB, durée max en s)
+CHOIX = {
+    'success-soft': ('@fastmotion/sfx@0.6.0', 'sounds/notifications/notification-success-soft.flac', -19, 0.8),
+    'wrong': ('uisfx@0.4.0', 'sounds/studio/cancel.mp3', -18, 0.6),
+    'almost': ('uisfx@0.4.0', 'sounds/cinematic/info.mp3', -20, 0.8),
+    'pair-zen-drop': ('uisfx@0.4.0', 'sounds/zen/drop.mp3', -22, 0.4),
+    'combo': ('uisfx@0.4.0', 'sounds/cinematic/streak.mp3', -19, 1.5),
+    'complete': ('@fastmotion/sfx@0.6.0', 'sounds/logo-stings/sting-warm-long.flac', -21, 4.0),
+}
+
+
+def rms_db(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    e = np.abs(x)
+    x = x[e > e.max() * 0.03] if e.max() > 0 else x  # sans les silences
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def choix():
+    with tempfile.TemporaryDirectory() as tmp:
+        for pkg in sorted({v[0] for v in CHOIX.values()}):
+            d = os.path.join(tmp, pkg.replace('/', '_'))
+            os.makedirs(d)
+            run('npm', 'pack', pkg, '--pack-destination', d)
+            tgz = [f for f in os.listdir(d) if f.endswith('.tgz')][0]
+            with tarfile.open(os.path.join(d, tgz)) as t:
+                t.extractall(d, filter='data')
+        for name, (pkg, rel, target, maxd) in CHOIX.items():
+            src = os.path.join(tmp, pkg.replace('/', '_'), 'package', rel)
+            dst = os.path.join(OUT, name + '.mp3')
+            wav = os.path.join(tmp, name + '.wav')
+            run('ffmpeg', '-y', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-t', str(maxd),
+                '-af', 'silenceremove=start_periods=1:start_threshold=-50dB', wav)
+            gain = target - rms_db(wav)
+            to_mp3(wav, dst, None, maxd, round(gain, 1))
+            print(name, f'{gain:+.1f} dB')
 
 
 def run(*a):
@@ -102,4 +145,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(choix() if '--choix' in sys.argv else main())
