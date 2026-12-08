@@ -2106,3 +2106,4 @@ textarea,
 select {
   font-size: max(16px, 1em) !important;
 }
+.tutor-btn .sardi + span { margin-left: 4px; }
