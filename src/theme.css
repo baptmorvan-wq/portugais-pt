@@ -1960,6 +1960,8 @@ details.derived > summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .nw-splash { display: none; }
   .after-splash { animation: none; }
+}
+
 /* ---------------------------------------------------------------------
    Taille fixe, comme une app native : pas de zoom au pincement, au
    double toucher ni en touchant un champ de saisie (iOS zoome sous 16 px).
