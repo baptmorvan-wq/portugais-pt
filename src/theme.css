@@ -1872,3 +1872,18 @@ details.derived > summary::-webkit-details-marker { display: none; }
   background: var(--mint-soft);
   color: var(--mint-ink);
 }
+
+/* ---------------------------------------------------------------------
+   Taille fixe, comme une app native : pas de zoom au pincement, au
+   double toucher ni en touchant un champ de saisie (iOS zoome sous 16 px).
+   --------------------------------------------------------------------- */
+html {
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+input,
+textarea,
+select {
+  font-size: max(16px, 1em) !important;
+}

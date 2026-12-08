@@ -10,6 +10,7 @@ import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
+import { hideSplash } from '../platform/splash'
 
 interface Props {
   onLesson: () => void
@@ -31,6 +32,10 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
     getStats(catalog).then(setStats)
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
   }, [catalog])
+
+  useEffect(() => {
+    if (stats) requestAnimationFrame(() => hideSplash())
+  }, [stats])
 
   if (!stats) return <div className="page" aria-busy="true" />
 
