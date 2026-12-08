@@ -6,6 +6,7 @@ import { getAnalytics } from '../data/repo'
 import type { Analytics, Rate } from '../core/analytics'
 import { LONG_RULE, MASTER_RULE } from '../core/memory'
 import { useApp } from './context'
+import { Drawn } from './Drawn'
 
 type Tab = 'resume' | 'memoire' | 'erreurs'
 
@@ -98,7 +99,7 @@ export function ProgressScreen({ onBack, onHard }: { onBack: () => void; onHard:
       ) : a.totalAnswers === 0 ? (
         <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
           <div style={{ fontSize: 40 }} aria-hidden>
-            📈
+            <Drawn name="chart" size={56} />
           </div>
           <b>Pas encore de chiffres</b>
           <p className="small muted">Fais une première séance : chaque réponse alimente tes statistiques (mémoire, erreurs, vitesse).</p>

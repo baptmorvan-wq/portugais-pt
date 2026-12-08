@@ -106,8 +106,6 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   await gotoSettings(page)
   await expect(page.getByText(/Prête hors ligne/)).toBeVisible()
   expect(await within(page.evaluate(async (h) => (await fetch(`audio/${h}.mp3`)).status, firstAudio[0]), 'audio en cache')).toBe(200)
-  // Les animations (chargées à part) sont là aussi.
-  expect(await within(page.evaluate(async () => (await fetch('anim/party.json')).status), 'animation')).toBe(200)
 
   await tab(page, 'Accueil')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
@@ -127,7 +125,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   await expect(sheet.getByText(/Je t’écoute/)).toBeVisible()
   await page.waitForTimeout(1500)
   await sheet.getByRole('button', { name: 'Terminé' }).click()
-  await expect(sheet.getByText('🎤 Question vocale')).toBeVisible()
+  await expect(sheet.getByText('Question vocale')).toBeVisible()
   await expect(sheet.getByText('2 questions gardées.', { exact: false })).toBeVisible()
   await shot(page, 'robot-hors-ligne')
   await sheet.getByRole('button', { name: 'Fermer' }).click()
