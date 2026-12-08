@@ -237,7 +237,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   useEffect(() => {
     if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed) return
     // Jamais quand il y a quelque chose à lire : remarque (accents, faute de frappe), phrase complète ou note.
-    if (result.quality === 'accents' || result.quality === 'typo' || exercise?.item.note || ['cloze', 'conj', 'order'].includes(exercise?.type ?? '')) return
+    if (result.quality === 'accents' || result.quality === 'typo' || result.quality === 'near' || exercise?.item.note || ['cloze', 'conj', 'order'].includes(exercise?.type ?? '')) return
     const t = setTimeout(next, 1100)
     return () => clearTimeout(t)
   }, [result, pending, settings.autoAdvance, next, exercise])

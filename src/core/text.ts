@@ -32,13 +32,15 @@ export function levenshtein(a: string, b: string): number {
   return prev[n]
 }
 
-export type MatchQuality = 'exact' | 'accents' | 'typo' | 'wrong'
+export type MatchQuality = 'exact' | 'accents' | 'typo' | 'near' | 'wrong'
 
 export interface MatchResult {
   ok: boolean
   quality: MatchQuality
   /** Réponse attendue la plus proche. */
   closest: string
+  /** Mot proche reconnu (quality « near »), écrit correctement. */
+  near?: string
 }
 
 /** Forme de comparaison souple : sans accents, sans tirets, apostrophes ni espaces. */
@@ -85,13 +87,18 @@ export function typoTolerance(length: number): number {
  * comptent juste, avec un rappel de l'orthographe exacte.
  * `others` : autres mots du cours ; taper exactement l'un d'eux (avó au lieu de avô,
  * cara au lieu de caro) reste une erreur, ce n'est pas une faute de frappe.
+ * `near` : mots proches du sens (ótimo pour fixe) : comptés justes en « presque »,
+ * avec la même indulgence pour les accents et les petites fautes.
  */
-export function matchAnswer(input: string, accepted: string[], others: string[] = []): MatchResult {
+export function matchAnswer(input: string, accepted: string[], others: string[] = [], near: string[] = []): MatchResult {
   const inp = normalize(input)
   const inpLoose = loose(input)
   let best: MatchResult = { ok: false, quality: 'wrong', closest: accepted[0] ?? '' }
   for (const a of accepted) if (normalize(a) === inp) return { ok: true, quality: 'exact', closest: a }
   if (!inpLoose) return best
+
+  const nearHit = matchNear(inp, inpLoose, near)
+  if (nearHit) return { ok: true, quality: 'near', closest: accepted[0] ?? '', near: nearHit }
 
   // Un autre mot du cours, tapé tel quel (accents compris), n'est pas une faute de frappe.
   const acceptedLoose = new Set(accepted.map(loose))
@@ -114,7 +121,20 @@ export function matchAnswer(input: string, accepted: string[], others: string[] 
       best = { ok, quality: ok ? 'typo' : 'wrong', closest: a }
     }
   }
+  if (!best.ok && near.length) {
+    // Une petite faute sur un mot proche : on préfère « presque » à « faux ».
+    for (const n of near) {
+      const exp = loose(n)
+      if (exp && editDistance(inpLoose, exp) <= typoTolerance(exp.length)) return { ok: true, quality: 'near', closest: accepted[0] ?? '', near: n }
+    }
+  }
   return best
+}
+
+/** Mot proche tapé tel quel, ou à un accent, un tiret ou un article près. */
+function matchNear(inp: string, inpLoose: string, near: string[]): string | undefined {
+  const bare = (s: string) => loose(s.replace(/[?…]/g, '').trim().replace(/^(o|a|os|as|um|uma)\s+/i, ''))
+  return near.find((n) => normalize(n) === inp || loose(n) === inpLoose || bare(n) === bare(inp))
 }
 
 export interface WordDiff {

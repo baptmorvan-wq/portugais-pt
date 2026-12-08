@@ -23,6 +23,8 @@ export interface Result {
   correct: boolean
   given?: string
   quality?: MatchQuality
+  /** Mot proche reconnu (réponse « presque »), écrit correctement. */
+  near?: string
   speech?: SpeechResult
   /** Auto-évaluation (repli sans reconnaissance vocale). */
   selfAssessed?: boolean
@@ -558,6 +560,9 @@ export function OrderExercise({ ex, locked, onResult }: { ex: Exercise; locked: 
 
 // ---------------- Écrire (rare) ----------------
 
+/** Temps imposé à une réponse « presque » : au-delà de 12 s, FSRS la note « Difficile ». */
+const NEAR_MS = 13000
+
 const ACCENTS = ['ã', 'õ', 'á', 'à', 'â', 'é', 'ê', 'í', 'ó', 'ô', 'ú', 'ç']
 
 export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
@@ -570,9 +575,10 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
   }, [ex])
   const check = () => {
     if (!value.trim()) return
-    const m = matchAnswer(value, ex.accepted, ex.others)
+    const m = matchAnswer(value, ex.accepted, ex.others, ex.near)
     setDone(true)
-    onResult({ correct: m.ok, given: value, quality: m.quality })
+    // « Presque » : compté juste, mais noté « Difficile » pour revoir le mot attendu plus tôt.
+    onResult({ correct: m.ok, given: value, quality: m.quality, near: m.near, ...(m.quality === 'near' ? { ms: NEAR_MS } : {}) })
   }
   return (
     <>
@@ -941,10 +947,18 @@ export function FeedbackSheet({
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <span className="sheet-icon ko" aria-hidden>✕</span>}
-          {ok ? praise : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
+          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
         </h3>
-          <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
+          <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
+        {ok && result.quality === 'near' && (
+          <div>
+            On dit plutôt <b lang="pt-PT">{ex.answer}</b>
+            <div className="small">
+              Tu as écrit : <span lang="pt-PT">{result.near ?? result.given}</span>
+            </div>
+          </div>
+        )}
         {ok && (result.quality === 'accents' || result.quality === 'typo') && (
           <div>
             {result.quality === 'accents' ? 'Compté juste, attention aux accents' : 'Compté juste, petite faute'} : <b lang="pt-PT">{ex.answer}</b>
