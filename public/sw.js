@@ -2,7 +2,9 @@
 // - Coquille de l'app (HTML, JS, CSS, données, animations, sons) : mise en cache à l'installation,
 //   d'après precache.json généré au moment de la compilation.
 // - Fichiers versionnés (assets/…) : cache d'abord.
-// - Page et données : réseau d'abord (3 s max), cache en secours, pour avoir le contenu à jour.
+// - Page : depuis le cache (ouverture instantanée, même avec un réseau qui rame). La nouvelle
+//   version arrive avec le nouveau service worker, qui la télécharge en entier en arrière-plan.
+// - Données : cache d'abord, rafraîchies en arrière-plan pour la fois suivante.
 // - Audio : cache d'abord dans un cache à part, conservé d'une version à l'autre ;
 //   rempli au fil de l'écoute ou d'un coup par le bouton « Télécharger pour le hors ligne ».
 // Remplacé à chaque publication : un service worker différent force la remise à jour du cache.
@@ -107,6 +109,26 @@ async function rangeResponse(req, full) {
   })
 }
 
+/** Page : la copie complète de la version en cache, sinon le réseau. Jamais d'attente réseau. */
+async function pageFirst(req, key) {
+  const hit = await (await caches.open(APP)).match(key)
+  if (hit) return hit
+  return networkFirst(req, key, false)
+}
+
+/** Cache tout de suite, puis mise à jour silencieuse pour la prochaine ouverture. */
+async function staleWhileRevalidate(e, key) {
+  const cache = await caches.open(APP)
+  const hit = await cache.match(key)
+  const update = fetch(e.request)
+    .then((res) => (res.ok ? cache.put(key, res.clone()).then(() => res) : res))
+  if (hit) {
+    e.waitUntil(update.catch(() => undefined))
+    return hit
+  }
+  return update.catch(() => Response.error())
+}
+
 async function audioFirst(req) {
   const cache = await caches.open(AUDIO)
   const key = req.url.split('?')[0]
@@ -139,11 +161,11 @@ self.addEventListener('fetch', (e) => {
 
   // La page et la liste des fichiers ne sont mises en cache qu'avec toute leur version (precache),
   // jamais seules : une page neuve qui pointerait vers des fichiers absents casserait le hors ligne.
-  if (req.mode === 'navigate') {
-    e.respondWith(networkFirst(req, BASE, false))
+  if (req.mode === 'navigate' || path === '' || path === 'index.html') {
+    e.respondWith(pageFirst(req, BASE))
     return
   }
-  if (path === 'precache.json' || path === '' || path === 'index.html') {
+  if (path === 'precache.json') {
     e.respondWith(networkFirst(req, BASE + path, false))
     return
   }
@@ -152,7 +174,7 @@ self.addEventListener('fetch', (e) => {
     return
   }
   if (path.startsWith('data/') || path === 'audio/index.json' || path === 'manifest.webmanifest') {
-    e.respondWith(networkFirst(req, BASE + path))
+    e.respondWith(staleWhileRevalidate(e, BASE + path))
     return
   }
   e.respondWith(cacheFirst(req, APP).catch(() => caches.match(req).then((r) => r || Response.error())))

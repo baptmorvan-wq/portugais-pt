@@ -43,14 +43,20 @@ export function buildCatalog(items: Item[], dialogues: Dialogue[], paradigms: Re
   return { items: sorted, byId, dialogues: [...dialogues].sort((a, b) => a.order - b.order), paradigms, audio: new Set(audio) }
 }
 
-export async function loadCatalog(custom: Item[] = []): Promise<Catalog> {
+export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): Promise<Catalog> {
   const idx = await getJSON<PacksIndex>(base() + 'packs.json')
-  const packs = await Promise.all(idx.packs.map((p) => getJSON<{ items: Item[] }>(base() + p)))
-  const dlg = await Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p)))
-  const paradigms = await getJSON<Record<string, string[]>>(base() + idx.paradigms, {})
-  if (idx.glossary) setGlossary(await getJSON<Record<string, string>>(base() + idx.glossary, {}))
-  if (idx.verbs) setVerbs(await getJSON<VerbData>(base() + idx.verbs, { tenses: [], persons: [], verbs: {} }))
-  const audio = await getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', [])
+  // Tous les fichiers en même temps (et non l'un après l'autre) : l'ouverture ne paie qu'un aller-retour.
+  const [custom, packs, dlg, paradigms, glossary, verbs, audio] = await Promise.all([
+    customItems,
+    Promise.all(idx.packs.map((p) => getJSON<{ items: Item[] }>(base() + p))),
+    Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p))),
+    getJSON<Record<string, string[]>>(base() + idx.paradigms, {}),
+    idx.glossary ? getJSON<Record<string, string>>(base() + idx.glossary, {}) : null,
+    idx.verbs ? getJSON<VerbData>(base() + idx.verbs, { tenses: [], persons: [], verbs: {} }) : null,
+    getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', []),
+  ])
+  if (glossary) setGlossary(glossary)
+  if (verbs) setVerbs(verbs)
   return buildCatalog(
     [...packs.flatMap((p) => p.items), ...custom],
     dlg.flatMap((d) => d.dialogues),
