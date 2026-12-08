@@ -70,7 +70,7 @@ function useSender() {
   const send = async () => {
     const key = getAiKey()
     if (!key) {
-      setMsg({ text: 'Il faut d’abord ta clé Gemini : touche 🤖 sur une fiche pour l’ajouter.', err: true })
+      setMsg({ text: 'Il faut d’abord ta clé Gemini : touche Sardi en bas à droite pour l’ajouter.', err: true })
       return
     }
     setMsg(null)
@@ -78,7 +78,7 @@ function useSender() {
     try {
       const r = await sendQueued(key, setProg)
       if (r.stoppedBy) setMsg({ text: `${r.answered ? `${r.answered} réponse(s) reçue(s). ` : ''}Envoi arrêté : ${r.stoppedBy} Les autres questions attendent.`, err: true })
-      else setMsg({ text: r.answered ? `${r.answered} réponse(s) de Robô.` : 'Rien à envoyer.' })
+      else setMsg({ text: r.answered ? `${r.answered} réponse(s) de Sardi.` : 'Rien à envoyer.' })
       openQueuePanel()
     } catch (e) {
       setMsg({ text: (e as Error).message, err: true })
@@ -108,10 +108,10 @@ export function QueueHomeCard() {
   const c = countsOf(items)
   if (!c.pending && !c.unseen) return null
   return (
-    <section className="card queue-card" aria-label="Questions à Robô" style={{ marginTop: 16 }}>
+    <section className="card queue-card" aria-label="Questions à Sardi" style={{ marginTop: 16 }}>
       <div className="row spread" style={{ gap: 8 }}>
         <div>
-          <b>🤖 Questions à Robô</b>
+          <b>Questions à Sardi</b>
           <div className="small muted">
             {c.pending > 0 && `${c.pending} en attente`}
             {c.pending > 0 && c.unseen > 0 && ' · '}
@@ -199,9 +199,9 @@ export function QueuePanel() {
   const groups = [...convs.values()].reverse()
   return (
     <div className="tutor-backdrop" onClick={closeQueuePanel}>
-      <div className="tutor-sheet" role="dialog" aria-label="Mes questions à Robô" onClick={(e) => e.stopPropagation()}>
+      <div className="tutor-sheet" role="dialog" aria-label="Mes questions à Sardi" onClick={(e) => e.stopPropagation()}>
         <div className="row spread">
-          <b>🤖 Mes questions à Robô</b>
+          <b>Mes questions à Sardi</b>
           <button className="icon-btn" onClick={closeQueuePanel} aria-label="Fermer">
             <Drawn name="close" />
           </button>
@@ -219,7 +219,7 @@ export function QueuePanel() {
         )}
         {msg && <div className={`small ${msg.err ? 'notice err' : 'muted'}`} style={{ marginTop: 8 }}>{msg.text}</div>}
         <div className="tutor-msgs">
-          {groups.length === 0 && <div className="small muted">Aucune question gardée. Sans réseau, pose tes questions au robot 🤖 : elles arrivent ici.</div>}
+          {groups.length === 0 && <div className="small muted">Aucune question gardée. Sans réseau, pose tes questions à Sardi : elles arrivent ici.</div>}
           {groups.map((g) => {
             const done = g.every((q) => q.status === 'answered')
             return (
@@ -259,7 +259,7 @@ export function QueuePanel() {
                         openTutor(g[0].context, conversationMessages(g))
                       }}
                     >
-                      Continuer avec Robô
+                      Continuer avec Sardi
                     </button>
                   )}
                   {done && (
