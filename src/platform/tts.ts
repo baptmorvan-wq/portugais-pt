@@ -2,6 +2,7 @@
 // sinon synthèse vocale de l'appareil avec une voix pt-PT si elle existe.
 import { hashText } from '../core/text'
 import { lastCaptureEnd } from './mic'
+import { sharedAudioContext, whenRunning } from './feedback'
 
 let audioFiles = new Set<string>()
 let voices: SpeechSynthesisVoice[] = []
@@ -15,6 +16,64 @@ let unlocked = false
 /** Lecture en cours (pour savoir si une fin ou une erreur concerne encore la phrase actuelle). */
 let playId = 0
 let silentUrl: string | null = null
+
+// Voix par Web Audio, le même chemin que les sons de validation : sur iPhone, quand l'élément
+// audio reste muet (après le micro, session audio bloquée), les sons Web Audio passent encore.
+let source: AudioBufferSourceNode | null = null
+let endSource: (() => void) | null = null
+const decoded = new Map<string, Promise<AudioBuffer>>()
+
+function loadBuffer(c: AudioContext, url: string): Promise<AudioBuffer> {
+  let p = decoded.get(url)
+  if (!p) {
+    p = fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        return r.arrayBuffer()
+      })
+      .then((b) => new Promise<AudioBuffer>((res, rej) => c.decodeAudioData(b, res, rej)))
+    p.catch(() => decoded.delete(url))
+    decoded.set(url, p)
+    // On ne garde que les derniers mots entendus.
+    if (decoded.size > 40) decoded.delete(decoded.keys().next().value as string)
+  }
+  return p
+}
+
+/** Lit le fichier par Web Audio. Résout « false » si ce chemin n'a pas marché (on passe à l'élément audio). */
+async function playWebAudio(url: string, id: number): Promise<boolean> {
+  const c = sharedAudioContext()
+  if (!c) return false
+  let buf: AudioBuffer
+  try {
+    buf = await loadBuffer(c, url)
+  } catch {
+    return false
+  }
+  if (playId !== id) return true
+  return new Promise<boolean>((resolve) => {
+    whenRunning(c, () => {
+      if (playId !== id) return resolve(true)
+      if (c.state !== 'running') return resolve(false)
+      try {
+        const src = c.createBufferSource()
+        src.buffer = buf
+        src.connect(c.destination)
+        source = src
+        const done = () => {
+          if (source === src) source = null
+          if (endSource === done) endSource = null
+          resolve(true)
+        }
+        endSource = done
+        src.onended = done
+        src.start()
+      } catch {
+        resolve(false)
+      }
+    })
+  })
+}
 
 function getPlayer(): HTMLAudioElement {
   if (!player) {
@@ -137,6 +196,17 @@ export function canSpeak(text?: string): boolean {
 export function stop() {
   playId++
   if (player && !player.paused) player.pause()
+  if (source) {
+    try {
+      source.onended = null
+      source.stop()
+    } catch {
+      /* rien */
+    }
+    source = null
+  }
+  endSource?.()
+  endSource = null
   // iOS : appeler cancel() juste avant speak() peut faire taire la phrase suivante.
   if (typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel()
 }
@@ -152,61 +222,75 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   stop()
   const rate = opts.slow ? (opts.slowRate ?? 0.7) : 1
   const h = hashText(text)
-  if (audioFiles.has(h)) {
-    return new Promise((resolve) => {
-      const a = getPlayer()
-      const id = playId
-      let done = false
-      const finish = () => {
-        if (done) return
-        done = true
-        a.removeEventListener('ended', finish)
-        a.removeEventListener('error', fallback)
-        resolve()
-      }
-      // Fichier momentanément indisponible : la voix de l'appareil prend le relais cette fois-ci
-      // (on ne l'écarte pas pour la suite : le réseau ou le cache peuvent revenir).
-      const fallback = () => {
-        if (done) return
-        done = true
-        a.removeEventListener('ended', finish)
-        a.removeEventListener('error', fallback)
-        if (playId !== id) return resolve()
-        speakDevice(text, rate, opts.voiceURI).then(resolve)
-      }
-      a.addEventListener('ended', finish)
-      a.addEventListener('error', fallback)
-      a.src = `${import.meta.env.BASE_URL}audio/${h}.mp3`
-      a.preservesPitch = true
-      a.defaultPlaybackRate = rate
-      a.playbackRate = rate
-      // Coupée par une autre lecture ou par stop() : on n'attend pas la fin.
-      a.addEventListener('pause', () => playId !== id && finish(), {
-        once: true,
-      })
-      const start = () => {
-        if (playId !== id) return finish()
-        a.play().then(
-          () => {
-            unlocked = true
-          },
-          // iOS refuse parfois la lecture juste après le micro (le temps de rendre le haut-parleur) :
-          // on réessaie une fois avant de passer à la voix de l'appareil.
-          () =>
-            setTimeout(() => {
-              if (playId !== id) return finish()
-              a.play().catch(fallback)
-            }, 250),
-        )
-      }
-      // Juste après le micro, l'iPhone rend le haut-parleur en quelques centaines de millisecondes :
-      // une voix lancée trop tôt sort muette ou par l'écouteur du haut. On attend ce court moment.
-      const wait = 450 - (Date.now() - lastCaptureEnd())
-      if (wait > 0) setTimeout(start, wait)
-      else start()
-    })
+  if (audioFiles.has(h) && rate === 1) {
+    const id = playId
+    const url = `${import.meta.env.BASE_URL}audio/${h}.mp3`
+    return waitSpeaker().then(() =>
+      playWebAudio(url, id).then((ok) => {
+        if (ok || playId !== id) return
+        return playElement(text, h, rate, opts, id)
+      }),
+    )
   }
+  if (audioFiles.has(h)) return waitSpeaker().then(() => playElement(text, h, rate, opts, playId))
   return speakDevice(text, rate, opts.voiceURI)
+}
+
+/** Juste après le micro, l'iPhone rend le haut-parleur en quelques centaines de millisecondes. */
+function waitSpeaker(): Promise<void> {
+  const wait = 450 - (Date.now() - lastCaptureEnd())
+  return wait > 0 ? new Promise((r) => setTimeout(r, wait)) : Promise.resolve()
+}
+
+/** Voix ralentie (et secours) : élément audio, qui garde la hauteur de la voix. */
+function playElement(text: string, h: string, rate: number, opts: SpeakOptions, id: number): Promise<void> {
+  return new Promise((resolve) => {
+    const a = getPlayer()
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      a.removeEventListener('ended', finish)
+      a.removeEventListener('error', fallback)
+      resolve()
+    }
+    // Fichier momentanément indisponible : la voix de l'appareil prend le relais cette fois-ci
+    // (on ne l'écarte pas pour la suite : le réseau ou le cache peuvent revenir).
+    const fallback = () => {
+      if (done) return
+      done = true
+      a.removeEventListener('ended', finish)
+      a.removeEventListener('error', fallback)
+      if (playId !== id) return resolve()
+      speakDevice(text, rate, opts.voiceURI).then(resolve)
+    }
+    a.addEventListener('ended', finish)
+    a.addEventListener('error', fallback)
+    a.src = `${import.meta.env.BASE_URL}audio/${h}.mp3`
+    a.preservesPitch = true
+    a.defaultPlaybackRate = rate
+    a.playbackRate = rate
+    // Coupée par une autre lecture ou par stop() : on n'attend pas la fin.
+    a.addEventListener('pause', () => playId !== id && finish(), {
+      once: true,
+    })
+    const start = () => {
+      if (playId !== id) return finish()
+      a.play().then(
+        () => {
+          unlocked = true
+        },
+        // iOS refuse parfois la lecture juste après le micro (le temps de rendre le haut-parleur) :
+        // on réessaie une fois avant de passer à la voix de l'appareil.
+        () =>
+          setTimeout(() => {
+            if (playId !== id) return finish()
+            a.play().catch(fallback)
+          }, 250),
+      )
+    }
+    start()
+  })
 }
 
 function speakDevice(text: string, rate: number, voiceURI?: string): Promise<void> {

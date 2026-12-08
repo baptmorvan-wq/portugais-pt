@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// Voix des mots : un seul lecteur audio, débloqué au premier toucher, rejoue ensuite tout seul
-// (nouveau mot affiché, question qui s'enchaîne) sans être refusé.
+// Voix des mots : à vitesse normale par Web Audio (le même chemin que les sons de validation),
+// ralenties par un seul lecteur audio débloqué au premier toucher. Jamais refusées.
 
 /** Une seconde de silence au format WAV (servie à la place des fichiers MP3). */
 function wav(): Buffer {
@@ -42,6 +42,12 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
       )
       return p
     }
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (this: AudioBufferSourceNode, ...args: number[]) {
+      // Les voix durent une seconde ici ; les sons générés et le « déblocage » sont bien plus courts.
+      if ((this.buffer?.duration ?? 0) > 0.9) w.__plays.push('webaudio ' + this.context.state)
+      return start.apply(this, args as [number?, number?, number?])
+    }
   })
   // Tous les textes du catalogue ont « leur » fichier audio.
   await page.route('**/audio/index.json', async (route) => {
@@ -68,21 +74,23 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
   await expect(page.getByText('Nouveau mot', { exact: true })).toBeVisible()
 
   const plays = () => page.evaluate(() => (window as unknown as { __plays: string[] }).__plays)
-  // Le mot se fait entendre tout seul, sans refus du navigateur.
-  await expect.poll(async () => (await plays()).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBeGreaterThan(0)
-  expect((await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))).toEqual([])
+  const voices = async (from = 0) => (await plays()).slice(from).filter((p) => p === 'webaudio running').length
+  const refused = async () => (await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))
+  // Le mot se fait entendre tout seul.
+  await expect.poll(() => voices()).toBeGreaterThan(0)
 
   // Bouton Écouter : rejoue.
   const before = (await plays()).length
   await page.getByRole('button', { name: /^Écouter : / }).first().click()
-  await expect.poll(async () => (await plays()).slice(before).some((p) => p.startsWith('ok ') && p.endsWith('.mp3'))).toBe(true)
+  await expect.poll(() => voices(before)).toBeGreaterThan(0)
 
-  // Lentement, puis la phrase d'exemple : toujours le même lecteur, jamais refusé.
+  // Lentement : par le lecteur audio (garde la hauteur de la voix), toujours le même, jamais refusé.
   const n = (await plays()).length
   await page.getByRole('button', { name: /^Écouter lentement : / }).first().click()
-  await page.getByRole('button', { name: /^Écouter : / }).nth(1).click()
-  await expect.poll(async () => (await plays()).slice(n).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBeGreaterThan(1)
-  expect((await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))).toEqual([])
+  await expect.poll(async () => (await plays()).slice(n).some((p) => p.startsWith('ok ') && p.endsWith('.mp3'))).toBe(true)
+  await page.getByRole('button', { name: /^Écouter lentement : / }).nth(1).click()
+  await expect.poll(async () => (await plays()).slice(n).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBe(2)
+  expect(await refused()).toEqual([])
   const players = await page.evaluate(() => [...(window as unknown as { __players: Set<HTMLMediaElement> }).__players].filter((a) => a.src.endsWith('.mp3')).length)
   expect(players).toBe(1)
 })
