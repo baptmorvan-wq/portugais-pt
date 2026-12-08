@@ -14,6 +14,7 @@ import { isPaused, pause } from '../platform/pause'
 import { AudioButton, useSpeak } from './Audio'
 import { IconMic } from './icons'
 import { MiniRow } from './Verbs'
+import { Drawn } from './Drawn'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 
@@ -270,13 +271,13 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       {revealed && !result && (
         <div className="choices say-grade" style={{ marginTop: 12 }}>
           <button className="choice" data-correct={TEST ? 'true' : undefined} onClick={() => onDone({ grade: Rating.Good, ok: true, ms: Date.now() - t0.current, given: 'je savais', mode: 'auto' })}>
-            ✅ Je savais
+            <Drawn name="ok" className="ic" />Je savais
           </button>
           <button className="choice" onClick={() => onDone({ grade: Rating.Hard, ok: true, ms: Date.now() - t0.current, given: 'presque', mode: 'auto' })}>
-            🤏 Presque
+            <Drawn name="almost" className="ic" />Presque
           </button>
           <button className="choice" onClick={() => onDone({ grade: Rating.Again, ok: false, ms: Date.now() - t0.current, given: 'raté', mode: 'auto' })}>
-            ❌ Raté
+            <Drawn name="ko" className="ic" />Raté
           </button>
         </div>
       )}

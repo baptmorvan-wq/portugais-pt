@@ -7,6 +7,7 @@ import { useOnline } from './useOnline'
 import { openQueuePanel, QueueStrip } from './TutorQueue'
 import { Rich } from './Rich'
 import { Sardi } from './Sardi'
+import { Drawn } from './Drawn'
 
 /** Message affiché dans la fenêtre de Sardi ; `queued` : gardé dans la file, réponse au retour du réseau. */
 type Msg = ChatMsg & { queued?: boolean; voice?: number }
@@ -74,7 +75,7 @@ export function TutorSheet() {
       text,
       ...(audio ? { audio: audio.base64, audioType: audio.type, seconds: audio.seconds } : {}),
     })
-    setMsgs((cur) => [...cur, { role: 'user', text: text || '🎤 Question vocale', queued: true, voice: audio ? Math.round(audio.seconds) : undefined }])
+    setMsgs((cur) => [...cur, { role: 'user', text: text || 'Question vocale', queued: true, voice: audio ? Math.round(audio.seconds) : undefined }])
   }
   // Fermeture du robot pendant l'enregistrement : on coupe le micro.
   useEffect(() => {
@@ -199,7 +200,7 @@ export function TutorSheet() {
             </div>
           </div>
           <button className="icon-btn" onClick={closeTutor} aria-label="Fermer">
-            ✕
+            <Drawn name="close" />
           </button>
         </div>
         {!key && online ? (
@@ -238,7 +239,7 @@ export function TutorSheet() {
             <div className="tutor-msgs">
               {!online && (
                 <div className="notice info small" role="status">
-                  📴 Pas de réseau : pose quand même tes questions, à l’écrit ou au micro. Elles sont gardées sur le téléphone ; dès que tu as du réseau,
+                  <Drawn name="offline" className="ic" />Pas de réseau : pose quand même tes questions, à l’écrit ou au micro. Elles sont gardées sur le téléphone ; dès que tu as du réseau,
                   touche « Envoyer mes questions » sur l’accueil pour voir les réponses.
                 </div>
               )}
@@ -254,7 +255,7 @@ export function TutorSheet() {
                 <div key={i} className={`tutor-msg ${m.role}${m.queued ? ' queued' : ''}`}>
                   {m.role === 'model' ? <Rich text={m.text} /> : m.text}
                   {m.voice !== undefined && <span className="small"> ({m.voice} s)</span>}
-                  {m.queued && <div className="tutor-queued-tag">⏳ En attente du réseau</div>}
+                  {m.queued && <div className="tutor-queued-tag"><Drawn name="hourglass" className="ic" />En attente du réseau</div>}
                 </div>
               ))}
               {queuedCount > 0 && (
@@ -282,7 +283,7 @@ export function TutorSheet() {
             {voice === 'rec' ? (
               <div className="tutor-input tutor-rec" role="status" aria-live="polite">
                 <button type="button" className="btn ghost" onClick={cancelDictation} aria-label="Annuler la dictée">
-                  ✕
+                  <Drawn name="close" />
                 </button>
                 <div className="tutor-rec-info">
                   <span className="rec-line">
@@ -346,9 +347,9 @@ export function TutorKeySetting() {
         { role: 'user', text: 'Test de connexion : réponds seulement « Olá! Estou pronto. » suivi de sa traduction française.' },
       ])
       const s = ((performance.now() - t0) / 1000).toFixed(1)
-      setTest({ text: `✅ Sardi répond (${lastWorkingModel() ?? 'Gemini'}, ${s} s) : ${reply.replace(/\*\*/g, '').slice(0, 120)}` })
+      setTest({ text: `Sardi répond (${lastWorkingModel() ?? 'Gemini'}, ${s} s) : ${reply.replace(/\*\*/g, '').slice(0, 120)}` })
     } catch (e) {
-      setTest({ text: `❌ ${(e as Error).message}`, err: true })
+      setTest({ text: (e as Error).message, err: true })
     }
   }
   return (

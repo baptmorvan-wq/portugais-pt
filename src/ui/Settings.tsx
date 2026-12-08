@@ -11,6 +11,7 @@ import { PAIR_SOUNDS, SUCCESS_SOUNDS, preloadAllSounds, sfx, soundDiagnostics, v
 import { useApp } from './context'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
+import { Drawn } from './Drawn'
 
 function SoundChooser() {
   const { settings, updateSettings } = useApp()
@@ -34,7 +35,7 @@ function SoundChooser() {
               }, 300)
             }}
           >
-            {value === o.id ? '✓ ' : '▶ '}
+            {value === o.id ? '✓ ' : <Drawn name="play" className="ic" />}
             {o.label}
           </button>
         ))}
@@ -84,7 +85,7 @@ function OfflineSetting() {
       <div className="small">
         {ready ? (
           <>
-            ✅ Prête hors ligne : l’app et ses {st?.audioTotal} enregistrements sont sur ce téléphone. Ils y restent quand tu fermes l’app, et se
+            <Drawn name="ok" className="ic" />Prête hors ligne : l’app et ses {st?.audioTotal} enregistrements sont sur ce téléphone. Ils y restent quand tu fermes l’app, et se
             complètent tout seuls dès que tu as du réseau (nouveaux mots, nouvelle version).
           </>
         ) : st ? (
@@ -225,7 +226,7 @@ export function SettingsScreen() {
       <div className="card stack">
         <div className="small">
           {status.files > 0 ? (
-            <>✅ {status.files} enregistrements en voix neuronale portugaise (Portugal).</>
+            <><Drawn name="ok" className="ic" />{status.files} enregistrements en voix neuronale portugaise (Portugal).</>
           ) : (
             <>Pas encore d’enregistrements pré-générés : l’app utilise la voix de ton téléphone.</>
           )}
@@ -305,7 +306,7 @@ export function SettingsScreen() {
       <h2>Installer sur l’iPhone</h2>
       <div className="card small">
         {standalone ? (
-          <>✅ L’app est installée sur ton écran d’accueil.</>
+          <><Drawn name="ok" className="ic" />L’app est installée sur ton écran d’accueil.</>
         ) : (
           <ol style={{ margin: 0, paddingLeft: 20 }}>
             <li>Ouvre cette page dans Safari.</li>

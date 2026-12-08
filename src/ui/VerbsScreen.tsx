@@ -27,6 +27,7 @@ import { flashQuestions, knownVerbs } from '../core/lessonVerbs'
 import { isPaused, pause } from '../platform/pause'
 import { canSpeak } from '../platform/tts'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
+import { Drawn } from './Drawn'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const DRILL_SIZE = 10
@@ -120,7 +121,7 @@ export function VerbsScreen() {
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ margin: 0 }}>Verbes</h1>
         <button className="btn ghost small" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
-          {mode === 'oral' ? '🗣️ à voix haute' : '⌨️ à l’écrit'}
+          {mode === 'oral' ? <><Drawn name="speak" className="ic" />à voix haute</> : <><Drawn name="keyboard" className="ic" />à l’écrit</>}
         </button>
       </div>
 
@@ -134,7 +135,7 @@ export function VerbsScreen() {
         </button>
       )}
       <button className="btn ghost block flash-go" style={{ marginTop: 8 }} onClick={() => setFlash(true)}>
-        ⚡ Écoute éclair · 1 minute{flashBest() ? ` · record ${flashBest()}` : ''}
+        <Drawn name="bolt" className="ic" />Écoute éclair · 1 minute{flashBest() ? ` · record ${flashBest()}` : ''}
       </button>
 
       {levels.length > 0 && (
@@ -370,7 +371,7 @@ function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { it
     <div className="page">
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <button className="btn ghost small" onClick={onExit}>
-          ✕ Arrêter
+          <Drawn name="close" className="ic" />Arrêter
         </button>
         <span className="small muted">
           {i + 1} / {items.length}
@@ -552,13 +553,13 @@ export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; 
       {shown && mode === 'oral' && (
         <div className="choices say-grade" style={{ marginTop: 12 }}>
           <button className="choice" data-correct={TEST ? 'true' : undefined} onClick={() => onDone(gradeForSpeed(ms, 'oral'), true, ms)}>
-            ✅ Je savais
+            <Drawn name="ok" className="ic" />Je savais
           </button>
           <button className="choice" onClick={() => onDone(Rating.Hard, true, ms)}>
-            🤏 Presque
+            <Drawn name="almost" className="ic" />Presque
           </button>
           <button className="choice" onClick={() => onDone(Rating.Again, false, ms)}>
-            ❌ Raté
+            <Drawn name="ko" className="ic" />Raté
           </button>
         </div>
       )}
@@ -695,7 +696,7 @@ function LevelIntro({ level, known, cards, mode, onExit }: { level: number; know
       <div className="page">
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <button className="btn ghost small" onClick={onExit}>
-            ✕ Arrêter
+            <Drawn name="close" className="ic" />Arrêter
           </button>
           <b>{lvl.name}</b>
           <span className="small muted">
@@ -794,7 +795,7 @@ function FlashGame({ known, onExit }: { known: string[]; onExit: () => void }) {
     <div className="page session-like">
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <button className="btn ghost small" onClick={onExit}>
-          ✕ Arrêter
+          <Drawn name="close" className="ic" />Arrêter
         </button>
         <span className="small muted">{best ? `Record : ${best}` : ''}</span>
       </div>

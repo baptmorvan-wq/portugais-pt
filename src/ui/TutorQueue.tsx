@@ -17,6 +17,7 @@ import {
 } from '../platform/tutorQueue'
 import { Rich } from './Rich'
 import { useOnline } from './useOnline'
+import { Drawn } from './Drawn'
 
 // ---------- Ouverture du panneau ----------
 let panelOpen = false
@@ -77,7 +78,7 @@ function useSender() {
     try {
       const r = await sendQueued(key, setProg)
       if (r.stoppedBy) setMsg({ text: `${r.answered ? `${r.answered} réponse(s) reçue(s). ` : ''}Envoi arrêté : ${r.stoppedBy} Les autres questions attendent.`, err: true })
-      else setMsg({ text: r.answered ? `✅ ${r.answered} réponse(s) de Sardi.` : 'Rien à envoyer.' })
+      else setMsg({ text: r.answered ? `${r.answered} réponse(s) de Sardi.` : 'Rien à envoyer.' })
       openQueuePanel()
     } catch (e) {
       setMsg({ text: (e as Error).message, err: true })
@@ -130,7 +131,7 @@ export function QueueHomeCard() {
           </button>
         ) : (
           <div className="small muted" style={{ marginTop: 8 }}>
-            📴 Pas de réseau : le bouton « Envoyer » apparaîtra ici dès que tu seras connecté.
+            <Drawn name="offline" className="ic" />Pas de réseau : le bouton « Envoyer » apparaîtra ici dès que tu seras connecté.
           </div>
         ))}
       {msg && <div className={`small ${msg.err ? 'notice err' : 'muted'}`} style={{ marginTop: 8 }}>{msg.text}</div>}
@@ -202,7 +203,7 @@ export function QueuePanel() {
         <div className="row spread">
           <b>Mes questions à Sardi</b>
           <button className="icon-btn" onClick={closeQueuePanel} aria-label="Fermer">
-            ✕
+            <Drawn name="close" />
           </button>
         </div>
         {c.pending > 0 && (
@@ -212,7 +213,7 @@ export function QueuePanel() {
                 {prog ? `${prog.step || 'Envoi…'} (${Math.min(prog.done + 1, prog.total)}/${prog.total})` : `Envoyer mes questions (${c.pending})`}
               </button>
             ) : (
-              <div className="notice info small">📴 Pas de réseau : {c.pending} question(s) attendent. Reviens ici dès que tu es connecté.</div>
+              <div className="notice info small"><Drawn name="offline" className="ic" />Pas de réseau : {c.pending} question(s) attendent. Reviens ici dès que tu es connecté.</div>
             )}
           </div>
         )}
@@ -232,7 +233,7 @@ export function QueuePanel() {
                 {g.map((q) => (
                   <div key={q.id} className="stack" style={{ gap: 6 }}>
                     <div className="tutor-msg user">
-                      {questionText(q) || (q.audio ? '🎤 Question vocale' : '')}
+                      {questionText(q) || (q.audio ? 'Question vocale' : '')}
                       {q.audio && <VoiceClip q={q} />}
                     </div>
                     {q.status === 'answered' && q.answer ? (
@@ -241,7 +242,7 @@ export function QueuePanel() {
                       </div>
                     ) : (
                       <div className="small muted">
-                        {q.status === 'failed' ? `❌ ${q.error ?? 'Échec'}` : `⏳ En attente${q.error ? ` (${q.error})` : ''}`}{' '}
+                        {q.status === 'failed' ? <><Drawn name="ko" className="ic" />{q.error ?? 'Échec'}</> : <><Drawn name="hourglass" className="ic" />En attente{q.error ? ` (${q.error})` : ''}</>}{' '}
                         <button className="link-btn" onClick={() => void deleteQuestion(q.id!)}>
                           Supprimer
                         </button>

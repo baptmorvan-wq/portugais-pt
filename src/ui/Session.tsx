@@ -37,6 +37,7 @@ import { IconClose } from './icons'
 import { Lottie, preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, TramIcon, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
+import { Drawn } from './Drawn'
 
 interface Props {
   initial: SessionState
@@ -59,7 +60,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const [combo, setCombo] = useState(0)
   const [xp, setXp] = useState(0)
   const [comboShow, setComboShow] = useState<{ n: number; key: number } | null>(null)
-  // « +10 » qui monte vers le compteur d'XP, et petit saut du tram à chaque bonne réponse.
+  // « +10 » qui monte vers le compteur de pastéis de nata (la récompense de Fala), et petit saut du tram à chaque bonne réponse.
   const [xpFloat, setXpFloat] = useState<{ pts: number; key: number } | null>(null)
   const [hops, setHops] = useState(0)
 
@@ -248,7 +249,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     setState((s) => markIntroduced(s, id))
   }
 
-  // Les bulles « +XP » et « série » disparaissent d'elles-mêmes.
+  // Les bulles « +natas » et « série » disparaissent d'elles-mêmes.
   useEffect(() => {
     if (!comboShow) return
     const t = setTimeout(() => setComboShow(null), 1550)
@@ -323,12 +324,13 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           />
         )}
         <span className="xp-wrap">
-          <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} points d’expérience`}>
-            <b>{xp}</b> XP
+          <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} pastéis de nata`}>
+            <Drawn name="nata" className="ic" />
+            <b>{xp}</b>
           </span>
           {xpFloat && (
             <span key={xpFloat.key} className={`xp-float${xpFloat.pts > 10 ? ' bonus' : ''}`} aria-hidden>
-              +{xpFloat.pts}
+              +{xpFloat.pts} <Drawn name="nata" className="ic" />
             </span>
           )}
         </span>
@@ -518,7 +520,10 @@ function DoneScreen({
         </p>
         <div className="done-stats">
           <div className="done-stat sun">
-            <div>XP</div>
+            <div>
+              <Drawn name="nata" className="ic" />
+              Pastéis de nata
+            </div>
             <div>
               <CountUp to={stats.xp} delay={500} />
             </div>
@@ -641,7 +646,7 @@ function PauseBanner() {
     <div className="pause-banner" role="status">
       {off.map((k) => (
         <button key={k} className="pause-chip" onClick={() => resume(k)}>
-          {k === 'audio' ? '🔇 Sans son' : '🤫 Sans micro'} · <u>Réactiver</u>
+          {k === 'audio' ? <><Drawn name="mute" className="ic" />Sans son</> : <><Drawn name="nomic" className="ic" />Sans micro</>} · <u>Réactiver</u>
         </button>
       ))}
     </div>
