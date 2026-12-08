@@ -17,7 +17,7 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   // Premier mot : fiche découverte avant toute question.
   await lesson.click()
   await skipTriage(page)
-  await expect(page.getByText('Nouveau mot')).toBeVisible()
+  await expect(page.locator('.ex-label', { hasText: 'Nouveau mot' })).toBeVisible()
   await expect(page.getByText('Mettre / poser (un objet)', { exact: true })).toBeVisible()
   await expect(page.getByText('Põe o casaco em cima da cadeira.')).toBeVisible()
   await expect(page.getByRole('button', { name: /Écouter lentement/ }).first()).toBeVisible()
