@@ -106,7 +106,7 @@ async function run(key: string, onProgress: (p: SendProgress) => void): Promise<
     const q = (await db.tutorQueue.get(todo[i].id!)) ?? todo[i]
     try {
       if (q.audio && q.transcript === undefined) {
-        onProgress({ done: i, total: todo.length, step: 'Robô écoute ta question vocale…' })
+        onProgress({ done: i, total: todo.length, step: 'Sardi écoute ta question vocale…' })
         q.transcript = await transcribeAudio(key, q.audio, q.audioType ?? 'audio/mp4', q.context)
         await db.tutorQueue.update(q.id!, { transcript: q.transcript })
       }
@@ -117,7 +117,7 @@ async function run(key: string, onProgress: (p: SendProgress) => void): Promise<
         emit()
         continue
       }
-      onProgress({ done: i, total: todo.length, step: 'Robô répond…' })
+      onProgress({ done: i, total: todo.length, step: 'Sardi répond…' })
       // Les questions précédentes de la même conversation (et leurs réponses) servent de contexte.
       const before = (await listQueue()).filter((x) => x.conv === q.conv && x.id! < q.id!)
       const history: ChatMsg[] = [...(before.length ? conversationMessages(before) : q.history), { role: 'user', text }]

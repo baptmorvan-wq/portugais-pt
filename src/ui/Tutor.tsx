@@ -6,16 +6,26 @@ import { IconMic } from './icons'
 import { useOnline } from './useOnline'
 import { openQueuePanel, QueueStrip } from './TutorQueue'
 import { Rich } from './Rich'
+import { Sardi } from './Sardi'
 
-/** Message affiché dans le robot ; `queued` : gardé dans la file, réponse au retour du réseau. */
+/** Message affiché dans la fenêtre de Sardi ; `queued` : gardé dans la file, réponse au retour du réseau. */
 type Msg = ChatMsg & { queued?: boolean; voice?: number }
 
-/** Petit bouton robot à placer à côté d'un mot, d'une phrase ou d'un exercice. */
+/** Petit bouton Sardi à placer à côté d'un mot, d'une phrase ou d'un exercice. */
 export function TutorButton({ context, label }: { context: string; label?: string }) {
   return (
-    <button type="button" className="tutor-btn" onClick={() => openTutor(context)} aria-label="Poser une question au robot">
-      <span aria-hidden>🤖</span>
+    <button type="button" className="tutor-btn" onClick={() => openTutor(context)} aria-label={label ? `${label} Demander à Sardi` : 'Poser une question à Sardi'}>
+      <Sardi size={34} />
       {label && <span>{label}</span>}
+    </button>
+  )
+}
+
+/** Sardi toujours visible sur les écrans principaux : ouvre la tutrice avec l'écran affiché. */
+export function SardiFab({ context }: { context: string }) {
+  return (
+    <button type="button" className="sardi-fab" onClick={() => openTutor(context)} aria-label="Poser une question à Sardi">
+      <Sardi size={68} />
     </button>
   )
 }
@@ -174,9 +184,15 @@ export function TutorSheet() {
 
   return (
     <div className="tutor-backdrop" onClick={closeTutor}>
-      <div className="tutor-sheet" role="dialog" aria-label="Robô, ton tuteur" onClick={(e) => e.stopPropagation()}>
+      <div className="tutor-sheet" role="dialog" aria-label="Sardi, ta tutrice" onClick={(e) => e.stopPropagation()}>
         <div className="row spread">
-          <b>🤖 Robô, ton tuteur</b>
+          <div className="tutor-head">
+            <Sardi size={58} mood={busy || voice === 'stt' ? 'think' : 'idle'} />
+            <div>
+              <b>Sardi</b>
+              <small>Ta tutrice de portugais</small>
+            </div>
+          </div>
           <button className="icon-btn" onClick={closeTutor} aria-label="Fermer">
             ✕
           </button>
@@ -184,7 +200,7 @@ export function TutorSheet() {
         {!key && online ? (
           <div className="stack" style={{ marginTop: 8 }}>
             <p className="small" style={{ margin: 0 }}>
-              Le robot utilise Gemini, l’IA gratuite de Google. Il faut une clé (gratuite) une seule fois :
+              Sardi utilise Gemini, l’IA gratuite de Google. Il faut une clé (gratuite) une seule fois :
             </p>
             <ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
               <li>
@@ -223,7 +239,7 @@ export function TutorSheet() {
               )}
               {online && !key && (
                 <div className="notice info small" role="status">
-                  Ajoute ta clé Gemini (Réglages) pour que Robô réponde. En attendant, tes questions sont gardées.
+                  Ajoute ta clé Gemini (Réglages) pour que Sardi réponde. En attendant, tes questions sont gardées.
                 </div>
               )}
               {msgs.length === 0 && (
@@ -238,14 +254,14 @@ export function TutorSheet() {
               ))}
               {queuedCount > 0 && (
                 <div className="small muted" role="status">
-                  {queuedCount === 1 ? 'Question gardée.' : `${queuedCount} questions gardées.`} Robô répondra quand tu auras du réseau.{' '}
+                  {queuedCount === 1 ? 'Question gardée.' : `${queuedCount} questions gardées.`} Sardi répondra quand tu auras du réseau.{' '}
                   <button type="button" className="link-btn" onClick={() => openQueuePanel()}>
                     Voir la file
                   </button>
                 </div>
               )}
               {online && <QueueStrip />}
-              {busy && msgs[msgs.length - 1]?.role !== 'model' && <div className="tutor-msg model typing">Robô réfléchit…</div>}
+              {busy && msgs[msgs.length - 1]?.role !== 'model' && <div className="tutor-msg model typing">Sardi réfléchit…</div>}
               {err && <div className="notice small">{err}</div>}
               <div ref={end} />
             </div>
@@ -295,7 +311,7 @@ export function TutorSheet() {
                 )}
                 <input
                   className="text-input"
-                  placeholder={voice === 'stt' ? (online ? 'Robô écrit ce que tu as dit…' : 'Je garde ton enregistrement…') : online ? 'Écris ou dicte…' : 'Écris ou dicte (envoi plus tard)…'}
+                  placeholder={voice === 'stt' ? (online ? 'Sardi écrit ce que tu as dit…' : 'Je garde ton enregistrement…') : online ? 'Écris ou dicte…' : 'Écris ou dicte (envoi plus tard)…'}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   enterKeyHint="send"
@@ -325,7 +341,7 @@ export function TutorKeySetting() {
         { role: 'user', text: 'Test de connexion : réponds seulement « Olá! Estou pronto. » suivi de sa traduction française.' },
       ])
       const s = ((performance.now() - t0) / 1000).toFixed(1)
-      setTest({ text: `✅ Le robot répond (${lastWorkingModel() ?? 'Gemini'}, ${s} s) : ${reply.replace(/\*\*/g, '').slice(0, 120)}` })
+      setTest({ text: `✅ Sardi répond (${lastWorkingModel() ?? 'Gemini'}, ${s} s) : ${reply.replace(/\*\*/g, '').slice(0, 120)}` })
     } catch (e) {
       setTest({ text: `❌ ${(e as Error).message}`, err: true })
     }
@@ -334,8 +350,8 @@ export function TutorKeySetting() {
     <div className="stack">
       <div className="row spread" style={{ gap: 8 }}>
         <div>
-          <b>Robot tuteur (Gemini)</b>
-          <div className="small muted">{has ? 'Clé enregistrée sur cet appareil.' : 'Pas encore de clé : touche 🤖 sur une fiche pour l’ajouter.'}</div>
+          <b>Sardi, tutrice IA (Gemini)</b>
+          <div className="small muted">{has ? 'Clé enregistrée sur cet appareil.' : 'Pas encore de clé : touche Sardi en bas à droite pour l’ajouter.'}</div>
         </div>
         {has && (
           <button
@@ -352,7 +368,7 @@ export function TutorKeySetting() {
       </div>
       {has && (
         <button className="btn ghost small" disabled={test?.busy} onClick={run}>
-          Tester le robot
+          Tester Sardi
         </button>
       )}
       {test && (

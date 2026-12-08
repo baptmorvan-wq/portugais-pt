@@ -18,7 +18,7 @@ export function fastThinking(model: string): Record<string, unknown> {
   return { thinkingLevel: 'minimal' }
 }
 
-const SYSTEM = `Tu es Robô, un petit tuteur de portugais européen (Portugal) dans une application d'apprentissage.
+const SYSTEM = `Tu es Sardi, une petite sardine de Lisbonne, tutrice de portugais européen (Portugal) dans une application d'apprentissage.
 L'élève est francophone, niveau A2. Réponds toujours en français, de façon courte, claire et bienveillante (5 à 8 lignes maximum sauf demande contraire).
 Règles :
 - Uniquement le portugais du Portugal (pt-PT) : vocabulaire, conjugaison (tu + 3e personne, « estar a + infinitif », jamais le gérondif brésilien), orthographe de l'accord de 1990 tel qu'appliqué au Portugal. Si une forme brésilienne existe, signale-la seulement comme différence.
@@ -76,7 +76,7 @@ export function isOffline(): boolean {
 /** Pas de réseau (mode avion, ou réseau « fantôme » qui ne répond pas) : la question peut attendre dans la file. */
 export class NetworkError extends Error {
   constructor() {
-    super('Pas de connexion : le robot a besoin d’internet.')
+    super('Pas de connexion : Sardi a besoin d’internet.')
     this.name = 'NetworkError'
   }
 }
@@ -152,12 +152,12 @@ async function generate(
       }
       if (res.status === 429) limited = true
       if (res.status >= 500 || res.status === 429) await new Promise((r) => setTimeout(r, 400))
-      else if (res.status !== 404 && res.status !== 400) throw new Error(`Le robot n’a pas pu répondre (${lastErr}).`)
+      else if (res.status !== 404 && res.status !== 400) throw new Error(`Sardi n’a pas pu répondre (${lastErr}).`)
       break
     }
   }
   if (limited) throw new Error('Limite gratuite de Google atteinte pour l’instant : réessaie dans une minute.')
-  if (/invalid argument|not found|not supported/i.test(lastErr)) throw new Error(`Le robot n’a pas pu répondre : aucun modèle Gemini n’a accepté la demande (${lastErr}).`)
+  if (/invalid argument|not found|not supported/i.test(lastErr)) throw new Error(`Sardi n’a pas pu répondre : aucun modèle Gemini n’a accepté la demande (${lastErr}).`)
   throw new Error(`Les serveurs de Google sont surchargés en ce moment, réessaie dans un instant. (${lastErr})`)
 }
 

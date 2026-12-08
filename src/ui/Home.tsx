@@ -64,7 +64,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
 
       {!online && (
         <div className="notice info small" role="status" style={{ marginTop: 12 }}>
-          Hors ligne : tu peux réviser et apprendre normalement. Pose quand même tes questions au robot 🤖 : il y répondra quand tu auras du réseau.
+          Hors ligne : tu peux réviser et apprendre normalement. Pose quand même tes questions à Sardi : elle y répondra quand tu auras du réseau.
         </div>
       )}
       <QueueHomeCard />
