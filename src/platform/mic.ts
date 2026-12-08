@@ -47,10 +47,13 @@ export function beginCapture() {
 }
 
 /** Fin d'une écoute : dès que plus rien n'écoute, on rend le son normal (haut-parleur). */
-export function endCapture() {
-  capturing = Math.max(0, capturing - 1)
-  if (capturing) return
-  setAudioSession('playback')
+let lastEnd = 0
+/** Moment où la dernière écoute s'est terminée (0 : jamais). */
+export function lastCaptureEnd(): number {
+  return lastEnd
+}
+
+function notifyRestored() {
   restoredListeners.forEach((cb) => {
     try {
       cb()
@@ -58,6 +61,21 @@ export function endCapture() {
       /* rien */
     }
   })
+}
+
+export function endCapture() {
+  capturing = Math.max(0, capturing - 1)
+  if (capturing) return
+  lastEnd = Date.now()
+  setAudioSession('playback')
+  notifyRestored()
+  // iOS met un moment à rendre le haut-parleur : un réveil tout de suite peut tomber trop tôt
+  // (sons de validation muets après le micro). On réveille une seconde fois un peu plus tard.
+  setTimeout(() => {
+    if (capturing) return
+    setAudioSession('playback')
+    notifyRestored()
+  }, 700)
 }
 
 function alive(s: MediaStream | null): boolean {
