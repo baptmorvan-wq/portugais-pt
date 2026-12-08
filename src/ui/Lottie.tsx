@@ -1,63 +1,14 @@
-import { useEffect, useRef } from 'react'
-import { useApp } from './context'
+import { Drawn, type DrawnName } from './Drawn'
 
-/** Animations Lottie disponibles (emoji animés Noto de Google, licence CC BY 4.0). */
+/** Récompenses animées : dessins encrés de Fala (plus d'emoji animé). */
 export type AnimName = 'fire' | 'star' | 'trophy' | 'party'
 
-const GLYPH: Record<AnimName, string> = { fire: '🔥', star: '⭐', trophy: '🏆', party: '🎉' }
+const DRAWING: Record<AnimName, DrawnName> = { fire: 'flame', star: 'star', trophy: 'trophy', party: 'party' }
 
-type Player = typeof import('lottie-web/build/player/lottie_light').default
-let player: Promise<Player> | null = null
-const cache = new Map<AnimName, Promise<unknown>>()
+/** Gardé pour compatibilité : les dessins sont dans le code, rien à précharger. */
+export function preloadAnim(..._names: AnimName[]) {}
 
-function loadPlayer() {
-  player ??= import('lottie-web/build/player/lottie_light').then((m) => m.default)
-  return player
-}
-
-function loadData(name: AnimName) {
-  if (!cache.has(name)) cache.set(name, fetch(`${import.meta.env.BASE_URL}anim/${name}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))))
-  return cache.get(name)!
-}
-
-/** Précharge une animation pour qu'elle démarre sans délai au bon moment. */
-export function preloadAnim(...names: AnimName[]) {
-  void loadPlayer().catch(() => undefined)
-  names.forEach((n) => void loadData(n).catch(() => undefined))
-}
-
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-
-/**
- * Joue une animation une fois (ou en boucle). Sans animations (réglage ou préférence
- * système), ou si le chargement échoue, affiche l'emoji fixe à la place.
- */
-export function Lottie({ name, size = 48, loop = false, className = '' }: { name: AnimName; size?: number; loop?: boolean; className?: string }) {
-  const { settings } = useApp()
-  const box = useRef<HTMLSpanElement>(null)
-  const still = !settings.animations || reduced()
-
-  useEffect(() => {
-    const el = box.current
-    if (!el || still) return
-    let anim: { destroy: () => void } | null = null
-    let dead = false
-    Promise.all([loadPlayer(), loadData(name)])
-      .then(([lottie, data]) => {
-        if (dead) return
-        el.textContent = ''
-        anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop, autoplay: true, animationData: data })
-      })
-      .catch(() => undefined)
-    return () => {
-      dead = true
-      anim?.destroy()
-    }
-  }, [name, loop, still])
-
-  return (
-    <span ref={box} className={`lottie ${className}`} style={{ width: size, height: size, fontSize: size * 0.72 }} aria-hidden>
-      {GLYPH[name]}
-    </span>
-  )
+/** Affiche le dessin animé en CSS (la flamme vit en continu, l'étoile arrive puis scintille). */
+export function Lottie({ name, size = 48, className = '' }: { name: AnimName; size?: number; loop?: boolean; className?: string }) {
+  return <Drawn name={DRAWING[name]} size={size} className={`pop ${className}`} />
 }

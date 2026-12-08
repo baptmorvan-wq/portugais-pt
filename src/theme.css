@@ -1105,7 +1105,7 @@ details.derived > summary::-webkit-details-marker { display: none; }
   100% { opacity: 1; transform: scale(1.1); }
 }
 
-/* ---------- +XP qui monte vers le compteur ---------- */
+/* ---------- +natas qui monte vers le compteur ---------- */
 .xp-wrap {
   position: relative;
   display: inline-flex;
@@ -1488,7 +1488,12 @@ details.derived > summary::-webkit-details-marker { display: none; }
 }
 .pg-insights p + p { border-top: 1px dashed var(--line); }
 .pg-insights p::before {
-  content: '✦';
+  content: '';
+  width: 14px;
+  height: 14px;
+  top: 12px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   position: absolute;
   left: 2px;
   color: var(--sun-deep);
@@ -1871,4 +1876,54 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .new-badge.known {
   background: var(--mint-soft);
   color: var(--mint-ink);
+}
+
+/* ---------- Dessins encrés (remplacent tous les emojis) ---------- */
+:root {
+  --d-sun: #ffc21a;
+  --d-coral: #ff6a3d;
+  --d-mint: #17c27d;
+  --d-blue: #1f4fe0;
+  --d-sky: #cfdcff;
+  --d-cream: #fff3d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --d-blue: #4a77ff;
+    --d-sky: #2a3c80;
+    --d-cream: #2a3768;
+  }
+}
+.drawn {
+  display: inline-block;
+  vertical-align: -0.22em;
+  flex: none;
+  overflow: visible;
+}
+.drawn * { transform-box: fill-box; }
+.ic { width: 1.35em; height: 1.35em; margin-right: 0.3em; }
+.tab:not([aria-current='page']) .drawn { filter: saturate(0.25); opacity: 0.8; }
+.drawn.off { filter: grayscale(1); opacity: 0.45; }
+/* Flamme de série : toujours vivante */
+.d-flame:not(.off) .fl-o { transform-origin: 50% 100%; animation: dFl 1.2s ease-in-out infinite alternate; }
+.d-flame:not(.off) .fl-i { transform-origin: 50% 100%; animation: dFl2 0.85s ease-in-out infinite alternate; }
+@keyframes dFl { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(0.95, 1.05) skewX(-3deg); } 100% { transform: scale(1.03, 0.97) skewX(2deg); } }
+@keyframes dFl2 { 0% { transform: scale(1) translateY(0); } 100% { transform: scale(0.86, 1.1) translateY(-1px); } }
+/* Haut-parleur : les ondes battent pendant l'écoute */
+.playing .d-speaker .wave1 { animation: dWave 0.9s ease-in-out infinite; }
+.playing .d-speaker .wave2 { animation: dWave 0.9s 0.2s ease-in-out infinite; }
+@keyframes dWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+/* Étoile de bonne réponse : arrive puis scintille doucement */
+.d-star.pop { animation: dPop 420ms var(--spring) both; }
+.d-star .st { transform-origin: center; animation: dTw 3.2s 0.4s ease-in-out infinite; }
+@keyframes dPop { from { transform: scale(0.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dTw { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(-8deg) scale(1.06); } }
+.d-trophy.pop, .d-party.pop { animation: dPop 480ms var(--spring) both; }
+.d-party .conf { animation: dConf 2.6s ease-in-out infinite; }
+@keyframes dConf { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1px, -2px); } }
+.picture .steam { animation: dSteam 2.4s ease-in-out infinite; }
+@keyframes dSteam { 0%, 100% { opacity: 0.25; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-2px); } }
+.prompt-image .picture { display: block; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) {
+  .drawn, .drawn * { animation: none !important; }
 }

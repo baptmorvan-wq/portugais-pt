@@ -15,6 +15,7 @@ import { Lottie } from './Lottie'
 import { useApp } from './context'
 import { sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
+import { Drawn, Picture } from './Drawn'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -100,7 +101,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
             </div>
           ) : (
             <button className="prompt-word listen-first" onClick={() => setShown(true)} aria-label="Afficher le mot">
-              🔊 …
+              <Drawn name="speaker" className="ic" />…
             </button>
           )}
           {item.alt?.length ? <div className="small" style={{ opacity: 0.85, marginTop: 4 }}>Aussi : {item.alt.join(', ')}</div> : null}
@@ -120,7 +121,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           </div>
           <SentenceVerbs text={item.ex.pt} prefer={verbOf(item)} />
         </div>
-        {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami">⚠️ {item.note}</div> : <div className="note">💡 {item.note}</div>)}
+        {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami"><Drawn name="warning" className="ic" />{item.note}</div> : <div className="note"><Drawn name="idea" className="ic" />{item.note}</div>)}
       </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
@@ -225,10 +226,10 @@ export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exerci
           </div>
           <div className="choices say-grade">
             <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => confirm(true)}>
-              💪 Sûr
+              <Drawn name="sure" className="ic" />Sûr
             </button>
             <button className="choice" disabled={locked} onClick={() => confirm(false)}>
-              🤔 Pas sûr
+              <Drawn name="unsure" className="ic" />Pas sûr
             </button>
           </div>
         </>
@@ -946,7 +947,7 @@ export function FeedbackSheet({
       <div className="sheet-inner">
         <div className="row spread">
           <h3>
-          {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <span className="sheet-icon ko" aria-hidden>✕</span>}
+          {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <Drawn name="ko" size={46} className="sheet-icon ko pop" />}
           {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
@@ -988,7 +989,7 @@ export function FeedbackSheet({
           </div>
         )}
         {!ok && ex.type === 'trap' && ex.item.note && (
-          <div className={`note faux-ami${result.confident ? ' strong' : ''}`}>⚠️ {ex.item.note}</div>
+          <div className={`note faux-ami${result.confident ? ' strong' : ''}`}><Drawn name="warning" className="ic" />{ex.item.note}</div>
         )}
         {!ok && chosen && (
           <div className="row chosen-note" style={{ gap: 8, alignItems: 'center' }}>
@@ -1088,7 +1089,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
       <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est ? Dis-le en portugais, à voix haute :' : 'Dis-le en portugais, à voix haute :'}</div>
       {ex.image ? (
         <div className="prompt-image" role="img" aria-label="Image à nommer">
-          {ex.image}
+          <Picture id={ex.item.id} size={150} />
         </div>
       ) : (
         <div className="prompt-word">{ex.item.fr}</div>
@@ -1124,13 +1125,13 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
           </div>
           <div className="choices say-grade">
             <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true, ms: thinkMs.current })}>
-              ✅ Je savais
+              <Drawn name="ok" className="ic" />Je savais
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: true, given: 'presque', selfAssessed: true, ms: 15000 })}>
-              🤏 Presque
+              <Drawn name="almost" className="ic" />Presque
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true, ms: thinkMs.current })}>
-              ❌ Raté
+              <Drawn name="ko" className="ic" />Raté
             </button>
           </div>
         </>

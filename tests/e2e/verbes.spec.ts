@@ -92,7 +92,7 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
   await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.getByText(/^2 \/ 1[01]$/)).toBeVisible()
-  await page.getByRole('button', { name: '✕ Arrêter' }).click()
+  await page.getByRole('button', { name: 'Arrêter' }).click()
 
   // Palier suivant : ouvert quand assez de formes sont solides (ici, on le force).
   await page.evaluate(async () => {
@@ -198,7 +198,7 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await page.getByRole('button', { name: 'Je ne peux pas écouter' }).click()
   await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
   await page.locator('.flash [data-correct="true"]').click()
-  await page.getByRole('button', { name: '✕ Arrêter' }).click()
+  await page.getByRole('button', { name: 'Arrêter' }).click()
 })
 
 test('fin de séance : plus de phrases de verbes', async ({ page }) => {

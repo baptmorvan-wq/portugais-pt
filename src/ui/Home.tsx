@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { getStats, loadSession, type Stats } from '../data/repo'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
-import { IconFlame } from './icons'
 import { Lottie } from './Lottie'
 import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
@@ -10,6 +9,7 @@ import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
+import { Drawn } from './Drawn'
 
 interface Props {
   onLesson: () => void
@@ -57,7 +57,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           </div>
         </div>
         <span className={`streak${lessonsToday > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)${lessonsToday > 0 ? '' : ', leçon du jour à faire'}`}>
-          {lessonsToday > 0 ? <Lottie name="fire" size={26} /> : <IconFlame width={20} height={20} />}
+          {lessonsToday > 0 ? <Lottie name="fire" size={26} /> : <Drawn name="flame" size={20} className="off" />}
           {stats.streak}
         </span>
       </div>
@@ -191,7 +191,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       <h2>Parler</h2>
       <button className="talk-card" onClick={onTalk}>
         <span className="emoji" aria-hidden>
-          💬
+          <Drawn name="chat" size={40} />
         </span>
         <span>
           <b style={{ fontSize: 19 }}>Conversations</b>

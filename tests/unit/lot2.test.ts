@@ -87,7 +87,7 @@ describe('lot 3 : Nomme l’image et Piège pour francophone', () => {
     const seen = new Set(Array.from({ length: 200 }, (_, k) => chooseType(item, { ...si(), id: item.id }, 10, caps, mulberry32(k))))
     expect(seen.has('image')).toBe(true)
     const ex = buildExercise('image', item, cat.items, mulberry32(1))
-    expect(ex.image).toBe('🪑')
+    expect(ex.image).toBe('b.cadeira')
   })
   it('un faux ami passe par le piège, avec le faux sens parmi les choix', () => {
     const item = byId('fa.esquisito')

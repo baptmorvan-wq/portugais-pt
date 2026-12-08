@@ -12,6 +12,7 @@ import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
 import { IconBack, IconMic } from './icons'
 import { HapticTap } from './Haptic'
+import { Drawn } from './Drawn'
 
 export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
   const { catalog } = useApp()
@@ -234,7 +235,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
         {finished && (
           <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
             <div style={{ fontSize: 44 }} aria-hidden>
-              🎉
+              <Drawn name="party" size={60} className="pop" />
             </div>
             <b>Conversation terminée</b>
             <p className="muted">
