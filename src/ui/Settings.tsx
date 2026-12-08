@@ -98,7 +98,7 @@ function OfflineSetting() {
         )}
         <br />
         <span className="muted">
-          Hors ligne, tout marche : révisions, apprentissage, conversations, audio. Le robot 🤖 garde tes questions (écrites ou au micro) et y
+          Hors ligne, tout marche : révisions, apprentissage, conversations, audio. Sardi garde tes questions (écrites ou au micro) et y
           répond quand le réseau revient. Pour les exercices oraux, si la reconnaissance vocale de l’iPhone ne répond pas sans réseau,
           l’enregistrement prend le relais. Ta progression est toujours enregistrée sur le téléphone.
         </span>
@@ -271,7 +271,7 @@ export function SettingsScreen() {
         <OfflineSetting />
       </div>
 
-      <h2>Robot tuteur</h2>
+      <h2>Sardi, ta tutrice</h2>
       <div className="card stack">
         <TutorKeySetting />
       </div>

@@ -149,7 +149,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                   <p className="muted" style={{ marginTop: 0 }}>
                     {it.ex.fr}
                   </p>
-                  <div className="row" style={{ gap: 8 }}><AudioPair text={it.ex.pt} /><TutorButton context={itemContext(it, 'Liste de vocabulaire')} label="Une question ?" /></div>
+                  <div className="row" style={{ gap: 8 }}><AudioPair text={it.ex.pt} /><TutorButton context={itemContext(it, 'Liste de vocabulaire')} label="Demander à Sardi (IA)" /></div>
                   <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
                   {it.note && <p className={`small notice ${isFalseFriend(it.note) ? 'faux-ami' : 'info'}`}>{it.note}</p>}

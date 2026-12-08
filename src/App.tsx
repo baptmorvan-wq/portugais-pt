@@ -15,7 +15,7 @@ import { setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
-import { TutorSheet } from './ui/Tutor'
+import { SardiFab, TutorSheet } from './ui/Tutor'
 import { QueuePanel } from './ui/TutorQueue'
 import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
@@ -25,6 +25,7 @@ import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
+const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Verbes', talk: 'Parler', settings: 'Réglages' }
 
 /** Phrases de l'écoute éclair glissée dans une leçon (la partie complète est dans l'onglet Verbes). */
 const FLASH_IN_LESSON = 4
@@ -180,6 +181,7 @@ export default function App() {
               {tab === 'talk' && <TalkList onOpen={setDialogue} />}
               {tab === 'settings' && <SettingsScreen />}
             </main>
+            <SardiFab context={`L’élève est sur l’écran « ${TAB_LABELS[tab]}${tab === 'home' && showProgress ? ' › Tes progrès' : ''} » de l’app et pose une question générale.`} />
             <div className="tabbar">
               <nav aria-label="Navigation principale">
                 {(

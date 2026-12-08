@@ -1878,6 +1878,83 @@ details.derived > summary::-webkit-details-marker { display: none; }
   color: var(--mint-ink);
 }
 
+/* ---------- Sardi, la sardine (mascotte et tutrice IA) ---------- */
+.sardi { display: block; overflow: visible; flex: none; }
+.sardi * { transform-box: fill-box; }
+.sardi .sardi-swim { transform-origin: 50% 60%; animation: sardi-swim 3.4s ease-in-out infinite; }
+.sardi .sardi-tail { transform-origin: 0% 50%; animation: sardi-tail .95s ease-in-out infinite alternate; }
+.sardi .sardi-fin { transform-origin: 0% 0%; animation: sardi-fin 1.4s ease-in-out infinite alternate; }
+.sardi .sardi-eye { transform-origin: 50% 50%; animation: sardi-blink 5.2s infinite; }
+.sardi .b { opacity: 0; transform-origin: 50% 50%; animation: sardi-bubble 3s cubic-bezier(.3, .1, .6, 1) infinite; }
+.sardi .b2 { animation-delay: 1s; }
+.sardi .b3 { animation-delay: 2s; }
+.sardi.think .b { animation-duration: 1.5s; }
+.sardi.think .b2 { animation-delay: .5s; }
+.sardi.think .b3 { animation-delay: 1s; }
+.sardi.think .sardi-tail { animation-duration: .5s; }
+@keyframes sardi-swim {
+  0%, 100% { transform: translate(0, 1px) rotate(-7deg); }
+  50% { transform: translate(-1.5px, -3px) rotate(6deg); }
+}
+@keyframes sardi-tail { from { transform: rotate(-11deg); } to { transform: rotate(10deg); } }
+@keyframes sardi-fin { from { transform: rotate(-6deg); } to { transform: rotate(14deg); } }
+@keyframes sardi-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+@keyframes sardi-bubble {
+  0% { opacity: 0; transform: translate(0, 4px) scale(.5); }
+  15% { opacity: .95; }
+  60% { transform: translate(-3px, -24px) scale(1); }
+  100% { opacity: 0; transform: translate(2px, -44px) scale(1.12); }
+}
+/* Sans animation : Sardi reste immobile, une bulle visible. */
+.no-anim .sardi .b1 { opacity: .9; transform: translate(-2px, -16px); }
+@media (prefers-reduced-motion: reduce) {
+  .sardi *, .sardi .b { animation: none !important; }
+  .sardi .b1 { opacity: .9; transform: translate(-2px, -16px); }
+}
+:root { --sardi-bubble: #6f93e8; }
+@media (prefers-color-scheme: dark) { :root { --sardi-bubble: #9db6ff; } }
+
+/* Bouton « question à Sardi » (fiches, exercices, correction) */
+.tutor-btn { gap: 2px; padding: 0 12px 0 4px; min-height: 36px; background: var(--blue-soft); color: var(--blue-deep); }
+.tutor-btn .sardi { margin: -6px -2px -4px 0; }
+.tutor-btn:not(:has(span)) { padding: 0 4px; }
+@media (prefers-color-scheme: dark) { .tutor-btn { color: var(--ink); } }
+
+/* Sardi toujours là : bouton flottant au-dessus des onglets */
+.sardi-fab {
+  position: fixed; z-index: 21; right: max(12px, calc(50vw - 280px + 12px));
+  bottom: calc(76px + var(--safe-bottom));
+  display: flex; align-items: center; gap: 12px; border: 0; cursor: pointer; font: inherit;
+  padding: 0 16px 0 0; min-height: 56px; border-radius: 999px;
+  background: var(--surface); color: var(--blue-deep);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--blue) 22%, transparent), 0 4px 0 color-mix(in srgb, var(--blue-deep) 30%, transparent), 0 14px 26px -14px rgba(20, 54, 168, .7);
+  transition: transform .18s var(--spring);
+}
+.sardi-fab:active { transform: translateY(3px) scale(.97); }
+.sardi-fab-disc {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--blue-soft) 70%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--blue) 28%, transparent);
+}
+.sardi-fab .sardi { margin: -6px 0 0 -4px; }
+.sardi-fab-label { font-weight: 800; font-size: 15px; white-space: nowrap; }
+.sardi-fab-label small { font-weight: 700; opacity: .7; }
+@media (prefers-color-scheme: dark) {
+  .sardi-fab { background: #22327a; color: #fff; }
+  .sardi-fab-disc { background: radial-gradient(circle at 35% 30%, #3b56b8 0%, #22327a 75%); }
+}
+
+/* En-tête de la fenêtre de Sardi */
+.tutor-head { display: flex; align-items: center; gap: 10px; }
+.tutor-head .sardi { margin: -10px 0 -6px -4px; }
+.tutor-head b { font-size: 18px; }
+.tutor-head small { display: block; color: var(--ink-2); font-weight: 600; font-size: 13px; }
+.tutor-msg.typing { display: inline-flex; align-items: center; gap: 6px; font-style: normal; }
+/* Sombre : liseré crème autour du trait d'encre pour que Sardi ressorte. */
+@media (prefers-color-scheme: dark) {
+  .sardi .sardi-swim { filter: drop-shadow(0 0 1.4px #fff8e8) drop-shadow(0 0 .6px #fff8e8); }
+}
+.tutor-btn span { white-space: nowrap; }
 /* ---------- Dessins encrés (remplacent tous les emojis) ---------- */
 :root {
   --d-sun: #ffc21a;
@@ -2029,3 +2106,4 @@ textarea,
 select {
   font-size: max(16px, 1em) !important;
 }
+.tutor-btn .sardi + span { margin-left: 4px; }
