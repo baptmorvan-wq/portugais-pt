@@ -96,6 +96,20 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent Payload Fala.ipa
           ls -lh Fala.ipa
 
+      - name: Vérifier le contenu de l'app
+        run: |
+          APP=Payload/App.app
+          test -f $APP/public/index.html
+          grep -q 'src="./assets/' $APP/public/index.html
+          test -f $APP/capacitor.config.json
+          N=$(find $APP/public/audio -name '*.mp3' | wc -l)
+          echo "$N voix embarquées"
+          test "$N" -gt 5000
+          plutil -extract NSMicrophoneUsageDescription raw $APP/Info.plist
+          plutil -extract CFBundleIdentifier raw $APP/Info.plist
+          plutil -extract CFBundleShortVersionString raw $APP/Info.plist
+          test -f $APP/Assets.car
+
       - uses: actions/upload-artifact@v4
         with:
           name: Fala-ipa
