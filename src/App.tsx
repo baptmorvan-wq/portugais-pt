@@ -8,7 +8,7 @@ import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
 import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
-import { setAudioFiles } from './platform/tts'
+import { setAudioFiles, setSlowFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
 import { hideSplash } from './platform/splash'
 import { markDataReady } from './platform/startup'
@@ -54,6 +54,7 @@ export default function App() {
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(getCustomItems())
     setAudioFiles(c.audio)
+    setSlowFiles(c.slow ?? new Set())
     markDataReady()
     setCatalog(c)
   }, [])

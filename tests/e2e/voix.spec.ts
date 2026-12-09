@@ -66,6 +66,23 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
     })
     await route.fulfill({ json: hashes })
   })
+  // Les phrases d'exemple ont aussi leur vraie voix lente (mots séparés).
+  await page.route('**/audio/slow.json', async (route) => {
+    const hashes = await page.evaluate(async () => {
+      const h = (s: string) => {
+        let x = 0x811c9dc5
+        const t = s.trim()
+        for (let i = 0; i < t.length; i++) {
+          x ^= t.charCodeAt(i)
+          x = Math.imul(x, 0x01000193)
+        }
+        return (x >>> 0).toString(16).padStart(8, '0')
+      }
+      const r = await fetch('./data/vocabulaire.json').then((x) => x.json())
+      return r.items.map((i: { ex: { pt: string } }) => h(i.ex.pt))
+    })
+    await route.fulfill({ json: hashes })
+  })
   await page.route('**/audio/*.mp3', (route) => route.fulfill({ body: wav(), contentType: 'audio/wav' }))
 
   await page.goto('/')
@@ -90,6 +107,10 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
   await expect.poll(async () => (await plays()).slice(n).some((p) => p.startsWith('ok ') && p.endsWith('.mp3'))).toBe(true)
   await page.getByRole('button', { name: /^Écouter lentement : / }).nth(1).click()
   await expect.poll(async () => (await plays()).slice(n).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length).toBe(2)
+  // Mot seul : le fichier normal ralenti ; phrase : le fichier lent où les mots sont séparés.
+  const slowPlays = (await plays()).slice(n).filter((p) => p.startsWith('ok '))
+  expect(slowPlays[0]).not.toContain('-lent')
+  expect(slowPlays[1]).toMatch(/-lent\.mp3$/)
   expect(await refused()).toEqual([])
   const players = await page.evaluate(() => [...(window as unknown as { __players: Set<HTMLMediaElement> }).__players].filter((a) => a.src.endsWith('.mp3')).length)
   expect(players).toBe(1)
