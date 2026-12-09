@@ -24,6 +24,8 @@ export function TutorButton({ context, label }: { context: string; label?: strin
 
 /** Sardi toujours visible sur les écrans principaux : ouvre la tutrice avec l'écran affiché. */
 export function SardiFab({ context }: { context: string }) {
+  const hidden = useSyncExternalStore(subscribeFab, () => fabHiders > 0)
+  if (hidden) return null
   return (
     <button type="button" className="sardi-fab" onClick={() => openTutor(context)}>
       <span className="sardi-fab-disc">
@@ -34,6 +36,28 @@ export function SardiFab({ context }: { context: string }) {
       </span>
     </button>
   )
+}
+
+// Écrans d'exercice dans un onglet (ex. Verbes) : le bouton flottant ne doit cacher aucun bouton.
+let fabHiders = 0
+const fabSubs = new Set<() => void>()
+function subscribeFab(f: () => void) {
+  fabSubs.add(f)
+  return () => {
+    fabSubs.delete(f)
+  }
+}
+/** Masque le bouton flottant de Sardi tant que `hide` est vrai (exercice en plein écran). */
+export function useHideSardiFab(hide: boolean) {
+  useEffect(() => {
+    if (!hide) return
+    fabHiders++
+    fabSubs.forEach((f) => f())
+    return () => {
+      fabHiders--
+      fabSubs.forEach((f) => f())
+    }
+  }, [hide])
 }
 
 const MAX_DICTATION_S = 60
