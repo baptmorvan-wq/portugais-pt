@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { isNativeApp } from '../platform/native'
 import { askTutor, closeTutor, getAiKey, getTutorState, isNetworkError, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
 import { enqueueQuestion } from '../platform/tutorQueue'
@@ -135,7 +136,9 @@ export function TutorSheet() {
       const name = (e as { name?: string })?.name
       setErr(
         name === 'NotAllowedError'
-          ? 'Micro refusé. Sur iPhone : Réglages > Safari > Micro > Autoriser (ou « Demander »), puis réessaie.'
+          ? isNativeApp()
+            ? 'Micro refusé. Sur iPhone : Réglages > Fala > Micro, puis réessaie.'
+            : 'Micro refusé. Sur iPhone : Réglages > Safari > Micro > Autoriser (ou « Demander »), puis réessaie.'
           : `Impossible d’ouvrir le micro (${(e as Error)?.message ?? e}).`,
       )
     }

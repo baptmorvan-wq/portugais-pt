@@ -25,7 +25,7 @@ function StartupInfo() {
   const v = build && !Number.isNaN(Date.parse(build)) ? new Date(build).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : null
   return (
     <div>
-      Ouverture : {runs.map((r) => s(r.home)).join(' · ')} (données {s(runs[0].data)}){runs[0].sw ? '' : ', sans cache'}
+      Ouverture : {runs.map((r) => s(r.home)).join(' · ')} (données {s(runs[0].data)}){runs[0].sw || isNativeApp() ? '' : ', sans cache'}
       {v && <> · version du {v}</>}
     </div>
   )
@@ -49,7 +49,7 @@ function SoundChooser() {
               updateSettings({ [key]: o.id })
               setTimeout(() => {
                 const d = soundDiagnostics()
-                setInfo(`Contexte : ${d.context} · sons prêts : ${d.loaded} · dernier son : ${d.lastPath ?? 'aucun'}`)
+                setInfo(`Contexte : ${d.context} · sons prêts : ${d.loaded} · dernier son : ${d.lastPath ?? 'aucun'}${d.loadError ? ' · erreur : ' + d.loadError : ''}`)
               }, 300)
             }}
           >
@@ -66,7 +66,7 @@ function SoundChooser() {
       {row('Son « paire trouvée » (Associer)', PAIR_SOUNDS, settings.pairSound, 'pairSound', sfx.previewPair)}
       <div className="setting">
         <div className="small muted">
-          Touche un son pour l’écouter et le choisir. Rien ? Monte le volume et vérifie le bouton silencieux. {info}
+          Touche un son pour l’écouter et le choisir.{isNativeApp() ? ' Rien ? Monte le volume.' : ' Rien ? Monte le volume et vérifie le bouton silencieux.'} {info}
         </div>
       </div>
     </>
@@ -217,7 +217,7 @@ export function SettingsScreen() {
         {settings.sound && <SoundChooser />}
         <Toggle
           label="Vibrations"
-          desc={vibrationSupported() ? 'Courte vibration à chaque réponse' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
+          desc={vibrationSupported() ? 'Petites vibrations avec les sons : réponses, séries, fin de séance' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
           value={settings.haptics}
           onChange={(v) => set({ haptics: v })}
         />
@@ -291,10 +291,14 @@ export function SettingsScreen() {
         </div>
       </div>
 
-      <h2>Hors ligne</h2>
-      <div className="card stack">
-        <OfflineSetting />
-      </div>
+      {!isNativeApp() && (
+        <>
+          <h2>Hors ligne</h2>
+          <div className="card stack">
+            <OfflineSetting />
+          </div>
+        </>
+      )}
 
       <h2>Sardi, ta tutrice</h2>
       <div className="card stack">
@@ -304,8 +308,8 @@ export function SettingsScreen() {
       <h2>Mes données</h2>
       <div className="card stack">
         <div className="small">
-          Ta progression est enregistrée sur ce téléphone (base IndexedDB).{' '}
-          {isNativeApp() || persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
+          Ta progression est enregistrée sur ce téléphone.{' '}
+          {isNativeApp() ? '' : persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
           {!standalone && ' Attention : Safari et l’app installée ont chacun leurs données.'}
         </div>
         <button className="btn ghost small" onClick={() => void saveFullBackup()}>
@@ -328,18 +332,22 @@ export function SettingsScreen() {
         <input ref={csvInput} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => e.target.files?.[0] && onImportCSV(e.target.files[0])} />
       </div>
 
-      <h2>Installer sur l’iPhone</h2>
-      <div className="card small">
-        {standalone ? (
-          <><Drawn name="ok" className="ic" />L’app est installée sur ton écran d’accueil.</>
-        ) : (
-          <ol style={{ margin: 0, paddingLeft: 20 }}>
-            <li>Ouvre cette page dans Safari.</li>
-            <li>Touche le bouton Partager (carré avec une flèche).</li>
-            <li>Choisis « Sur l’écran d’accueil », vérifie que « Ouvrir comme app web » est activé, puis « Ajouter ».</li>
-          </ol>
-        )}
-      </div>
+      {!isNativeApp() && (
+        <>
+          <h2>Installer sur l’iPhone</h2>
+          <div className="card small">
+            {standalone ? (
+              <><Drawn name="ok" className="ic" />L’app est installée sur ton écran d’accueil.</>
+            ) : (
+              <ol style={{ margin: 0, paddingLeft: 20 }}>
+                <li>Ouvre cette page dans Safari.</li>
+                <li>Touche le bouton Partager (carré avec une flèche).</li>
+                <li>Choisis « Sur l’écran d’accueil », vérifie que « Ouvrir comme app web » est activé, puis « Ajouter ».</li>
+              </ol>
+            )}
+          </div>
+        </>
+      )}
 
       <h2>À propos</h2>
       <div className="card small muted stack">

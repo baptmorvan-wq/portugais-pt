@@ -14,7 +14,7 @@ import { HapticTap } from './Haptic'
 import { Lottie } from './Lottie'
 import { useApp } from './context'
 import { useMotion } from './Motion'
-import { sfx } from '../platform/feedback'
+import { haptic, sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
 import { Drawn, Picture } from './Drawn'
 
@@ -874,7 +874,10 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
   const { settings } = useApp()
   // Le son part dans le toucher lui-même (iPhone refuse de jouer un son plus tard).
   const pairSound = (l: string | null, r: string | null) => {
-    if (settings.sound && l && r && l === r) sfx.pair(gone.size)
+    if (l && r && l === r) {
+      if (settings.sound) sfx.pair(gone.size)
+      if (settings.haptics) haptic('pair')
+    }
   }
   const tapL = (id: string) => {
     if (wrong) return

@@ -5,9 +5,10 @@ import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
 import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
+import { isNativeApp } from '../platform/native'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { judgeSpokenAnswer } from '../platform/ai'
-import { sfx, vibrate } from '../platform/feedback'
+import { haptic, sfx } from '../platform/feedback'
 import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
@@ -107,6 +108,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       const pct = Math.round((score / dialogue.turns.length) * 100)
       recordDialogue(dialogue.id, pct)
       if (settings.sound) sfx.complete()
+      if (settings.haptics) haptic('complete')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished])
@@ -118,10 +120,10 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     if (o.ok) {
       setScore((s) => s + 1)
       if (settings.sound) sfx.correct()
-      if (settings.haptics) vibrate(30)
+      if (settings.haptics) haptic('correct')
     } else {
       if (settings.sound) sfx.wrong()
-      if (settings.haptics) vibrate([60, 40, 60])
+      if (settings.haptics) haptic('wrong')
     }
   }
 
@@ -138,7 +140,9 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     if (out.kind !== 'result') {
       setSpeechMsg(
         out.kind === 'denied'
-          ? 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
+          ? isNativeApp()
+            ? 'Micro ou reconnaissance vocale refusés : Réglages > Fala, active Micro et Reconnaissance vocale.'
+            : 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
           : out.kind === 'offline'
           ? 'Sans réseau, la reconnaissance vocale ne répond pas. Dis ta réponse à voix haute puis touche-la ci-dessous.'
           : out.kind === 'timeout' || out.kind === 'unsupported'

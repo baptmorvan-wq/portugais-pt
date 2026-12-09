@@ -1,7 +1,11 @@
 // Sons (Web Audio, générés : aucun fichier) et vibrations.
-// Les vibrations n'existent pas dans Safari sur iPhone : on ne les simule pas.
+// Les vibrations n'existent pas dans Safari sur iPhone : seule l'app native (Capacitor) les a,
+// par le moteur haptique de l'iPhone.
 
+import { registerPlugin } from '@capacitor/core'
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
 import { captureActive, onPlaybackRestored } from './mic'
+import { isNativeApp } from './native'
 
 let ctx: AudioContext | null = null
 
@@ -106,6 +110,7 @@ export function setSoundChoices(c: { success?: string; pair?: string }) {
   preload()
 }
 
+let loadError: string | null = null
 const buffers = new Map<string, AudioBuffer | null>()
 const loading = new Map<string, Promise<void>>()
 const url = (file: string) => `${import.meta.env.BASE_URL}sfx/${file}.mp3`
@@ -117,10 +122,15 @@ function loadSample(file: string): Promise<void> {
     loading.set(
       file,
       fetch(url(file))
-        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+        // Dans l'app iPhone, les MP3 embarqués arrivent avec le statut 0 (réponse « fichier », pas HTTP).
+        .then((r) => (r.ok || r.status === 0 ? r.arrayBuffer() : Promise.reject(r.status)))
+        .then((b) => (b.byteLength ? b : Promise.reject(new Error('fichier vide'))))
         .then((b) => c.decodeAudioData(b))
         .then((buf) => void buffers.set(file, buf))
-        .catch(() => void buffers.set(file, null)),
+        .catch((e) => {
+          loadError = `${file} : ${typeof e === 'number' ? 'HTTP ' + e : ((e as Error)?.name ?? '') + ' ' + ((e as Error)?.message ?? e)}`
+          buffers.set(file, null)
+        }),
     )
   }
   return loading.get(file)!
@@ -155,9 +165,14 @@ function sample(file: string, fallback: () => void, gain = 0.8, rate = 1) {
     return
   }
   if (buf === undefined) void loadSample(file)
+  // Fichier impossible à décoder pour Web Audio : on le joue quand même avec le lecteur classique
+  // (c'est le vrai son choisi, pas un bip de secours). Le bip ne sert que si l'app est sans fichiers.
   if (buf === null) {
-    lastPath = 'tone'
-    return fallback()
+    if (navigator.onLine === false && !isNativeApp()) {
+      lastPath = 'tone'
+      return fallback()
+    }
+    return playElement(file, gain, rate)
   }
   // Web Audio pas encore prêt (iPhone avant le premier toucher autorisé) : lecteur classique.
   void c.resume().catch(() => undefined)
@@ -202,6 +217,7 @@ export function soundDiagnostics() {
     context: ctx?.state ?? 'absent',
     loaded: files().filter((f) => buffers.get(f)).length + '/' + files().length,
     lastPath,
+    loadError,
   }
 }
 
@@ -316,9 +332,34 @@ export const sfx = {
 }
 
 export function vibrationSupported(): boolean {
-  return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
+  return isNativeApp() || (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function')
 }
 
+/** Motifs de vibration de Fala, dessinés sur mesure dans l'app iPhone (ios/App/App/AppDelegate.swift). */
+export type HapticName = 'correct' | 'almost' | 'wrong' | 'next' | 'pair' | 'combo' | 'complete' | 'goal'
+
+const FalaHaptics = registerPlugin<{ play(o: { name: HapticName }): Promise<void> }>('FalaHaptics')
+
+/** Joue un motif de vibration, en même temps que le son du même moment. */
+export function haptic(name: HapticName) {
+  if (isNativeApp()) {
+    void FalaHaptics.play({ name }).catch(() => {
+      // App plus ancienne sans motifs sur mesure : vibrations standard d'iOS.
+      const p = name === 'wrong' ? Haptics.notification({ type: NotificationType.Error })
+        : name === 'complete' || name === 'goal' || name === 'combo' ? Haptics.notification({ type: NotificationType.Success })
+        : Haptics.impact({ style: ImpactStyle.Light })
+      void p.catch(() => undefined)
+    })
+    return
+  }
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
+  const web: Record<HapticName, number | number[]> = {
+    correct: 30, almost: [25, 200, 15], wrong: [60, 40, 60], next: 10, pair: 20, combo: [20, 150, 25, 150, 30, 150, 40], complete: [20, 230, 20, 230, 20, 230, 120], goal: [30, 90, 150],
+  }
+  navigator.vibrate(web[name])
+}
+
+/** Ancienne interface : une impulsion courte = réussite, un motif (tableau) = erreur. */
 export function vibrate(pattern: number | number[]) {
-  if (vibrationSupported()) navigator.vibrate(pattern)
+  haptic(Array.isArray(pattern) ? 'wrong' : 'correct')
 }
