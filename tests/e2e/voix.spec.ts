@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// Voix des mots : à vitesse normale par Web Audio (le même chemin que les sons de validation),
-// ralenties par un seul lecteur audio débloqué au premier toucher. Jamais refusées.
+// Voix des mots : un seul lecteur audio, débloqué au premier toucher, pour les deux vitesses
+// (sur iPhone, la lecture par Web Audio restait muette). Jamais refusées.
 
 /** Une seconde de silence au format WAV (servie à la place des fichiers MP3). */
 function wav(): Buffer {
@@ -71,10 +71,10 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
   await page.goto('/')
   await page.getByRole('button', { name: /^Leçon du jour/ }).click()
   await page.getByRole('button', { name: 'Je ne les connais pas, on continue' }).click()
-  await expect(page.getByText('Nouveau mot', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Écouter : / }).first()).toBeVisible()
 
   const plays = () => page.evaluate(() => (window as unknown as { __plays: string[] }).__plays)
-  const voices = async (from = 0) => (await plays()).slice(from).filter((p) => p === 'webaudio running').length
+  const voices = async (from = 0) => (await plays()).slice(from).filter((p) => p.startsWith('ok ') && p.endsWith('.mp3')).length
   const refused = async () => (await plays()).filter((p) => p.startsWith('refus') && p.endsWith('.mp3'))
   // Le mot se fait entendre tout seul.
   await expect.poll(() => voices()).toBeGreaterThan(0)
@@ -84,7 +84,7 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
   await page.getByRole('button', { name: /^Écouter : / }).first().click()
   await expect.poll(() => voices(before)).toBeGreaterThan(0)
 
-  // Lentement : par le lecteur audio (garde la hauteur de la voix), toujours le même, jamais refusé.
+  // Lentement : même lecteur, jamais refusé.
   const n = (await plays()).length
   await page.getByRole('button', { name: /^Écouter lentement : / }).first().click()
   await expect.poll(async () => (await plays()).slice(n).some((p) => p.startsWith('ok ') && p.endsWith('.mp3'))).toBe(true)

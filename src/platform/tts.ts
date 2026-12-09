@@ -17,8 +17,7 @@ let unlocked = false
 let playId = 0
 let silentUrl: string | null = null
 
-// Voix par Web Audio, le même chemin que les sons de validation : sur iPhone, quand l'élément
-// audio reste muet (après le micro, session audio bloquée), les sons Web Audio passent encore.
+// Secours par Web Audio (le chemin des sons de validation), si l'élément audio refuse de jouer.
 let source: AudioBufferSourceNode | null = null
 let endSource: (() => void) | null = null
 const decoded = new Map<string, Promise<AudioBuffer>>()
@@ -222,17 +221,10 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   stop()
   const rate = opts.slow ? (opts.slowRate ?? 0.7) : 1
   const h = hashText(text)
-  if (audioFiles.has(h) && rate === 1) {
+  if (audioFiles.has(h)) {
     const id = playId
-    const url = `${import.meta.env.BASE_URL}audio/${h}.mp3`
-    return waitSpeaker().then(() =>
-      playWebAudio(url, id).then((ok) => {
-        if (ok || playId !== id) return
-        return playElement(text, h, rate, opts, id)
-      }),
-    )
+    return waitSpeaker().then(() => (playId === id ? playElement(text, h, rate, opts, id) : undefined))
   }
-  if (audioFiles.has(h)) return waitSpeaker().then(() => playElement(text, h, rate, opts, playId))
   return speakDevice(text, rate, opts.voiceURI)
 }
 
@@ -242,7 +234,10 @@ function waitSpeaker(): Promise<void> {
   return wait > 0 ? new Promise((r) => setTimeout(r, wait)) : Promise.resolve()
 }
 
-/** Voix ralentie (et secours) : élément audio, qui garde la hauteur de la voix. */
+/**
+ * Voix : un seul élément audio, débloqué au premier toucher. Sur l'iPhone de Baptiste, c'est le
+ * chemin qui sonne (la lecture par Web Audio restait muette, 09/12) ; Web Audio sert de secours.
+ */
 function playElement(text: string, h: string, rate: number, opts: SpeakOptions, id: number): Promise<void> {
   return new Promise((resolve) => {
     const a = getPlayer()
@@ -262,7 +257,8 @@ function playElement(text: string, h: string, rate: number, opts: SpeakOptions, 
       a.removeEventListener('ended', finish)
       a.removeEventListener('error', fallback)
       if (playId !== id) return resolve()
-      speakDevice(text, rate, opts.voiceURI).then(resolve)
+      // Secours : Web Audio (chemin des sons de validation), puis la voix de l'appareil.
+      void playWebAudio(`${import.meta.env.BASE_URL}audio/${h}.mp3`, id).then((ok) => (ok || playId !== id ? resolve() : speakDevice(text, rate, opts.voiceURI).then(resolve)))
     }
     a.addEventListener('ended', finish)
     a.addEventListener('error', fallback)
