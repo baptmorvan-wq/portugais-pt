@@ -220,6 +220,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   const next = useCallback(() => {
     stopAudio()
+    if (settings.sound) sfx.next()
     setResult(null)
     setForced(null)
     if (pending) {
@@ -228,7 +229,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       setState(easy.size ? { ...pending, items: pending.items.map((i) => (easy.has(i.id) ? { ...i, done: true } : i)) } : pending)
     }
     setPending(null)
-  }, [pending])
+  }, [pending, settings.sound])
   const easyIds = useRef(new Set<string>())
   const onEasy = useCallback((id: string, easy: boolean) => {
     if (easy) easyIds.current.add(id)
@@ -246,6 +247,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   const onIntro = async (id: string) => {
     stopAudio()
+    if (settings.sound) sfx.next()
     await recordIntro(id).catch(() => undefined)
     setState((s) => markIntroduced(s, id))
   }
@@ -458,16 +460,36 @@ function DoneScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => {
-    if (settings.sound) sfx.complete()
     saveSession(null)
     if (state.practice || state.lesson) {
+      // Le jour où l'objectif est atteint, son spécial à la place de la fin de leçon (une fois par jour).
+      let played = false
+      const end = (goal: boolean) => {
+        if (played || !settings.sound) return
+        played = true
+        const today = dayKey(new Date())
+        let first = false
+        try {
+          first = goal && localStorage.getItem('fala-goal-sound') !== today
+          if (first) localStorage.setItem('fala-goal-sound', today)
+        } catch {
+          /* rien */
+        }
+        if (first) sfx.goal()
+        else sfx.complete()
+      }
+      const late = setTimeout(() => end(false), 700)
       recordLesson()
         .then(() => db.days.get(dayKey(new Date())))
         .then((d) => setLessonsToday(d?.lessons ?? 0))
         .then(() => getStats(catalog))
-        .then((st) => setGoalDone(st.goal.done))
-        .catch(() => undefined)
-    }
+        .then((st) => {
+          setGoalDone(st.goal.done)
+          clearTimeout(late)
+          end(st.goal.done)
+        })
+        .catch(() => end(false))
+    } else if (settings.sound) sfx.complete()
     const ids = new Set(state.items.map((i) => i.id))
     if (levelBefore) {
       getProgress().then((p) => {

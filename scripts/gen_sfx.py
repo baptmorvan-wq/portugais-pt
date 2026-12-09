@@ -42,6 +42,10 @@ CHOIX = {
     'pair-zen-drop': ('uisfx@0.4.0', 'sounds/zen/drop.mp3', -22, 0.4),
     'combo': ('uisfx@0.4.0', 'sounds/cinematic/streak.mp3', -19, 1.5),
     'complete': ('@fastmotion/sfx@0.6.0', 'sounds/logo-stings/sting-warm-long.flac', -21, 4.0),
+    'new-word': ('uisfx@0.4.0', 'sounds/cinematic/open.mp3', -22, 0.8),
+    'tap': ('@fastmotion/sfx@0.6.0', 'sounds/interface/click-rocker-soft.flac', -24, 0.15),
+    'next': ('uisfx@0.4.0', 'sounds/zen/forward.mp3', -26, 0.4),
+    'goal': ('@fastmotion/sfx@0.6.0', 'sounds/logo-stings/sting-bold-short.flac', -20, 2.0),
 }
 
 

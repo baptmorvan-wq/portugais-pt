@@ -132,7 +132,7 @@ export function preloadAllSounds() {
   PAIR_SOUNDS.forEach((s) => void loadSample('pair-' + s.id))
 }
 
-const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'almost', 'combo', 'complete', 'tap']
+const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'almost', 'combo', 'complete', 'tap', 'next', 'new-word', 'goal']
 function preload() {
   files().forEach((f) => void loadSample(f))
 }
@@ -274,6 +274,18 @@ export const sfx = {
   /** « Presque ! » : mot proche du sens, ni victoire ni erreur. */
   almost() {
     sample('almost', () => tone(659, 0, 0.16, 'sine', 0.1), 0.75)
+  },
+  /** Passage à la carte suivante : souffle léger. */
+  next() {
+    sample('next', () => undefined, 0.6)
+  },
+  /** Apparition d'un mot jamais vu. */
+  newWord() {
+    sample('new-word', () => tone(880, 0, 0.2, 'sine', 0.08), 0.7)
+  },
+  /** Objectif du jour atteint (remplace le son de fin de leçon ce jour-là). */
+  goal() {
+    sample('goal', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.14)), 0.85)
   },
   tap() {
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)
