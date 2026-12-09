@@ -59,6 +59,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
   useEffect(() => {
     // Son « nouveau mot », juste avant que la voix dise le mot.
     if (!reminder && settings.sound) sfx.newWord()
+    if (!reminder && settings.haptics) haptic('newword')
     // Focus clavier sans faire défiler (petits écrans).
     nextBtn.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)

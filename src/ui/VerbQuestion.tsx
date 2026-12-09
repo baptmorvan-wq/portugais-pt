@@ -17,6 +17,7 @@ import { AudioButton, useSpeak } from './Audio'
 import { IconMic } from './icons'
 import { MiniRow } from './Verbs'
 import { Drawn } from './Drawn'
+import { TutorButton } from './Tutor'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 
@@ -42,6 +43,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const data = verbData()
   const v = data.verbs[item.inf]
   const ph = item.phrase!
+  const sardiContext = `Exercice « Réponds » sur le verbe ${item.inf} (${shortTense(item.tense)}). Question : ${ph.q}`
   const say = useSpeak()
   const [mode, setMode] = useState<Mode>(() => (isPaused('mic') ? 'choice' : sttSupported() ? 'mic' : 'self'))
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
@@ -229,7 +231,10 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
   return (
     <div className="vq" data-model={TEST ? ph.a : undefined}>
-      <div className="ex-label">Réponds</div>
+      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="ex-label">Réponds</div>
+        {!revealed && <TutorButton context={`${sardiContext} En plein exercice : ne donne pas la réponse, seulement un indice si l’élève le demande.`} />}
+      </div>
       <div className="ex-title">{mode === 'choice' ? 'Complète la réponse' : 'Réponds à voix haute'}</div>
       {question}
 
@@ -317,8 +322,14 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       {revealed && (
         <div className="card" style={{ marginTop: 10 }}>
           {result && (
-            <div className={`notice ${result.ok ? 'ok' : 'err'}`} style={{ marginBottom: 8 }}>
-              {result.ok ? (own && own.note ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+            <div className="row" style={{ gap: 8, alignItems: 'center', marginBottom: 8 }}>
+              <div className={`notice ${result.ok ? 'ok' : 'err'}`} style={{ flex: 1 }}>
+                {result.ok ? (own && own.note ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+              </div>
+              <TutorButton
+                context={`${sardiContext}\nRéponse modèle : ${ph.a}\nRéponse de l’élève : ${own ? own.fixed || own.said : result.given ?? '(forme choisie)'} (${result.ok ? 'jugée juste' : 'jugée fausse'})`}
+                label="Pourquoi ?"
+              />
             </div>
           )}
           {own && (
