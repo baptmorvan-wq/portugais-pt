@@ -8,6 +8,7 @@ import { diagnose, type DrillItem } from '../core/verbDrill'
 import { formChoices, saidForm } from '../core/lessonVerbs'
 import { Rating, type Grade } from '../core/srs'
 import { mulberry32 } from '../core/rng'
+import { compareSpeech } from '../core/text'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { judgeSpokenAnswer } from '../platform/ai'
@@ -33,6 +34,10 @@ const SLOW_MS = 10000
 
 type Mode = 'mic' | 'self' | 'choice'
 
+const capitalize = (t: string) => (t ? t[0].toUpperCase() + t.slice(1) : t)
+/** Pour comparer ma phrase et la correction sans tenir compte des majuscules ni de la ponctuation. */
+const plain = (t: string) => t.toLowerCase().replace(/[.,!?;:«»"']/g, '').replace(/\s+/g, ' ').trim()
+
 export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem; isNew?: boolean; onDone: (a: VerbAnswer) => void }) {
   const data = verbData()
   const v = data.verbs[item.inf]
@@ -49,7 +54,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   /** Sardi est en train de juger une réponse différente du modèle. */
   const [judging, setJudging] = useState(false)
   /** Réponse libre de l'élève, jugée valable (ou à corriger) par Sardi. */
-  const [own, setOwn] = useState<{ said: string; fixed: string; note: string } | null>(null)
+  const [own, setOwn] = useState<{ said: string; fixed: string; note: string; same?: boolean } | null>(null)
   const [hint, setHint] = useState<string | null>(null)
   const [tries, setTries] = useState(0)
   const [fallback, setFallback] = useState<string | null>(null)
@@ -98,17 +103,26 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     if (out.kind === 'result') {
       const heard = out.transcripts[0] ?? ''
       const fast = tries === 0 && ms <= SLOW_MS
-      if (saidForm(out.transcripts, ph.ans)) {
+      const usedForm = saidForm(out.transcripts, ph.ans)
+      // C'est toujours MA phrase qui s'affiche et qui est jugée, jamais la réponse modèle à sa place.
+      if (usedForm && compareSpeech(out.transcripts, [ph.a!]).score >= 0.9) {
+        setOwn({ said: heard, fixed: '', note: '', same: true })
         finish({ grade: fast ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
         return
       }
-      // Réponse différente du modèle (ex. « Não, estava no trabalho ») : Sardi juge si elle est valable.
+      // Phrase à moi (ex. « Não, não precisei de ajuda ») : Sardi juge si elle est valable.
       setJudging(true)
       const verdict = await judgeSpokenAnswer({ question: ph.q!, model: ph.a!, said: heard, context: `Exercice sur le verbe ${item.inf} (${shortTense(item.tense)}).` })
       setJudging(false)
       if (verdict?.ok) {
         setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
         // Juste ; « Bien » seulement si la forme travaillée a été utilisée.
+        finish({ grade: usedForm && fast ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
+        return
+      }
+      if (!verdict && usedForm) {
+        // Sans Sardi : la forme du verbe est la bonne, mais le reste de la phrase n'a pas pu être vérifié.
+        setOwn({ said: heard, fixed: '', note: 'La forme du verbe est la bonne (sans réseau, Sardi n’a pas vérifié le reste de la phrase).' })
         finish({ grade: Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
         return
       }
@@ -214,7 +228,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     )
 
   return (
-    <div className="vq">
+    <div className="vq" data-model={TEST ? ph.a : undefined}>
       <div className="ex-label">Réponds</div>
       <div className="ex-title">{mode === 'choice' ? 'Complète la réponse' : 'Réponds à voix haute'}</div>
       {question}
@@ -304,17 +318,21 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
         <div className="card" style={{ marginTop: 10 }}>
           {result && (
             <div className={`notice ${result.ok ? 'ok' : 'err'}`} style={{ marginBottom: 8 }}>
-              {result.ok ? (own ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+              {result.ok ? (own && own.note ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
             </div>
           )}
           {own && (
             <div className="own-answer" style={{ marginBottom: 8 }}>
               <div className="small muted">Ta réponse</div>
-              <div lang="pt-PT" style={{ fontWeight: 700 }}>{own.fixed || own.said}</div>
-              {own.fixed && own.fixed.toLowerCase() !== own.said.toLowerCase() && <div className="small muted">J’ai compris « {own.said} »</div>}
-              {result?.ok && own.note && <div className="small">{own.note}</div>}
+              <div lang="pt-PT" className="own-said">{capitalize(own.said)}</div>
+              {own.fixed && plain(own.fixed) !== plain(own.said) && (
+                <div className="small">
+                  Correction : <b lang="pt-PT">{own.fixed}</b>
+                </div>
+              )}
+              {own.note && <div className="small">{own.note}</div>}
               {!result && <div className="small">Sans Sardi (pas de réseau ou pas de clé), je ne peux pas juger une réponse différente du modèle. Si elle répond bien à la question, compte-la juste.</div>}
-              <div className="small muted" style={{ marginTop: 6 }}>{result?.ok || !result ? 'Autre réponse possible' : 'Réponse modèle'}</div>
+              <div className="small muted" style={{ marginTop: 6 }}>{(result?.ok || !result) && !own.same ? 'Autre réponse possible' : 'Réponse modèle'}</div>
             </div>
           )}
           <div className="drill-answer phrase row" style={{ justifyContent: 'center', gap: 10 }}>
