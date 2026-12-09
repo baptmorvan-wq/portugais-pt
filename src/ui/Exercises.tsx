@@ -14,7 +14,7 @@ import { HapticTap } from './Haptic'
 import { Lottie } from './Lottie'
 import { useApp } from './context'
 import { useMotion } from './Motion'
-import { sfx, tick } from '../platform/feedback'
+import { haptic, sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
 import { Drawn, Picture } from './Drawn'
 
@@ -876,7 +876,7 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
   const pairSound = (l: string | null, r: string | null) => {
     if (l && r && l === r) {
       if (settings.sound) sfx.pair(gone.size)
-      if (settings.haptics) tick()
+      if (settings.haptics) haptic('pair')
     }
   }
   const tapL = (id: string) => {

@@ -7,7 +7,7 @@ import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { judgeSpokenAnswer } from '../platform/ai'
-import { sfx, vibrate } from '../platform/feedback'
+import { haptic, sfx } from '../platform/feedback'
 import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
@@ -107,6 +107,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       const pct = Math.round((score / dialogue.turns.length) * 100)
       recordDialogue(dialogue.id, pct)
       if (settings.sound) sfx.complete()
+      if (settings.haptics) haptic('complete')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished])
@@ -118,10 +119,10 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     if (o.ok) {
       setScore((s) => s + 1)
       if (settings.sound) sfx.correct()
-      if (settings.haptics) vibrate(30)
+      if (settings.haptics) haptic('correct')
     } else {
       if (settings.sound) sfx.wrong()
-      if (settings.haptics) vibrate([60, 40, 60])
+      if (settings.haptics) haptic('wrong')
     }
   }
 

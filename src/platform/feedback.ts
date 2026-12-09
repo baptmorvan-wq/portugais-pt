@@ -2,6 +2,7 @@
 // Les vibrations n'existent pas dans Safari sur iPhone : seule l'app native (Capacitor) les a,
 // par le moteur haptique de l'iPhone.
 
+import { registerPlugin } from '@capacitor/core'
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
 import { captureActive, onPlaybackRestored } from './mic'
 import { isNativeApp } from './native'
@@ -322,16 +323,31 @@ export function vibrationSupported(): boolean {
   return isNativeApp() || (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function')
 }
 
-/** Vibration : une impulsion courte = réussite, un motif (tableau) = erreur. */
-export function vibrate(pattern: number | number[]) {
+/** Motifs de vibration de Fala, dessinés sur mesure dans l'app iPhone (ios/App/App/AppDelegate.swift). */
+export type HapticName = 'correct' | 'almost' | 'wrong' | 'next' | 'pair' | 'combo' | 'complete' | 'goal'
+
+const FalaHaptics = registerPlugin<{ play(o: { name: HapticName }): Promise<void> }>('FalaHaptics')
+
+/** Joue un motif de vibration, en même temps que le son du même moment. */
+export function haptic(name: HapticName) {
   if (isNativeApp()) {
-    void Haptics.notification({ type: Array.isArray(pattern) ? NotificationType.Error : NotificationType.Success }).catch(() => undefined)
+    void FalaHaptics.play({ name }).catch(() => {
+      // App plus ancienne sans motifs sur mesure : vibrations standard d'iOS.
+      const p = name === 'wrong' ? Haptics.notification({ type: NotificationType.Error })
+        : name === 'complete' || name === 'goal' || name === 'combo' ? Haptics.notification({ type: NotificationType.Success })
+        : Haptics.impact({ style: ImpactStyle.Light })
+      void p.catch(() => undefined)
+    })
     return
   }
-  if (vibrationSupported()) navigator.vibrate(pattern)
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
+  const web: Record<HapticName, number | number[]> = {
+    correct: 30, almost: [25, 200, 15], wrong: [60, 40, 60], next: 10, pair: 20, combo: [20, 150, 25, 150, 30, 150, 40], complete: [20, 230, 20, 230, 20, 230, 120], goal: [30, 90, 150],
+  }
+  navigator.vibrate(web[name])
 }
 
-/** Petit choc léger (paire trouvée…). Seulement dans l'app native. */
-export function tick() {
-  if (isNativeApp()) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined)
+/** Ancienne interface : une impulsion courte = réussite, un motif (tableau) = erreur. */
+export function vibrate(pattern: number | number[]) {
+  haptic(Array.isArray(pattern) ? 'wrong' : 'correct')
 }

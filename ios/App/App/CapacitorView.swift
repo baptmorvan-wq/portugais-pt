@@ -3,8 +3,15 @@ import Capacitor
 
 public struct CapacitorView: UIViewControllerRepresentable {
     public func makeUIViewController(context: Context) -> CAPBridgeViewController {
-        CAPBridgeViewController()
+        FalaBridgeViewController()
     }
 
     public func updateUIViewController(_ vc: CAPBridgeViewController, context: Context) {}
+}
+
+/// Ajoute les plugins propres à Fala (vibrations sur mesure).
+class FalaBridgeViewController: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(FalaHapticsPlugin())
+    }
 }

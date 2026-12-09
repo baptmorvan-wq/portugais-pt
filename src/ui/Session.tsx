@@ -30,7 +30,7 @@ import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
-import { sfx, vibrate } from '../platform/feedback'
+import { haptic, sfx } from '../platform/feedback'
 import { useApp } from './context'
 import { ChoiceExercise, chosenItem, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
@@ -156,12 +156,12 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           else if (near) sfx.almost()
           else sfx.correct(c)
         }
-        if (settings.haptics) vibrate(30)
+        if (settings.haptics) haptic(milestone ? 'combo' : near ? 'almost' : 'correct')
       } else {
         stats.current.wrong++
         setCombo(0)
         if (settings.sound) sfx.wrong()
-        if (settings.haptics) vibrate([60, 40, 60])
+        if (settings.haptics) haptic('wrong')
       }
   }
 
@@ -221,6 +221,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const next = useCallback(() => {
     stopAudio()
     if (settings.sound) sfx.next()
+    if (settings.haptics) haptic('next')
     setResult(null)
     setForced(null)
     if (pending) {
@@ -248,6 +249,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const onIntro = async (id: string) => {
     stopAudio()
     if (settings.sound) sfx.next()
+    if (settings.haptics) haptic('next')
     await recordIntro(id).catch(() => undefined)
     setState((s) => markIntroduced(s, id))
   }
@@ -462,13 +464,11 @@ function DoneScreen({
   }, [])
   useEffect(() => {
     saveSession(null)
-    // Fin de séance : une vibration de réussite, avec le son de fin (app iPhone).
-    if (settings.haptics) vibrate(30)
     if (state.practice || state.lesson) {
       // Le jour où l'objectif est atteint, son spécial à la place de la fin de leçon (une fois par jour).
       let played = false
       const end = (goal: boolean) => {
-        if (played || !settings.sound) return
+        if (played || (!settings.sound && !settings.haptics)) return
         played = true
         const today = dayKey(new Date())
         let first = false
@@ -478,8 +478,12 @@ function DoneScreen({
         } catch {
           /* rien */
         }
-        if (first) sfx.goal()
-        else sfx.complete()
+        // Le jingle et sa vibration partent ensemble.
+        if (settings.sound) {
+          if (first) sfx.goal()
+          else sfx.complete()
+        }
+        if (settings.haptics) haptic(first ? 'goal' : 'complete')
       }
       const late = setTimeout(() => end(false), 700)
       recordLesson()
@@ -492,7 +496,10 @@ function DoneScreen({
           end(st.goal.done)
         })
         .catch(() => end(false))
-    } else if (settings.sound) sfx.complete()
+    } else {
+      if (settings.sound) sfx.complete()
+      if (settings.haptics) haptic('complete')
+    }
     const ids = new Set(state.items.map((i) => i.id))
     if (levelBefore) {
       getProgress().then((p) => {
