@@ -699,6 +699,7 @@ export function SpeakExercise({
   const [misheard, setMisheard] = useState<string | null>(null)
   /** La reconnaissance peut être relancée (échec passager, pas un refus ni une absence). */
   const [canRetry, setCanRetry] = useState(false)
+  const [live, setLive] = useState('')
 
   useEffect(() => {
     setPhase('idle')
@@ -711,7 +712,9 @@ export function SpeakExercise({
   const listen = async () => {
     setPhase('listening')
     setFallback(null)
-    const out = await listenOnce({ timeoutMs: 10000, accept: (t) => compareSpeech(t, ex.accepted).score >= 1 })
+    setLive('')
+    // Validé dès que le bon mot est reconnu ; sinon on laisse le temps (pauses comprises) jusqu'à « Envoyer ».
+    const out = await listenOnce({ manual: true, timeoutMs: 60000, onText: setLive, accept: (t) => compareSpeech(t, ex.accepted).score >= 1 })
     if (out.kind === 'result') {
       const res = compareSpeech(out.transcripts, ex.accepted)
       // La dictée se trompe souvent sur un mot isolé : un premier raté donne droit à un second essai.
@@ -778,13 +781,15 @@ export function SpeakExercise({
             className={`mic${phase === 'listening' ? ' on' : ''}`}
             onClick={phase === 'listening' ? stopListening : listen}
             disabled={(phase !== 'idle' && phase !== 'listening') || locked}
-            aria-label={phase === 'listening' ? 'J’ai fini de parler' : 'Parler'}
+            aria-label={phase === 'listening' ? 'Envoyer' : 'Parler'}
           >
             {phase === 'listening' ? '■' : <IconMic />}
           </button>
           <p className="muted small" style={{ textAlign: 'center' }}>
             {phase === 'listening'
-              ? 'Je t’écoute… je valide dès que tu as fini'
+              ? live
+                ? `« ${live} » : touche ■ pour envoyer`
+                : 'Je t’écoute… prends ton temps, puis touche ■ pour envoyer'
               : misheard !== null
                 ? `J’ai compris « ${misheard} ». Réessaie une fois, en articulant.`
                 : 'Touche le micro puis parle'}

@@ -98,7 +98,7 @@ async function generate(
   key: string,
   system: string,
   contents: GenMsg[],
-  opts: { temperature: number; maxOutputTokens: number },
+  opts: { temperature: number; maxOutputTokens: number; responseMimeType?: string },
   onText: (t: string) => void,
   retryContents?: GenMsg[][],
 ): Promise<string> {
@@ -198,6 +198,64 @@ export async function transcribeAudio(key: string, audioBase64: string, recorded
   ])
   const text = (await generate(key, TRANSCRIBE_PROMPT + hint, variants[0], { temperature: 0, maxOutputTokens: 600 }, () => undefined, variants.slice(1))).trim()
   return text === '(rien)' ? '' : text.replace(/^["«]\s*|\s*["»]$/g, '')
+}
+
+// ---------- Réponse orale libre : Sardi juge si elle est valable ----------
+export interface SpokenVerdict {
+  /** La réponse répond à la question et se dit ainsi en portugais du Portugal. */
+  ok: boolean
+  /** Phrase corrigée (vide si rien à corriger). */
+  fixed: string
+  /** Une phrase courte en français pour l'élève. */
+  note: string
+}
+
+export const JUDGE_PROMPT = `Tu corriges la réponse ORALE d'un élève francophone (niveau A2) qui apprend le portugais du Portugal (pt-PT).
+On lui a posé une question (ou dit une réplique) en portugais ; il a répondu librement, au micro. Le texte de sa réponse vient de la dictée du téléphone : pas de ponctuation ni d'accents fiables, majuscules au hasard, parfois un mot mal reconnu.
+La « réponse modèle » n'est qu'UN exemple. L'élève a le droit de répondre autre chose : non au lieu de oui, une autre information, un autre verbe, une phrase plus courte ou plus longue. C'est une conversation : seule compte la validité de SA réponse.
+Compte la réponse JUSTE (ok = true) si :
+- elle répond à la question de façon sensée (même brièvement, même par la négative, même si elle invente une autre situation) ;
+- elle est compréhensible et grammaticalement correcte en portugais du Portugal (conjugaison, accords, prépositions).
+Sois indulgent avec : accents, ponctuation, majuscules, hésitations (« hum », « euh », mots répétés), un mot visiblement mal transcrit par la dictée quand le reste montre ce que l'élève a voulu dire.
+Compte FAUX (ok = false) : une réponse hors sujet, en français, incompréhensible, ou avec une vraie faute de grammaire (mauvaise personne, mauvais temps, ser/estar, accord faux).
+Une forme seulement brésilienne (gérondif « estou fazendo », « você » en tutoiement…) : ok = true, mais signale-la dans la remarque avec la forme du Portugal.
+Réponds UNIQUEMENT avec ce JSON :
+{"ok": true ou false, "corrige": "la phrase de l'élève corrigée en pt-PT, avec accents et ponctuation (chaîne vide si elle était déjà juste)", "remarque": "une phrase courte en français, bienveillante : ce qui va, ou la faute à corriger"}`
+
+/** Lit le JSON renvoyé par Sardi (parfois entouré de ```json). */
+export function parseVerdict(raw: string): SpokenVerdict | null {
+  const m = raw.match(/\{[\s\S]*\}/)
+  if (!m) return null
+  try {
+    const d = JSON.parse(m[0]) as { ok?: unknown; corrige?: unknown; remarque?: unknown }
+    if (typeof d.ok !== 'boolean') return null
+    return { ok: d.ok, fixed: typeof d.corrige === 'string' ? d.corrige.trim() : '', note: typeof d.remarque === 'string' ? d.remarque.trim() : '' }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Juge une réponse orale libre. Renvoie null quand Sardi ne peut pas juger (pas de clé, pas de
+ * réseau, Google indisponible) : l'écran propose alors de se juger soi-même.
+ */
+export async function judgeSpokenAnswer(q: { question: string; model: string; said: string; context?: string }): Promise<SpokenVerdict | null> {
+  const key = getAiKey()
+  if (!key || isOffline()) return null
+  const text = [
+    q.context ? `Contexte : ${q.context}` : '',
+    `Question : ${q.question}`,
+    `Réponse modèle (un exemple parmi d'autres) : ${q.model}`,
+    `Réponse de l'élève (dictée) : ${q.said}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  try {
+    const raw = await generate(key, JUDGE_PROMPT, [{ role: 'user', parts: [{ text }] }], { temperature: 0, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
+    return parseVerdict(raw)
+  } catch {
+    return null
+  }
 }
 
 // ---------- Ouverture du robot et contexte de la page ----------

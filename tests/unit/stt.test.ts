@@ -116,3 +116,53 @@ describe('micro puis sons', () => {
     expect(FakeRec.count).toBe(2)
   })
 })
+
+describe('mode « c’est moi qui envoie »', () => {
+  it('ne coupe pas sur un silence, relance la dictée et garde tout jusqu’à « Envoyer »', async () => {
+    const { stopListening } = await import('../../src/platform/stt')
+    const seen: string[] = []
+    let done = false
+    const p = listenOnce({ manual: true, onText: (t) => seen.push(t) }).then((o) => ((done = true), o))
+    await ready()
+    expect(FakeRec.last.continuous).toBe(true)
+    FakeRec.last.say('não estava')
+    await vi.advanceTimersByTimeAsync(5000) // longue pause pour réfléchir
+    expect(done).toBe(false)
+    // L'iPhone arrête la dictée tout seul : on la relance et on ajoute la suite.
+    FakeRec.last.onend?.()
+    await vi.advanceTimersByTimeAsync(300)
+    expect(FakeRec.count).toBe(2)
+    FakeRec.last.say('no trabalho')
+    expect(seen.at(-1)).toBe('não estava no trabalho')
+    await vi.advanceTimersByTimeAsync(20000)
+    expect(done).toBe(false)
+    stopListening()
+    FakeRec.last.onend?.() // fin après l'appui : pas de relance
+    await vi.advanceTimersByTimeAsync(1000)
+    await expect(p).resolves.toEqual({ kind: 'result', transcripts: ['não estava no trabalho'] })
+    expect(FakeRec.count).toBe(2)
+  })
+
+  it('valide quand même tout de suite le mot attendu', async () => {
+    const p = listenOnce({ manual: true, accept: (t) => t.includes('cansado') })
+    await ready()
+    FakeRec.last.say('cansado')
+    await expect(p).resolves.toEqual({ kind: 'result', transcripts: ['cansado'] })
+  })
+
+  it('« Recommencer » ne garde pas ce qui a été entendu', async () => {
+    const { cancelListening } = await import('../../src/platform/stt')
+    const p = listenOnce({ manual: true })
+    await ready()
+    FakeRec.last.say('sim estava')
+    cancelListening()
+    await expect(p).resolves.toEqual({ kind: 'nothing' })
+  })
+})
+
+describe('morceaux recollés', async () => {
+  const { joinSegments } = await import('../../src/platform/stt')
+  it('retire un morceau répété par Safari', () => {
+    expect(joinSegments(['Não', 'não', 'estava em casa'])).toBe('Não estava em casa')
+  })
+})
