@@ -181,6 +181,9 @@ async def main():
     json.dump(sorted(still_piper), open(piper_path, 'w'))
     index, slow = write_indexes(texts)
     print(f'{len(index)} fichiers audio disponibles ({len(still_piper)} encore en voix Piper), {len(slow)} voix lentes, {done} générés, {failures} échecs')
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f'generated={done}\n')
 
 
 def piper_fill():

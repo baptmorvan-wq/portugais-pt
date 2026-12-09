@@ -1,0 +1,65 @@
+name: Voix
+
+# Le service de voix neuronales refuse la plupart des demandes venant de GitHub : à chaque
+# publication, on n'obtient que quelques centaines de voix. Ce travail tourne toutes les 3 heures,
+# doucement et longtemps, pour remplacer les voix Piper (moins nettes) et fabriquer les voix lentes
+# (mots séparés). S'il a produit de nouvelles voix, il relance la publication de l'app.
+# Choisi par Baptiste le 09/12/2026. Pour l'arrêter : désactiver ce workflow dans l'onglet Actions.
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: voix
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Catalogue JSON
+        run: python content/build.py
+
+      - name: Récupérer l'audio déjà généré
+        uses: actions/cache/restore@v4
+        with:
+          path: public/audio
+          key: audio-voix-${{ github.run_id }}
+          restore-keys: audio-
+
+      - name: Générer les voix (lentement, pour ne pas être bloqué)
+        id: gen
+        continue-on-error: true
+        timeout-minutes: 50
+        env:
+          AUDIO_BUDGET_S: '2700'
+          AUDIO_PARALLEL: '1'
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || true
+          pip install "edge-tts>=7.2.7"
+          python scripts/gen_audio.py
+
+      - name: Garder l'audio pour les prochaines publications
+        uses: actions/cache/save@v4
+        with:
+          path: public/audio
+          key: audio-voix-${{ github.run_id }}
+
+      - name: Publier l'app avec les nouvelles voix
+        if: steps.gen.outputs.generated != '' && steps.gen.outputs.generated != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publier.yml --ref main
