@@ -51,6 +51,23 @@ describe('les mots difficiles reviennent plus souvent', () => {
     useDatabase('diff-' + n++)
   })
 
+  it('la liste peut contenir plusieurs mots, qui en sortent chacun à son rythme', async () => {
+    const ids = cat.items.slice(0, 4).map((i) => i.id)
+    const finish = (id: string, d: number) => recordFinished({ id, isNew: true, needed: 0, correct: 3, errors: 3, cooldown: 0, introduced: true, done: true, remind: false, firstCorrect: false }, day(d))
+    // Trois mots ratés souvent, un mot réussi.
+    for (const id of ids.slice(0, 3)) {
+      for (const ok of [false, true, false, true, false]) await recordAnswer(id, 'test', ok, 2000, undefined, day(1))
+      await finish(id, 1)
+    }
+    for (const ok of [true, true, true]) await recordAnswer(ids[3], 'test', ok, 2000, undefined, day(1))
+    await finish(ids[3], 1)
+    expect(new Set(hardIds(await getDifficulties(), await getCards(), cat))).toEqual(new Set(ids.slice(0, 3)))
+    expect((await getStats(cat, day(1))).hard).toHaveLength(3)
+    // Le premier est bien réussi sur deux jours : il sort, les deux autres restent.
+    for (const d of [2, 3]) for (let k = 0; k < 4; k++) await recordAnswer(ids[0], 'test', true, 1500, undefined, day(d))
+    expect(new Set(hardIds(await getDifficulties(), await getCards(), cat))).toEqual(new Set(ids.slice(1, 3)))
+  })
+
   it('un mot difficile revient chaque jour et doit être réussi 2 fois', async () => {
     const id = cat.items[0].id
     const easy = cat.items[1].id
