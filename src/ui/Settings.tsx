@@ -9,6 +9,7 @@ import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
 import { PAIR_SOUNDS, SUCCESS_SOUNDS, preloadAllSounds, sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
+import { isNativeApp } from '../platform/native'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 import { Drawn } from './Drawn'
@@ -82,6 +83,13 @@ function OfflineSetting() {
     refresh()
     return subscribeOffline(refresh)
   }, [])
+  if (isNativeApp())
+    return (
+      <div className="small">
+        <Drawn name="ok" className="ic" />
+        Tout est déjà dans l’app, voix comprises : elle marche sans réseau, rien à télécharger.
+      </div>
+    )
   if (!offlineSupported()) return <div className="small muted">Ce navigateur ne permet pas le mode hors ligne.</div>
   const busy = !!prog && prog.done < prog.total
   const ready = !!st && st.app && st.audioTotal > 0 && st.audioCached >= st.audioTotal
@@ -167,7 +175,7 @@ export function SettingsScreen() {
   const jsonInput = useRef<HTMLInputElement>(null)
   const csvInput = useRef<HTMLInputElement>(null)
   const status = audioStatus()
-  const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone)
+  const standalone = isNativeApp() || (typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone))
 
   useEffect(() => {
     requestPersistence().then(setPersisted)
@@ -297,7 +305,7 @@ export function SettingsScreen() {
       <div className="card stack">
         <div className="small">
           Ta progression est enregistrée sur ce téléphone (base IndexedDB).{' '}
-          {persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
+          {isNativeApp() || persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
           {!standalone && ' Attention : Safari et l’app installée ont chacun leurs données.'}
         </div>
         <button className="btn ghost small" onClick={() => void saveFullBackup()}>
