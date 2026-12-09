@@ -462,6 +462,8 @@ function DoneScreen({
   }, [])
   useEffect(() => {
     saveSession(null)
+    // Fin de séance : une vibration de réussite, avec le son de fin (app iPhone).
+    if (settings.haptics) vibrate(30)
     if (state.practice || state.lesson) {
       // Le jour où l'objectif est atteint, son spécial à la place de la fin de leçon (une fois par jour).
       let played = false
