@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { acquireMic, closeMic, onPlaybackRestored, releaseMic } from '../../src/platform/mic'
+import { acquireMic, closeIdleMic, closeMic, onPlaybackRestored, releaseMic } from '../../src/platform/mic'
 
 function fakeStream() {
   const track = { readyState: 'live', muted: false, enabled: true, stop: vi.fn(() => (track.readyState = 'ended')) }
@@ -13,6 +13,17 @@ afterEach(() => {
 })
 
 describe('micro partagé', () => {
+  it('une voix qui joue ferme le micro en sourdine, mais jamais un micro en cours d’usage', async () => {
+    const { track, stream } = fakeStream()
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: vi.fn().mockResolvedValue(stream) }, configurable: true })
+    await acquireMic()
+    closeIdleMic()
+    expect(track.stop).not.toHaveBeenCalled()
+    releaseMic()
+    closeIdleMic()
+    expect(track.stop).toHaveBeenCalled()
+  })
+
   it('ne demande le micro qu’une fois et le réutilise', async () => {
     vi.useFakeTimers()
     const { track, stream } = fakeStream()

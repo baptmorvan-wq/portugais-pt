@@ -1,7 +1,7 @@
 // Audio : fichiers MP3 pré-générés (voix neuronale pt-PT) en priorité,
 // sinon synthèse vocale de l'appareil avec une voix pt-PT si elle existe.
 import { hashText } from '../core/text'
-import { lastCaptureEnd } from './mic'
+import { closeIdleMic, lastCaptureEnd } from './mic'
 import { sharedAudioContext, whenRunning } from './feedback'
 
 let audioFiles = new Set<string>()
@@ -157,6 +157,12 @@ export function setAudioFiles(files: Set<string>) {
   audioFiles = files
 }
 
+/** Phrases avec une vraie voix lente (mots séparés, générée à part). */
+let slowFiles = new Set<string>()
+export function setSlowFiles(files: Set<string>) {
+  slowFiles = files
+}
+
 function loadVoices() {
   if (typeof speechSynthesis === 'undefined') return
   voices = speechSynthesis.getVoices()
@@ -219,11 +225,15 @@ export interface SpeakOptions {
 /** Lit un texte en portugais européen. Résout quand la lecture est finie. */
 export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   stop()
-  const rate = opts.slow ? (opts.slowRate ?? 0.7) : 1
+  closeIdleMic()
   const h = hashText(text)
+  // Voix lente d'une phrase : le fichier où les mots sont séparés, joué tel quel.
+  const slowFile = opts.slow && slowFiles.has(h)
+  const rate = opts.slow && !slowFile ? (opts.slowRate ?? 0.7) : 1
   if (audioFiles.has(h)) {
     const id = playId
-    return waitSpeaker().then(() => (playId === id ? playElement(text, h, rate, opts, id) : undefined))
+    const file = slowFile ? `${h}-lent` : h
+    return waitSpeaker().then(() => (playId === id ? playElement(text, file, rate, opts, id) : undefined))
   }
   return speakDevice(text, rate, opts.voiceURI)
 }

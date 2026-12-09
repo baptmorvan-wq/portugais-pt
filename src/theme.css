@@ -2108,6 +2108,8 @@ select {
   font-size: max(16px, 1em) !important;
 }
 .tutor-btn .sardi + span { margin-left: 4px; }
+/* Place pour le bouton flottant de Sardi : le bas de chaque écran remonte au-dessus. */
+.app main .page { padding-bottom: calc(160px + var(--safe-bottom)); }
 
 /* Réponse orale libre : ce que la dictée entend, puis « Envoyer » quand on a fini. */
 .live-said {
@@ -2145,5 +2147,3 @@ select {
   background: color-mix(in srgb, currentColor 5%, transparent);
 }
 
-/* Le bas de page passe au-dessus de Sardi (bouton flottant) et des onglets : rien n'est caché dessous. */
-.page { padding-bottom: calc(150px + var(--safe-bottom)); }
