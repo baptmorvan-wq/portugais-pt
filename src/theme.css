@@ -2147,3 +2147,4 @@ select {
   background: color-mix(in srgb, currentColor 5%, transparent);
 }
 
+.own-said { font-weight: 700; font-size: 20px; line-height: 1.3; }
