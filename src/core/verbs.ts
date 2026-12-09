@@ -165,3 +165,20 @@ export function phrasesFor(v: VerbEntry, tense: string, person: number): VerbPhr
   for (const row of v.more?.[tense] ?? []) if (row[person]) out.push(row[person]!)
   return out
 }
+
+/** Pronoms qu'on accroche au verbe par un tiret, et leur sens. */
+const CLITIC: Record<string, string> = {
+  me: 'me', te: 'te', se: 'se', nos: 'nous', vos: 'vous',
+  o: 'le', a: 'la', os: 'les', as: 'les', lo: 'le', la: 'la', los: 'les', las: 'les', no: 'le', na: 'la',
+  lhe: 'lui', lhes: 'leur',
+}
+
+/** « vemo-nos » : explique le tiret (pronom accroché au verbe), en une ligne. */
+export function cliticHint(word: string): string | null {
+  const m = /^(.+)-(\p{L}+)$/u.exec(word.toLowerCase().replace(/[.,!?;:…»«"]/g, ''))
+  if (!m || !CLITIC[m[2]]) return null
+  const [, head, pro] = m
+  const full = pro === 'nos' && head.endsWith('mo') ? `${head}s` : head
+  const dropped = full !== head ? ` (le -s de ${full} tombe devant nos)` : ''
+  return `Le tiret accroche le pronom « ${pro} » (${CLITIC[pro]}) au verbe ${full}${dropped}.`
+}

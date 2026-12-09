@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { glossOf, splitWords } from '../core/gloss'
-import { findVerbs, verbData } from '../core/verbs'
+import { cliticHint, findVerbs, verbData } from '../core/verbs'
+import { VerbTable } from './Verbs'
 
 /** Texte portugais dont chaque mot est touchable pour voir sa traduction. */
 export function PtText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
   const [sel, setSel] = useState<number | null>(null)
+  const [table, setTable] = useState(false)
   const parts = splitWords(text)
   const chosen = sel !== null ? parts[sel] : null
   const g = chosen ? glossOf(chosen.t) : null
@@ -23,6 +25,7 @@ export function PtText({ text, className, style }: { text: string; className?: s
               onClick={(e) => {
                 e.stopPropagation()
                 setSel(sel === i ? null : i)
+                setTable(false)
               }}
             >
               {p.t}
@@ -36,6 +39,25 @@ export function PtText({ text, className, style }: { text: string; className?: s
         <span className="gloss-pop" role="status">
           <b lang="pt-PT">{chosen.t}</b> : {g ?? '—'}
           {vinfo && <span className="muted">{vinfo}</span>}
+          {cliticHint(chosen.t) && <span className="small clitic-hint">{cliticHint(chosen.t)}</span>}
+          {vh && (
+            <button
+              type="button"
+              className="tr-btn"
+              aria-expanded={table}
+              onClick={(e) => {
+                e.stopPropagation()
+                setTable((o) => !o)
+              }}
+            >
+              {table ? 'Cacher la conjugaison' : `Toute la conjugaison de ${vh.verb.inf}`}
+            </button>
+          )}
+        </span>
+      )}
+      {chosen && vh && table && (
+        <span className="gloss-table" onClick={(e) => e.stopPropagation()}>
+          <VerbTable hit={vh} compact />
         </span>
       )}
     </span>

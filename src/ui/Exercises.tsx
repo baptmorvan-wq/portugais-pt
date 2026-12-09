@@ -608,10 +608,13 @@ const ACCENTS = ['ã', 'õ', 'á', 'à', 'â', 'é', 'ê', 'í', 'ó', 'ô', 'ú
 export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
   const [value, setValue] = useState('')
   const [done, setDone] = useState(false)
+  // Caractères spéciaux rangés derrière un bouton : ils ne s'affichent que si on en a besoin.
+  const [accents, setAccents] = useState(false)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => {
     setValue('')
     setDone(false)
+    setAccents(false)
   }, [ex])
   const check = () => {
     if (!value.trim()) return
@@ -647,6 +650,19 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
           aria-label="Ta réponse en portugais"
           data-answer={TEST ? ex.item.pt : undefined}
         />
+        <button
+          type="button"
+          className="accent-toggle"
+          aria-expanded={accents}
+          onClick={() => {
+            setAccents((o) => !o)
+            ref.current?.focus()
+          }}
+          disabled={done || locked}
+        >
+          Caractères spéciaux <span aria-hidden="true">{accents ? '▴' : '▾'}</span>
+        </button>
+        {accents && (
         <div className="accent-keys">
           {ACCENTS.map((a) => (
             <button
@@ -662,6 +678,7 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
             </button>
           ))}
         </div>
+        )}
       </form>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         <button className="btn block" disabled={!value.trim() || done || locked} onClick={check}>
@@ -995,7 +1012,7 @@ export function FeedbackSheet({
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <Drawn name="ko" size={46} className="sheet-icon ko pop" />}
-          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
+          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : result.selfAssessed ? 'Il reviendra bientôt' : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
@@ -1133,7 +1150,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
   return (
     <>
       <div className="ex-label">{ex.image ? TYPE_LABEL.image : TYPE_LABEL.say}</div>
-      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est ? Dis-le en portugais, à voix haute :' : 'Dis-le en portugais, à voix haute :'}</div>
+      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est, en portugais ?' : 'Comment dit-on en portugais ?'}</div>
       {ex.image ? (
         <div className="prompt-image" role="img" aria-label="Image à nommer">
           <Picture id={ex.item.id} size={150} />
@@ -1143,7 +1160,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
       )}
       {!shown ? (
         <>
-          <p className="muted small">Essaie vraiment de le dire avant de regarder : c’est ce qui fait retenir.</p>
+          <p className="muted small">Cherche-le vraiment avant de regarder : c’est ce qui fait retenir.</p>
           <button className="btn block" style={{ marginTop: 'auto' }} onClick={reveal}>
             Voir la réponse
           </button>
@@ -1168,17 +1185,17 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
             <div className="small muted">{ex.item.ex.fr}</div>
           </div>
           <div className="ex-title" style={{ marginTop: 12 }}>
-            Tu l’avais ?
+            Est-ce que tu le savais ?
           </div>
           <div className="choices say-grade">
             <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true, ms: thinkMs.current })}>
-              <Drawn name="ok" className="ic" />Je savais
+              <Drawn name="ok" className="ic" />Oui
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: true, given: 'presque', selfAssessed: true, ms: 15000 })}>
               <Drawn name="almost" className="ic" />Presque
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true, ms: thinkMs.current })}>
-              <Drawn name="ko" className="ic" />Raté
+              <Drawn name="ko" className="ic" />Non
             </button>
           </div>
         </>

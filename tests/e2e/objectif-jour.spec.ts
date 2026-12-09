@@ -24,7 +24,7 @@ test('« Je connais déjà » puis objectif du jour en trois jauges', async ({ p
 
   // Le mot coché est vérifié par un rappel de mémoire.
   await expect(page.getByText('Déjà connu ?')).toBeVisible()
-  await expect(page.getByText('Dis-le en portugais, à voix haute :')).toBeVisible()
+  await expect(page.getByText('Comment dit-on en portugais ?')).toBeVisible()
   await page.getByRole('button', { name: 'Voir la réponse' }).click()
   await expect(page.getByText(pt, { exact: true }).first()).toBeVisible()
   await page.screenshot({ path: 'test-results/objectif-rappel.png' })

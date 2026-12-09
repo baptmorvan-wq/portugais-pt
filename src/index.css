@@ -797,6 +797,15 @@ select {
   font-size: 20px;
 }
 
+.accent-toggle {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 14px;
+}
+
 .accent-keys {
   display: flex;
   flex-wrap: wrap;
@@ -1098,6 +1107,9 @@ select {
 .gw.on { background: color-mix(in srgb, var(--sun, #ffc83d) 45%, transparent); border-radius: 4px; }
 .gloss-pop { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--sun, #ffc83d) 25%, transparent); width: fit-content; animation: pop .18s ease-out; }
 .no-anim .gloss-pop { animation: none; }
+.gloss-pop .tr-btn { display: block; }
+.clitic-hint { display: block; margin-top: 4px; font-weight: 500; }
+.gloss-table { display: block; margin-top: 6px; text-align: left; font-size: 15px; font-weight: 500; }
 .tr-btn { margin-top: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; opacity: .8; cursor: pointer; }
 .tr-btn:active { transform: scale(.96); }
 
