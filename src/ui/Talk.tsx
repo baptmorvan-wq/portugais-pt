@@ -5,7 +5,8 @@ import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
 import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
-import { listenOnce, sttSupported, stopListening } from '../platform/stt'
+import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
+import { judgeSpokenAnswer } from '../platform/ai'
 import { sfx, vibrate } from '../platform/feedback'
 import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
@@ -65,6 +66,11 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
   const [score, setScore] = useState(0)
   const [listening, setListening] = useState(false)
   const [speechMsg, setSpeechMsg] = useState<string | null>(null)
+  const [live, setLive] = useState('')
+  const [judging, setJudging] = useState(false)
+  /** Ma réponse libre, jugée valable par Sardi : elle remplace la réponse proposée dans le fil. */
+  const [ownLine, setOwnLine] = useState<string | null>(null)
+  const dropped = useRef(false)
   const end = useRef<HTMLDivElement>(null)
   const t = dialogue.turns[turn]
   const options = useMemo(() => (t ? shuffle(t.options, mulberry32(turn * 31 + dialogue.order)) : []), [t, turn, dialogue.order])
@@ -82,6 +88,15 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [turn])
+
+  // On quitte la conversation pendant l'écoute : on arrête le micro sans rien compter.
+  useEffect(
+    () => () => {
+      dropped.current = true
+      cancelListening()
+    },
+    [],
+  )
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: 'smooth' })
@@ -111,9 +126,15 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
   }
 
   const speakAnswer = async () => {
+    stopAudio()
+    dropped.current = false
+    setLive('')
+    setSpeechMsg(null)
     setListening(true)
-    const out = await listenOnce({ timeoutMs: 10000 })
+    // On laisse parler, pauses comprises : c'est moi qui touche « Envoyer ».
+    const out = await listenOnce({ manual: true, onText: setLive })
     setListening(false)
+    if (dropped.current) return
     if (out.kind !== 'result') {
       setSpeechMsg(
         out.kind === 'denied'
@@ -126,7 +147,8 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       )
       return
     }
-    // Trouve l'option la plus proche de ce qui a été dit.
+    const heard = out.transcripts[0] ?? ''
+    // Une des réponses proposées ?
     let best = -1
     let bestScore = 0
     options.forEach((o, i) => {
@@ -137,15 +159,37 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       }
     })
     if (best >= 0 && bestScore >= 0.6) {
-      setSpeechMsg(`J’ai compris : « ${out.transcripts[0]} »`)
+      setSpeechMsg(`J’ai compris : « ${heard} »`)
       choose(best)
-    } else setSpeechMsg(`J’ai compris : « ${out.transcripts[0]} », ce qui ne correspond à aucune réponse. Réessaie ou touche-la.`)
+      return
+    }
+    // Réponse à moi : si elle répond bien à la réplique et se dit ainsi, elle compte juste.
+    const good = t.options.find((x) => x.ok)!
+    setJudging(true)
+    const verdict = await judgeSpokenAnswer({
+      question: t.npc.pt,
+      model: good.pt,
+      said: heard,
+      context: `Conversation « ${dialogue.title} » (${dialogue.situation}). Répliques précédentes : ${lines.map((l) => l.pt).join(' / ')}`,
+    })
+    setJudging(false)
+    if (verdict?.ok) {
+      const mineText = verdict.fixed || heard
+      setOwnLine(mineText)
+      setSpeechMsg(`Réponse valable : « ${mineText} ».${verdict.note ? ` ${verdict.note}` : ''}`)
+      choose(options.indexOf(good))
+      return
+    }
+    if (verdict)
+      setSpeechMsg(`J’ai compris : « ${heard} ». ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''} Réessaie ou touche une réponse.`)
+    else setSpeechMsg(`J’ai compris : « ${heard} ». Sans Sardi (pas de réseau ou pas de clé), je ne peux juger que les réponses proposées : réessaie ou touche la plus proche.`)
   }
 
   const continueTurn = () => {
     const o = options[picked!]
     const good = t.options.find((x) => x.ok)!
-    setMine((l) => [...l, { who: 'me', pt: o.ok ? o.pt : good.pt, fr: o.ok ? o.fr : good.fr }])
+    setMine((l) => [...l, ownLine ? { who: 'me', pt: ownLine, fr: '(ta réponse)' } : { who: 'me', pt: o.ok ? o.pt : good.pt, fr: o.ok ? o.fr : good.fr }])
+    setOwnLine(null)
     stopAudio()
     setPicked(null)
     setOptFr(false)
@@ -218,11 +262,28 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
                 </HapticTap>
               )
             })}
-            {picked === null && settings.speechExercises && sttSupported() && (
-              <button className="btn coral block" onClick={listening ? stopListening : speakAnswer}>
-                <IconMic width={22} height={22} /> {listening ? 'Je t’écoute… je valide dès que tu as fini' : 'Dire ma réponse'}
+            {picked === null && settings.speechExercises && sttSupported() && !listening && !judging && (
+              <button className="btn coral block" onClick={speakAnswer}>
+                <IconMic width={22} height={22} /> Dire ma réponse
               </button>
             )}
+            {listening && (
+              <>
+                <div className="live-said on" lang="pt-PT" aria-live="polite">
+                  <span className="live-mic"><IconMic width={24} height={24} /></span>
+                  <span>{live || 'Je t’écoute… prends ton temps'}</span>
+                </div>
+                <div className="row live-actions">
+                  <button className="btn ghost" onClick={() => ((dropped.current = true), cancelListening(), setLive(''))}>
+                    Recommencer
+                  </button>
+                  <button className="btn coral" onClick={stopListening}>
+                    Envoyer
+                  </button>
+                </div>
+              </>
+            )}
+            {judging && <div className="notice small">Sardi vérifie ta réponse…</div>}
             {speechMsg && <div className="notice small">{speechMsg}</div>}
             {picked !== null && (
               <button className="btn block" onClick={continueTurn}>

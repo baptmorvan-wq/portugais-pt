@@ -1,0 +1,129 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// « Réponds à voix haute » : une réponse différente du modèle (non au lieu de oui) compte juste
+// quand Sardi la juge valable, et le micro ne coupe pas pendant qu'on réfléchit.
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>
+    w.__FALA_TEST__ = true
+    localStorage.setItem('fala.geminiKey', 'cle-de-test')
+    class FakeRec {
+      lang = ''
+      interimResults = false
+      maxAlternatives = 1
+      continuous = false
+      onresult: ((e: unknown) => void) | null = null
+      onerror: ((e: unknown) => void) | null = null
+      onend: (() => void) | null = null
+      constructor() {
+        w.__rec = this
+      }
+      start() {}
+      stop() {
+        setTimeout(() => this.onend?.(), 50)
+      }
+      abort() {}
+      say(text: string) {
+        this.onresult?.({ results: [Object.assign([{ transcript: text }], { isFinal: false })] })
+      }
+    }
+    w.webkitSpeechRecognition = w.SpeechRecognition = FakeRec
+    // Pas de vrai micro dans le navigateur de test : la dictée (simulée) écoute seule.
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: () => Promise.reject(new Error('pas de micro')) }, configurable: true })
+  })
+})
+
+async function learn(page: Page, ids: string[]) {
+  await page.evaluate(async (ids) => {
+    const db: IDBDatabase = await new Promise((res, rej) => {
+      const r = indexedDB.open('portugais-pt')
+      r.onsuccess = () => res(r.result)
+      r.onerror = () => rej(r.error)
+    })
+    const tx = db.transaction('cards', 'readwrite')
+    const now = new Date()
+    const due = new Date(Date.now() + 5 * 864e5)
+    for (const id of ids)
+      tx.objectStore('cards').put({
+        id,
+        fsrs: { due, stability: 5, difficulty: 5, elapsed_days: 0, scheduled_days: 5, learning_steps: 0, reps: 1, lapses: 0, state: 2, last_review: now },
+        introducedAt: now,
+        learnedAt: now,
+        correct: 1,
+        wrong: 0,
+      })
+    await new Promise((res) => (tx.oncomplete = res))
+    db.close()
+  }, ids)
+}
+
+async function openQuestion(page: Page) {
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer', 'v.estar', 'v.ir', 'v.ter', 'v.ser'])
+  await page.reload()
+  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: /^S’entraîner/ }).click()
+
+  // Avance jusqu'à une question « Réponds ».
+  const reveal = page.getByRole('button', { name: 'Voir la réponse' })
+  for (let i = 0; i < 30; i++) {
+    await expect(page.locator('.vq').or(reveal)).toBeVisible()
+    if (await page.locator('.vq').isVisible()) break
+    await reveal.click()
+    await page.locator('[data-correct="true"]').first().click()
+    await page.waitForTimeout(150)
+  }
+  await expect(page.locator('.vq')).toBeVisible()
+  const moi = page.getByRole('button', { name: 'À moi' })
+  if (await moi.isVisible()) await moi.click()
+
+}
+
+test('réponse libre jugée valable par Sardi, micro sans coupure', async ({ page }) => {
+  const asked: string[] = []
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    asked.push(route.request().postData() ?? '')
+    const verdict = JSON.stringify({ ok: true, corrige: 'Não, estive no trabalho.', remarque: 'Bonne réponse, bien conjuguée.' })
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: verdict }] } }] })}\n\n`,
+    })
+  })
+  await openQuestion(page)
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
+  await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não estive'))
+  await expect(page.locator('.live-said')).toHaveText('não estive')
+  // Pause de réflexion : rien ne se valide tout seul.
+  await page.waitForTimeout(4000)
+  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não estive no trabalho'))
+  await page.screenshot({ path: 'test-results/reponse-libre-ecoute.png' })
+  await page.getByRole('button', { name: 'Envoyer' }).click()
+
+  await expect(page.getByText('Réponse valable !')).toBeVisible()
+  await expect(page.locator('.own-answer')).toContainText('Não, estive no trabalho.')
+  await expect(page.locator('.own-answer')).toContainText('Autre réponse possible')
+  expect(asked.length).toBe(1)
+  expect(asked[0]).toContain('não estive no trabalho')
+  await page.screenshot({ path: 'test-results/reponse-libre-valable.png' })
+  // Rien n'est caché sous Sardi : on descend en bas de page et « Continuer » se touche.
+  await page.mouse.wheel(0, 2000)
+  await page.waitForTimeout(400)
+  await page.getByRole('button', { name: 'Continuer' }).click()
+})
+
+test('sans clé Sardi : la réponse différente se juge soi-même', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('fala.geminiKey'))
+  await openQuestion(page)
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
+  await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não fui à praia'))
+  await page.getByRole('button', { name: 'Envoyer' }).click()
+  await expect(page.locator('.own-answer')).toContainText('não fui à praia')
+  await expect(page.locator('.own-answer')).toContainText('compte-la juste')
+  await expect(page.getByRole('button', { name: /Je savais/ })).toBeVisible()
+})

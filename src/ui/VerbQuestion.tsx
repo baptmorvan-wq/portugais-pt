@@ -5,11 +5,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { verbData, shortTense } from '../core/verbs'
 import { diagnose, type DrillItem } from '../core/verbDrill'
-import { formChoices, heardOtherForm, saidForm } from '../core/lessonVerbs'
+import { formChoices, saidForm } from '../core/lessonVerbs'
 import { Rating, type Grade } from '../core/srs'
 import { mulberry32 } from '../core/rng'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
+import { judgeSpokenAnswer } from '../platform/ai'
 import { isPaused, pause } from '../platform/pause'
 import { AudioButton, useSpeak } from './Audio'
 import { IconMic } from './icons'
@@ -43,6 +44,12 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   // Forme jamais vue : on montre d'abord la réponse, puis on la demande.
   const [studying, setStudying] = useState(isNew)
   const [listening, setListening] = useState(false)
+  /** Ce que la dictée entend pendant qu'on parle. */
+  const [live, setLive] = useState('')
+  /** Sardi est en train de juger une réponse différente du modèle. */
+  const [judging, setJudging] = useState(false)
+  /** Réponse libre de l'élève, jugée valable (ou à corriger) par Sardi. */
+  const [own, setOwn] = useState<{ said: string; fixed: string; note: string } | null>(null)
   const [hint, setHint] = useState<string | null>(null)
   const [tries, setTries] = useState(0)
   const [fallback, setFallback] = useState<string | null>(null)
@@ -50,6 +57,8 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const [result, setResult] = useState<VerbAnswer | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
   const t0 = useRef(Date.now())
+  /** Écoute abandonnée (« Recommencer », « Je ne peux pas parler ») : on ignore son résultat. */
+  const dropped = useRef(false)
   const choices = useMemo(() => formChoices(item, v, mulberry32(item.cardId.length * 977 + item.person)), [item, v])
   const [before, after] = useMemo(() => {
     const i = ph.a!.indexOf(ph.ans)
@@ -77,25 +86,47 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const listen = async () => {
     stopAudio()
     setListening(true)
+    setLive('')
     setFallback(null)
+    setHint(null)
+    dropped.current = false
     const ms = Date.now() - t0.current
-    const out = await listenOnce({ timeoutMs: 10000, accept: (t) => saidForm(t, ph.ans) })
+    // On laisse parler (pauses comprises) : c'est l'élève qui touche « Envoyer ».
+    const out = await listenOnce({ manual: true, onText: setLive })
     setListening(false)
+    if (dropped.current) return
     if (out.kind === 'result') {
       const heard = out.transcripts[0] ?? ''
+      const fast = tries === 0 && ms <= SLOW_MS
       if (saidForm(out.transcripts, ph.ans)) {
-        finish({ grade: tries === 0 && ms <= SLOW_MS ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
+        finish({ grade: fast ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
         return
       }
-      const other = heardOtherForm(out.transcripts, v, ph.ans)
-      const why = other ? diagnose(other, item, v, data) : null
-      if (tries === 0) {
-        setTries(1)
-        setHint(why && !why.ok ? `${why.hint} Réessaie.` : `J’ai compris « ${heard} ». Réessaie, en articulant le verbe.`)
+      // Réponse différente du modèle (ex. « Não, estava no trabalho ») : Sardi juge si elle est valable.
+      setJudging(true)
+      const verdict = await judgeSpokenAnswer({ question: ph.q!, model: ph.a!, said: heard, context: `Exercice sur le verbe ${item.inf} (${shortTense(item.tense)}).` })
+      setJudging(false)
+      if (verdict?.ok) {
+        setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
+        // Juste ; « Bien » seulement si la forme travaillée a été utilisée.
+        finish({ grade: Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
         return
       }
-      setHint(why && !why.ok ? why.hint : `J’ai compris « ${heard} ».`)
-      finish({ grade: Rating.Again, ok: false, ms, given: heard, mode: 'micro' })
+      if (verdict) {
+        if (tries === 0) {
+          setTries(1)
+          setHint(`J’ai compris « ${heard} ». ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''} Réessaie.`)
+          return
+        }
+        setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
+        setHint(verdict.note || `J’ai compris « ${heard} ».`)
+        finish({ grade: Rating.Again, ok: false, ms, given: heard, mode: 'micro' })
+        return
+      }
+      // Sardi ne peut pas juger (pas de réseau ou pas de clé) : l'élève juge lui-même sa réponse.
+      setOwn({ said: heard, fixed: '', note: '' })
+      setMode('self')
+      setRevealed(true)
       return
     }
     // La dictée n'a pas marché : on se juge soi-même (le micro reste disponible pour réessayer).
@@ -129,6 +160,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   }
   const noSpeak = () => {
     pause('mic')
+    dropped.current = true
     cancelListening()
     setListening(false)
     setHint(null)
@@ -189,11 +221,33 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
       {!revealed && mode === 'mic' && (
         <>
-          <button className={`mic${listening ? ' on' : ''}`} onClick={listening ? stopListening : listen} aria-label={listening ? 'J’ai fini de parler' : 'Répondre au micro'}>
-            {listening ? '■' : <IconMic />}
-          </button>
+          {!listening && !judging && (
+            <button className="mic" onClick={listen} aria-label="Répondre au micro">
+              <IconMic />
+            </button>
+          )}
+          {listening && (
+            <>
+              <div className="live-said on" lang="pt-PT" aria-live="polite">
+                <span className="live-mic"><IconMic width={24} height={24} /></span>
+                <span>{live || '…'}</span>
+              </div>
+              <div className="row live-actions">
+                <button className="btn ghost" onClick={() => ((dropped.current = true), cancelListening(), setLive(''))}>
+                  Recommencer
+                </button>
+                <button className="btn" onClick={stopListening}>
+                  Envoyer
+                </button>
+              </div>
+            </>
+          )}
           <p className="muted small" style={{ textAlign: 'center' }}>
-            {listening ? 'Je t’écoute…' : 'Touche le micro et réponds par une phrase (Sim, …)'}
+            {judging
+              ? 'Sardi vérifie ta réponse…'
+              : listening
+                ? 'Prends ton temps, puis touche « Envoyer »'
+                : 'Touche le micro et réponds par une phrase : oui, non, comme tu veux'}
           </p>
           {hint && (
             <div className="notice info drill-hint" role="status">
@@ -250,7 +304,17 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
         <div className="card" style={{ marginTop: 10 }}>
           {result && (
             <div className={`notice ${result.ok ? 'ok' : 'err'}`} style={{ marginBottom: 8 }}>
-              {result.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+              {result.ok ? (own ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+            </div>
+          )}
+          {own && (
+            <div className="own-answer" style={{ marginBottom: 8 }}>
+              <div className="small muted">Ta réponse</div>
+              <div lang="pt-PT" style={{ fontWeight: 700 }}>{own.fixed || own.said}</div>
+              {own.fixed && own.fixed.toLowerCase() !== own.said.toLowerCase() && <div className="small muted">J’ai compris « {own.said} »</div>}
+              {result?.ok && own.note && <div className="small">{own.note}</div>}
+              {!result && <div className="small">Sans Sardi (pas de réseau ou pas de clé), je ne peux pas juger une réponse différente du modèle. Si elle répond bien à la question, compte-la juste.</div>}
+              <div className="small muted" style={{ marginTop: 6 }}>{result?.ok || !result ? 'Autre réponse possible' : 'Réponse modèle'}</div>
             </div>
           )}
           <div className="drill-answer phrase row" style={{ justifyContent: 'center', gap: 10 }}>
