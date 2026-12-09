@@ -1,0 +1,130 @@
+name: App iPhone
+
+# Fabrique Fala.ipa (app iPhone non signée, voix comprises) sur un Mac gratuit de GitHub.
+# Baptiste l'installe ensuite avec AltStore ou Sideloadly et son identifiant Apple gratuit.
+# Après chaque publication réussie, le fichier est remis à jour ici :
+# https://github.com/baptmorvan-wq/portugais-pt/releases/download/iphone/Fala.ipa
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publier l'app"]
+    types: [completed]
+    branches: [main]
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'capacitor.config.json'
+      - 'src/platform/native.ts'
+      - '.github/workflows/iphone.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: iphone-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Catalogue JSON
+        run: python content/build.py
+
+      # Les voix (normales et lentes) viennent de la dernière publication réussie : son paquet
+      # GitHub Pages contient déjà tout l'audio, en un seul fichier.
+      - name: Voix déjà publiées (normales et lentes)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$RUN" ]; then
+            RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/publier.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          echo "Publication $RUN"
+          gh run download "$RUN" -R "${{ github.repository }}" -n github-pages -D pages
+          mkdir -p site && tar -xf pages/artifact.tar -C site
+          rsync -a site/audio/ public/audio/
+          echo "$(find public/audio -name '*.mp3' | wc -l) fichiers audio"
+          du -sh public/audio
+
+      - name: Construire l'app web (chemins relatifs)
+        run: npm run build
+
+      - name: Copier dans le projet iPhone
+        run: npx cap sync ios
+
+      - name: Compiler (sans signature)
+        run: |
+          xcodebuild -version
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            MARKETING_VERSION=1.0.${{ github.run_number }} \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+          test -d build/Build/Products/Release-iphoneos/App.app
+
+      - name: Emballer Fala.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload Fala.ipa
+          ls -lh Fala.ipa
+
+      - name: Vérifier le contenu de l'app
+        run: |
+          APP=Payload/App.app
+          test -f $APP/public/index.html
+          grep -q 'src="./assets/' $APP/public/index.html
+          test -f $APP/capacitor.config.json
+          N=$(find $APP/public/audio -name '*.mp3' | wc -l)
+          echo "$N voix embarquées"
+          test "$N" -gt 5000
+          plutil -extract NSMicrophoneUsageDescription raw $APP/Info.plist
+          plutil -extract CFBundleIdentifier raw $APP/Info.plist
+          plutil -extract CFBundleShortVersionString raw $APP/Info.plist
+          test -f $APP/Assets.car
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fala-ipa
+          path: Fala.ipa
+          retention-days: 14
+
+      - name: Mettre à jour le lien de téléchargement
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          gh release delete iphone --yes --cleanup-tag 2>/dev/null || true
+          gh release create iphone Fala.ipa \
+            --target "$SHA" \
+            --prerelease \
+            --title "Fala pour iPhone (dernière version)" \
+            --notes "App iPhone à installer avec AltStore ou Sideloadly. Version 1.0.${{ github.run_number }}, construite le $(date -u '+%d/%m/%Y %H:%M') UTC."

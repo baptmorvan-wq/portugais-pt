@@ -16,6 +16,10 @@
     "test:offline": "npm run build:pages && playwright test tests/e2e/hors-ligne.spec.ts --trace off"
   },
   "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/share": "^9.0.2",
     "@fontsource-variable/fredoka": "^5.3.0",
     "dexie": "^4.4.7",
     "react": "^19.3.1",
@@ -23,6 +27,7 @@
     "ts-fsrs": "5.4.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

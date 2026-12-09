@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.baptmorvanwq.fala",
+  "appName": "Fala",
+  "webDir": "dist",
+  "backgroundColor": "#fff8e8",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  }
+}
