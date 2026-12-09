@@ -118,7 +118,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   await expect(sheet.getByText(/Pas de réseau : pose quand même tes questions/)).toBeVisible()
   await sheet.getByPlaceholder(/Écris ou dicte/).fill('Comment retenir ce mot ?')
   await sheet.getByRole('button', { name: 'Garder' }).click()
-  await expect(sheet.getByText('⏳ En attente du réseau')).toBeVisible()
+  await expect(sheet.getByText('En attente du réseau')).toBeVisible()
 
   // Question dictée au micro, sans réseau : l'enregistrement est gardé.
   await sheet.getByRole('button', { name: 'Enregistrer ma question (envoyée plus tard)' }).click()
@@ -152,7 +152,7 @@ test('3. relance avec un réseau « fantôme » (connecté mais rien ne passe)',
   const sheet = page.getByRole('dialog', { name: 'Sardi, ta tutrice' })
   await sheet.getByPlaceholder(/Écris ou dicte/).fill('Un autre exemple ?')
   await sheet.locator('form').getByRole('button', { name: 'Envoyer' }).click()
-  await expect(sheet.getByText('⏳ En attente du réseau')).toBeVisible({ timeout: 25_000 })
+  await expect(sheet.getByText('En attente du réseau')).toBeVisible({ timeout: 25_000 })
   await sheet.getByRole('button', { name: 'Fermer' }).click()
   await gotoSettings(page)
   await expect(page.getByText(/Prête hors ligne/)).toBeVisible({ timeout: 15_000 })

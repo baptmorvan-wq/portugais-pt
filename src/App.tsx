@@ -11,6 +11,7 @@ import type { Dialogue } from './core/types'
 import { setAudioFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
 import { hideSplash } from './platform/splash'
+import { markDataReady } from './platform/startup'
 import { setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
@@ -53,6 +54,7 @@ export default function App() {
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(getCustomItems())
     setAudioFiles(c.audio)
+    markDataReady()
     setCatalog(c)
   }, [])
 

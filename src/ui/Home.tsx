@@ -11,6 +11,7 @@ import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
 import { hideSplash } from '../platform/splash'
+import { markHomeReady } from '../platform/startup'
 
 interface Props {
   onLesson: () => void
@@ -34,7 +35,11 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   }, [catalog])
 
   useEffect(() => {
-    if (stats) requestAnimationFrame(() => hideSplash())
+    if (stats)
+      requestAnimationFrame(() => {
+        hideSplash()
+        markHomeReady()
+      })
   }, [stats])
 
   if (!stats) return <div className="page" aria-busy="true" />

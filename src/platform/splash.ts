@@ -1,5 +1,6 @@
-// Écran de lancement (dans index.html) : visible dès la première image, retiré en fondu
-// quand l'accueil est prêt, pour ne jamais montrer d'écran vide pendant le chargement.
+// Écran de démarrage (dans index.html) : Sardi arrive à la nage dès la première image ;
+// retiré en fondu quand l'accueil est prêt, mais pas avant qu'elle soit arrivée (sinon saccadé).
+const ARRIVAL_MS = 950
 let done = false
 
 export function hideSplash() {
@@ -7,6 +8,9 @@ export function hideSplash() {
   const el = document.getElementById('splash')
   if (!el) return
   done = true
-  el.classList.add('out')
-  setTimeout(() => el.remove(), 320)
+  const wait = Math.max(0, ARRIVAL_MS - performance.now())
+  setTimeout(() => {
+    el.classList.add('out')
+    setTimeout(() => el.remove(), 340)
+  }, wait)
 }

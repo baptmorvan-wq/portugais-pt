@@ -12,6 +12,23 @@ import { useApp } from './context'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 import { Drawn } from './Drawn'
+import { lastStartups, swBuild } from '../platform/startup'
+
+/** Durée des dernières ouvertures (pour vérifier sur le téléphone que l'app s'ouvre vite). */
+function StartupInfo() {
+  const [build, setBuild] = useState<string | null>(null)
+  useEffect(() => void swBuild().then(setBuild), [])
+  const runs = lastStartups()
+  if (!runs.length) return null
+  const s = (ms: number) => (ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' s'
+  const v = build && !Number.isNaN(Date.parse(build)) ? new Date(build).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : null
+  return (
+    <div>
+      Ouverture : {runs.map((r) => s(r.home)).join(' · ')} (données {s(runs[0].data)}){runs[0].sw ? '' : ', sans cache'}
+      {v && <> · version du {v}</>}
+    </div>
+  )
+}
 
 function SoundChooser() {
   const { settings, updateSettings } = useApp()
@@ -325,6 +342,7 @@ export function SettingsScreen() {
           Révisions : algorithme FSRS (ts-fsrs, licence MIT). Voix : synthèse neuronale Microsoft (pt-PT), générée à l’avance. Ordre du vocabulaire
           vérifié avec les fréquences de FrequencyWords (H. Dave, CC BY-SA 4.0, sous-titres OpenSubtitles).
         </div>
+        <StartupInfo />
         <button
           className="btn coral small"
           onClick={async () => {
