@@ -159,9 +159,14 @@ function sample(file: string, fallback: () => void, gain = 0.8, rate = 1) {
     return
   }
   if (buf === undefined) void loadSample(file)
+  // Fichier impossible à décoder pour Web Audio : on le joue quand même avec le lecteur classique
+  // (c'est le vrai son choisi, pas un bip de secours). Le bip ne sert que si l'app est sans fichiers.
   if (buf === null) {
-    lastPath = 'tone'
-    return fallback()
+    if (navigator.onLine === false && !isNativeApp()) {
+      lastPath = 'tone'
+      return fallback()
+    }
+    return playElement(file, gain, rate)
   }
   // Web Audio pas encore prêt (iPhone avant le premier toucher autorisé) : lecteur classique.
   void c.resume().catch(() => undefined)

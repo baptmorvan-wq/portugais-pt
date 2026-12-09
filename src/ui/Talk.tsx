@@ -5,6 +5,7 @@ import type { Dialogue } from '../core/types'
 import { compareSpeech } from '../core/text'
 import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
+import { isNativeApp } from '../platform/native'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { judgeSpokenAnswer } from '../platform/ai'
 import { haptic, sfx } from '../platform/feedback'
@@ -139,7 +140,9 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     if (out.kind !== 'result') {
       setSpeechMsg(
         out.kind === 'denied'
-          ? 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
+          ? isNativeApp()
+            ? 'Micro ou reconnaissance vocale refusés : Réglages > Fala, active Micro et Reconnaissance vocale.'
+            : 'Micro ou dictée refusés : active la dictée (Réglages > Général > Clavier > Dictée) et autorise le micro pour Safari.'
           : out.kind === 'offline'
           ? 'Sans réseau, la reconnaissance vocale ne répond pas. Dis ta réponse à voix haute puis touche-la ci-dessous.'
           : out.kind === 'timeout' || out.kind === 'unsupported'
