@@ -49,7 +49,7 @@ function SoundChooser() {
               updateSettings({ [key]: o.id })
               setTimeout(() => {
                 const d = soundDiagnostics()
-                setInfo(`Contexte : ${d.context} · sons prêts : ${d.loaded} · dernier son : ${d.lastPath ?? 'aucun'}`)
+                setInfo(`Contexte : ${d.context} · sons prêts : ${d.loaded} · dernier son : ${d.lastPath ?? 'aucun'}${d.loadError ? ' · erreur : ' + d.loadError : ''}`)
               }, 300)
             }}
           >

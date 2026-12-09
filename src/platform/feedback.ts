@@ -110,6 +110,7 @@ export function setSoundChoices(c: { success?: string; pair?: string }) {
   preload()
 }
 
+let loadError: string | null = null
 const buffers = new Map<string, AudioBuffer | null>()
 const loading = new Map<string, Promise<void>>()
 const url = (file: string) => `${import.meta.env.BASE_URL}sfx/${file}.mp3`
@@ -124,7 +125,10 @@ function loadSample(file: string): Promise<void> {
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
         .then((b) => c.decodeAudioData(b))
         .then((buf) => void buffers.set(file, buf))
-        .catch(() => void buffers.set(file, null)),
+        .catch((e) => {
+          loadError = `${file} : ${typeof e === 'number' ? 'HTTP ' + e : ((e as Error)?.name ?? '') + ' ' + ((e as Error)?.message ?? e)}`
+          buffers.set(file, null)
+        }),
     )
   }
   return loading.get(file)!
@@ -211,6 +215,7 @@ export function soundDiagnostics() {
     context: ctx?.state ?? 'absent',
     loaded: files().filter((f) => buffers.get(f)).length + '/' + files().length,
     lastPath,
+    loadError,
   }
 }
 
