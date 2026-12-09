@@ -1,7 +1,10 @@
 // Sons (Web Audio, générés : aucun fichier) et vibrations.
-// Les vibrations n'existent pas dans Safari sur iPhone : on ne les simule pas.
+// Les vibrations n'existent pas dans Safari sur iPhone : seule l'app native (Capacitor) les a,
+// par le moteur haptique de l'iPhone.
 
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
 import { captureActive, onPlaybackRestored } from './mic'
+import { isNativeApp } from './native'
 
 let ctx: AudioContext | null = null
 
@@ -316,9 +319,19 @@ export const sfx = {
 }
 
 export function vibrationSupported(): boolean {
-  return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
+  return isNativeApp() || (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function')
 }
 
+/** Vibration : une impulsion courte = réussite, un motif (tableau) = erreur. */
 export function vibrate(pattern: number | number[]) {
+  if (isNativeApp()) {
+    void Haptics.notification({ type: Array.isArray(pattern) ? NotificationType.Error : NotificationType.Success }).catch(() => undefined)
+    return
+  }
   if (vibrationSupported()) navigator.vibrate(pattern)
+}
+
+/** Petit choc léger (paire trouvée…). Seulement dans l'app native. */
+export function tick() {
+  if (isNativeApp()) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined)
 }

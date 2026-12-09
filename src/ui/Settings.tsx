@@ -217,7 +217,7 @@ export function SettingsScreen() {
         {settings.sound && <SoundChooser />}
         <Toggle
           label="Vibrations"
-          desc={vibrationSupported() ? 'Courte vibration à chaque réponse' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
+          desc={vibrationSupported() ? 'Vibration à chaque réponse et à chaque paire trouvée' : 'Safari sur iPhone ne permet pas de faire vibrer le téléphone depuis une app web. Ce réglage fonctionne sur Android.'}
           value={settings.haptics}
           onChange={(v) => set({ haptics: v })}
         />
