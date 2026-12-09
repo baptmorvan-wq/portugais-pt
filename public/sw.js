@@ -173,7 +173,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(audioFirst(req).catch(() => Response.error()))
     return
   }
-  if (path.startsWith('data/') || path === 'audio/index.json' || path === 'audio/slow.json' || path === 'manifest.webmanifest') {
+  if (path.startsWith('data/') || path === 'audio/index.json' || path === 'audio/slow.json' || path === 'audio/piper.json' || path === 'manifest.webmanifest') {
     e.respondWith(staleWhileRevalidate(e, BASE + path))
     return
   }

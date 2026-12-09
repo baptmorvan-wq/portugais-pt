@@ -14,6 +14,8 @@ export interface Catalog {
   audio: Set<string>
   /** Phrases qui ont une vraie voix lente (mots séparés) : fichier `<hash>-lent.mp3`. */
   slow?: Set<string>
+  /** Fichiers encore en voix Piper (moins nette). */
+  piper?: Set<string>
 }
 
 interface PacksIndex {
@@ -48,7 +50,7 @@ export function buildCatalog(items: Item[], dialogues: Dialogue[], paradigms: Re
 export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): Promise<Catalog> {
   const idx = await getJSON<PacksIndex>(base() + 'packs.json')
   // Tous les fichiers en même temps (et non l'un après l'autre) : l'ouverture ne paie qu'un aller-retour.
-  const [custom, packs, dlg, paradigms, glossary, verbs, audio, slow] = await Promise.all([
+  const [custom, packs, dlg, paradigms, glossary, verbs, audio, slow, piper] = await Promise.all([
     customItems,
     Promise.all(idx.packs.map((p) => getJSON<{ items: Item[] }>(base() + p))),
     Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p))),
@@ -57,6 +59,7 @@ export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): P
     idx.verbs ? getJSON<VerbData>(base() + idx.verbs, { tenses: [], persons: [], verbs: {} }) : null,
     getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', []),
     getJSON<string[]>(import.meta.env.BASE_URL + 'audio/slow.json', []).catch(() => [] as string[]),
+    getJSON<string[]>(import.meta.env.BASE_URL + 'audio/piper.json', []).catch(() => [] as string[]),
   ])
   if (glossary) setGlossary(glossary)
   if (verbs) setVerbs(verbs)
@@ -66,5 +69,5 @@ export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): P
     paradigms,
     audio,
   )
-  return { ...c, slow: new Set(slow) }
+  return { ...c, slow: new Set(slow), piper: new Set(piper) }
 }
