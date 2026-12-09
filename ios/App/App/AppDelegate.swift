@@ -109,6 +109,8 @@ private let patterns: [String: (taps: [Tap], swells: [Swell])] = [
     "wrong": ([Tap(t: 0.0, i: 0.7, s: 0.12), Tap(t: 0.11, i: 0.85, s: 0.1)], []),
     // Question suivante : un effleurement.
     "next": ([Tap(t: 0.05, i: 0.3, s: 0.6)], []),
+    // Nouveau mot : petit frémissement qui monte, puis une tape quand l'étiquette surgit.
+    "newword": ([Tap(t: 0.0, i: 0.25, s: 0.5), Tap(t: 0.1, i: 0.35, s: 0.5), Tap(t: 0.22, i: 0.6, s: 0.55)], []),
     // Paire trouvée : petite goutte.
     "pair": ([Tap(t: 0.0, i: 0.45, s: 0.7)], []),
     // Série (3, 5, 10 d'affilée) : quatre tapes qui montent, sur les quatre notes.

@@ -55,10 +55,12 @@ const TYPE_LABEL: Record<string, string> = {
 export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: boolean; onNext: () => void }) {
   const say = useSpeak()
   const { settings } = useApp()
+  const motionOn = useMotion()
   const nextBtn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     // Son « nouveau mot », juste avant que la voix dise le mot.
     if (!reminder && settings.sound) sfx.newWord()
+    if (!reminder && settings.haptics) haptic('newword')
     // Focus clavier sans faire défiler (petits écrans).
     nextBtn.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
@@ -75,7 +77,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       void say(item.pt)
         .catch(() => undefined)
         .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
-    }, reminder ? 250 : 600) // laisse passer le son « nouveau mot »
+    }, reminder ? 250 : motionOn ? 1650 : 600) // laisse passer l'annonce et le son « nouveau mot »
     // Au pire, le mot s'affiche tout seul après quelques secondes.
     const fallback = setTimeout(() => setShown(true), 3500)
     return () => {
@@ -152,7 +154,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
 }
 
 /** Durée de l'annonce « Nouveau mot ! » : la fiche monte pendant que l'annonce s'efface. */
-const NEW_WORD_SPLASH_MS = 950
+const NEW_WORD_SPLASH_MS = 1800
 
 /** Annonce éclair d'un nouveau mot : étiquette jaune qui surgit, halo, reflet, puis s'envole. */
 function NewWordSplash() {
