@@ -193,11 +193,13 @@ async function isHard(id: string): Promise<boolean> {
 
 async function attemptsByItem(): Promise<Map<string, LoggedAttempt[]>> {
   const byItem = new Map<string, LoggedAttempt[]>()
-  await db.logs.each((l) => {
+  // Lecture d'un seul bloc : sur iPhone, parcourir le journal entrée par entrée (curseur) coûte un
+  // aller-retour par réponse enregistrée, soit plusieurs secondes à l'ouverture après quelques semaines.
+  for (const l of await db.logs.toArray()) {
     const list = byItem.get(l.itemId)
     if (list) list.push(l)
     else byItem.set(l.itemId, [l])
-  })
+  }
   return byItem
 }
 
