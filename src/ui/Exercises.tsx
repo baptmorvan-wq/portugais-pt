@@ -66,6 +66,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
   }, [item.id])
   // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
   // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
+  const motion = useMotion()
   const [shown, setShown] = useState(!!reminder)
   useEffect(() => {
     setShown(!!reminder)
@@ -75,9 +76,9 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       void say(item.pt)
         .catch(() => undefined)
         .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
-    }, reminder ? 250 : 600) // laisse passer le son « nouveau mot »
+    }, reminder ? 250 : motion ? NEW_WORD_SPLASH_MS - 200 : 600) // laisse passer l'annonce et le son « nouveau mot »
     // Au pire, le mot s'affiche tout seul après quelques secondes.
-    const fallback = setTimeout(() => setShown(true), 3500)
+    const fallback = setTimeout(() => setShown(true), 3500 + (motion && !reminder ? NEW_WORD_SPLASH_MS : 0))
     return () => {
       clearTimeout(t)
       clearTimeout(fallback)
@@ -85,8 +86,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
-  // Annonce « Nouveau mot ! » (moins d'une seconde) avant la fiche, si les animations sont permises.
-  const motion = useMotion()
+  // Annonce « Nouveau mot ! » (≈ 1,7 s) avant la fiche, si les animations sont permises.
   const [splash, setSplash] = useState(!reminder && motion)
   useEffect(() => {
     const on = !reminder && motion
@@ -152,7 +152,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
 }
 
 /** Durée de l'annonce « Nouveau mot ! » : la fiche monte pendant que l'annonce s'efface. */
-const NEW_WORD_SPLASH_MS = 950
+const NEW_WORD_SPLASH_MS = 1700
 
 /** Annonce éclair d'un nouveau mot : étiquette jaune qui surgit, halo, reflet, puis s'envole. */
 function NewWordSplash() {
