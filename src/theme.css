@@ -2107,3 +2107,5 @@ select {
   font-size: max(16px, 1em) !important;
 }
 .tutor-btn .sardi + span { margin-left: 4px; }
+/* Place pour le bouton flottant de Sardi : le bas de chaque écran remonte au-dessus. */
+.app main .page { padding-bottom: calc(160px + var(--safe-bottom)); }

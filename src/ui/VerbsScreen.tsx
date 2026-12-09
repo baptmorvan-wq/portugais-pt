@@ -28,6 +28,7 @@ import { isPaused, pause } from '../platform/pause'
 import { canSpeak } from '../platform/tts'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
+import { useHideSardiFab } from './Tutor'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const DRILL_SIZE = 10
@@ -67,6 +68,9 @@ export function VerbsScreen() {
     const items = withReplies(pickDrill(data, infs, ts, c, DRILL_SIZE, rng), rng)
     if (items.length) setDrill(items)
   }
+
+  // En exercice, Sardi ne doit masquer aucun bouton (« Je ne peux pas écouter », réponses…).
+  useHideSardiFab(flash || drill !== null || intro !== null)
 
   if (flash) return <FlashGame known={[...known]} onExit={() => setFlash(false)} />
 
