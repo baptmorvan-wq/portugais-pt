@@ -120,6 +120,15 @@ export async function acquireMic(): Promise<MediaStream> {
   return s
 }
 
+/**
+ * Une voix va jouer : on ferme vraiment le micro s'il ne sert plus. Sur iPhone, un micro resté
+ * ouvert (même en sourdine) garde l'audio en mode « appel » : voix lointaine, étouffée, et lente
+ * à démarrer (retour de Baptiste, 09/12). Le son passe avant le confort de ne pas redemander.
+ */
+export function closeIdleMic() {
+  if (!users && !capturing && stream) closeMic()
+}
+
 /** Fin d'usage : le micro passe en sourdine mais reste ouvert un moment. */
 export function releaseMic() {
   if (!users) return

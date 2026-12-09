@@ -25,7 +25,7 @@ import type { CardRecord, Mastery } from '../core/srs'
 import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, recordVerbCard, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
 import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
 import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
-import { Flash, type FlashScore } from './Flash'
+import { Flash, flashPoints, type FlashScore } from './Flash'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -283,8 +283,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const onFlashDone = (index: number, sc: FlashScore) => {
     stats.current.correct += sc.ok
     stats.current.wrong += sc.total - sc.ok
-    stats.current.xp += sc.ok * 5
-    setXp((x) => x + sc.ok * 5)
+    const pts = flashPoints(sc)
+    stats.current.xp += pts
+    setXp((x) => x + pts)
     setState((s) => markExtraDone(s, index))
   }
   const flashAt = useRef<{ index: number; k: number }>({ index: -1, k: 0 })

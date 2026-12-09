@@ -15,6 +15,14 @@ const ORDER: When[] = ['avant', 'maintenant', 'bientot']
 export interface FlashScore {
   ok: number
   total: number
+  /** Bonnes réponses données après « Afficher la phrase » (moitié des points). */
+  helped?: number
+}
+
+/** Pastéis gagnés : 5 par bonne réponse, la moitié si la phrase était affichée. */
+export function flashPoints(s: FlashScore): number {
+  const helped = s.helped ?? 0
+  return Math.round((s.ok - helped) * 5 + helped * 2.5)
 }
 
 /**
@@ -25,7 +33,9 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
   const say = useSpeak()
   const [q, setQ] = useState<FlashQ | null>(() => next())
   const [picked, setPicked] = useState<When | null>(null)
-  const [score, setScore] = useState<FlashScore>({ ok: 0, total: 0 })
+  const [score, setScore] = useState<FlashScore>({ ok: 0, total: 0, helped: 0 })
+  // « Afficher la phrase » : trop dur à l'oreille, on la lit (la bonne réponse rapporte moitié moins).
+  const [shown, setShown] = useState(false)
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const [left, setLeft] = useState(seconds ?? 0)
   const ended = useRef(false)
@@ -62,7 +72,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
     if (!q || picked) return
     setPicked(w)
     const ok = w === q.when
-    setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1 }))
+    setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1, helped: (s.helped ?? 0) + (ok && shown && !noAudio ? 1 : 0) }))
     if (settings.sound) {
       if (ok) sfx.correct()
       else sfx.wrong()
@@ -70,6 +80,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
     setTimeout(
       () => {
         setPicked(null)
+        setShown(false)
         if (seconds && leftRef.current === 0) return end()
         setQ(next())
       },
@@ -104,11 +115,18 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
           </div>
         ) : (
           <>
-            <AudioButton text={q.text} big />
-            {picked && (
+            <div className="row" style={{ gap: 12, justifyContent: 'center', alignItems: 'center' }}>
+              <AudioButton text={q.text} big />
+              <AudioButton text={q.text} slow />
+            </div>
+            {picked || shown ? (
               <div className="vq-text" lang="pt-PT">
                 {q.text}
               </div>
+            ) : (
+              <button className="btn ghost small" onClick={() => setShown(true)}>
+                Afficher la phrase <span className="muted">(moitié des points)</span>
+              </button>
             )}
           </>
         )}

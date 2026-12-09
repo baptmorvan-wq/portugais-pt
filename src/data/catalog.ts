@@ -12,6 +12,8 @@ export interface Catalog {
   paradigms: Record<string, string[]>
   /** Noms des fichiers audio disponibles (hash). */
   audio: Set<string>
+  /** Phrases qui ont une vraie voix lente (mots séparés) : fichier `<hash>-lent.mp3`. */
+  slow?: Set<string>
 }
 
 interface PacksIndex {
@@ -46,7 +48,7 @@ export function buildCatalog(items: Item[], dialogues: Dialogue[], paradigms: Re
 export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): Promise<Catalog> {
   const idx = await getJSON<PacksIndex>(base() + 'packs.json')
   // Tous les fichiers en même temps (et non l'un après l'autre) : l'ouverture ne paie qu'un aller-retour.
-  const [custom, packs, dlg, paradigms, glossary, verbs, audio] = await Promise.all([
+  const [custom, packs, dlg, paradigms, glossary, verbs, audio, slow] = await Promise.all([
     customItems,
     Promise.all(idx.packs.map((p) => getJSON<{ items: Item[] }>(base() + p))),
     Promise.all(idx.dialogues.map((p) => getJSON<{ dialogues: Dialogue[] }>(base() + p))),
@@ -54,13 +56,15 @@ export async function loadCatalog(customItems: Item[] | Promise<Item[]> = []): P
     idx.glossary ? getJSON<Record<string, string>>(base() + idx.glossary, {}) : null,
     idx.verbs ? getJSON<VerbData>(base() + idx.verbs, { tenses: [], persons: [], verbs: {} }) : null,
     getJSON<string[]>(import.meta.env.BASE_URL + 'audio/index.json', []),
+    getJSON<string[]>(import.meta.env.BASE_URL + 'audio/slow.json', []).catch(() => [] as string[]),
   ])
   if (glossary) setGlossary(glossary)
   if (verbs) setVerbs(verbs)
-  return buildCatalog(
+  const c = buildCatalog(
     [...packs.flatMap((p) => p.items), ...custom],
     dlg.flatMap((d) => d.dialogues),
     paradigms,
     audio,
   )
+  return { ...c, slow: new Set(slow) }
 }

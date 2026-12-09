@@ -191,6 +191,13 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await expect(page.locator('.flash-timer')).toBeVisible()
   // Avec du son, la phrase n'est pas écrite avant la réponse : on l'écoute.
   await expect(page.locator('.flash .vq-text')).toHaveCount(0)
+  // Voix lente à côté, et « Afficher la phrase » si c'est trop dur à l'oreille (moitié des points).
+  await expect(page.locator('.flash').getByRole('button', { name: /^Écouter lentement : / })).toBeVisible()
+  await page.getByRole('button', { name: /Afficher la phrase/ }).click()
+  await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
+  await page.locator('.flash [data-correct="true"]').click()
+  await page.waitForTimeout(1600)
+  await expect(page.locator('.flash .vq-text')).toHaveCount(0)
   for (let i = 0; i < 3; i++) {
     await page.locator('.flash [data-correct="true"]').click()
     await page.waitForTimeout(800)

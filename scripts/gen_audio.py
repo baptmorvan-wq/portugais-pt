@@ -27,22 +27,109 @@ def fnv1a(text: str) -> str:
     return f'{h:08x}'
 
 
+# Voix lente : les mots séparés par un court silence, puis un peu ralentie (sans changer la hauteur).
+SLOW_GAP_S = 0.25
+SLOW_TEMPO = 0.85
+SR = 24000
+
+
+def multi(text: str) -> bool:
+    """Plusieurs mots : la voix lente sépare les mots (un mot seul est juste ralenti dans l'app)."""
+    return len(text.split()) > 1
+
+
+def slow_path(h: str) -> str:
+    return os.path.join(OUT, h + '-lent.mp3')
+
+
+def make_slow(mp3: str, bounds: list, out: str) -> bool:
+    """Fabrique la version lente à partir de l'audio normal et des limites de mots (en secondes)."""
+    import subprocess
+    from array import array
+    words = [(o, d) for o, d, t in bounds if any(c.isalpha() for c in t)]
+    if len(words) < 2:
+        return False
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    pcm = array('h')
+    pcm.frombytes(raw[: len(raw) // 2 * 2])
+    n = len(pcm)
+    # Coupe au milieu de l'écart entre la fin d'un mot et le début du suivant.
+    cuts = []
+    for (o1, d1), (o2, _) in zip(words, words[1:]):
+        end = o1 + d1
+        c = (end + o2) / 2 if o2 > end else o2
+        i = int(c * SR)
+        if 0 < i < n and (not cuts or i > cuts[-1]):
+            cuts.append(i)
+    if not cuts:
+        return False
+    fade = int(0.006 * SR)
+    gap = array('h', [0]) * int(SLOW_GAP_S * SR)
+    outpcm = array('h')
+    prev = 0
+    for i in cuts + [n]:
+        seg = pcm[prev:i]
+        # Petits fondus aux coupures : pas de clic.
+        L = len(seg)
+        for k in range(min(fade, L)):
+            if prev > 0:
+                seg[k] = int(seg[k] * k / fade)
+            if i < n:
+                seg[L - 1 - k] = int(seg[L - 1 - k] * k / fade)
+        outpcm.extend(seg)
+        if i < n:
+            outpcm.extend(gap)
+        prev = i
+    subprocess.run(
+        ['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-filter:a', f'atempo={SLOW_TEMPO}', '-b:a', '48k', out + '.tmp.mp3'],
+        input=outpcm.tobytes(),
+        check=True,
+    )
+    os.replace(out + '.tmp.mp3', out)
+    return True
+
+
 async def synth(text: str, voice: str, path: str) -> bool:
+    """Voix normale (et lente si plusieurs mots). Faux si le service refuse."""
     import edge_tts
-    for attempt in range(2):
+    for attempt in range(3):
         if time.monotonic() - START > BUDGET_S:
             return False
         try:
-            await edge_tts.Communicate(text, voice).save(path + '.tmp')
-            if os.path.getsize(path + '.tmp') > 500:
+            audio = bytearray()
+            bounds = []
+            async for ch in edge_tts.Communicate(text, voice, boundary='WordBoundary').stream():
+                if ch['type'] == 'audio':
+                    audio += ch['data']
+                elif ch['type'] == 'WordBoundary':
+                    bounds.append((ch['offset'] / 1e7, ch['duration'] / 1e7, ch.get('text', '')))
+            if len(audio) > 500:
+                with open(path + '.tmp', 'wb') as f:
+                    f.write(audio)
                 os.replace(path + '.tmp', path)
+                if multi(text):
+                    try:
+                        make_slow(path, bounds, slow_path(fnv1a(text)))
+                    except Exception as e:  # noqa: BLE001
+                        print(f'  voix lente ratée {text!r}: {e}', file=sys.stderr)
                 return True
         except Exception as e:  # noqa: BLE001
-            print(f'  échec ({attempt + 1}/2) {text!r}: {e}', file=sys.stderr)
-            await asyncio.sleep(2 * (attempt + 1))
+            print(f'  échec ({attempt + 1}/3) {text!r}: {e}', file=sys.stderr)
+            # Le service limite les demandes trop rapprochées : on ralentit nettement.
+            await asyncio.sleep(5 * (attempt + 1))
     if os.path.exists(path + '.tmp'):
         os.remove(path + '.tmp')
     return False
+
+
+def write_indexes(texts):
+    wanted = {fnv1a(t) for t in texts}
+    files = set(os.listdir(OUT))
+    index = sorted(f[:-4] for f in files if f.endswith('.mp3') and not f.endswith('-lent.mp3') and f[:-4] in wanted)
+    slow = sorted(f[:-9] for f in files if f.endswith('-lent.mp3') and f[:-9] in wanted)
+    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'))
+    json.dump(slow, open(os.path.join(OUT, 'slow.json'), 'w'))
+    return index, slow
 
 
 async def main():
@@ -52,37 +139,48 @@ async def main():
     npc_lines = {t['npc']['pt'] for d in dlg['dialogues'] for t in d['turns']}
     piper_path = os.path.join(OUT, 'piper.json')
     piper = set(json.load(open(piper_path))) if os.path.exists(piper_path) else set()
-    todo = [t for t in texts if fnv1a(t) in piper or not os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))]
-    # Les mots isolés d'abord (les plus écoutés), puis les phrases.
-    todo.sort(key=lambda t: (len(t.split()) > 3, t))
-    print(f'{len(texts)} textes, {len(todo)} à générer')
-    sem = asyncio.Semaphore(3)
+    have = lambda t: os.path.exists(os.path.join(OUT, fnv1a(t) + '.mp3'))  # noqa: E731
+    # D'abord ce qui manque ou n'a que la voix Piper (moins nette) : les mots isolés, puis les phrases.
+    first = [t for t in texts if fnv1a(t) in piper or not have(t)]
+    first.sort(key=lambda t: (len(t.split()) > 3, t))
+    # Ensuite les phrases en voix neuronale à qui il manque la version lente (mots séparés).
+    fs = set(first)
+    then = [t for t in texts if t not in fs and multi(t) and not os.path.exists(slow_path(fnv1a(t)))]
+    then.sort(key=lambda t: (len(t.split()), t))
+    todo = first + then
+    print(f'{len(texts)} textes, {len(first)} voix à générer, {len(then)} voix lentes à faire')
+    sem = asyncio.Semaphore(int(os.environ.get('AUDIO_PARALLEL', '2')))
     failures = 0
+    done = 0
 
     # Test rapide : si le service ne répond pas, on n'insiste pas.
     if todo:
-        probe = todo[0]
-        if not await synth(probe, VOICE_MAIN, os.path.join(OUT, fnv1a(probe) + '.mp3')):
-            print('Service vocal indisponible : l’app utilisera la voix de l’appareil.')
+        ok = False
+        for probe in todo[:3]:
+            if await synth(probe, VOICE_ALT if probe in npc_lines else VOICE_MAIN, os.path.join(OUT, fnv1a(probe) + '.mp3')):
+                ok = True
+                todo.remove(probe)
+                break
+        if not ok:
+            print('Service vocal indisponible : on réessaiera à la prochaine publication.')
             todo = []
-        else:
-            todo = todo[1:]
 
     async def one(t):
-        nonlocal failures
+        nonlocal failures, done
         async with sem:
+            if time.monotonic() - START > BUDGET_S:
+                return
             ok = await synth(t, VOICE_ALT if t in npc_lines else VOICE_MAIN, os.path.join(OUT, fnv1a(t) + '.mp3'))
-            if not ok:
+            if ok:
+                done += 1
+            else:
                 failures += 1
 
     await asyncio.gather(*(one(t) for t in todo))
-    still_piper = {h for h in piper if os.path.getmtime(os.path.join(OUT, h + '.mp3')) < START_WALL} if piper else set()
+    still_piper = {h for h in piper if os.path.exists(os.path.join(OUT, h + '.mp3')) and os.path.getmtime(os.path.join(OUT, h + '.mp3')) < START_WALL} if piper else set()
     json.dump(sorted(still_piper), open(piper_path, 'w'))
-    have = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3'))
-    wanted = {fnv1a(t) for t in texts}
-    index = [h for h in have if h in wanted]
-    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'))
-    print(f'{len(index)} fichiers audio disponibles, {failures} échecs')
+    index, slow = write_indexes(texts)
+    print(f'{len(index)} fichiers audio disponibles ({len(still_piper)} encore en voix Piper), {len(slow)} voix lentes, {done} générés, {failures} échecs')
 
 
 def piper_fill():
@@ -119,9 +217,7 @@ def piper_fill():
         os.remove(wav)
         done.append(h)
     json.dump(sorted(set(done)), open(os.path.join(OUT, 'piper.json'), 'w'))
-    wanted = {fnv1a(t) for t in texts}
-    index = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] in wanted)
-    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'))
+    index, _ = write_indexes(texts)
     print(f'{len(index)} fichiers audio disponibles après Piper')
 
 
