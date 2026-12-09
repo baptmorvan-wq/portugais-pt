@@ -27,7 +27,8 @@ function loadBuffer(c: AudioContext, url: string): Promise<AudioBuffer> {
   if (!p) {
     p = fetch(url)
       .then((r) => {
-        if (!r.ok) throw new Error(String(r.status))
+        // Statut 0 : fichier embarqué dans l'app iPhone (réponse « fichier », pas HTTP).
+        if (!r.ok && r.status !== 0) throw new Error(String(r.status))
         return r.arrayBuffer()
       })
       .then((b) => new Promise<AudioBuffer>((res, rej) => c.decodeAudioData(b, res, rej)))

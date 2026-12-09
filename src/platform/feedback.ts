@@ -122,7 +122,9 @@ function loadSample(file: string): Promise<void> {
     loading.set(
       file,
       fetch(url(file))
-        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+        // Dans l'app iPhone, les MP3 embarqués arrivent avec le statut 0 (réponse « fichier », pas HTTP).
+        .then((r) => (r.ok || r.status === 0 ? r.arrayBuffer() : Promise.reject(r.status)))
+        .then((b) => (b.byteLength ? b : Promise.reject(new Error('fichier vide'))))
         .then((b) => c.decodeAudioData(b))
         .then((buf) => void buffers.set(file, buf))
         .catch((e) => {
