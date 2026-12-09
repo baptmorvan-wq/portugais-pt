@@ -15,12 +15,12 @@ on:
     paths:
       - 'ios/**'
       - 'capacitor.config.json'
-      - 'scripts/fetch_audio_pages.py'
       - 'src/platform/native.ts'
       - '.github/workflows/iphone.yml'
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: iphone-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
@@ -50,8 +50,22 @@ jobs:
       - name: Catalogue JSON
         run: python content/build.py
 
+      # Les voix (normales et lentes) viennent de la dernière publication réussie : son paquet
+      # GitHub Pages contient déjà tout l'audio, en un seul fichier.
       - name: Voix déjà publiées (normales et lentes)
-        run: python scripts/fetch_audio_pages.py "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$RUN" ]; then
+            RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/publier.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          echo "Publication $RUN"
+          gh run download "$RUN" -R "${{ github.repository }}" -n github-pages -D pages
+          mkdir -p site && tar -xf pages/artifact.tar -C site
+          rsync -a site/audio/ public/audio/
+          echo "$(find public/audio -name '*.mp3' | wc -l) fichiers audio"
+          du -sh public/audio
 
       - name: Construire l'app web (chemins relatifs)
         run: npm run build
