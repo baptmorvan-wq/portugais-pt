@@ -115,3 +115,64 @@ test('les voix jouent : lecture automatique du nouveau mot et bouton Écouter', 
   const players = await page.evaluate(() => [...(window as unknown as { __players: Set<HTMLMediaElement> }).__players].filter((a) => a.src.endsWith('.mp3')).length)
   expect(players).toBe(1)
 })
+
+test('voix Piper peu nette : la voix pt-PT de l’iPhone la remplace, mot par mot en lent', async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as unknown as { __FALA_TEST__: boolean }).__FALA_TEST__ = true
+    const w = window as unknown as { __said: string[]; __plays: string[] }
+    w.__said = []
+    w.__plays = []
+    const voice = { lang: 'pt-PT', name: 'Joana', voiceURI: 'joana', default: true, localService: true }
+    speechSynthesis.getVoices = () => [voice as unknown as SpeechSynthesisVoice]
+    // Le navigateur refuse une voix factice : on ignore simplement le choix de voix.
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set() {}, get: () => null, configurable: true })
+    speechSynthesis.speak = (u: SpeechSynthesisUtterance) => {
+      if (u.text.trim()) w.__said.push(u.text)
+      setTimeout(() => u.onend?.(new Event('end') as SpeechSynthesisEvent), 20)
+    }
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      if (this.src.endsWith('.mp3')) w.__plays.push(this.src.split('/').pop()!)
+      return play.call(this)
+    }
+  })
+  const allHashes = async () =>
+    page.evaluate(async () => {
+      const h = (s: string) => {
+        let x = 0x811c9dc5
+        const t = s.trim()
+        for (let i = 0; i < t.length; i++) {
+          x ^= t.charCodeAt(i)
+          x = Math.imul(x, 0x01000193)
+        }
+        return (x >>> 0).toString(16).padStart(8, '0')
+      }
+      const r = await fetch('./data/vocabulaire.json').then((x) => x.json())
+      return r.items.flatMap((i: { pt: string; ex: { pt: string } }) => [h(i.pt), h(i.ex.pt)])
+    })
+  // Tout existe en fichier, mais tout est encore en voix Piper.
+  await page.route('**/audio/index.json', async (route) => route.fulfill({ json: await allHashes() }))
+  await page.route('**/audio/piper.json', async (route) => route.fulfill({ json: await allHashes() }))
+  await page.route('**/audio/*.mp3', (route) => route.fulfill({ body: wav(), contentType: 'audio/wav' }))
+
+  await page.goto('/')
+  await page.getByRole('button', { name: /^Leçon du jour/ }).click()
+  await page.getByRole('button', { name: 'Je ne les connais pas, on continue' }).click()
+  const word = page.getByRole('button', { name: /^Écouter : / }).first()
+  await expect(word).toBeVisible()
+  const pt = (await word.getAttribute('aria-label'))!.replace('Écouter : ', '')
+  const said = () => page.evaluate(() => (window as unknown as { __said: string[] }).__said)
+  // Le mot se dit tout seul en arrivant, puis au toucher.
+  await expect.poll(async () => (await said()).filter((t) => t === pt).length).toBe(1)
+  await word.click()
+  await expect.poll(async () => (await said()).filter((t) => t === pt).length).toBe(2)
+
+  // Phrase en lent : un mot à la fois.
+  const sentence = page.getByRole('button', { name: /^Écouter lentement : / }).nth(1)
+  const text = (await sentence.getAttribute('aria-label'))!.replace('Écouter lentement : ', '')
+  const before = (await said()).length
+  await sentence.click()
+  const words = text.trim().split(/\s+/)
+  await expect.poll(async () => (await said()).slice(before)).toEqual(words)
+  expect(await page.evaluate(() => (window as unknown as { __plays: string[] }).__plays)).toEqual([])
+})
