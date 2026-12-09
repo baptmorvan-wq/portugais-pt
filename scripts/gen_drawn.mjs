@@ -121,11 +121,15 @@ const ICONS = {
   // — récompenses —
   flame: flameParts,
   star: [G('st', [F(star(24, 25.5, 20.5, 9), 'sun'), ...flower(24, 25.5, 2.6)])],
+  // Pastel de nata vu de trois quarts : coupelle feuilletée cannelée, crème dorée bombée,
+  // taches caramélisées presque noires (c'est ce qui le rend reconnaissable).
   nata: [
-    F(ring(24, 26, 21, 15, 12), 'cream'),
-    ...Array.from({ length: 10 }, (_, i) => { const t = (i / 10) * Math.PI * 2 + 0.3; return L([[24 + Math.cos(t) * 17.5, 26 + Math.sin(t) * 12], [24 + Math.cos(t) * 20, 26 + Math.sin(t) * 14]]) }),
-    F(ring(24, 25, 14, 9.5, 10), 'sun'),
-    P(ring(18, 23, 3.4, 2.4, 6), 'burnt'), P(ring(28, 21, 2.6, 2, 6), 'burnt'), P(ring(29.5, 28.5, 3.6, 2.4, 6), 'burnt'), P(ring(20, 29.5, 2, 1.5, 5), 'burnt'),
+    P([C(4, 22), C(44, 22), [41, 30], C(37, 37.5), [24, 39.5], C(11, 37.5), [7, 30]], 'pastry'),
+    L([[4.2, 22.5], [7, 30], C(11, 37.5), [24, 39.5], C(37, 37.5), [41, 30], [43.8, 22.5]]),
+    ...[10.5, 17, 24, 31, 37.5].map((x) => L([[x + (x - 24) * 0.08, 31.5], [x - (x - 24) * 0.12, 37.5]], '', 1.5)),
+    F(ring(24, 21, 20.5, 11.5, 12), 'pastry'),
+    F(ring(24, 20.5, 16, 8.2, 11), 'custard'),
+    P(ring(17, 18.5, 4.4, 2.6, 7), 'burnt'), P(ring(27, 16.2, 3.6, 2, 6), 'burnt'), P(ring(31, 22, 4.6, 2.4, 7), 'burnt'), P(ring(21.5, 24, 3, 1.6, 6), 'burnt'), P(ring(24.5, 20, 1.6, 1.1, 5), 'burnt'),
   ],
   trophy: [
     L([[15, 12], [8, 12.5], [8.5, 19], [16, 23]]), L([[33, 12], [40, 12.5], [39.5, 19], [32, 23]]),
@@ -234,7 +238,7 @@ const PICS = {
   'fa.presunto': [F([[4, 20], [10, 10], [22, 7], [32, 13], C(34, 24), [28, 32], [16, 34], [7, 29]], 'coral'), F([C(32, 20), C(40, 36), C(36, 38), C(28, 28)], 'cream'), F(ring(40, 40, 3.8, 3.8, 6), 'cream'), F(ring(14, 21, 5, 4, 7), 'cream')],
 }
 
-const FILL = { sun: 'var(--d-sun)', coral: 'var(--d-coral)', mint: 'var(--d-mint)', blue: 'var(--d-blue)', 'blue-soft': 'var(--d-sky)', sky: 'var(--d-sky)', cream: 'var(--d-cream)', burnt: '#9a4e10' }
+const FILL = { sun: 'var(--d-sun)', coral: 'var(--d-coral)', mint: 'var(--d-mint)', blue: 'var(--d-blue)', 'blue-soft': 'var(--d-sky)', sky: 'var(--d-sky)', cream: 'var(--d-cream)', burnt: '#5a2a08', pastry: '#e0973a', custard: '#ffd45a' }
 const OFF = 1.4 // décalage de l'aplat sous le trait
 
 function render(parts) {

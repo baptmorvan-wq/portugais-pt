@@ -105,7 +105,7 @@ test('réponse libre jugée valable par Sardi, micro sans coupure', async ({ pag
   await page.getByRole('button', { name: 'Envoyer' }).click()
 
   await expect(page.getByText('Réponse valable !')).toBeVisible()
-  await expect(page.locator('.own-answer')).toContainText('Não, estive no trabalho.')
+  await expect(page.locator('.own-said')).toHaveText('Não estive no trabalho')
   await expect(page.locator('.own-answer')).toContainText('Autre réponse possible')
   expect(asked.length).toBe(1)
   expect(asked[0]).toContain('não estive no trabalho')
@@ -123,7 +123,32 @@ test('sans clé Sardi : la réponse différente se juge soi-même', async ({ pag
   await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
   await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não fui à praia'))
   await page.getByRole('button', { name: 'Envoyer' }).click()
-  await expect(page.locator('.own-answer')).toContainText('não fui à praia')
+  await expect(page.locator('.own-answer')).toContainText('Não fui à praia')
   await expect(page.locator('.own-answer')).toContainText('compte-la juste')
   await expect(page.getByRole('button', { name: /Je savais/ })).toBeVisible()
+})
+
+test('« Não » au lieu de « Sim » avec la bonne forme : c’est MA phrase qui s’affiche et que Sardi juge', async ({ page }) => {
+  const asked: string[] = []
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    asked.push(route.request().postData() ?? '')
+    const verdict = JSON.stringify({ ok: true, corrige: '', remarque: 'Bonne réponse négative.' })
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: verdict }] } }] })}\n\n`,
+    })
+  })
+  await openQuestion(page)
+  const model = (await page.locator('.vq').getAttribute('data-model'))!
+  const mine = model.replace(/^Sim,?\s*/, 'não ').replace(/[.?!]$/, '')
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
+  await page.evaluate((t) => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say(t), mine)
+  await page.getByRole('button', { name: 'Envoyer' }).click()
+  await expect(page.getByText('Réponse valable !')).toBeVisible()
+  await expect(page.locator('.own-said')).toHaveText('N' + mine.slice(1))
+  await expect(page.locator('.own-answer')).toContainText('Autre réponse possible')
+  expect(asked.length).toBe(1)
+  await page.screenshot({ path: 'test-results/ma-phrase.png' })
 })

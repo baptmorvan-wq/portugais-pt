@@ -158,6 +158,15 @@ export function setAudioFiles(files: Set<string>) {
   audioFiles = files
 }
 
+/**
+ * Fichiers encore en voix Piper (voix libre de secours, peu nette, masculine) : tant que la voix
+ * neuronale n'est pas faite, la voix pt-PT de l'iPhone est plus compréhensible (retour du 09/12).
+ */
+let piperFiles = new Set<string>()
+export function setPiperFiles(files: Set<string>) {
+  piperFiles = files
+}
+
 /** Phrases avec une vraie voix lente (mots séparés, générée à part). */
 let slowFiles = new Set<string>()
 export function setSlowFiles(files: Set<string>) {
@@ -173,10 +182,18 @@ if (typeof speechSynthesis !== 'undefined') {
   speechSynthesis.addEventListener?.('voiceschanged', loadVoices)
 }
 
-/** Voix pt-PT de l'appareil (jamais pt-BR). */
+/** Qualité d'une voix d'iPhone : premium > améliorée > compacte. */
+function voiceRank(v: SpeechSynthesisVoice): number {
+  const id = `${v.voiceURI} ${v.name}`.toLowerCase()
+  if (id.includes('premium')) return 0
+  if (id.includes('enhanced') || id.includes('amélior')) return 1
+  return 2
+}
+
+/** Voix pt-PT de l'appareil (jamais pt-BR), les plus nettes d'abord. */
 export function ptVoices(): SpeechSynthesisVoice[] {
   loadVoices()
-  return voices.filter((v) => /^pt[-_]PT$/i.test(v.lang))
+  return voices.filter((v) => /^pt[-_]PT$/i.test(v.lang)).sort((a, b) => voiceRank(a) - voiceRank(b))
 }
 
 export function hasAudioFile(text: string): boolean {
@@ -231,6 +248,12 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   // Voix lente d'une phrase : le fichier où les mots sont séparés, joué tel quel.
   const slowFile = opts.slow && slowFiles.has(h)
   const rate = opts.slow && !slowFile ? (opts.slowRate ?? 0.7) : 1
+  // Voix Piper peu nette : la voix de l'iPhone à la place, si elle existe (mots séparés en lent).
+  if (audioFiles.has(h) && piperFiles.has(h) && !slowFile && ptVoices().length) {
+    const id = playId
+    if (opts.slow && text.trim().split(/\s+/).length > 1) return speakDeviceWords(text, opts.voiceURI, id)
+    return speakDevice(text, rate, opts.voiceURI)
+  }
   if (audioFiles.has(h)) {
     const id = playId
     const file = slowFile ? `${h}-lent` : h
@@ -298,6 +321,16 @@ function playElement(text: string, h: string, rate: number, opts: SpeakOptions, 
     }
     start()
   })
+}
+
+/** Voix lente de l'appareil : un mot à la fois, avec un court silence entre les mots. */
+async function speakDeviceWords(text: string, voiceURI: string | undefined, id: number): Promise<void> {
+  for (const w of text.trim().split(/\s+/)) {
+    if (playId !== id) return
+    await speakDevice(w, 0.8, voiceURI)
+    if (playId !== id) return
+    await new Promise((r) => setTimeout(r, 180))
+  }
 }
 
 function speakDevice(text: string, rate: number, voiceURI?: string): Promise<void> {

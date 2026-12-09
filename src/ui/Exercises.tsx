@@ -55,7 +55,6 @@ const TYPE_LABEL: Record<string, string> = {
 export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: boolean; onNext: () => void }) {
   const say = useSpeak()
   const { settings } = useApp()
-  const motionOn = useMotion()
   const nextBtn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     // Son « nouveau mot », juste avant que la voix dise le mot.
@@ -68,6 +67,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
   }, [item.id])
   // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
   // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
+  const motion = useMotion()
   const [shown, setShown] = useState(!!reminder)
   useEffect(() => {
     setShown(!!reminder)
@@ -77,9 +77,9 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       void say(item.pt)
         .catch(() => undefined)
         .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
-    }, reminder ? 250 : motionOn ? 1650 : 600) // laisse passer l'annonce et le son « nouveau mot »
+    }, reminder ? 250 : motion ? NEW_WORD_SPLASH_MS - 200 : 600) // laisse passer l'annonce et le son « nouveau mot »
     // Au pire, le mot s'affiche tout seul après quelques secondes.
-    const fallback = setTimeout(() => setShown(true), 3500)
+    const fallback = setTimeout(() => setShown(true), 3500 + (motion && !reminder ? NEW_WORD_SPLASH_MS : 0))
     return () => {
       clearTimeout(t)
       clearTimeout(fallback)
@@ -87,8 +87,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
-  // Annonce « Nouveau mot ! » (moins d'une seconde) avant la fiche, si les animations sont permises.
-  const motion = useMotion()
+  // Annonce « Nouveau mot ! » (≈ 1,7 s) avant la fiche, si les animations sont permises.
   const [splash, setSplash] = useState(!reminder && motion)
   useEffect(() => {
     const on = !reminder && motion
@@ -154,7 +153,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
 }
 
 /** Durée de l'annonce « Nouveau mot ! » : la fiche monte pendant que l'annonce s'efface. */
-const NEW_WORD_SPLASH_MS = 1800
+const NEW_WORD_SPLASH_MS = 1700
 
 /** Annonce éclair d'un nouveau mot : étiquette jaune qui surgit, halo, reflet, puis s'envole. */
 function NewWordSplash() {
@@ -610,10 +609,13 @@ const ACCENTS = ['ã', 'õ', 'á', 'à', 'â', 'é', 'ê', 'í', 'ó', 'ô', 'ú
 export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
   const [value, setValue] = useState('')
   const [done, setDone] = useState(false)
+  // Caractères spéciaux rangés derrière un bouton : ils ne s'affichent que si on en a besoin.
+  const [accents, setAccents] = useState(false)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => {
     setValue('')
     setDone(false)
+    setAccents(false)
   }, [ex])
   const check = () => {
     if (!value.trim()) return
@@ -649,6 +651,19 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
           aria-label="Ta réponse en portugais"
           data-answer={TEST ? ex.item.pt : undefined}
         />
+        <button
+          type="button"
+          className="accent-toggle"
+          aria-expanded={accents}
+          onClick={() => {
+            setAccents((o) => !o)
+            ref.current?.focus()
+          }}
+          disabled={done || locked}
+        >
+          Caractères spéciaux <span aria-hidden="true">{accents ? '▴' : '▾'}</span>
+        </button>
+        {accents && (
         <div className="accent-keys">
           {ACCENTS.map((a) => (
             <button
@@ -664,6 +679,7 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
             </button>
           ))}
         </div>
+        )}
       </form>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         <button className="btn block" disabled={!value.trim() || done || locked} onClick={check}>
@@ -997,7 +1013,7 @@ export function FeedbackSheet({
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <Drawn name="ko" size={46} className="sheet-icon ko pop" />}
-          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : 'Pas tout à fait'}
+          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : result.selfAssessed ? 'Il reviendra bientôt' : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
@@ -1135,7 +1151,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
   return (
     <>
       <div className="ex-label">{ex.image ? TYPE_LABEL.image : TYPE_LABEL.say}</div>
-      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est ? Dis-le en portugais, à voix haute :' : 'Dis-le en portugais, à voix haute :'}</div>
+      <div className="ex-title">{ex.image ? 'Qu’est-ce que c’est, en portugais ?' : 'Comment dit-on en portugais ?'}</div>
       {ex.image ? (
         <div className="prompt-image" role="img" aria-label="Image à nommer">
           <Picture id={ex.item.id} size={150} />
@@ -1145,7 +1161,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
       )}
       {!shown ? (
         <>
-          <p className="muted small">Essaie vraiment de le dire avant de regarder : c’est ce qui fait retenir.</p>
+          <p className="muted small">Cherche-le vraiment avant de regarder : c’est ce qui fait retenir.</p>
           <button className="btn block" style={{ marginTop: 'auto' }} onClick={reveal}>
             Voir la réponse
           </button>
@@ -1170,17 +1186,17 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
             <div className="small muted">{ex.item.ex.fr}</div>
           </div>
           <div className="ex-title" style={{ marginTop: 12 }}>
-            Tu l’avais ?
+            Est-ce que tu le savais ?
           </div>
           <div className="choices say-grade">
             <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => onResult({ correct: true, given: 'je savais', selfAssessed: true, ms: thinkMs.current })}>
-              <Drawn name="ok" className="ic" />Je savais
+              <Drawn name="ok" className="ic" />Oui
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: true, given: 'presque', selfAssessed: true, ms: 15000 })}>
               <Drawn name="almost" className="ic" />Presque
             </button>
             <button className="choice" disabled={locked} onClick={() => onResult({ correct: false, given: 'raté', selfAssessed: true, ms: thinkMs.current })}>
-              <Drawn name="ko" className="ic" />Raté
+              <Drawn name="ko" className="ic" />Non
             </button>
           </div>
         </>
