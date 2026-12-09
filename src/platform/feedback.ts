@@ -82,6 +82,7 @@ function toneNow(c: AudioContext, freq: number, start: number, dur: number, type
 
 /** Sons de réussite proposés dans Réglages › Sons. */
 export const SUCCESS_SOUNDS = [
+  { id: 'soft', label: 'Doux' },
   { id: 'snd-notif', label: 'Notification' },
   { id: 'snd-select', label: 'Sélection douce' },
   { id: 'snd-chime', label: 'Carillon' },
@@ -91,6 +92,7 @@ export const SUCCESS_SOUNDS = [
 ] as const
 /** Petits sons « paire trouvée » (exercice Associer), proposés dans Réglages › Sons. */
 export const PAIR_SOUNDS = [
+  { id: 'zen-drop', label: 'Goutte feutrée' },
   { id: 'snd-toggle', label: 'Clic doux' },
   { id: 'snd-tap', label: 'Tap' },
   { id: 'snd-bulle', label: 'Bulle' },
@@ -98,7 +100,7 @@ export const PAIR_SOUNDS = [
   { id: 'clochette', label: 'Clochette' },
 ] as const
 
-let choice = { success: 'snd-notif', pair: 'snd-toggle' }
+let choice = { success: 'soft', pair: 'zen-drop' }
 export function setSoundChoices(c: { success?: string; pair?: string }) {
   choice = { success: c.success ?? choice.success, pair: c.pair ?? choice.pair }
   preload()
@@ -130,7 +132,7 @@ export function preloadAllSounds() {
   PAIR_SOUNDS.forEach((s) => void loadSample('pair-' + s.id))
 }
 
-const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'combo', 'complete', 'tap']
+const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'almost', 'combo', 'complete', 'tap', 'next', 'new-word', 'goal']
 function preload() {
   files().forEach((f) => void loadSample(f))
 }
@@ -268,6 +270,22 @@ export const sfx = {
       tone(220, 0, 0.18, 'sawtooth', 0.08)
       tone(185, 0.1, 0.22, 'sawtooth', 0.07)
     }, 0.7)
+  },
+  /** « Presque ! » : mot proche du sens, ni victoire ni erreur. */
+  almost() {
+    sample('almost', () => tone(659, 0, 0.16, 'sine', 0.1), 0.75)
+  },
+  /** Passage à la carte suivante : souffle léger. */
+  next() {
+    sample('next', () => undefined, 0.6)
+  },
+  /** Apparition d'un mot jamais vu. */
+  newWord() {
+    sample('new-word', () => tone(880, 0, 0.2, 'sine', 0.08), 0.7)
+  },
+  /** Objectif du jour atteint (remplace le son de fin de leçon ce jour-là). */
+  goal() {
+    sample('goal', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.14)), 0.85)
   },
   tap() {
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)

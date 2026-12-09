@@ -516,6 +516,8 @@ export interface Settings {
   successSound: string
   /** Petit son « paire trouvée » (exercice Associer). */
   pairSound: string
+  /** Migration : sons choisis par Baptiste le 8/12/2026 appliqués une fois aux anciennes installations. */
+  soundPick?: string
   /** Nombre maximum de nouveaux mots par jour (comme Anki : la charge de révisions suit ce rythme). */
   newPerDay: number
 }
@@ -531,8 +533,9 @@ export const DEFAULT_SETTINGS: Settings = {
   autoAdvance: false,
   manualContinue: true,
   slowRate: 0.7,
-  successSound: 'snd-notif',
-  pairSound: 'snd-toggle',
+  successSound: 'soft',
+  pairSound: 'zen-drop',
+  soundPick: '2026-12-08',
   newPerDay: 10,
 }
 
@@ -543,6 +546,12 @@ export async function getSettings(): Promise<Settings> {
   if (row && !saved.manualContinue) {
     saved.autoAdvance = false
     saved.manualContinue = true
+  }
+  // Nouveaux sons choisis par Baptiste (8/12/2026) : on les applique une fois, ensuite son choix dans Réglages reste.
+  if (row && saved.soundPick !== '2026-12-08') {
+    saved.successSound = DEFAULT_SETTINGS.successSound
+    saved.pairSound = DEFAULT_SETTINGS.pairSound
+    saved.soundPick = '2026-12-08'
   }
   return { ...DEFAULT_SETTINGS, ...saved }
 }

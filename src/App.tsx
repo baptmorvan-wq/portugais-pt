@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
 import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
@@ -33,6 +33,10 @@ const FLASH_IN_LESSON = 4
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  const soundOn = useRef(settings.sound)
+  useEffect(() => {
+    soundOn.current = settings.sound
+  }, [settings.sound])
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('home')
   const [session, setSessionRaw] = useState<SessionState | null>(null)
@@ -60,9 +64,18 @@ export default function App() {
     // iOS n'autorise l'audio qu'à la fin d'un toucher (touchend / click), pas au pointerdown :
     // on relance à chaque toucher tant que le son n'est pas actif (il peut être interrompu plus tard).
     const unlock = () => sfx.unlock()
+    // Petit clic sur les boutons principaux (sauf « Continuer », qui a son propre son de passage).
+    const tap = (e: Event) => {
+      const b = (e.target as Element | null)?.closest?.('button.btn')
+      if (b && !b.hasAttribute('data-nosfx') && !(b as HTMLButtonElement).disabled && soundOn.current) sfx.tap()
+    }
+    window.addEventListener('click', tap, { passive: true })
     const evts = ['pointerdown', 'touchend', 'click'] as const
     evts.forEach((e) => window.addEventListener(e, unlock, { passive: true }))
-    return () => evts.forEach((e) => window.removeEventListener(e, unlock))
+    return () => {
+      evts.forEach((e) => window.removeEventListener(e, unlock))
+      window.removeEventListener('click', tap)
+    }
   }, [reloadCatalog])
 
   // L'accueil retire l'écran de lancement dès qu'il est affiché ; filet de sécurité pour les autres cas.

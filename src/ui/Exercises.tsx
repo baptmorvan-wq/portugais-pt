@@ -54,11 +54,15 @@ const TYPE_LABEL: Record<string, string> = {
 
 export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: boolean; onNext: () => void }) {
   const say = useSpeak()
+  const { settings } = useApp()
   const nextBtn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
+    // Son « nouveau mot », juste avant que la voix dise le mot.
+    if (!reminder && settings.sound) sfx.newWord()
     // Focus clavier sans faire défiler (petits écrans).
     nextBtn.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
   // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
   // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
@@ -71,7 +75,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       void say(item.pt)
         .catch(() => undefined)
         .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
-    }, 250)
+    }, reminder ? 250 : 600) // laisse passer le son « nouveau mot »
     // Au pire, le mot s'affiche tout seul après quelques secondes.
     const fallback = setTimeout(() => setShown(true), 3500)
     return () => {
@@ -139,7 +143,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       </div>
       <div className={after.trim() || undefined} style={{ marginTop: 'auto', paddingTop: 16 }}>
         {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
-        <button className="btn block" onClick={onNext} ref={nextBtn}>
+        <button className="btn block" data-nosfx onClick={onNext} ref={nextBtn}>
           {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
       </div>
@@ -1054,7 +1058,7 @@ export function FeedbackSheet({
         )}
       </div>
       <div className="sheet-foot">
-        <button ref={btn} className={`btn block ${ok ? 'mint' : 'coral'}`} onClick={onNext}>
+        <button ref={btn} className={`btn block ${ok ? 'mint' : 'coral'}`} data-nosfx onClick={onNext}>
           Continuer
         </button>
       </div>
