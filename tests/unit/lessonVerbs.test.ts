@@ -129,7 +129,7 @@ describe('Je ne peux pas écouter / parler', () => {
   })
   it('le même exercice, en version sans son ou sans voix', () => {
     const caps = { audio: true, speech: true, typing: true, voice: true }
-    expect(quietType('listen', { ...caps, audio: false })).toBe('fr2pt')
+    expect(quietType('listen', { ...caps, audio: false })).toBe('pt2fr')
     expect(quietType('say', { ...caps, voice: false })).toBe('type')
     expect(quietType('image', { ...caps, voice: false, typing: false })).toBe('fr2pt')
     expect(quietType('say', caps)).toBe('say')

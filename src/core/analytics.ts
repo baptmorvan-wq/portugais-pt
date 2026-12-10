@@ -172,10 +172,15 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2
 }
 
+/** Depuis ce jour, l'écoute demande le sens du mot entendu (et non plus le mot portugais). */
+const LISTEN_MEANING_FROM = new Date(2026, 11, 10, 18)
+
 /** Réponse attendue selon le type d'exercice (pour afficher les confusions). */
-function expectedFor(it: Item, exercise: string): { text: string; fr: boolean } | undefined {
+function expectedFor(it: Item, exercise: string, at?: Date): { text: string; fr: boolean } | undefined {
   if (exercise === 'pt2fr') return { text: it.fr, fr: true }
-  if (['fr2pt', 'listen', 'conj', 'type'].includes(exercise)) return { text: it.pt, fr: false }
+  // Écoute : on choisit le sens depuis le 10/12 (avant, on choisissait le mot portugais entendu).
+  if (exercise === 'listen') return at && new Date(at) >= LISTEN_MEANING_FROM ? { text: it.fr, fr: true } : { text: it.pt, fr: false }
+  if (['fr2pt', 'conj', 'type'].includes(exercise)) return { text: it.pt, fr: false }
   if (exercise === 'cloze') return { text: it.cloze ?? it.pt, fr: false }
   return undefined
 }
@@ -354,7 +359,7 @@ export function computeAnalytics(
   for (const l of wordLogs) {
     if (l.correct || !l.given) continue
     const it = byId.get(l.itemId)!
-    const exp = expectedFor(it, l.exercise)
+    const exp = expectedFor(it, l.exercise, l.at)
     if (!exp || exp.text.trim().toLowerCase() === l.given.trim().toLowerCase()) continue
     const k = `${l.itemId}|${l.given.trim().toLowerCase()}`
     const c = conf.get(k)

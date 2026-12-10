@@ -242,7 +242,7 @@ export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exerci
           } else if (c === picked) cls += ' picked'
           return (
             <HapticTap key={c} onTap={() => choose(c)} disabled={!!picked || locked}>
-              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' || isTrap ? 'fr' : 'pt-PT'} data-correct={TEST && !picked && c === ex.answer ? 'true' : undefined}>
+              <button className={cls} style={{ width: '100%' }} onClick={() => choose(c)} disabled={!!picked || locked} lang={ex.type === 'pt2fr' || ex.type === 'listen' || isTrap ? 'fr' : 'pt-PT'} data-correct={TEST && !picked && c === ex.answer ? 'true' : undefined}>
                 {c}
               </button>
             </HapticTap>
@@ -945,8 +945,8 @@ const PRAISE = ['Bien joué !', 'Exato !', 'Muito bem !', 'Parfait !', 'Isso mes
 /** Mot du cours correspondant à une mauvaise réponse choisie dans un QCM (pour expliquer le piège). */
 export function chosenItem(ex: Exercise, given: string | undefined, pool: Item[]): Item | undefined {
   if (!given || given === ex.answer) return undefined
-  if (ex.type === 'pt2fr') return pool.find((i) => i.fr === given && i.id !== ex.item.id)
-  if (ex.type === 'fr2pt' || ex.type === 'listen') return pool.find((i) => i.pt === given && i.id !== ex.item.id)
+  if (ex.type === 'pt2fr' || ex.type === 'listen') return pool.find((i) => i.fr === given && i.id !== ex.item.id)
+  if (ex.type === 'fr2pt') return pool.find((i) => i.pt === given && i.id !== ex.item.id)
   if (ex.type === 'cloze') return pool.find((i) => !!i.cloze && normalize(i.cloze) === normalize(given) && i.id !== ex.item.id)
   return undefined
 }
@@ -1023,7 +1023,15 @@ export function FeedbackSheet({
             </div>
           </div>
         )}
-        {!ok && !result.speech && (
+        {ex.type === 'listen' && (
+          <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+            <AudioButton text={ex.item.pt} />
+            <div>
+              C’était <b lang="pt-PT">{ex.item.pt}</b> : « {ex.item.fr} »
+            </div>
+          </div>
+        )}
+        {!ok && !result.speech && ex.type !== 'listen' && (
           <div>
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
           </div>
