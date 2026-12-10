@@ -2216,3 +2216,11 @@ select {
 .tutor-input.long { flex-wrap: wrap; justify-content: space-between; }
 .tutor-input.long .tutor-text { order: -1; flex: 1 1 100%; max-height: 40vh; }
 .tutor-sheet:has(.tutor-input.long, .tutor-rec-wrap) .tutor-msgs { min-height: 48px; }
+/* Mot qui vient d'être dicté : arrive en bleu, monte légèrement, puis se fond en texte normal. */
+.live-word { display: inline-block; animation: liveWord 900ms var(--ease-enter, ease-out) both; }
+@keyframes liveWord {
+  0% { color: var(--blue); opacity: 0; transform: translateY(4px); filter: blur(2px); }
+  25% { color: var(--blue); opacity: 1; transform: none; filter: none; }
+  100% { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .live-word { animation: none; } }
