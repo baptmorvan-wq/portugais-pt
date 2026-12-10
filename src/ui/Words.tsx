@@ -1,6 +1,6 @@
 import { PtText } from './PtText'
 import { TutorButton } from './Tutor'
-import { isFalseFriend, itemContext } from './Exercises'
+import { isFalseFriend, itemContext, OtherSense } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
 import { getCards, getProgress, setEasy } from '../data/repo'
@@ -152,6 +152,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                   <div className="row" style={{ gap: 8 }}><AudioPair text={it.ex.pt} /><TutorButton context={itemContext(it, 'Liste de vocabulaire')} label="Demander à Sardi (IA)" /></div>
                   <SentenceVerbs text={it.ex.pt} prefer={verbOf(it)} />
                   {it.alt?.length ? <p className="small">Aussi accepté : {it.alt.join(', ')}</p> : null}
+                  <OtherSense item={it} />
                   {it.note && <p className={`small notice ${isFalseFriend(it.note) ? 'faux-ami' : 'info'}`}>{it.note}</p>}
                   <button
                     className="btn ghost small"

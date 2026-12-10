@@ -218,7 +218,11 @@
    "alt": [
     "aguardar"
    ],
-   "note": "On dit « esperar por alguém ». « Estou à espera » = j’attends. Esperar veut aussi dire « espérer »."
+   "note": "On dit « esperar por alguém ». « Estou à espera » = j’attends.",
+   "also": {
+    "fr": "espérer",
+    "pt": "Espero que sim."
+   }
   },
   {
    "id": "v.trazer",
@@ -254,7 +258,11 @@
     "fr": "Prends le parapluie, il va pleuvoir."
    },
    "cloze": "Leva",
-   "note": "Levar = vers ailleurs. Aussi « prendre du temps » : leva uma hora (ça prend une heure)."
+   "note": "Levar = vers ailleurs.",
+   "also": {
+    "fr": "prendre (du temps)",
+    "pt": "Leva uma hora."
+   }
   },
   {
    "id": "v.tirar",
@@ -278,7 +286,11 @@
    "near": [
     "remover"
    ],
-   "note": "Aussi : tirar uma fotografia (prendre une photo), tirar um curso (faire des études)."
+   "note": "Tirar um curso = faire des études.",
+   "also": {
+    "fr": "prendre (une photo)",
+    "pt": "Tira uma foto."
+   }
   },
   {
    "id": "v.deixar",
@@ -989,7 +1001,10 @@
     "então",
     "bem"
    ],
-   "note": "Aussi adjectif : estou pronto = je suis prêt."
+   "also": {
+    "fr": "prêt",
+    "pt": "Estou pronto."
+   }
   },
   {
    "id": "e.naopercebi",
@@ -1373,7 +1388,11 @@
     "pt": "Como é que vais para o trabalho?",
     "fr": "Comment tu vas au travail ?"
    },
-   "cloze": "Como"
+   "cloze": "Como",
+   "also": {
+    "fr": "comme",
+    "pt": "És como o teu pai."
+   }
   },
   {
    "id": "m.porque",
@@ -2806,7 +2825,11 @@
    "near": [
     "chamar"
    ],
-   "note": "Au Portugal : ligar a alguém. Aussi « allumer » : ligar a luz."
+   "note": "Au Portugal : ligar a alguém.",
+   "also": {
+    "fr": "allumer",
+    "pt": "Liga a luz."
+   }
   },
   {
    "id": "v.apanhar",
@@ -3521,7 +3544,10 @@
    "near": [
     "o funcionário"
    ],
-   "note": "Serveuse : a empregada."
+   "note": "Serveuse : a empregada.",
+   "also": {
+    "fr": "l’employé"
+   }
   },
   {
    "id": "n.conta",
@@ -3542,7 +3568,9 @@
     "a fatura",
     "o talão"
    ],
-   "note": "Aussi : le compte (bancaire)."
+   "also": {
+    "fr": "le compte (bancaire)"
+   }
   },
   {
    "id": "n.ementa",
@@ -4305,7 +4333,10 @@
     "fr": "Ma chambre est petite mais très lumineuse."
    },
    "cloze": "quarto",
-   "note": "Attention : quarto = aussi « quart »."
+   "also": {
+    "fr": "un quart",
+    "pt": "Um quarto de hora."
+   }
   },
   {
    "id": "n.frigorifico",
@@ -4948,7 +4979,11 @@
    "cloze": "próximo",
    "near": [
     "seguinte"
-   ]
+   ],
+   "also": {
+    "fr": "proche",
+    "pt": "Um amigo próximo."
+   }
   },
   {
    "id": "a.ultimo",
@@ -5635,7 +5670,9 @@
    "alt": [
     "quinta"
    ],
-   "note": "Une « quinta » est aussi une propriété à la campagne."
+   "also": {
+    "fr": "une propriété à la campagne"
+   }
   },
   {
    "id": "b.sexta",
@@ -7525,7 +7562,11 @@
    ],
    "near": [
     "grande"
-   ]
+   ],
+   "also": {
+    "fr": "fort (le son)",
+    "pt": "Fala mais alto."
+   }
   },
   {
    "id": "b.baixo",
@@ -7781,7 +7822,10 @@
    "near": [
     "igual"
    ],
-   "note": "À l’oral, « mesmo » = aussi « vraiment » : é mesmo bom."
+   "also": {
+    "fr": "vraiment",
+    "pt": "É mesmo bom."
+   }
   },
   {
    "id": "b.preferido",
@@ -8906,7 +8950,11 @@
     "fr": "J’ai reçu une lettre de la banque."
    },
    "cloze": "carta",
-   "note": "Faux ami : « carta » = lettre. Une carte = um cartão (bancaire), um mapa (géographique), a ementa (au restaurant)."
+   "note": "Faux ami : « carta » = lettre. Une carte = um cartão (bancaire), um mapa (géographique), a ementa (au restaurant).",
+   "also": {
+    "fr": "le permis de conduire",
+    "pt": "A carta de condução."
+   }
   },
   {
    "id": "fa.pasta",
