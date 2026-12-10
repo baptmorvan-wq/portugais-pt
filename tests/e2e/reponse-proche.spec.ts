@@ -18,7 +18,7 @@ test('un mot proche du sens compte « presque » et rappelle le mot attendu', as
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const input = page.locator('input[data-answer]')
   for (let i = 0; i < 200; i++) {
-    if (await input.count()) {
+    if ((await input.count()) && (await input.isEnabled())) {
       const pt = (await input.getAttribute('data-answer'))!
       const list = near.get(pt)
       if (list) {

@@ -8,6 +8,7 @@ from vocab_fauxamis import FAUX
 from conjugaisons import F, VERB_ITEM
 from dialogues import D
 from vocab_proches import NEAR, SYN
+from vocab_autres_sens import ALSO
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
 os.makedirs(OUT, exist_ok=True)
@@ -19,7 +20,7 @@ ALL = [(e, (i + 1) * 10) for i, e in enumerate(BASE)] + [(e, 205 + j * 20) for j
 # Faux amis : un toutes les ~6 places à partir du 30e mot, pour ne pas tous les voir d'un coup.
 ALL += [(e, 305 + k * 60) for k, e in enumerate(FAUX)]
 _ids = {e[0] for e, _ in ALL}
-assert not (set(NEAR) | set(SYN)) - _ids, (set(NEAR) | set(SYN)) - _ids
+assert not (set(NEAR) | set(SYN) | set(ALSO)) - _ids, (set(NEAR) | set(SYN) | set(ALSO)) - _ids
 for (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note), r in ALL:
     rank_of[id_] = r
     it = {'id': id_, 'fr': fr, 'pt': pt, 'kind': kind, 'rank': r, 'level': level, 'themes': themes,
@@ -31,6 +32,9 @@ for (id_, fr, pt, kind, level, themes, ex_pt, ex_fr, cloze, alt, note), r in ALL
     near = [w for w in NEAR.get(id_, []) if w != pt and w not in alt]
     if near: it['near'] = near
     if note: it['note'] = note
+    if id_ in ALSO:
+        a_fr, a_pt = ALSO[id_]
+        it['also'] = {'fr': a_fr, **({'pt': a_pt} if a_pt else {})}
     items.append(it)
 
 slug = {'présent': 'pres', 'passé simple (pretérito perfeito)': 'perf', 'imparfait': 'impf', 'futur proche (ir + infinitif)': 'fut',
