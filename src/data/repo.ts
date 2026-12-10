@@ -22,7 +22,7 @@ import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/pract
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
 import { consolidation, newWordsAfterConsolidation, type Consolidation } from '../core/consolidate'
-import { isTransparent } from '../core/transparent'
+import { isTransparent, isTransparentId } from '../core/transparent'
 import { effectiveDue, HOT_HOURS, isHot, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
 export function dayKey(d: Date): string {
@@ -230,7 +230,11 @@ export async function getProgress(): Promise<Progress> {
   const [cards, byItem] = await Promise.all([getCards(), attemptsByItem()])
   const diff = difficultiesFrom(byItem)
   const memory = new Map<string, MemoryState>()
-  for (const c of cards.values()) memory.set(c.id, memoryState(memoryLearnedAt(c), byItem.get(c.id) ?? [], !!diff.get(c.id)?.hard))
+  for (const c of cards.values()) {
+    const m = memoryState(memoryLearnedAt(c), byItem.get(c.id) ?? [], !!diff.get(c.id)?.hard)
+    // Mot transparent (et pas « déjà connu ») : consolidation plus rapide.
+    memory.set(c.id, isTransparentId(c.id) && !c.known ? { ...m, fast: true } : m)
+  }
   return { cards, diff, memory, attempts: byItem }
 }
 

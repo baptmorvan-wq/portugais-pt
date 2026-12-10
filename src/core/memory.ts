@@ -28,6 +28,11 @@ export const MASTER_GAP = 21
  * 3 jours après le 1er rappel réussi, 7 jours ensuite.
  */
 export const CONSOLIDATION_CAPS = [1, 3, 7]
+/**
+ * Mot transparent (difícil / difficile, core/transparent.ts) : 2e rappel dès le lendemain du 1er,
+ * puis directement l'écart de 7 jours. Long terme possible en 9 jours au lieu de 11 (demande de Baptiste, 10/12).
+ */
+export const FAST_CAPS = [1, 1, 7]
 
 /** Exercices où le mot doit être retrouvé et produit, pas seulement reconnu. */
 export const PRODUCTION_EXERCISES = new Set(['fr2pt', 'type', 'order', 'say', 'image'])
@@ -50,6 +55,8 @@ export interface MemoryState {
   produced: boolean
   /** Dernier jour où le mot a été travaillé (minuit, heure locale). */
   lastDay?: Date
+  /** Mot transparent : consolidation plus rapide (FAST_CAPS). */
+  fast?: boolean
 }
 
 /** Numéro du jour local (pour compter des écarts en jours calendaires). */
@@ -146,7 +153,8 @@ export function memoryState(learnedAt: Date | undefined, attempts: LoggedAttempt
  */
 export function consolidationDue(m: MemoryState): Date | undefined {
   if (m.level !== 'court' || !m.lastDay) return undefined
-  const cap = CONSOLIDATION_CAPS[Math.min(m.recalls, CONSOLIDATION_CAPS.length - 1)]
+  const caps = m.fast ? FAST_CAPS : CONSOLIDATION_CAPS
+  const cap = caps[Math.min(m.recalls, caps.length - 1)]
   const d = new Date(m.lastDay)
   d.setDate(d.getDate() + cap)
   d.setHours(4, 0, 0, 0)

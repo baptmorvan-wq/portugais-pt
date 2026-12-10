@@ -125,3 +125,40 @@ describe('consolider avant d’apprendre de nouveaux mots (scénario de Baptiste
     for (const id of lp.parts.triage!) expect(isTransparent(cat.byId.get(id)!), cat.byId.get(id)!.pt).toBe(false)
   })
 })
+
+describe('mots transparents : consolidation plus rapide', () => {
+  let n = 0
+  beforeEach(() => {
+    useDatabase('transparent-' + n++)
+  })
+  it('difícil réussi sans faute : lendemain, lendemain, puis 7 jours → long terme en 9 jours', async () => {
+    const { dueIds, getProgress } = await import('../../src/data/repo')
+    const tr = find('difícil').id
+    const op = find('perceber').id
+    for (const id of [tr, op]) {
+      await recordAnswer(id, 'say', true, 1500, undefined, at(1, 10))
+      await recordFinished({ id, isNew: true, needed: 0, correct: 3, errors: 0, cooldown: 0, introduced: true, done: true, remind: false, firstCorrect: true, firstMs: 1500, firstType: 'say' }, at(1, 10))
+    }
+    const review = async (id: string, d: number) => {
+      await recordAnswer(id, 'say', true, 1500, undefined, at(d, 10))
+      await recordFinished({ id, isNew: false, needed: 0, correct: 1, errors: 0, cooldown: 0, introduced: true, done: true, remind: false, firstCorrect: true, firstMs: 1500, firstType: 'say' }, at(d, 10))
+    }
+    const due = async (d: number) => {
+      const p = await getProgress()
+      return dueIds(p.cards, cat, at(d, 10), new Set(), p.memory)
+    }
+    expect(await due(2)).toEqual(expect.arrayContaining([tr, op]))
+    await review(tr, 2)
+    await review(op, 2)
+    // 1 rappel : le mot transparent revient dès le lendemain, l'autre au plus tard dans 3 jours.
+    expect(await due(3)).toContain(tr)
+    await review(tr, 3)
+    const p = await getProgress()
+    expect(p.memory.get(tr)!.fast).toBe(true)
+    expect(p.memory.get(op)!.fast).toBeFalsy()
+    // Puis 7 jours : long terme le 10 (9 jours après l'apprentissage).
+    expect(await due(9)).not.toContain(tr)
+    await review(tr, 10)
+    expect((await getProgress()).memory.get(tr)!.level).toBe('long')
+  })
+})

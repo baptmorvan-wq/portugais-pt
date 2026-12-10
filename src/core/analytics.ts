@@ -9,6 +9,7 @@
 // - Erreurs : toutes les réponses (y compris pendant l'apprentissage), regroupées par exercice,
 //   nature du mot, thème, temps verbal et mot.
 
+import { isTransparentId } from './transparent'
 import { dayNumber, effectiveDue, HOT_HOURS, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from './memory'
 import { memoryLearnedAt, retrievability, type CardRecord, type Mastery } from './srs'
 import type { Item, Kind } from './types'
@@ -206,7 +207,8 @@ export function computeAnalytics(
   const memory = new Map<string, MemoryState>()
   const levels = { nouveau: 0, court: 0, long: 0, maitrise: 0, aDecouvrir: Math.max(0, totalItems - valid.length), enCours: valid.length - learnedCards.length }
   for (const c of learnedCards) {
-    const m = memoryState(memoryLearnedAt(c), (byItem.get(c.id) ?? []) as LoggedAttempt[], hard.has(c.id))
+    const base = memoryState(memoryLearnedAt(c), (byItem.get(c.id) ?? []) as LoggedAttempt[], hard.has(c.id))
+    const m = isTransparentId(c.id) && !c.known ? { ...base, fast: true } : base
     memory.set(c.id, m)
     levels[m.level]++
   }

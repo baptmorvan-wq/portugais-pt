@@ -3,6 +3,7 @@
 import type { Dialogue, Item } from '../core/types'
 import { setGlossary } from '../core/gloss'
 import { setVerbs, type VerbData } from '../core/verbs'
+import { registerTransparent } from '../core/transparent'
 
 export interface Catalog {
   items: Item[]
@@ -44,6 +45,7 @@ export function buildCatalog(items: Item[], dialogues: Dialogue[], paradigms: Re
     byId.set(it.id, it)
   }
   const sorted = [...byId.values()].sort((a, b) => a.rank - b.rank)
+  registerTransparent(sorted)
   return { items: sorted, byId, dialogues: [...dialogues].sort((a, b) => a.order - b.order), paradigms, audio: new Set(audio) }
 }
 
