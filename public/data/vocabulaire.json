@@ -107,8 +107,8 @@
   },
   {
    "id": "v.precisarde",
-   "fr": "Avoir besoin de",
-   "pt": "precisar de",
+   "fr": "Avoir besoin (de)",
+   "pt": "precisar",
    "kind": "verbe",
    "rank": 60,
    "level": "A1",
@@ -122,12 +122,15 @@
     "fr": "J’ai besoin de te parler."
    },
    "cloze": "Preciso de",
+   "alt": [
+    "precisar de"
+   ],
    "near": [
     "necessitar",
     "necessitar de",
     "ter de"
    ],
-   "note": "Au Portugal, on garde « de », même devant un verbe : preciso de sair. Sans « de », c’est brésilien."
+   "note": "Toujours avec « de » au Portugal : preciso de ajuda, preciso de sair."
   },
   {
    "id": "v.tentar",
@@ -174,8 +177,8 @@
   },
   {
    "id": "v.acharque",
-   "fr": "Penser que / trouver que",
-   "pt": "achar que",
+   "fr": "Penser / trouver (que)",
+   "pt": "achar",
    "kind": "verbe",
    "rank": 90,
    "level": "A1",
@@ -189,10 +192,10 @@
    },
    "cloze": "Acho que",
    "alt": [
+    "achar que",
     "pensar que"
    ],
    "near": [
-    "achar",
     "pensar",
     "julgar que",
     "acreditar que"
@@ -303,8 +306,8 @@
   },
   {
    "id": "v.lembrarse",
-   "fr": "Se souvenir de",
-   "pt": "lembrar-se de",
+   "fr": "Se souvenir (de)",
+   "pt": "lembrar-se",
    "kind": "verbe",
    "rank": 150,
    "level": "A2",
@@ -318,14 +321,14 @@
    },
    "cloze": "Lembras-te",
    "alt": [
-    "lembrar-se",
+    "lembrar-se de",
     "recordar-se"
    ],
    "near": [
     "lembrar",
     "recordar"
    ],
-   "note": "Au Portugal, le pronom se met après le verbe : lembro-me, lembras-te. Mais avec « não » : não me lembro."
+   "note": "Avec « de » : lembro-me do nome. Le pronom va après le verbe (lembras-te), sauf avec « não » : não me lembro."
   },
   {
    "id": "v.esquecer",
@@ -591,7 +594,7 @@
   {
    "id": "v.gostarde",
    "fr": "Aimer (bien)",
-   "pt": "gostar de",
+   "pt": "gostar",
    "kind": "verbe",
    "rank": 620,
    "level": "A1",
@@ -605,7 +608,7 @@
    },
    "cloze": "Gosto",
    "alt": [
-    "gostar"
+    "gostar de"
    ],
    "near": [
     "adorar",
@@ -8953,7 +8956,7 @@
   {
    "id": "fa.reparar",
    "fr": "Remarquer",
-   "pt": "reparar em",
+   "pt": "reparar",
    "kind": "verbe",
    "rank": 1170,
    "level": "A2",
@@ -8966,10 +8969,13 @@
     "fr": "Tu as remarqué le nouveau café ?"
    },
    "cloze": "Reparaste",
+   "alt": [
+    "reparar em"
+   ],
    "near": [
     "notar"
    ],
-   "note": "Faux ami : « reparar em » = remarquer. Réparer = arranjar."
+   "note": "Faux ami : remarquer, avec « em » (reparaste no café?). Réparer se dit plutôt arranjar."
   },
   {
    "id": "fa.fato",

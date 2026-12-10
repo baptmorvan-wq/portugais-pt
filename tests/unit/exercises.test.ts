@@ -21,7 +21,7 @@ describe('catalogue', () => {
   it('contient les 20 mots de départ en premier', () => {
     const first = cat.items.slice(0, 20).map((i) => i.pt)
     expect(first).toContain('pôr')
-    expect(first).toContain('lembrar-se de')
+    expect(first).toContain('lembrar-se')
     expect(first).toContain('não tenho a certeza')
     expect(first).toContain('ter de')
   })

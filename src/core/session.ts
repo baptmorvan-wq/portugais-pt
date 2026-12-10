@@ -40,6 +40,8 @@ export interface SItem {
   wake?: boolean
   /** « Je connais déjà » : un seul rappel pour le confirmer ; raté, il redevient un mot nouveau. */
   known?: boolean
+  /** Nouveau mot retrouvé de mémoire au moins une fois (dit, écrit ou nommé), pas seulement reconnu. */
+  recalled?: boolean
 }
 
 export interface SessionState {
@@ -81,6 +83,15 @@ export const REVIEW_REPS = 1
 export const COOLDOWN_OK = 2
 export const COOLDOWN_KO = 2
 export const HARD_REPS = 2
+/**
+ * Exercices où l'on retrouve le mot soi-même (production). Un nouveau mot n'est validé qu'après
+ * au moins un de ceux-là : reconnaître dans un QCM ne prouve pas qu'on saura le dire.
+ */
+export const RECALL_TYPES = new Set(['say', 'type', 'image'])
+/** Plafond de bonnes réponses d'un nouveau mot si aucun rappel n'est possible (ni voix ni clavier). */
+const MAX_NEW_CORRECT = NEW_REPS + 2
+/** Étapes entre la fiche d'un nouveau mot et son premier exercice (s'il y a autre chose à faire entre). */
+export const INTRO_GAP = 1
 /** Écart minimal entre deux exercices de paires. */
 export const MATCH_EVERY = 14
 
@@ -253,9 +264,11 @@ export function peekStep(s: SessionState): Step {
   const notIntro = open.find((i) => !i.introduced)
   if (notIntro) return { kind: 'intro', id: notIntro.id }
 
-  // Un mot qui vient d'être présenté est vérifié tout de suite par un petit exercice.
+  // Un mot qui vient d'être présenté est vérifié par un petit exercice, après un autre mot : la
+  // réponse n'est plus sous les yeux, il faut aller la chercher (une vérification immédiate se
+  // réussit à tous les coups et n'apprend presque rien).
   const fresh = open.find((i) => i.isNew && i.correct + i.errors === 0)
-  if (fresh) return fresh.remind ? { kind: 'reminder', id: fresh.id } : { kind: 'exercise', id: fresh.id }
+  if (fresh && fresh.cooldown <= 0) return fresh.remind ? { kind: 'reminder', id: fresh.id } : { kind: 'exercise', id: fresh.id }
 
   // Rappel au réveil : les mots appris la veille passent avant tout le reste.
   const wake = open.find((i) => i.wake && i.correct + i.errors === 0)
@@ -275,7 +288,8 @@ export function peekStep(s: SessionState): Step {
   if (s.lastMatchStep === 0 && !started && warm.length >= 4) return { kind: 'match', ids: warm.slice(0, 4).map((i) => i.id) }
 
   // Introduire un nouveau mot quand il y a de la place, ou que rien n'est prêt.
-  if (canIntroduce(s) && (activeNew(s) < s.maxActive || ready.length === 0)) {
+  // Jamais deux fiches d'affilée : le mot qui vient d'être présenté passe d'abord son exercice.
+  if (!fresh && canIntroduce(s) && (activeNew(s) < s.maxActive || ready.length === 0)) {
     return { kind: 'intro', id: s.pending[0] }
   }
 
@@ -286,7 +300,9 @@ export function peekStep(s: SessionState): Step {
     return { kind: 'match', ids }
   }
 
-  const pool = ready.length ? ready : open
+  // Rien de prêt : un autre mot plutôt que celui dont la fiche vient d'être vue.
+  const others = open.filter((i) => i !== fresh)
+  const pool = ready.length ? ready : others.length ? others : open
   if (!pool.length) {
     // Les mots sont finis : les verbes pas encore faits passent avant la fin.
     const left = (s.extras ?? []).findIndex((e) => !e.done)
@@ -315,9 +331,9 @@ function update(s: SessionState, id: string, fn: (i: SItem) => SItem): SessionSt
 export function markIntroduced(s: SessionState, id: string): SessionState {
   let next = tick(s)
   if (next.items.some((i) => i.id === id)) {
-    next = update(next, id, (i) => ({ ...i, introduced: true, cooldown: 0 }))
+    next = update(next, id, (i) => ({ ...i, introduced: true, cooldown: INTRO_GAP }))
   } else {
-    next = { ...next, pending: next.pending.filter((p) => p !== id), items: [...next.items, { ...sitem(id, true), introduced: true }] }
+    next = { ...next, pending: next.pending.filter((p) => p !== id), items: [...next.items, { ...sitem(id, true), introduced: true, cooldown: INTRO_GAP }] }
   }
   return next
 }
@@ -380,6 +396,9 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
     if (!correct && i.known) {
       return { ...sitem(id, true), introduced: false }
     }
+    if (correct && exType && RECALL_TYPES.has(exType)) u.recalled = true
+    // Nouveau mot reconnu mais jamais retrouvé de mémoire : encore un exercice, où il faut le dire ou l'écrire.
+    if (u.needed === 0 && u.isNew && !u.known && !u.recalled && exType && u.correct < MAX_NEW_CORRECT) u.needed = 1
     if (u.needed === 0) {
       u.done = true
       finished = u
@@ -404,7 +423,7 @@ export function isFinished(s: SessionState): boolean {
 export function progress(s: SessionState): { done: number; total: number } {
   const totalItems = s.items.length + Math.max(0, Math.min(s.target - introducedCount(s), s.pending.length))
   const units = (i: SItem) => (i.known ? 1 : i.isNew ? NEW_REPS : i.hard ? HARD_REPS : REVIEW_REPS)
-  const total = s.items.reduce((n, i) => n + units(i) + i.errors, 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
+  const total = s.items.reduce((n, i) => n + Math.max(units(i) + i.errors, i.correct + i.needed), 0) + Math.max(0, totalItems - s.items.length) * NEW_REPS
   const done = s.items.reduce((n, i) => n + i.correct, 0)
   return { done: Math.min(done, total), total: Math.max(total, 1) }
 }
