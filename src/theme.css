@@ -1038,7 +1038,7 @@ details.derived > summary::-webkit-details-marker { display: none; }
   --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
-/* ---------- Barre de progression : tram 28 et reflet ---------- */
+/* ---------- Barre de progression : rails, tram 28 et gare d'arrivée ---------- */
 .progress-wrap {
   flex: 1;
   position: relative;
@@ -1046,28 +1046,57 @@ details.derived > summary::-webkit-details-marker { display: none; }
   align-items: center;
   min-width: 0;
 }
-.progress-wrap .progress {
+.track {
   flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 40px;
+  min-width: 0;
 }
-.progress > div.shine::before {
+/* Voie vue de côté : un rail, des traverses dessous. Le trajet parcouru est jaune. */
+.track-line {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  margin-bottom: 3px;
+  border-top: 2.5px solid var(--ink-2);
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 10px);
+}
+.track-done {
+  position: absolute;
+  left: 0;
+  top: -2.5px;
+  bottom: 0;
+  min-width: 12px;
+  border-top: 2.5px solid var(--ink);
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 4px, transparent 4px 10px);
+  transition: width 600ms var(--spring);
+  overflow: hidden;
+}
+.track.hot .track-done { background: repeating-linear-gradient(90deg, var(--coral) 0 4px, transparent 4px 10px); }
+.track-done.shine::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
   transform: translateX(-110%);
   pointer-events: none;
 }
-.progress > div[data-shine='a'].shine::before { animation: shineA 700ms var(--ease-out) 120ms; }
-.progress > div[data-shine='b'].shine::before { animation: shineB 700ms var(--ease-out) 120ms; }
+.track-done[data-shine='a'].shine::before { animation: shineA 700ms var(--ease-out) 120ms; }
+.track-done[data-shine='b'].shine::before { animation: shineB 700ms var(--ease-out) 120ms; }
 @keyframes shineA { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
 @keyframes shineB { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+.station { flex: none; display: block; margin-bottom: 1px; color: var(--ink); }
+.station.arrived { animation: tramHop 460ms var(--ease-out); }
 
 .tram-rail {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 2px;
+  bottom: 5px;
   display: flex;
   justify-content: flex-end;
   pointer-events: none;
@@ -1076,7 +1105,9 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .tram {
   position: relative;
   display: block;
-  margin-right: -12px;
+  margin-right: -2px;
+  line-height: 0;
+  color: var(--ink);
   filter: drop-shadow(0 2px 0 rgba(27, 36, 64, 0.18));
 }
 .tram-svg { display: block; }
@@ -1090,8 +1121,8 @@ details.derived > summary::-webkit-details-marker { display: none; }
 /* Série en cours : petites étincelles bleues au bout de la perche */
 .tram .spark {
   position: absolute;
-  right: 3px;
-  top: -3px;
+  left: 6px;
+  top: -2px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -2155,3 +2186,22 @@ select {
 .vq-help-fr { font-weight: 700; }
 .vq-help-sardi { display: flex; gap: 8px; align-items: flex-start; text-align: left; width: 100%; }
 .vq-help-gap { font-size: 18px; font-weight: 600; }
+
+/* ---------- Autre sens d'un mot piège (pronto = aussi « prêt ») ---------- */
+.other-sense {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.other-sense-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+}
+.other-sense-ex { color: var(--ink-2); font-style: italic; }

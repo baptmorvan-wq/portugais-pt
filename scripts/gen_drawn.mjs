@@ -238,6 +238,31 @@ const PICS = {
   'fa.presunto': [F([[4, 20], [10, 10], [22, 7], [32, 13], C(34, 24), [28, 32], [16, 34], [7, 29]], 'coral'), F([C(32, 20), C(40, 36), C(36, 38), C(28, 28)], 'cream'), F(ring(40, 40, 3.8, 3.8, 6), 'cream'), F(ring(14, 21, 5, 4, 7), 'cream')],
 }
 
+// Barre de progression des leçons : le tram 28 et sa gare d'arrivée.
+// Rendus après tout le reste pour ne pas changer le tremblé des autres dessins.
+const LATE = {
+  // Tram vu de côté, roule vers la droite ; la perche traîne derrière (vers la gauche).
+  tram: [
+    L([C(26, 10.5), C(14, 2.5)]), D(13.6, 2.3, 1.6),
+    F(rrect(9, 8.5, 39, 12.5, 2), 'cream'),
+    F([[8, 12.5], C(40, 12.5), [44.5, 15.5], [45.5, 22], C(45.5, 32), C(2.5, 32), C(2.5, 22), [3.5, 15.5]], 'sun'),
+    F(rrect(7, 16, 14, 22.5, 1.4), 'sky'), F(rrect(17.5, 16, 24.5, 22.5, 1.4), 'sky'), F(rrect(28, 16, 35, 22.5, 1.4), 'sky'),
+    F([C(38.5, 16), [41.5, 16], [43.5, 19], C(43.5, 22.5), C(38.5, 22.5)], 'sky'),
+    P([C(3, 25), C(45, 25), C(45, 27.5), C(3, 27.5)], 'cream'), L([[3, 25], [45, 25]]), L([[3, 27.5], [45, 27.5]]),
+    F([C(5, 32), C(43, 32), C(42, 36), C(6, 36)], 'blue'), D(44, 29.8, 1.2),
+    F(ring(16, 38.5, 3.2, 3.2, 7), 'blue'), F(ring(32, 38.5, 3.2, 3.2, 7), 'blue'),
+  ],
+  // Petite gare lisboète : toit de tuiles, murs crème, frise d'azulejos, porte en arc, horloge.
+  station: [
+    F([C(3, 21), C(24, 7), C(45, 21)], 'coral'),
+    F([C(7, 21), C(41, 21), C(41, 44), C(7, 44)], 'cream'),
+    P([C(7, 24), C(41, 24), C(41, 28), C(7, 28)], 'blue'), L([[7, 24], [41, 24]]), L([[7, 28], [41, 28]]),
+    F([C(18.5, 44), C(18.5, 36), ...arc(24, 36, 5.5, 180, 360, 5), C(29.5, 44)], 'blue'),
+    F(ring(24, 15.5, 3.4, 3.4, 7), 'cream'), L([C(24, 15.5), C(24, 13.4)]),
+    L([C(2, 44.5), C(46, 44.5)]),
+  ],
+}
+
 const FILL = { sun: 'var(--d-sun)', coral: 'var(--d-coral)', mint: 'var(--d-mint)', blue: 'var(--d-blue)', 'blue-soft': 'var(--d-sky)', sky: 'var(--d-sky)', cream: 'var(--d-cream)', burnt: '#5a2a08', pastry: '#e0973a', custard: '#ffd45a' }
 const OFF = 1.4 // décalage de l'aplat sous le trait
 
@@ -265,6 +290,7 @@ const all = {}
 for (const [k, v] of Object.entries(ICONS)) all[k] = render(v)
 const pics = {}
 for (const [k, v] of Object.entries(PICS)) pics[k] = typeof v === 'string' ? all[v] : render(v)
+for (const [k, v] of Object.entries(LATE)) all[k] = render(v)
 const head = '// Fichier généré par scripts/gen_drawn.mjs : ne pas modifier à la main.\n'
 writeFileSync(new URL('../src/ui/drawn-data.ts', import.meta.url), `${head}export const DRAWN = ${JSON.stringify(all, null, 1)} as const\n\nexport type DrawnName = keyof typeof DRAWN\n\nexport const PICTURES: Record<string, string> = ${JSON.stringify(pics, null, 1)}\n`)
 console.log(Object.keys(all).length, 'icônes,', Object.keys(pics).length, 'images')
