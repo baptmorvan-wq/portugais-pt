@@ -2179,6 +2179,13 @@ select {
 }
 
 .own-said { font-weight: 700; font-size: 20px; line-height: 1.3; }
+/* « Réponds » : minute qui s'écoule, aide « Je ne comprends pas la question ». */
+.vq-timer { height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--blue) 14%, transparent); overflow: hidden; margin: 4px 0 2px; }
+.vq-timer i { display: block; height: 100%; background: var(--blue); border-radius: 4px; transition: width .5s linear; }
+.vq-help { display: grid; gap: 8px; width: 100%; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--blue) 8%, transparent); text-align: center; justify-items: center; }
+.vq-help-fr { font-weight: 700; }
+.vq-help-sardi { display: flex; gap: 8px; align-items: flex-start; text-align: left; width: 100%; }
+.vq-help-gap { font-size: 18px; font-weight: 600; }
 
 /* ---------- Autre sens d'un mot piège (pronto = aussi « prêt ») ---------- */
 .other-sense {
