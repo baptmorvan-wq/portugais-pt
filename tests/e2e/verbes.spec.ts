@@ -196,11 +196,17 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await page.getByRole('button', { name: /Afficher la phrase/ }).click()
   await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
   await page.locator('.flash [data-correct="true"]').click()
+  // On reste sur la question : les mots se touchent pour leur traduction, puis « Continuer ».
   await page.waitForTimeout(1600)
+  await expect(page.locator('.flash .vq-text')).toBeVisible()
+  await page.locator('.flash .vq-text .gw').first().click()
+  await expect(page.locator('.flash .gloss-pop')).toBeVisible()
+  await page.screenshot({ path: 'test-results/eclair-reponse.png' })
+  await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.locator('.flash .vq-text')).toHaveCount(0)
   for (let i = 0; i < 3; i++) {
     await page.locator('.flash [data-correct="true"]').click()
-    await page.waitForTimeout(800)
+    await page.getByRole('button', { name: 'Continuer' }).click()
   }
   await page.getByRole('button', { name: 'Je ne peux pas écouter' }).click()
   await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)

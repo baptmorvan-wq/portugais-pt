@@ -16,6 +16,12 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     await intro.click({ timeout: 2000 }).catch(() => undefined)
     return 'intro'
   }
+  // Écoute éclair : on reste sur la phrase après la réponse, « Continuer » passe à la suivante.
+  const flashCont = page.locator('.flash').getByRole('button', { name: 'Continuer' })
+  if (await flashCont.isVisible().catch(() => false)) {
+    await flashCont.click({ timeout: 2000 }).catch(() => undefined)
+    return 'continue'
+  }
   const cont = page.locator('.sheet').getByRole('button', { name: 'Continuer' })
   if (await cont.isVisible().catch(() => false)) {
     await cont.click({ timeout: 2000 }).catch(() => undefined)
