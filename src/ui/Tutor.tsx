@@ -81,6 +81,11 @@ export function TutorSheet() {
   const [voice, setVoice] = useState<'idle' | 'rec' | 'stt'>('idle')
   const [elapsed, setElapsed] = useState(0)
   const dict = useRef<Dictation | null>(null)
+  // Texte reconnu en direct pendant qu'on parle ; `liveDown` : le direct ne marche pas (texte à la fin).
+  const [live, setLive] = useState('')
+  const [liveDown, setLiveDown] = useState(false)
+  const box = useRef<HTMLTextAreaElement>(null)
+  const liveBox = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setMsgs(st.initial ?? [])
@@ -125,12 +130,26 @@ export function TutorSheet() {
     end.current?.scrollIntoView({ block: 'end' })
   }, [msgs, busy])
 
+  // La case grandit avec le texte : la phrase entière reste visible (puis défile si elle est très longue).
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight + 4}px`
+  }, [input, voice, st.open])
+  useEffect(() => {
+    const el = liveBox.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [live])
+
   async function beginDictation() {
     if (busy || voice !== 'idle') return
     setErr(null)
     setElapsed(0)
+    setLive('')
+    setLiveDown(false)
     try {
-      dict.current = await startDictation()
+      dict.current = await startDictation(online && key ? { key, onText: setLive, onFail: () => setLiveDown(true) } : undefined)
       setVoice('rec')
     } catch (e) {
       const name = (e as { name?: string })?.name
@@ -150,9 +169,14 @@ export function TutorSheet() {
     dict.current = null
     setVoice('stt')
     try {
-      const { base64, type, seconds } = await d.finish()
-      if (seconds < 0.6) {
+      const { base64, type, seconds, live: heard } = await d.finish()
+      if (seconds < 0.6 && !heard) {
         setVoice('idle')
+        return
+      }
+      // Le texte est déjà arrivé en direct : il va dans la case tout de suite.
+      if (heard) {
+        setInput((cur) => (cur.trim() ? `${cur.trim()} ${heard}` : heard))
         return
       }
       // Pas de réseau (ou pas encore de clé) : l'enregistrement part dans la file, avec ce qui est déjà écrit.
@@ -174,6 +198,7 @@ export function TutorSheet() {
       setErr(e instanceof Error ? e.message : String(e))
     } finally {
       setVoice('idle')
+      setLive('')
     }
   }
 
@@ -181,6 +206,7 @@ export function TutorSheet() {
     dict.current?.cancel()
     dict.current = null
     setVoice('idle')
+    setLive('')
   }
 
   if (!st.open) return null
@@ -298,7 +324,7 @@ export function TutorSheet() {
               {err && <div className="notice small">{err}</div>}
               <div ref={end} />
             </div>
-            {msgs.length === 0 && (
+            {msgs.length === 0 && !input.trim() && voice === 'idle' && (
               <div className="tutor-sugg">
                 {SUGGESTIONS.map((s) => (
                   <button key={s} className="chip" onClick={() => void send(s)}>
@@ -307,25 +333,32 @@ export function TutorSheet() {
                 ))}
               </div>
             )}
-            {voice === 'rec' ? (
-              <div className="tutor-input tutor-rec" role="status" aria-live="polite">
-                <button type="button" className="btn ghost" onClick={cancelDictation} aria-label="Annuler la dictée">
-                  <Drawn name="close" />
-                </button>
-                <div className="tutor-rec-info">
-                  <span className="rec-line">
-                    <span className="rec-dot" aria-hidden />
-                    Je t’écoute… {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}
-                  </span>
-                  <span className="small muted">Français et portugais mélangés, c’est permis.</span>
+            {voice === 'rec' || (voice === 'stt' && live) ? (
+              <div className="tutor-rec-wrap" role="status" aria-live="polite">
+                <div className="tutor-input tutor-rec">
+                  <button type="button" className="btn ghost" onClick={cancelDictation} aria-label="Annuler la dictée" disabled={voice !== 'rec'}>
+                    <Drawn name="close" />
+                  </button>
+                  <div className="tutor-rec-info">
+                    <span className="rec-line">
+                      <span className="rec-dot" aria-hidden />
+                      Je t’écoute… {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}
+                    </span>
+                    <span className="small muted">Français et portugais mélangés, c’est permis.</span>
+                  </div>
+                  <button type="button" className="btn" onClick={() => void stopDictation()} disabled={voice !== 'rec'}>
+                    Terminé
+                  </button>
                 </div>
-                <button type="button" className="btn" onClick={() => void stopDictation()}>
-                  Terminé
-                </button>
+                <div ref={liveBox} className={`tutor-live${live ? '' : ' empty'}`} data-testid="dictee-direct">
+                  {input.trim() && <span className="muted">{input.trim()} </span>}
+                  {live || (liveDown || !online || !key ? 'Ton texte s’écrira ici quand tu auras fini.' : 'Parle : ton texte s’écrit ici.')}
+                  {voice === 'rec' && live && <span className="tutor-caret" aria-hidden />}
+                </div>
               </div>
             ) : (
               <form
-                className="tutor-input"
+                className={`tutor-input${input.length > 28 || input.includes('\n') ? ' long' : ''}`}
                 onSubmit={(e) => {
                   e.preventDefault()
                   void send(input)
@@ -342,11 +375,20 @@ export function TutorSheet() {
                     <IconMic width={20} height={20} />
                   </button>
                 )}
-                <input
-                  className="text-input"
+                <textarea
+                  ref={box}
+                  rows={1}
+                  className="text-input tutor-text"
                   placeholder={voice === 'stt' ? (online ? 'Sardi écrit ce que tu as dit…' : 'Je garde ton enregistrement…') : online ? 'Écris ou dicte…' : 'Écris ou dicte (envoi plus tard)…'}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    // Entrée envoie (comme avant) ; Maj + Entrée va à la ligne.
+                    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault()
+                      e.currentTarget.form?.requestSubmit()
+                    }
+                  }}
                   enterKeyHint="send"
                   disabled={voice === 'stt'}
                 />
