@@ -65,26 +65,14 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
     window.scrollTo(0, 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
-  // Nouveau mot : on l'entend avant de le voir écrit. L'orthographe tire la prononciation vers le
-  // français (voyelles avalées du portugais européen) : elle apparaît après l'écoute, ou au toucher.
+  // Nouveau mot : écrit dès que la voix le dit (demande de Baptiste, 10/12).
   const motion = useMotion()
-  const [shown, setShown] = useState(!!reminder)
   useEffect(() => {
-    setShown(!!reminder)
     // Tentative de lecture automatique (peut être bloquée par iOS sans toucher).
-    let reveal: ReturnType<typeof setTimeout> | undefined
     const t = setTimeout(() => {
-      void say(item.pt)
-        .catch(() => undefined)
-        .finally(() => (reveal = setTimeout(() => setShown(true), 400)))
+      void say(item.pt).catch(() => undefined)
     }, reminder ? 250 : motion ? NEW_WORD_SPLASH_MS - 200 : 600) // laisse passer l'annonce et le son « nouveau mot »
-    // Au pire, le mot s'affiche tout seul après quelques secondes.
-    const fallback = setTimeout(() => setShown(true), 3500 + (motion && !reminder ? NEW_WORD_SPLASH_MS : 0))
-    return () => {
-      clearTimeout(t)
-      clearTimeout(fallback)
-      if (reveal) clearTimeout(reveal)
-    }
+    return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id])
   // Annonce « Nouveau mot ! » (≈ 1,7 s) avant la fiche, si les animations sont permises.
@@ -114,15 +102,9 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>{item.fr}</div>
         </div>
         <div className="pt">
-          {shown ? (
-            <div className="prompt-word" lang="pt-PT">
-              {item.pt}
-            </div>
-          ) : (
-            <button className="prompt-word listen-first" onClick={() => setShown(true)} aria-label="Afficher le mot">
-              <Drawn name="speaker" className="ic" />…
-            </button>
-          )}
+          <div className="prompt-word" lang="pt-PT">
+            {item.pt}
+          </div>
           {item.alt?.length ? <div className="small" style={{ opacity: 0.85, marginTop: 4 }}>Aussi : {item.alt.join(', ')}</div> : null}
           <div className="row" style={{ marginTop: 12, gap: 8 }}>
             <AudioButton text={item.pt} label="Écouter" />

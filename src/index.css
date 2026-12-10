@@ -415,7 +415,7 @@ select {
   gap: 6px;
   font-weight: 800;
   background: var(--sun-soft);
-  color: color-mix(in srgb, var(--sun) 50%, var(--ink));
+  color: var(--sun-soft-ink);
   padding: 6px 12px;
   border-radius: 999px;
   font-size: 15px;
@@ -640,7 +640,7 @@ select {
 
 .badge.mastery-long {
   background: var(--sun-soft);
-  color: color-mix(in srgb, var(--sun) 50%, var(--ink));
+  color: var(--sun-soft-ink);
 }
 
 .badge.mastery-maitrise {

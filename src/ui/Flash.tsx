@@ -7,6 +7,7 @@ import { canSpeak, stop as stopAudio } from '../platform/tts'
 import { isPaused, pause } from '../platform/pause'
 import { sfx } from '../platform/feedback'
 import { AudioButton, useSpeak } from './Audio'
+import { PtText } from './PtText'
 import { useApp } from './context'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -60,9 +61,11 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
   // Chrono : la partie s'arrête à zéro (la réponse en cours compte encore).
   useEffect(() => {
     if (!seconds) return
+    // Chrono en pause tant qu'on regarde la réponse (toucher les mots, réécouter).
+    if (picked) return
     const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)
     return () => clearInterval(t)
-  }, [seconds])
+  }, [seconds, picked])
   useEffect(() => {
     if (seconds && left === 0 && !picked) end()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,15 +80,15 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
       if (ok) sfx.correct()
       else sfx.wrong()
     }
-    setTimeout(
-      () => {
-        setPicked(null)
-        setShown(false)
-        if (seconds && leftRef.current === 0) return end()
-        setQ(next())
-      },
-      ok ? 700 : 1500,
-    )
+  }
+
+  // On reste sur la question après la réponse : phrase écrite, mots touchables, puis Continuer.
+  const goOn = () => {
+    stopAudio()
+    setPicked(null)
+    setShown(false)
+    if (seconds && leftRef.current === 0) return end()
+    setQ(next())
   }
 
   const noListen = () => {
@@ -110,9 +113,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
       <div className="ex-title">C’est quand ?</div>
       <div className="flash-prompt">
         {noAudio ? (
-          <div className="vq-text" lang="pt-PT">
-            {q.text}
-          </div>
+          <PtText text={q.text} className="vq-text" />
         ) : (
           <>
             <div className="row" style={{ gap: 12, justifyContent: 'center', alignItems: 'center' }}>
@@ -120,9 +121,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
               <AudioButton text={q.text} slow />
             </div>
             {picked || shown ? (
-              <div className="vq-text" lang="pt-PT">
-                {q.text}
-              </div>
+              <PtText text={q.text} className="vq-text" />
             ) : (
               <button className="btn ghost small" onClick={() => setShown(true)}>
                 Afficher la phrase <span className="muted">(moitié des points)</span>
@@ -146,7 +145,13 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
         })}
       </div>
       {seconds ? <div className="small muted" style={{ textAlign: 'center' }}>{score.ok} bonne{score.ok > 1 ? 's' : ''} réponse{score.ok > 1 ? 's' : ''}</div> : null}
-      {!noAudio && (
+      {picked ? (
+        <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+          <button className="btn block" onClick={goOn}>
+            Continuer
+          </button>
+        </div>
+      ) : !noAudio && (
         <div style={{ marginTop: 'auto', paddingTop: 16, textAlign: 'center' }}>
           <button className="btn ghost small" onClick={noListen}>
             Je ne peux pas écouter

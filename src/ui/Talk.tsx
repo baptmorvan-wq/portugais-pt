@@ -69,6 +69,8 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
   const [speechMsg, setSpeechMsg] = useState<string | null>(null)
   const [live, setLive] = useState('')
   const [judging, setJudging] = useState(false)
+  /** Ce que la dictée a compris, corrigeable au clavier avant « Envoyer ». */
+  const [draft, setDraft] = useState<{ text: string; heard: string; alts: string[] } | null>(null)
   /** Ma réponse libre, jugée valable par Sardi : elle remplace la réponse proposée dans le fil. */
   const [ownLine, setOwnLine] = useState<string | null>(null)
   const dropped = useRef(false)
@@ -133,7 +135,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     setLive('')
     setSpeechMsg(null)
     setListening(true)
-    // On laisse parler, pauses comprises : c'est moi qui touche « Envoyer ».
+    // On laisse parler, pauses comprises : c'est moi qui touche « Terminé ».
     const out = await listenOnce({ manual: true, onText: setLive })
     setListening(false)
     if (dropped.current) return
@@ -151,12 +153,23 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       )
       return
     }
-    const heard = out.transcripts[0] ?? ''
+    const heard0 = out.transcripts[0] ?? ''
+    setDraft({ text: heard0 ? heard0[0].toUpperCase() + heard0.slice(1) : '', heard: heard0, alts: out.transcripts })
+  }
+
+  /** Envoi de ma réponse (dictée, corrigée ou non) : juste ou faux tout de suite. */
+  const sendDraft = async () => {
+    if (!draft) return
+    const heard = draft.text.trim()
+    if (!heard) return
+    const norm = (x: string) => x.toLowerCase().replace(/[.,!?;:«»"']/g, '').replace(/\s+/g, ' ').trim()
+    const transcripts = norm(heard) === norm(draft.heard) ? draft.alts : [heard]
+    setDraft(null)
     // Une des réponses proposées ?
     let best = -1
     let bestScore = 0
     options.forEach((o, i) => {
-      const r = compareSpeech(out.transcripts, [o.pt])
+      const r = compareSpeech(transcripts, [o.pt])
       if (r.score > bestScore) {
         bestScore = r.score
         best = i
@@ -184,16 +197,23 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       choose(options.indexOf(good))
       return
     }
-    if (verdict)
-      setSpeechMsg(`J’ai compris : « ${heard} ». ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''} Réessaie ou touche une réponse.`)
-    else setSpeechMsg(`J’ai compris : « ${heard} ». Sans Sardi (pas de réseau ou pas de clé), je ne peux juger que les réponses proposées : réessaie ou touche la plus proche.`)
+    if (verdict) {
+      // Faux tout de suite (pas de « Réessaie ») : la bonne réponse s'affiche.
+      setSpeechMsg(`« ${heard} » : ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''}`)
+      setPicked(-1)
+      if (settings.sound) sfx.wrong()
+      if (settings.haptics) haptic('wrong')
+      return
+    }
+    setSpeechMsg(`« ${heard} » : sans Sardi (pas de réseau ou pas de clé), je ne peux juger que les réponses proposées. Touche la plus proche.`)
   }
 
   const continueTurn = () => {
-    const o = options[picked!]
+    const o = options[picked!] as (typeof options)[number] | undefined
     const good = t.options.find((x) => x.ok)!
-    setMine((l) => [...l, ownLine ? { who: 'me', pt: ownLine, fr: '(ta réponse)' } : { who: 'me', pt: o.ok ? o.pt : good.pt, fr: o.ok ? o.fr : good.fr }])
+    setMine((l) => [...l, ownLine ? { who: 'me', pt: ownLine, fr: '(ta réponse)' } : { who: 'me', pt: o?.ok ? o.pt : good.pt, fr: o?.ok ? o.fr : good.fr }])
     setOwnLine(null)
+    setDraft(null)
     stopAudio()
     setPicked(null)
     setOptFr(false)
@@ -266,7 +286,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
                 </HapticTap>
               )
             })}
-            {picked === null && settings.speechExercises && sttSupported() && !listening && !judging && (
+            {picked === null && settings.speechExercises && sttSupported() && !listening && !judging && !draft && (
               <button className="btn coral block" onClick={speakAnswer}>
                 <IconMic width={22} height={22} /> Dire ma réponse
               </button>
@@ -282,6 +302,29 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
                     Recommencer
                   </button>
                   <button className="btn coral" onClick={stopListening}>
+                    Terminé
+                  </button>
+                </div>
+              </>
+            )}
+            {draft && !judging && picked === null && (
+              <>
+                <textarea
+                  className="live-said vq-draft"
+                  lang="pt-PT"
+                  aria-label="Ta réponse (modifiable)"
+                  rows={2}
+                  autoCapitalize="sentences"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={draft.text}
+                  onChange={(e) => setDraft({ ...draft, text: e.target.value })}
+                />
+                <div className="row live-actions">
+                  <button className="btn ghost" onClick={() => (setDraft(null), void speakAnswer())} aria-label="Redire au micro">
+                    <IconMic width={20} height={20} />
+                  </button>
+                  <button className="btn coral" disabled={!draft.text.trim()} onClick={() => void sendDraft()}>
                     Envoyer
                   </button>
                 </div>

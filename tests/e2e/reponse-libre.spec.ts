@@ -91,22 +91,26 @@ test('réponse libre jugée valable par Sardi, micro sans coupure', async ({ pag
   })
   await openQuestion(page)
   await page.getByRole('button', { name: 'Répondre au micro' }).click()
-  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Terminé' })).toBeVisible()
   await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
   await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não estive'))
   await expect(page.locator('.live-said')).toHaveText('não estive')
   // Pause de réflexion : rien ne se valide tout seul.
   await page.waitForTimeout(4000)
-  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Terminé' })).toBeVisible()
   await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não estive no trabalho'))
   await page.screenshot({ path: 'test-results/reponse-libre-ecoute.png' })
+  await page.getByRole('button', { name: 'Terminé' }).click()
+  // La transcription se relit (et se corrige) avant d'être envoyée : rien n'est jugé avant « Envoyer ».
+  await expect(page.locator('.vq-draft')).toHaveValue('Não estive no trabalho')
+  expect(asked.length).toBe(0)
   await page.getByRole('button', { name: 'Envoyer' }).click()
 
   await expect(page.getByText('Réponse valable !')).toBeVisible()
   await expect(page.locator('.own-said')).toHaveText('Não estive no trabalho')
   await expect(page.locator('.own-answer')).toContainText('Autre réponse possible')
   expect(asked.length).toBe(1)
-  expect(asked[0]).toContain('não estive no trabalho')
+  expect(asked[0]).toMatch(/não estive no trabalho/i)
   await page.screenshot({ path: 'test-results/reponse-libre-valable.png' })
   // Rien n'est caché sous Sardi : on descend en bas de page et « Continuer » se touche.
   await page.mouse.wheel(0, 2000)
@@ -120,6 +124,7 @@ test('sans clé Sardi : la réponse différente se juge soi-même', async ({ pag
   await page.getByRole('button', { name: 'Répondre au micro' }).click()
   await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
   await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não fui à praia'))
+  await page.getByRole('button', { name: 'Terminé' }).click()
   await page.getByRole('button', { name: 'Envoyer' }).click()
   await expect(page.locator('.own-answer')).toContainText('Não fui à praia')
   await expect(page.locator('.own-answer')).toContainText('compte-la juste')
@@ -143,6 +148,7 @@ test('« Não » au lieu de « Sim » avec la bonne forme : c’est MA phrase qu
   await page.getByRole('button', { name: 'Répondre au micro' }).click()
   await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
   await page.evaluate((t) => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say(t), mine)
+  await page.getByRole('button', { name: 'Terminé' }).click()
   await page.getByRole('button', { name: 'Envoyer' }).click()
   await expect(page.getByText('Réponse valable !')).toBeVisible()
   await expect(page.locator('.own-said')).toHaveText('N' + mine.slice(1))
@@ -180,11 +186,40 @@ test('une minute au plus : la réponse s’affiche, mais jamais pendant qu’on 
   await openQuestion(page)
   // En train de parler : la minute passe, le micro ne coupe pas.
   await page.getByRole('button', { name: 'Répondre au micro' }).click()
-  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Terminé' })).toBeVisible()
   await page.clock.fastForward(65000)
-  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Terminé' })).toBeVisible()
   await page.getByRole('button', { name: 'Recommencer' }).click()
   await page.clock.fastForward(2000)
   await expect(page.getByText('Une minute est passée')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Continuer' })).toBeVisible()
+})
+
+test('la transcription se corrige au clavier avant « Envoyer », puis juste ou faux tout de suite', async ({ page }) => {
+  const asked: string[] = []
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    asked.push(route.request().postData() ?? '')
+    const verdict = JSON.stringify({ ok: false, corrige: '', remarque: 'Ce n’est pas le bon temps.' })
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: verdict }] } }] })}\n\n`,
+    })
+  })
+  await openQuestion(page)
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
+  await page.evaluate(() => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say('não est ive'))
+  await page.getByRole('button', { name: 'Terminé' }).click()
+  const box = page.locator('.vq-draft')
+  await expect(box).toHaveValue('Não est ive')
+  await box.fill('Não vou estar')
+  await page.screenshot({ path: 'test-results/reponse-corrigee.png' })
+  await page.getByRole('button', { name: 'Envoyer' }).click()
+  // Faux tout de suite : pas de « Réessaie », la correction et « Continuer ».
+  await expect(page.locator('.notice.err')).toBeVisible()
+  await expect(page.locator('.own-said')).toHaveText('Não vou estar')
+  expect(asked[0]).toContain('Não vou estar')
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeVisible()
+  await expect(page.getByText(/Réessaie/)).toHaveCount(0)
 })

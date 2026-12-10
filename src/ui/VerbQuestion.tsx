@@ -72,7 +72,8 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   /** Réponse libre de l'élève, jugée valable (ou à corriger) par Sardi. */
   const [own, setOwn] = useState<{ said: string; fixed: string; note: string; same?: boolean } | null>(null)
   const [hint, setHint] = useState<string | null>(null)
-  const [tries, setTries] = useState(0)
+  /** Ce que la dictée a compris, modifiable au clavier avant « Envoyer ». */
+  const [draft, setDraft] = useState<{ text: string; heard: string; alts: string[]; ms: number } | null>(null)
   const [fallback, setFallback] = useState<string | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [result, setResult] = useState<VerbAnswer | null>(null)
@@ -114,12 +115,12 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     return () => window.clearInterval(id)
   }, [revealed])
   useEffect(() => {
-    if (revealed || listening || judging || elapsed < MAX_MS) return
+    if (revealed || listening || judging || draft || elapsed < MAX_MS) return
     setHint('Une minute est passée : voici une réponse possible.')
     if (mode === 'self') setRevealed(true)
     else finish({ grade: Rating.Again, ok: false, ms: elapsed, mode: mode === 'choice' ? 'choix' : 'micro' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elapsed, listening, judging, revealed])
+  }, [elapsed, listening, judging, revealed, draft])
 
   const notUnderstood = () => {
     setShowQ(true)
@@ -144,46 +145,9 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     setListening(false)
     if (dropped.current) return
     if (out.kind === 'result') {
+      // On relit ce que la dictée a compris (corrigeable au clavier), puis « Envoyer ».
       const heard = out.transcripts[0] ?? ''
-      const fast = tries === 0 && ms <= SLOW_MS
-      const usedForm = saidForm(out.transcripts, ph.ans)
-      // C'est toujours MA phrase qui s'affiche et qui est jugée, jamais la réponse modèle à sa place.
-      if (usedForm && compareSpeech(out.transcripts, [ph.a!]).score >= 0.9) {
-        setOwn({ said: heard, fixed: '', note: '', same: true })
-        finish({ grade: capGrade(fast ? Rating.Good : Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
-        return
-      }
-      // Phrase à moi (ex. « Não, não precisei de ajuda ») : Sardi juge si elle est valable.
-      setJudging(true)
-      const verdict = await judgeSpokenAnswer({ question: ph.q!, model: ph.a!, said: heard, context: `Exercice sur le verbe ${item.inf} (${shortTense(item.tense)}).` })
-      setJudging(false)
-      if (verdict?.ok) {
-        setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
-        // Juste ; « Bien » seulement si la forme travaillée a été utilisée.
-        finish({ grade: capGrade(usedForm && fast ? Rating.Good : Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
-        return
-      }
-      if (!verdict && usedForm) {
-        // Sans Sardi : la forme du verbe est la bonne, mais le reste de la phrase n'a pas pu être vérifié.
-        setOwn({ said: heard, fixed: '', note: 'La forme du verbe est la bonne (sans réseau, Sardi n’a pas vérifié le reste de la phrase).' })
-        finish({ grade: capGrade(Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
-        return
-      }
-      if (verdict) {
-        if (tries === 0) {
-          setTries(1)
-          setHint(`J’ai compris « ${heard} ». ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''} Réessaie.`)
-          return
-        }
-        setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
-        setHint(verdict.note || `J’ai compris « ${heard} ».`)
-        finish({ grade: Rating.Again, ok: false, ms, given: heard, mode: 'micro' })
-        return
-      }
-      // Sardi ne peut pas juger (pas de réseau ou pas de clé) : l'élève juge lui-même sa réponse.
-      setOwn({ said: heard, fixed: '', note: '' })
-      setMode('self')
-      setRevealed(true)
+      setDraft({ text: capitalize(heard), heard, alts: out.transcripts, ms })
       return
     }
     // La dictée n'a pas marché : on se juge soi-même (le micro reste disponible pour réessayer).
@@ -195,6 +159,51 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           ? 'Micro ou dictée refusés. Dis ta réponse à voix haute, puis vérifie.'
           : 'Je n’ai rien entendu. Dis ta réponse à voix haute, puis vérifie (ou réessaie le micro).',
     )
+  }
+
+  /** Envoi de ma réponse (dictée, corrigée ou non) : juste ou faux tout de suite, sans « Réessaie ». */
+  const send = async () => {
+    if (!draft) return
+    const said = draft.text.trim()
+    if (!said) return
+    const edited = plain(said) !== plain(draft.heard)
+    const transcripts = edited ? [said] : draft.alts
+    const ms = draft.ms
+    setDraft(null)
+    const fast = ms <= SLOW_MS
+    const usedForm = saidForm(transcripts, ph.ans)
+    // C'est toujours MA phrase qui s'affiche et qui est jugée, jamais la réponse modèle à sa place.
+    if (usedForm && compareSpeech(transcripts, [ph.a!]).score >= 0.9) {
+      setOwn({ said, fixed: '', note: '', same: true })
+      finish({ grade: capGrade(fast ? Rating.Good : Rating.Hard), ok: true, ms, given: said, mode: 'micro' })
+      return
+    }
+    // Phrase à moi (ex. « Não, não precisei de ajuda ») : Sardi juge si elle est valable.
+    setJudging(true)
+    const verdict = await judgeSpokenAnswer({ question: ph.q!, model: ph.a!, said, context: `Exercice sur le verbe ${item.inf} (${shortTense(item.tense)}).` })
+    setJudging(false)
+    if (verdict?.ok) {
+      setOwn({ said, fixed: verdict.fixed, note: verdict.note })
+      // Juste ; « Bien » seulement si la forme travaillée a été utilisée.
+      finish({ grade: capGrade(usedForm && fast ? Rating.Good : Rating.Hard), ok: true, ms, given: said, mode: 'micro' })
+      return
+    }
+    if (!verdict && usedForm) {
+      // Sans Sardi : la forme du verbe est la bonne, mais le reste de la phrase n'a pas pu être vérifié.
+      setOwn({ said, fixed: '', note: 'La forme du verbe est la bonne (sans réseau, Sardi n’a pas vérifié le reste de la phrase).' })
+      finish({ grade: capGrade(Rating.Hard), ok: true, ms, given: said, mode: 'micro' })
+      return
+    }
+    if (verdict) {
+      setOwn({ said, fixed: verdict.fixed, note: verdict.note })
+      setHint(verdict.note || null)
+      finish({ grade: Rating.Again, ok: false, ms, given: said, mode: 'micro' })
+      return
+    }
+    // Sardi ne peut pas juger (pas de réseau ou pas de clé) : l'élève juge lui-même sa réponse.
+    setOwn({ said, fixed: '', note: '' })
+    setMode('self')
+    setRevealed(true)
   }
 
   const choose = (c: string) => {
@@ -220,6 +229,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     dropped.current = true
     cancelListening()
     setListening(false)
+    setDraft(null)
     setHint(null)
     setMode('choice')
   }
@@ -297,10 +307,33 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
       {!revealed && mode === 'mic' && (
         <>
-          {!listening && !judging && (
+          {!listening && !judging && !draft && (
             <button className="mic" onClick={listen} aria-label="Répondre au micro">
               <IconMic />
             </button>
+          )}
+          {draft && !judging && (
+            <>
+              <textarea
+                className="live-said vq-draft"
+                lang="pt-PT"
+                aria-label="Ta réponse (modifiable)"
+                rows={2}
+                autoCapitalize="sentences"
+                autoCorrect="off"
+                spellCheck={false}
+                value={draft.text}
+                onChange={(e) => setDraft({ ...draft, text: e.target.value })}
+              />
+              <div className="row live-actions">
+                <button className="btn ghost" onClick={() => (setDraft(null), void listen())} aria-label="Redire au micro">
+                  <IconMic width={20} height={20} />
+                </button>
+                <button className="btn" disabled={!draft.text.trim()} onClick={() => void send()}>
+                  Envoyer
+                </button>
+              </div>
+            </>
           )}
           {listening && (
             <>
@@ -313,7 +346,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
                   Recommencer
                 </button>
                 <button className="btn" onClick={stopListening}>
-                  Envoyer
+                  Terminé
                 </button>
               </div>
             </>
@@ -322,8 +355,10 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
             {judging
               ? 'Sardi vérifie ta réponse…'
               : listening
-                ? 'Prends ton temps, puis touche « Envoyer »'
-                : 'Réponds par une phrase, comme tu veux'}
+                ? 'Prends ton temps, puis touche « Terminé »'
+                : draft
+                  ? 'Corrige si besoin, puis envoie'
+                  : 'Réponds par une phrase, comme tu veux'}
           </p>
           {hint && (
             <div className="notice info drill-hint" role="status">
@@ -381,7 +416,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           {result && (
             <div className="row" style={{ gap: 8, alignItems: 'center', marginBottom: 8 }}>
               <div className={`notice ${result.ok ? 'ok' : 'err'}`} style={{ flex: 1 }}>
-                {result.ok ? (own && own.note ? 'Réponse valable !' : tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
+                {result.ok ? (own && own.note ? 'Réponse valable !' : 'Exact !') : hint ?? 'Voici la bonne réponse.'}
               </div>
               <TutorButton
                 context={`${sardiContext}\nRéponse modèle : ${ph.a}\nRéponse de l’élève : ${own ? own.fixed || own.said : result.given ?? '(forme choisie)'} (${result.ok ? 'jugée juste' : 'jugée fausse'})`}
