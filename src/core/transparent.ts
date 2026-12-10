@@ -38,3 +38,15 @@ export function isTransparent(item: Pick<Item, 'pt' | 'fr' | 'kind'>): boolean {
   const fr = forms(item.fr, FR_ARTICLES)
   return pt.some((p) => fr.some((f) => similarity(p, f) >= TRANSPARENT_SIMILARITY))
 }
+
+/** Mots transparents du catalogue chargé (rempli par buildCatalog). */
+const transparentIds = new Set<string>()
+
+export function registerTransparent(items: Iterable<Item>): void {
+  transparentIds.clear()
+  for (const it of items) if (it.kind !== 'forme' && isTransparent(it)) transparentIds.add(it.id)
+}
+
+export function isTransparentId(id: string): boolean {
+  return transparentIds.has(id)
+}
