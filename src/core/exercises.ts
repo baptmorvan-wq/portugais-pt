@@ -40,7 +40,7 @@ export interface Exercise {
 const PROMPTS: Record<ExerciseType, string> = {
   pt2fr: 'Que veut dire ce mot ?',
   fr2pt: 'Comment dit-on en portugais ?',
-  listen: 'Écoute et choisis ce que tu entends',
+  listen: 'Écoute : que veut dire ce mot ?',
   cloze: 'Complète la phrase',
   conj: 'Choisis la bonne forme',
   order: 'Remets les mots dans l’ordre',
@@ -74,10 +74,10 @@ export function chooseType(item: Item, si: SItem, stability: number, caps: Capab
 
 /**
  * Version du même exercice sans son ou sans voix (« Je ne peux pas écouter / parler ») :
- * l'écoute devient « retrouver le mot », dire à voix haute devient l'écrire (ou le retrouver).
+ * l'écoute devient « lire le mot et choisir son sens », dire à voix haute devient l'écrire (ou le retrouver).
  */
 export function quietType(t: ExerciseType, caps: Capabilities): ExerciseType {
-  if (t === 'listen' && !caps.audio) return 'fr2pt'
+  if (t === 'listen' && !caps.audio) return 'pt2fr'
   if ((t === 'say' || t === 'image' || t === 'speak') && caps.voice === false) return caps.typing ? 'type' : 'fr2pt'
   return t
 }
@@ -273,8 +273,10 @@ export function buildExercise(
       return { ...base, answer: item.fr, choices: shuffle([item.fr, ...distractors(item, pool, 'fr', 3, rng, preferIds, level)], rng) }
     case 'fr2pt':
       return { ...base, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds, level)], rng) }
+    // Écoute : on entend le mot et on choisit son sens. Reconnaître le son parmi des mots portugais
+    // ne prouvait pas qu'on savait ce qu'il veut dire (remarque de Baptiste, 10/12).
     case 'listen':
-      return { ...base, audio: item.pt, answer: item.pt, choices: shuffle([item.pt, ...distractors(item, pool, 'pt', 3, rng, preferIds, level)], rng) }
+      return { ...base, audio: item.pt, answer: item.fr, choices: shuffle([item.fr, ...distractors(item, pool, 'fr', 3, rng, preferIds, level)], rng) }
     case 'cloze':
     case 'conj': {
       const gap = item.cloze ?? item.pt

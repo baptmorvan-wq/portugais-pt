@@ -21,6 +21,8 @@ import { analyse, type Difficulty } from '../core/difficult'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
+import { consolidation, newWordsAfterConsolidation, type Consolidation } from '../core/consolidate'
+import { isTransparent } from '../core/transparent'
 import { effectiveDue, HOT_HOURS, isHot, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
 
 export function dayKey(d: Date): string {
@@ -220,6 +222,8 @@ export interface Progress {
   cards: Map<string, CardRecord>
   diff: Map<string, Difficulty>
   memory: Map<string, MemoryState>
+  /** Journal des réponses, par mot. */
+  attempts?: Map<string, LoggedAttempt[]>
 }
 
 export async function getProgress(): Promise<Progress> {
@@ -227,7 +231,17 @@ export async function getProgress(): Promise<Progress> {
   const diff = difficultiesFrom(byItem)
   const memory = new Map<string, MemoryState>()
   for (const c of cards.values()) memory.set(c.id, memoryState(memoryLearnedAt(c), byItem.get(c.id) ?? [], !!diff.get(c.id)?.hard))
-  return { cards, diff, memory }
+  return { cards, diff, memory, attempts: byItem }
+}
+
+/** Mots récents à consolider avant d'en apprendre de nouveaux (voir core/consolidate.ts). */
+export function consolidationOf(p: Progress, catalog: Catalog, now = new Date()): Consolidation {
+  return consolidation(p.cards.values(), p.memory, p.attempts ?? new Map(), now, (id) => catalog.byId.has(id))
+}
+
+/** Les nouveaux mots attendent : des mots récents ne sont pas encore revus, ou trop sont fragiles. */
+export function holdsNewWords(c: Consolidation): boolean {
+  return newWordsAfterConsolidation(c, 1) === 0
 }
 
 /** Mots difficiles du catalogue, les moins bien réussis d'abord. */
@@ -375,23 +389,39 @@ export const LESSON_STREAK_FROM = '2026-12-06'
 export async function lessonParts(catalog: Catalog, now = new Date()) {
   const p = await getProgress()
   const hard = new Set(hardIds(p.diff, p.cards, catalog))
-  const due = dueIds(p.cards, catalog, now, hard, p.memory)
-  const hot = hotIds(p.cards, catalog, now).slice(0, LESSON_HOT)
+  const cons = consolidationOf(p, catalog, now)
+  // Consolider d'abord : les mots récents pas encore revus depuis la nuit passent en tête des révisions.
+  const dueAll = dueIds(p.cards, catalog, now, hard, p.memory)
+  const due = [...cons.waiting, ...dueAll.filter((id) => !cons.waiting.includes(id))]
+  // Mots récents ratés aujourd'hui : repris à chaud en premier, avant les mots appris dans les dernières heures.
+  const shaky = cons.shaky.filter((id) => !due.includes(id))
+  const hot = [...shaky, ...hotIds(p.cards, catalog, now).filter((id) => !shaky.includes(id))].slice(0, LESSON_HOT)
   const practice = practiceIds(p, catalog, LESSON_SIZE, now).filter((id) => !hot.includes(id))
   const resume = unfinishedIds(p.cards, catalog)
   const settings = await getSettings()
   const days = await dayCounts(now)
   const remaining = catalog.items.length - [...p.cards.values()].filter((c) => catalog.byId.has(c.id)).length
-  const goal = dailyGoal(days.today, days.yesterday, due.length, remaining, settings.newPerDay)
-  const fresh = goal.newLeft > 0 ? nextNewIds(p.cards, catalog, Math.min(5, goal.newLeft), {}, new Set(resume)) : []
+  const goal = dailyGoal(days.today, days.yesterday, dueAll.length, remaining, settings.newPerDay, holdsNewWords(cons))
+  // Nouveaux mots de cette leçon : moins s'il reste quelques mots fragiles.
+  const maxNew = newWordsAfterConsolidation(cons, goal.newLeft)
+  const fresh = maxNew > 0 ? nextNewIds(p.cards, catalog, Math.min(5, maxNew), {}, new Set(resume)) : []
   // Les prochains mots, assez pour le tri « Je connais déjà » et pour remplacer ceux qu'on connaît.
-  const triage = goal.newLeft > 0 ? nextNewIds(p.cards, catalog, TRIAGE_SIZE, {}, new Set(resume)) : []
+  // Les mots transparents (difícil / difficile) n'y sont jamais : on les apprend comme les autres.
+  const triage =
+    maxNew > 0
+      ? nextNewIds(p.cards, catalog, TRIAGE_SIZE * 2, {}, new Set(resume))
+          .filter((id) => {
+            const it = catalog.byId.get(id)
+            return !!it && !isTransparent(it)
+          })
+          .slice(0, TRIAGE_SIZE)
+      : []
   // Mots appris la veille : leur première révision est le rappel au réveil.
   const wake = due.filter((id) => {
     const c = p.cards.get(id)
     return !!c?.learnedAt && !c.known && memoryDay(new Date(c.learnedAt)) === memoryDay(now) - 1
   })
-  return { parts: { due, practice, resume, fresh, hot, wake, triage }, hard, goal }
+  return { parts: { due, practice, resume, fresh, hot, wake, triage }, hard, goal, maxNew, consolidation: cons }
 }
 
 async function dayCounts(now: Date): Promise<{ today?: DayStat; yesterday?: DayStat }> {
@@ -424,7 +454,8 @@ export interface Stats {
 }
 
 export async function getStats(catalog: Catalog, now = new Date()): Promise<Stats> {
-  const { cards, diff, memory } = await getProgress()
+  const progress = await getProgress()
+  const { cards, diff, memory } = progress
   const days = await db.days.toArray()
   const hard = hardIds(diff, cards, catalog)
   const dayMap = new Map(days.map((d) => [d.day, d]))
@@ -472,7 +503,7 @@ export async function getStats(catalog: Catalog, now = new Date()): Promise<Stat
   const remaining = catalog.items.length - valid.length
   const yest = new Date(now)
   yest.setDate(yest.getDate() - 1)
-  const goal = dailyGoal(dayMap.get(dayKey(now)), dayMap.get(dayKey(yest)), due, remaining, (await getSettings()).newPerDay)
+  const goal = dailyGoal(dayMap.get(dayKey(now)), dayMap.get(dayKey(yest)), due, remaining, (await getSettings()).newPerDay, holdsNewWords(consolidationOf(progress, catalog, now)))
   return {
     learned: learnedCards.length,
     mastered: byMastery.maitrise,

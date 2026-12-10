@@ -35,8 +35,10 @@ export interface DailyGoal {
   newLeft: number
   /** Taux de réussite du jour (null : pas encore de réponse). */
   success: number | null
-  /** Trop de révisions en attente : les nouveaux mots attendent. */
+  /** Trop de révisions en attente, ou mots récents à consolider : les nouveaux mots attendent. */
   paused: boolean
+  /** Les nouveaux mots attendent que les mots récents soient consolidés (core/consolidate.ts). */
+  consolidating?: boolean
   /** Plafond réduit à cause d'une veille difficile. */
   reduced: boolean
   /** Journée finie : révisions faites et plus de nouveaux mots à prendre. */
@@ -46,17 +48,28 @@ export interface DailyGoal {
 const rate = (d?: DayCounts) => (d && d.correct + d.wrong > 0 ? d.correct / (d.correct + d.wrong) : null)
 
 /**
- * `due` : révisions encore à faire aujourd'hui ; `remaining` : mots du catalogue jamais vus.
+ * `due` : révisions encore à faire aujourd'hui ; `remaining` : mots du catalogue jamais vus ;
+ * `consolidating` : des mots récents doivent être consolidés avant d'en apprendre d'autres.
  */
-export function dailyGoal(today: DayCounts | undefined, yesterday: DayCounts | undefined, due: number, remaining: number, newPerDay = DAILY_NEW): DailyGoal {
+export function dailyGoal(
+  today: DayCounts | undefined,
+  yesterday: DayCounts | undefined,
+  due: number,
+  remaining: number,
+  newPerDay = DAILY_NEW,
+  consolidating = false,
+): DailyGoal {
   const t = today ?? { learned: 0, reviewed: 0, correct: 0, wrong: 0 }
   const y = rate(yesterday)
   const reduced = y !== null && y < SUCCESS_GOAL && yesterday!.correct + yesterday!.wrong >= SUCCESS_MIN_ANSWERS
   // Plafond choisi dans Réglages (10 par défaut) ; réduit d'environ 40 % après une veille difficile.
   const newCap = reduced ? Math.min(newPerDay, Math.max(3, Math.round((newPerDay * DAILY_NEW_LOW) / DAILY_NEW))) : newPerDay
   const newDone = Math.max(0, t.learned - (t.known ?? 0))
-  const paused = due > BACKLOG
-  const newLeft = paused ? 0 : Math.max(0, Math.min(newCap - newDone, remaining))
+  const left = Math.max(0, Math.min(newCap - newDone, remaining))
+  // Pause de consolidation seulement s'il restait des nouveaux mots à prendre aujourd'hui.
+  const hold = consolidating && left > 0
+  const paused = due > BACKLOG || hold
+  const newLeft = paused ? 0 : left
   return {
     reviewsDone: t.reviewed,
     reviewsTotal: t.reviewed + due,
@@ -66,6 +79,7 @@ export function dailyGoal(today: DayCounts | undefined, yesterday: DayCounts | u
     success: rate(t),
     paused,
     reduced,
-    done: due === 0 && newLeft === 0,
+    ...(hold ? { consolidating: true } : {}),
+    done: due === 0 && newLeft === 0 && !hold,
   }
 }

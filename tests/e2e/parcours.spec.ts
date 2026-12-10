@@ -35,20 +35,32 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   await page.reload()
   expect(await bigNumber(page)).toBe(5)
 
-  // Le lendemain : la série attend la leçon du jour, qui mêle révisions et nouveaux mots.
+  // Le lendemain : la série attend la leçon du jour. Les mots d'hier passent d'abord (consolider
+  // avant d'apprendre) : pas de nouveau mot tant qu'ils ne sont pas revus.
   await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
   await page.reload()
   await expect(page.locator('.streak')).toContainText('1')
   await expect(page.locator('.streak.hot')).toHaveCount(0)
   await expect(lesson).toContainText('Leçon du jour')
-  await expect(lesson).toContainText('5 à revoir · 3 nouveaux mots')
+  await expect(lesson).toContainText('5 à revoir')
+  await expect(lesson).not.toContainText('nouveaux mots')
   await lesson.click()
   const seen = await playUntilDone(page)
-  expect(seen.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(3)
-  await expect(page.getByText(/5 mots revus · 3 nouveaux mots · 1re leçon du jour/)).toBeVisible()
+  expect(seen.filter((k) => k === 'intro').length).toBe(0)
+  await expect(page.getByText(/5 mots revus · 1re leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   await expect(page.locator('.streak.hot')).toContainText('2')
-  expect(await bigNumber(page)).toBe(8)
+
+  // Mots d'hier revus : les nouveaux mots reviennent dans la leçon suivante.
+  await page.clock.setFixedTime(new Date('2026-12-03T09:30:00'))
+  await page.reload()
+  await expect(lesson).toContainText('Encore une leçon')
+  await expect(lesson).toContainText('nouveaux mots')
+  await lesson.click()
+  const seen2 = await playUntilDone(page)
+  expect(seen2.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(2)
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  expect(await bigNumber(page)).toBeGreaterThanOrEqual(7)
 })
 
 test('quitter en pleine session puis reprendre', async ({ page }) => {
