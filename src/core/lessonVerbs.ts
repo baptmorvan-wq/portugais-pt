@@ -217,3 +217,9 @@ export function formChoices(item: DrillItem, v: VerbEntry, rng: Rng): string[] {
   for (const p of persons.slice(1)) add(cell(item.tense, p))
   return shuffle([...out.values()], rng)
 }
+
+/** La question en français, sans réseau : « Hier, je… » devient « Hier, tu… (faire le dîner) ? ». */
+export function questionFr(cue: string, gloss: string): string {
+  const asked = cue.replace(/\bje…$/, 'tu…').replace(/\bj’…$/, 'tu…').replace(/\bnous…$/, 'vous…')
+  return `${asked} (${gloss}) ?`
+}

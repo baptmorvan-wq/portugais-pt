@@ -145,9 +145,9 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
     if (await page.getByRole('heading', { name: /terminée/ }).isVisible().catch(() => false)) break
     if (!sawVerb && (await page.locator('.vq').isVisible().catch(() => false))) {
       sawVerb = true
-      // Forme jamais vue : d'abord montrée.
+      // Forme jamais vue : la question est posée tout de suite, sans exemple avant.
       await expect(page.getByText('Nouvelle forme')).toBeVisible()
-      await page.getByRole('button', { name: 'À moi' }).click()
+      await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toBeVisible()
       // Pas de micro : la même question, on choisit la forme dans la réponse écrite.
       await page.getByRole('button', { name: 'Je ne peux pas parler' }).click()
       await expect(page.getByText('Complète la réponse')).toBeVisible()

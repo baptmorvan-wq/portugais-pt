@@ -217,3 +217,11 @@ describe('paliers 5 et 6, Réponds, Change une chose', () => {
     }
   })
 })
+
+describe('Réponds : question traduite sans réseau', () => {
+  it('« je » devient « tu », « nous » devient « vous »', async () => {
+    const { questionFr } = await import('../../src/core/lessonVerbs')
+    expect(questionFr('Hier, je…', 'faire le dîner')).toBe('Hier, tu… (faire le dîner) ?')
+    expect(questionFr('Le week-end, nous…', 'aller à la plage')).toBe('Le week-end, vous… (aller à la plage) ?')
+  })
+})
