@@ -115,8 +115,12 @@ function baseType(item: Item, si: SItem, stability: number, caps: Capabilities, 
   // rotation : retrouver le mot soi-même, et le revoir dans son contexte (demande de Baptiste, 07/12).
   // Phrase à remettre en ordre : sur des mots déjà solides (elle fait surtout travailler la phrase).
   // La prononciation au micro reste un exercice à part, qui ne compte pas pour la mémoire.
+  // Un nouveau mot se termine toujours par un vrai rappel (le dire, l'écrire) : il n'est validé
+  // qu'une fois retrouvé soi-même (voir RECALL_TYPES dans core/session.ts).
   if (si.isNew) {
     if (si.correct === 0) return 'pt2fr'
+    const last = si.needed <= 1 && !si.recalled
+    if (last) return pick(opts(['say', 'say', caps.typing && 'type']), rng)
     if (si.correct === 1) return pick(opts([caps.audio && 'listen', 'fr2pt']), rng)
     return pick(opts(['fr2pt', 'say', 'say', caps.typing && 'type']), rng)
   }

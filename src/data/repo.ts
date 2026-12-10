@@ -1,4 +1,5 @@
 // Accès aux données d'apprentissage : toute la logique de persistance est ici.
+import { twinItems } from '../core/twins'
 import { db, type DayStat } from './db'
 import type { Catalog } from './catalog'
 import type { Item, Kind, Level } from '../core/types'
@@ -307,7 +308,10 @@ export function nextNewIds(cards: Map<string, CardRecord>, catalog: Catalog, n: 
     planned.add(it.id)
   }
   if (filter.theme) return eligible.slice(0, n).map((i) => i.id)
-  return interleaveThemes(eligible, n, (id) => cards.has(id) || exclude.has(id) || !catalog.byId.has(id)).map((i) => i.id)
+  // Mots appris ces derniers jours, encore fragiles : leurs jumeaux de forme attendent un peu.
+  const since = Date.now() - TWIN_DAYS * 86_400_000
+  const fragile = [...cards.values()].filter((c) => +(c.learnedAt ?? 0) >= since).map((c) => catalog.byId.get(c.id)).filter((it): it is Item => !!it)
+  return interleaveThemes(eligible, n, (id) => cards.has(id) || exclude.has(id) || !catalog.byId.has(id), fragile).map((i) => i.id)
 }
 
 /**
@@ -317,6 +321,9 @@ export function nextNewIds(cards: Map<string, CardRecord>, catalog: Catalog, n: 
 export const NON_SEMANTIC_THEMES = new Set(['ma liste', 'verbes essentiels', 'adjectifs', 'mots outils', 'faux amis'])
 const semanticThemes = (it: Item) => it.themes.filter((t) => !NON_SEMANTIC_THEMES.has(t))
 
+/** Un mot appris depuis moins de ce nombre de jours est encore fragile : pas de jumeau de forme. */
+const TWIN_DAYS = 3
+
 /** Nombre de mots qu'on accepte de « sauter » pour éviter deux mots du même thème d'affilée. */
 const LOOKAHEAD = 6
 
@@ -325,7 +332,7 @@ const LOOKAHEAD = 6
  * entre eux (interférence sémantique, Nakata & Suzuki 2019). On garde l'ordre de fréquence,
  * en ne regardant que quelques mots plus loin.
  */
-export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (id: string) => boolean = () => false): Item[] {
+export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (id: string) => boolean = () => false, fragile: Item[] = []): Item[] {
   const rest = [...candidates]
   const out: Item[] = []
   const taken = new Set<string>()
@@ -334,7 +341,11 @@ export function interleaveThemes(candidates: Item[], n: number, alreadyKnown: (i
     const recent = out.slice(-2)
     const clash = (it: Item) => recent.some((r) => semanticThemes(r).some((t) => semanticThemes(it).includes(t)))
     const window = rest.slice(0, LOOKAHEAD + 1)
-    const pickIdx = rest.indexOf(window.find((it) => ready(it) && !clash(it)) ?? window.find(ready) ?? rest[0])
+    // Jumeaux de forme (pão / pau) : jamais dans le même lot, ni juste après l'autre (voir core/twins.ts).
+    const twin = (it: Item) => [...fragile, ...out].some((o) => twinItems(o, it))
+    const pickIdx = rest.indexOf(
+      window.find((it) => ready(it) && !twin(it) && !clash(it)) ?? window.find((it) => ready(it) && !twin(it)) ?? window.find(ready) ?? rest[0],
+    )
     const [it] = rest.splice(pickIdx, 1)
     out.push(it)
     taken.add(it.id)

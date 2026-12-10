@@ -65,6 +65,10 @@ describe('« Je connais déjà »', () => {
     expect(n1.known).toBeFalsy()
     expect(peekStep(t)).toEqual({ kind: 'intro', id: 'n1' })
     t = markIntroduced(t, 'n1')
+    // Son premier exercice vient après un autre mot (la fiche n'est plus sous les yeux).
+    const between = peekStep(t)
+    expect(between).not.toEqual({ kind: 'exercise', id: 'n1' })
+    if (between.kind === 'exercise') t = answer(t, between.id, true, 1500, 'say').state
     expect(peekStep(t)).toEqual({ kind: 'exercise', id: 'n1' })
   })
 })

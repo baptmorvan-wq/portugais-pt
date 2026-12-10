@@ -2318,8 +2318,8 @@
   },
   "precisar": {
    "inf": "precisar",
-   "label": "precisar de",
-   "fr": "Avoir besoin de",
+   "label": "precisar",
+   "fr": "Avoir besoin (de)",
    "kind": "régulier",
    "group": "-ar",
    "refl": false,
@@ -3171,8 +3171,8 @@
   },
   "achar": {
    "inf": "achar",
-   "label": "achar que",
-   "fr": "Penser que / trouver que",
+   "label": "achar",
+   "fr": "Penser / trouver (que)",
    "kind": "régulier",
    "group": "-ar",
    "refl": false,
@@ -5366,8 +5366,8 @@
   },
   "lembrar": {
    "inf": "lembrar",
-   "label": "lembrar-se de",
-   "fr": "Se souvenir de",
+   "label": "lembrar-se",
+   "fr": "Se souvenir (de)",
    "kind": "régulier",
    "group": "-ar",
    "refl": true,
@@ -8904,7 +8904,7 @@
   },
   "gostar": {
    "inf": "gostar",
-   "label": "gostar de",
+   "label": "gostar",
    "fr": "Aimer (bien)",
    "kind": "régulier",
    "group": "-ar",
@@ -36170,7 +36170,7 @@
   },
   "reparar": {
    "inf": "reparar",
-   "label": "reparar em",
+   "label": "reparar",
    "fr": "Remarquer",
    "kind": "régulier",
    "group": "-ar",
