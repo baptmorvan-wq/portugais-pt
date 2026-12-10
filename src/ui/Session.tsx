@@ -35,7 +35,7 @@ import { useApp } from './context'
 import { ChoiceExercise, chosenItem, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
 import { Lottie, preloadAnim } from './Lottie'
-import { AzulejoSeal, CountUp, TileBurst, TramIcon, useMotion } from './Motion'
+import { AzulejoSeal, CountUp, TileBurst, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
 import { Drawn } from './Drawn'
 
@@ -311,14 +311,18 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           <IconClose />
         </button>
         <div className="progress-wrap">
-          <div className={`progress${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
-            <div style={{ width: `${pct}%` }} data-shine={hops % 2 ? 'a' : 'b'} className={hops ? 'shine' : ''} />
-          </div>
-          <div className="tram-rail" style={{ transform: `translateX(calc(${Math.max(pct, 9)}% - 100%))` }} aria-hidden>
-            <span key={hops} className={`tram${hops ? ' hop' : ''}${combo >= 3 ? ' hot' : ''}`}>
-              <TramIcon size={30} />
-              {combo >= 3 && <i className="spark" />}
-            </span>
+          {/* Les rails sont la barre de progression : le tram roule jusqu'à la gare. */}
+          <div className={`track${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
+            <div className="track-line">
+              <div style={{ width: `${pct}%` }} data-shine={hops % 2 ? 'a' : 'b'} className={`track-done${hops ? ' shine' : ''}`} />
+              <div className="tram-rail" style={{ transform: `translateX(calc(${Math.max(pct, 12)}% - 100%))` }} aria-hidden>
+                <span key={hops} className={`tram${hops ? ' hop' : ''}${combo >= 3 ? ' hot' : ''}`}>
+                  <Drawn name="tram" size={34} className="tram-svg" />
+                  {combo >= 3 && <i className="spark" />}
+                </span>
+              </div>
+            </div>
+            <Drawn name="station" size={28} className={`station${pct >= 100 ? ' arrived' : ''}`} />
           </div>
         </div>
         <span className="small muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 700 }}>

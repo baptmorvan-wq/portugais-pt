@@ -20,6 +20,8 @@ export interface Item {
   /** Mots proches du sens mais pas attendus : comptés justes (« presque ») avec un rappel. */
   near?: string[]
   note?: string
+  /** Autre sens courant (vrais pièges seulement, ex. pronto = aussi « prêt »). */
+  also?: { fr: string; pt?: string }
   /** Pour les formes conjuguées. */
   verb?: string
   tense?: string

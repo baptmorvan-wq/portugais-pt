@@ -39,7 +39,7 @@ BASE2 = [
 ('b.segunda', 'Lundi', 'a segunda-feira', N, 'A1', [J], 'Tenho aulas à segunda-feira.', 'J’ai cours le lundi.', 'segunda-feira', ['segunda'], 'Les jours se comptent : segunda (2e), terça (3e)… On dit souvent juste « segunda ».'),
 ('b.terca', 'Mardi', 'a terça-feira', N, 'A1', [J], 'Na terça-feira vou ao médico.', 'Mardi, je vais chez le médecin.', 'terça-feira', ['terça'], None),
 ('b.quarta', 'Mercredi', 'a quarta-feira', N, 'A1', [J], 'À quarta-feira jogo futebol.', 'Le mercredi, je joue au foot.', 'quarta-feira', ['quarta'], None),
-('b.quinta', 'Jeudi', 'a quinta-feira', N, 'A1', [J], 'Vemo-nos na quinta-feira.', 'On se voit jeudi.', 'quinta-feira', ['quinta'], 'Une « quinta » est aussi une propriété à la campagne.'),
+('b.quinta', 'Jeudi', 'a quinta-feira', N, 'A1', [J], 'Vemo-nos na quinta-feira.', 'On se voit jeudi.', 'quinta-feira', ['quinta'], None),
 ('b.sexta', 'Vendredi', 'a sexta-feira', N, 'A1', [J], 'Sexta-feira à noite saímos.', 'Vendredi soir, on sort.', 'Sexta-feira', ['sexta'], None),
 ('b.sabado', 'Samedi', 'o sábado', N, 'A1', [J], 'No sábado vou à praia.', 'Samedi, je vais à la plage.', 'sábado', [], None),
 ('b.domingo', 'Dimanche', 'o domingo', N, 'A1', [J], 'Ao domingo almoço com a família.', 'Le dimanche, je déjeune en famille.', 'domingo', [], 'Ao domingo / aos domingos = le dimanche (habitude).'),
@@ -167,7 +167,7 @@ BASE2 = [
 ('b.importante', 'Important', 'importante', A, 'A1', [AD], 'É muito importante para mim.', 'C’est très important pour moi.', 'importante', [], None),
 ('b.pior', 'Pire', 'pior', A, 'A2', [AD], 'O trânsito hoje está pior.', 'La circulation est pire aujourd’hui.', 'pior', [], None),
 ('b.outro', 'Autre', 'outro', A, 'A1', [AD], 'Queres outro café?', 'Tu veux un autre café ?', 'outro', ['outra'], None),
-('b.mesmo', 'Même', 'mesmo', A, 'A1', [AD], 'Temos o mesmo carro!', 'On a la même voiture !', 'mesmo', ['mesma'], 'À l’oral, « mesmo » = aussi « vraiment » : é mesmo bom.'),
+('b.mesmo', 'Même', 'mesmo', A, 'A1', [AD], 'Temos o mesmo carro!', 'On a la même voiture !', 'mesmo', ['mesma'], None),
 ('b.preferido', 'Préféré', 'preferido', A, 'A1', [AD], 'Qual é o teu prato preferido?', 'Quel est ton plat préféré ?', 'preferido', ['preferida', 'favorito'], None),
 ('b.sozinho', 'Seul', 'sozinho', A, 'A1', [AD], 'Moro sozinho.', 'J’habite seul.', 'sozinho', ['sozinha'], None),
 

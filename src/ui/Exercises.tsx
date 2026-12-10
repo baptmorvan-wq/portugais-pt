@@ -140,6 +140,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
           </div>
           <SentenceVerbs text={item.ex.pt} prefer={verbOf(item)} />
         </div>
+        <OtherSense item={item} />
         {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami"><Drawn name="warning" className="ic" />{item.note}</div> : <div className="note"><Drawn name="idea" className="ic" />{item.note}</div>)}
       </div>
       <div className={after.trim() || undefined} style={{ marginTop: 'auto', paddingTop: 16 }}>
@@ -173,6 +174,18 @@ function NewWordSplash() {
   )
 }
 
+/** Autre sens courant d'un mot piège (ex. pronto = aussi « prêt »), en une ligne. */
+export function OtherSense({ item }: { item: Item }) {
+  if (!item.also) return null
+  return (
+    <div className="other-sense">
+      <span className="other-sense-tag">Autre sens</span>
+      <b>{item.also.fr}</b>
+      {item.also.pt && <span className="other-sense-ex" lang="pt-PT">{item.also.pt}</span>}
+    </div>
+  )
+}
+
 // ---------------- Choix multiples ----------------
 
 export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void; onNoAudio?: () => void }) {
@@ -187,21 +200,16 @@ export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exerci
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
 
-  // Piège pour francophone : on choisit, on dit si on est sûr, puis seulement la correction.
-  const [sure, setSure] = useState<boolean | null>(null)
-  useEffect(() => setSure(null), [ex])
+  // Piège pour francophone : pas de « Tu es sûr ? » (on se sent toujours sûr une fois
+  // les choix sous les yeux). C'est le choix lui-même qui parle : tomber sur le faux ami
+  // = vraie erreur de confiance, corrigée plus fortement (effet d'hypercorrection).
   const isTrap = ex.type === 'trap'
   const choose = (c: string) => {
     if (locked || picked) return
     setPicked(c)
-    if (!isTrap) onResult({ correct: c === ex.answer, given: c })
+    onResult({ correct: c === ex.answer, given: c, confident: isTrap && !!ex.trap && c === ex.trap ? true : undefined })
   }
-  const confirm = (confident: boolean) => {
-    if (!picked || sure !== null) return
-    setSure(confident)
-    onResult({ correct: picked === ex.answer, given: picked, confident, ms: confident ? undefined : 15000 })
-  }
-  const revealed = picked && (!isTrap || sure !== null)
+  const revealed = !!picked
 
   const filled = picked && ex.sentence
   return (
@@ -259,21 +267,6 @@ export function ChoiceExercise({ ex, locked, onResult, onNoAudio }: { ex: Exerci
           )
         })}
       </div>
-      {isTrap && picked && sure === null && (
-        <>
-          <div className="ex-title" style={{ marginTop: 12 }}>
-            Tu es sûr ?
-          </div>
-          <div className="choices say-grade">
-            <button className="choice" disabled={locked} data-correct={TEST ? 'true' : undefined} onClick={() => confirm(true)}>
-              <Drawn name="sure" className="ic" />Sûr
-            </button>
-            <button className="choice" disabled={locked} onClick={() => confirm(false)}>
-              <Drawn name="unsure" className="ic" />Pas sûr
-            </button>
-          </div>
-        </>
-      )}
       {onNoAudio && !picked && !locked && (
         <div style={{ marginTop: 'auto', paddingTop: 16 }}>
           <button className="btn ghost block" onClick={onNoAudio}>
@@ -1053,6 +1046,7 @@ export function FeedbackSheet({
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
           </div>
         )}
+        {(ex.type === 'pt2fr' || ex.type === 'listen') && <OtherSense item={ex.item} />}
         {!ok && ex.type === 'trap' && ex.item.note && (
           <div className={`note faux-ami${result.confident ? ' strong' : ''}`}><Drawn name="warning" className="ic" />{ex.item.note}</div>
         )}
@@ -1123,6 +1117,7 @@ export function itemContext(item: Item, where: string): string {
     item.tense ? `Temps : ${item.tense}.` : '',
     `Exemple : « ${item.ex.pt} » = « ${item.ex.fr} ».`,
     item.note ? `Note : ${item.note}` : '',
+    item.also ? `Autre sens courant : ${item.also.fr}${item.also.pt ? ` (${item.also.pt})` : ''}` : '',
   ]
     .filter(Boolean)
     .join('\n')
