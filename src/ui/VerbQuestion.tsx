@@ -1,23 +1,27 @@
 // « Réponds » : une question entendue en portugais (O que fizeste ontem à noite?), à laquelle on
 // répond à voix haute. Le micro écoute la réponse et vérifie la forme du verbe.
+// La question est posée tout de suite (pas d'exemple avant), en une minute au plus.
+// « Je ne comprends pas la question » : traduction tout de suite, Sardi explique, puis aide si on bloque.
 // Sans micro (« Je ne peux pas parler ») : on choisit la forme dans la réponse écrite.
 // Sans son (« Je ne peux pas écouter ») : la question est écrite.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { verbData, shortTense } from '../core/verbs'
 import { diagnose, type DrillItem } from '../core/verbDrill'
-import { formChoices, saidForm } from '../core/lessonVerbs'
+import { formChoices, questionFr, saidForm } from '../core/lessonVerbs'
 import { Rating, type Grade } from '../core/srs'
 import { mulberry32 } from '../core/rng'
 import { compareSpeech } from '../core/text'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
-import { judgeSpokenAnswer } from '../platform/ai'
+import { askTutor, getAiKey, isOffline, judgeSpokenAnswer } from '../platform/ai'
 import { isPaused, pause } from '../platform/pause'
 import { AudioButton, useSpeak } from './Audio'
 import { IconMic } from './icons'
 import { MiniRow } from './Verbs'
 import { Drawn } from './Drawn'
 import { TutorButton } from './Tutor'
+import { Rich } from './Rich'
+import { Sardi } from './Sardi'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 
@@ -32,6 +36,8 @@ export interface VerbAnswer {
 
 /** Réponse juste en moins de 10 s (question écoutée comprise) : « Bien » ; plus lent : « Presque ». */
 const SLOW_MS = 10000
+/** Durée maximale de l'exercice : passé ce délai, la réponse s'affiche (sauf si l'élève est en train de parler). */
+const MAX_MS = 60000
 
 type Mode = 'mic' | 'self' | 'choice'
 
@@ -48,8 +54,16 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const [mode, setMode] = useState<Mode>(() => (isPaused('mic') ? 'choice' : sttSupported() ? 'mic' : 'self'))
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const [showQ, setShowQ] = useState(noAudio)
-  // Forme jamais vue : on montre d'abord la réponse, puis on la demande.
-  const [studying, setStudying] = useState(isNew)
+  /** Aide demandée : 1 = question traduite, 2 = début de la réponse, 3 = conjugaison montrée. */
+  const [help, setHelp] = useState<0 | 1 | 2 | 3>(0)
+  /** Explication de Sardi (en direct), ou null si Sardi n'est pas joignable. */
+  const [sardi, setSardi] = useState<string | null>(null)
+  const [elapsed, setElapsed] = useState(0)
+  const helpRef = useRef(0)
+  const moreHelp = (h: 1 | 2 | 3) => {
+    helpRef.current = h
+    setHelp(h)
+  }
   const [listening, setListening] = useState(false)
   /** Ce que la dictée entend pendant qu'on parle. */
   const [live, setLive] = useState('')
@@ -76,18 +90,45 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     if (!noAudio) void say(ph.q!).catch(() => undefined)
   }
   useEffect(() => {
-    if (studying) {
-      if (!noAudio) void say(ph.q!).then(() => say(ph.a!)).catch(() => undefined)
-    } else playQ()
+    playQ()
     t0.current = Date.now()
     return () => cancelListening()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [studying])
+  }, [])
 
   const finish = (a: VerbAnswer) => {
     setResult(a)
     setRevealed(true)
     if (!noAudio) void say(ph.a!).catch(() => undefined)
+  }
+  /** Aide reçue : la réponse ne peut plus valoir « Bien » (conjugaison vue : à revoir bientôt). */
+  const capGrade = (g: Grade): Grade => {
+    const h = helpRef.current
+    return h >= 3 ? Rating.Again : h >= 2 && g === Rating.Good ? Rating.Hard : g
+  }
+
+  // Une minute au plus : la réponse s'affiche, sans jamais couper le micro ni Sardi qui juge.
+  useEffect(() => {
+    if (revealed) return
+    const id = window.setInterval(() => setElapsed(Date.now() - t0.current), 500)
+    return () => window.clearInterval(id)
+  }, [revealed])
+  useEffect(() => {
+    if (revealed || listening || judging || elapsed < MAX_MS) return
+    setHint('Une minute est passée : voici une réponse possible.')
+    if (mode === 'self') setRevealed(true)
+    else finish({ grade: Rating.Again, ok: false, ms: elapsed, mode: mode === 'choice' ? 'choix' : 'micro' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed, listening, judging, revealed])
+
+  const notUnderstood = () => {
+    setShowQ(true)
+    moreHelp(1)
+    const key = getAiKey()
+    if (!key || isOffline()) return
+    setSardi('')
+    const ask = `Je ne comprends pas cette question : « ${ph.q} ». Traduis-la en français, puis dis en une phrase ce qu’elle me demande. Ne donne pas la réponse. Deux lignes au plus.`
+    askTutor(key, sardiContext, [{ role: 'user', text: ask }], (t) => setSardi(t)).then(setSardi, () => setSardi(null))
   }
 
   const listen = async () => {
@@ -109,7 +150,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       // C'est toujours MA phrase qui s'affiche et qui est jugée, jamais la réponse modèle à sa place.
       if (usedForm && compareSpeech(out.transcripts, [ph.a!]).score >= 0.9) {
         setOwn({ said: heard, fixed: '', note: '', same: true })
-        finish({ grade: fast ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
+        finish({ grade: capGrade(fast ? Rating.Good : Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
         return
       }
       // Phrase à moi (ex. « Não, não precisei de ajuda ») : Sardi juge si elle est valable.
@@ -119,13 +160,13 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       if (verdict?.ok) {
         setOwn({ said: heard, fixed: verdict.fixed, note: verdict.note })
         // Juste ; « Bien » seulement si la forme travaillée a été utilisée.
-        finish({ grade: usedForm && fast ? Rating.Good : Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
+        finish({ grade: capGrade(usedForm && fast ? Rating.Good : Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
         return
       }
       if (!verdict && usedForm) {
         // Sans Sardi : la forme du verbe est la bonne, mais le reste de la phrase n'a pas pu être vérifié.
         setOwn({ said: heard, fixed: '', note: 'La forme du verbe est la bonne (sans réseau, Sardi n’a pas vérifié le reste de la phrase).' })
-        finish({ grade: Rating.Hard, ok: true, ms, given: heard, mode: 'micro' })
+        finish({ grade: capGrade(Rating.Hard), ok: true, ms, given: heard, mode: 'micro' })
         return
       }
       if (verdict) {
@@ -165,7 +206,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       const d = diagnose(c.replace(/^(me|te|se|nos) /, ''), item, v, data)
       setHint(d.ok ? null : d.hint)
     }
-    finish({ grade: ok ? (ms <= SLOW_MS ? Rating.Good : Rating.Hard) : Rating.Again, ok, ms, given: c, mode: 'choix' })
+    finish({ grade: ok ? capGrade(ms <= SLOW_MS ? Rating.Good : Rating.Hard) : Rating.Again, ok, ms, given: c, mode: 'choix' })
   }
 
   const noListen = () => {
@@ -203,39 +244,55 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           Voir la question
         </button>
       )}
+      {!revealed && help === 0 && (
+        <button className="btn ghost small" onClick={notUnderstood}>
+          Je ne comprends pas la question
+        </button>
+      )}
+      {!revealed && help > 0 && (
+        <div className="vq-help" role="status">
+          <div className="vq-help-fr">{questionFr(ph.cue, ph.gloss)}</div>
+          {sardi !== null && (
+            <div className="vq-help-sardi">
+              <Sardi size={34} mood={sardi ? 'idle' : 'think'} />
+              <div className="small">{sardi ? <Rich text={sardi} /> : 'Sardi traduit…'}</div>
+            </div>
+          )}
+          {help >= 2 && (
+            <div className="vq-help-start">
+              <div lang="pt-PT" className="vq-help-gap">
+                {before}
+                <span className="gap"> </span>
+                {after}
+              </div>
+              <div className="small muted">
+                {item.inf} · {shortTense(item.tense)}
+              </div>
+            </div>
+          )}
+          {help >= 3 && <MiniRow v={v} tense={item.tense} person={item.person} />}
+          {help < 3 && (
+            <button className="btn ghost small" onClick={() => moreHelp(help === 1 ? 2 : 3)}>
+              {help === 1 ? 'Aide-moi à répondre' : 'Voir la conjugaison'}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
-
-  if (studying)
-    return (
-      <div className="vq">
-        <div className="ex-label">Nouvelle forme</div>
-        <div className="ex-title">Écoute la question et la réponse</div>
-        <div className="card vq-model">
-          <div lang="pt-PT" style={{ fontWeight: 700 }}>
-            {ph.q} {!noAudio && <AudioButton text={ph.q!} />}
-          </div>
-          <div lang="pt-PT" className="vq-answer">
-            {before}
-            <b className="vq-form">{ph.ans}</b>
-            {after} {!noAudio && <AudioButton text={ph.a!} />}
-          </div>
-          <div className="small muted">{ph.gloss}</div>
-          <MiniRow v={v} tense={item.tense} person={item.person} />
-        </div>
-        <button className="btn block" style={{ marginTop: 'auto' }} data-correct={TEST ? 'true' : undefined} onClick={() => setStudying(false)}>
-          À moi
-        </button>
-      </div>
-    )
 
   return (
     <div className="vq" data-model={TEST ? ph.a : undefined}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <div className="ex-label">Réponds</div>
+        <div className="ex-label">{isNew ? 'Nouvelle forme' : 'Réponds'}</div>
         {!revealed && <TutorButton context={`${sardiContext} En plein exercice : ne donne pas la réponse, seulement un indice si l’élève le demande.`} />}
       </div>
       <div className="ex-title">{mode === 'choice' ? 'Complète la réponse' : 'Réponds à voix haute'}</div>
+      {!revealed && (
+        <div className="vq-timer" aria-hidden="true">
+          <i style={{ width: `${Math.max(0, 100 - (elapsed / MAX_MS) * 100)}%` }} />
+        </div>
+      )}
       {question}
 
       {!revealed && mode === 'mic' && (
@@ -266,7 +323,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
               ? 'Sardi vérifie ta réponse…'
               : listening
                 ? 'Prends ton temps, puis touche « Envoyer »'
-                : 'Touche le micro et réponds par une phrase : oui, non, comme tu veux'}
+                : 'Réponds par une phrase, comme tu veux'}
           </p>
           {hint && (
             <div className="notice info drill-hint" role="status">

@@ -75,8 +75,6 @@ async function openQuestion(page: Page) {
     await page.waitForTimeout(150)
   }
   await expect(page.locator('.vq')).toBeVisible()
-  const moi = page.getByRole('button', { name: 'À moi' })
-  if (await moi.isVisible()) await moi.click()
 
 }
 
@@ -151,4 +149,42 @@ test('« Não » au lieu de « Sim » avec la bonne forme : c’est MA phrase qu
   await expect(page.locator('.own-answer')).toContainText('Autre réponse possible')
   expect(asked.length).toBe(1)
   await page.screenshot({ path: 'test-results/ma-phrase.png' })
+})
+
+test('question posée tout de suite ; « Je ne comprends pas la question » : traduction, Sardi, puis aide', async ({ page }) => {
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    const text = '**Tu es allé à la plage hier ?** On te demande ce que tu as fait hier.'
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] })}\n\n`,
+    })
+  })
+  await openQuestion(page)
+  await expect(page.getByRole('button', { name: 'À moi' })).toHaveCount(0)
+  await expect(page.locator('.vq-timer')).toBeVisible()
+  await page.getByRole('button', { name: 'Je ne comprends pas la question' }).click()
+  await expect(page.locator('.vq-help-fr')).toContainText(/(tu|vous)… \(.+\) \?/)
+  await expect(page.locator('.vq-help-sardi')).toContainText('On te demande')
+  await page.getByRole('button', { name: 'Aide-moi à répondre' }).click()
+  await expect(page.locator('.vq-help-gap .gap')).toBeVisible()
+  await page.screenshot({ path: 'test-results/je-ne-comprends-pas.png' })
+  await page.getByRole('button', { name: 'Voir la conjugaison' }).click()
+  await expect(page.locator('.vq-help .mini-row')).toBeVisible()
+  // Le micro reste là : on peut toujours répondre.
+  await expect(page.getByRole('button', { name: 'Répondre au micro' })).toBeVisible()
+})
+
+test('une minute au plus : la réponse s’affiche, mais jamais pendant qu’on parle', async ({ page }) => {
+  await page.clock.install()
+  await openQuestion(page)
+  // En train de parler : la minute passe, le micro ne coupe pas.
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await page.clock.fastForward(65000)
+  await expect(page.getByRole('button', { name: 'Envoyer' })).toBeVisible()
+  await page.getByRole('button', { name: 'Recommencer' }).click()
+  await page.clock.fastForward(2000)
+  await expect(page.getByText('Une minute est passée')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeVisible()
 })
