@@ -352,7 +352,12 @@ export function TutorSheet() {
                 </div>
                 <div ref={liveBox} className={`tutor-live${live ? '' : ' empty'}`} data-testid="dictee-direct">
                   {input.trim() && <span className="muted">{input.trim()} </span>}
-                  {live || (liveDown || !online || !key ? 'Ton texte s’écrira ici quand tu auras fini.' : 'Parle : ton texte s’écrit ici.')}
+                  {live
+                    ? // Chaque nouveau mot apparaît en bleu puis se fond dans le texte normal.
+                      live.split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? w : <span key={i} className="live-word">{w}</span>))
+                    : liveDown || !online || !key
+                      ? 'Ton texte s’écrira ici quand tu auras fini.'
+                      : 'Parle : ton texte s’écrit ici.'}
                   {voice === 'rec' && live && <span className="tutor-caret" aria-hidden />}
                 </div>
               </div>
