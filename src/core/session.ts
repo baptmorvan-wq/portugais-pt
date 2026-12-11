@@ -42,6 +42,8 @@ export interface SItem {
   known?: boolean
   /** Nouveau mot retrouvé de mémoire au moins une fois (dit, écrit ou nommé), pas seulement reconnu. */
   recalled?: boolean
+  /** Retrouvé grâce à un indice (une lettre) : pas su, noté « Difficile » au mieux. */
+  hinted?: boolean
 }
 
 export interface SessionState {
@@ -369,7 +371,15 @@ export interface AnswerEffect {
   finished?: SItem
 }
 
-export function answer(s: SessionState, id: string, correct: boolean, ms: number, exType?: string): AnswerEffect {
+/**
+ * `hints` : indices utilisés à l'exercice Écrire. Un indice : le mot est retrouvé mais pas su
+ * (il revient une fois de plus dans la séance, ne compte pas comme rappel, note « Difficile » au mieux).
+ * Deux indices ou plus : il compte comme raté (voir core/hint.ts).
+ */
+export function answer(s: SessionState, id: string, correct: boolean, ms: number, exType?: string, hints = 0): AnswerEffect {
+  // « Je connais déjà » confirmé seulement par un vrai rappel, sans aide.
+  if (correct && (hints >= 2 || (hints === 1 && s.items.find((i) => i.id === id)?.known))) correct = false
+  const helped = correct && hints === 1
   let next = tick(s)
   let finished: SItem | undefined
   next = update(next, id, (i) => {
@@ -381,7 +391,14 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
       firstMs: first ? ms : i.firstMs,
       firstType: first ? exType : i.firstType,
     }
-    if (correct) {
+    if (helped) {
+      // Trouvé avec une lettre : compte pour la progression, mais il faudra le retrouver encore une fois seul.
+      u.correct += 1
+      u.hinted = true
+      u.cooldown = COOLDOWN_OK
+      // Garde-fou : à force de réussites avec aide, le mot finit quand même par sortir de la séance.
+      if (u.correct >= MAX_NEW_CORRECT + 1) u.needed = Math.max(0, u.needed - 1)
+    } else if (correct) {
       u.correct += 1
       u.needed = Math.max(0, u.needed - 1)
       u.cooldown = COOLDOWN_OK + Math.min(u.correct, 3)
@@ -396,7 +413,7 @@ export function answer(s: SessionState, id: string, correct: boolean, ms: number
     if (!correct && i.known) {
       return { ...sitem(id, true), introduced: false }
     }
-    if (correct && exType && RECALL_TYPES.has(exType)) u.recalled = true
+    if (correct && !helped && exType && RECALL_TYPES.has(exType)) u.recalled = true
     // Nouveau mot reconnu mais jamais retrouvé de mémoire : encore un exercice, où il faut le dire ou l'écrire.
     if (u.needed === 0 && u.isNew && !u.known && !u.recalled && exType && u.correct < MAX_NEW_CORRECT) u.needed = 1
     if (u.needed === 0) {

@@ -126,6 +126,7 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
       errors: si.errors,
       ms: si.firstMs ?? 5000,
       recall: ['fr2pt', 'type', 'order', 'say', 'image'].includes(si.firstType ?? ''),
+      hinted: si.hinted,
     })
     let next = applyGrade(rec, grade, now)
     await db.reviews.add({ itemId: si.id, at: now, rating: grade, state: rec.fsrs.state })

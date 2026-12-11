@@ -38,6 +38,7 @@ import { Lottie, preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
 import { Drawn } from './Drawn'
+import { hintLevel, hintPoints } from '../core/hint'
 
 interface Props {
   initial: SessionState
@@ -138,7 +139,24 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   }, [exercise])
 
   /** Points, série de bonnes réponses et sons (même habillage pour les mots et les verbes). */
-  const award = (correct: boolean, near = false) => {
+  const award = (correct: boolean, near = false, hints = 0) => {
+      if (correct && hints > 0) {
+        // Trouvé avec un indice : moins de pastéis (5, puis 2), et la série ne grandit pas.
+        // Avec plusieurs indices, le mot n'était pas su : la série s'arrête, sans son d'erreur.
+        const pts = hintPoints(hints)
+        if (hints === 1) stats.current.correct++
+        else {
+          stats.current.wrong++
+          setCombo(0)
+        }
+        setXp((x) => x + pts)
+        setXpFloat({ pts, key: Date.now() })
+        setHops((h) => h + 1)
+        stats.current.xp += pts
+        if (settings.sound) sfx.almost()
+        if (settings.haptics) haptic('almost')
+        return
+      }
       if (correct) {
         stats.current.correct++
         const c = combo + 1
@@ -170,10 +188,13 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       if (!exercise) return
       const ms = r.ms ?? Date.now() - shownAt.current
       setResult(r)
-      award(r.correct, r.quality === 'near')
+      award(r.correct, r.quality === 'near', r.hints ?? 0)
+      // Deux indices ou plus : le mot compte comme raté pour la mémoire (voir core/hint.ts).
+      const hints = r.hints ?? 0
+      const known = r.correct && hintLevel(hints) !== 'heavy'
       // Prononciation au micro : un objectif à part, qui ne compte pas pour la mémoire du mot.
       const neutral = exercise.type === 'speak'
-      const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type)
+      const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type, hints)
       // La réponse est enregistrée tout de suite : on sauvegarde aussi l'état qui en tient compte,
       // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
       saveSession(eff.state).catch((e) => setError(String(e)))
@@ -182,9 +203,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       let wrong: Wrong | null = null
       try {
         const practice = neutral || isPractice(state, exercise.item.id)
-        const undo = await recordAnswer(exercise.item.id, exercise.type, r.correct, ms, r.given, new Date(), practice)
+        const undo = await recordAnswer(exercise.item.id, exercise.type, known, ms, r.given, new Date(), practice)
         // Une erreur que l'on n'a pas jugée soi-même peut être une erreur de manip ou un micro qui a mal compris.
-        if (!r.correct && !r.selfAssessed) wrong = { undo, before: state, id: exercise.item.id, type: exercise.type }
+        if (!r.correct && !r.selfAssessed && !r.gaveUp) wrong = { undo, before: state, id: exercise.item.id, type: exercise.type }
         if (!('finished' in eff) || !eff.finished) {
           // rien à enregistrer de plus
         } else if (practice) {
@@ -239,7 +260,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   // Avance automatiquement après une bonne réponse (réglage).
   useEffect(() => {
-    if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed) return
+    if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed || result.hints) return
     // Jamais quand il y a quelque chose à lire : remarque (accents, faute de frappe), phrase complète ou note.
     if (result.quality === 'accents' || result.quality === 'typo' || result.quality === 'near' || exercise?.item.note || ['cloze', 'conj', 'order'].includes(exercise?.type ?? '')) return
     const t = setTimeout(next, 1100)
@@ -400,7 +421,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           </div>
         )}
       </div>
-      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} onUndo={!result.correct && !result.selfAssessed ? undoWrong : undefined} chosen={chosenItem(exercise, result.given, catalog.items)} />}
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} onUndo={!result.correct && !result.selfAssessed && !result.gaveUp ? undoWrong : undefined} chosen={chosenItem(exercise, result.given, catalog.items)} />}
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">

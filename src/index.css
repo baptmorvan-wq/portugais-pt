@@ -1160,3 +1160,73 @@ select {
   font: inherit;
   cursor: pointer;
 }
+
+/* Indice progressif (exercice Écrire) : une case par lettre, les lettres dévoilées apparaissent une à une. */
+.hint-pattern {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.hint-cell {
+  width: 22px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-bottom: 3px solid var(--line);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+}
+.hint-cell.on:not(.fixed) {
+  border-bottom-color: var(--sun, #f2b632);
+  animation: hint-pop 0.35s ease-out;
+}
+.hint-cell.fixed {
+  border-bottom-color: transparent;
+  color: var(--muted, inherit);
+  width: auto;
+  min-width: 14px;
+}
+.hint-gap {
+  width: 12px;
+}
+.hint-sep {
+  font-weight: 800;
+  font-size: 20px;
+  align-self: center;
+}
+@keyframes hint-pop {
+  from {
+    transform: translateY(6px) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.no-anim .hint-cell.on {
+  animation: none;
+}
+.type-help {
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.hint-dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 8px;
+}
+.hint-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.hint-dots i.used {
+  opacity: 0.15;
+}
