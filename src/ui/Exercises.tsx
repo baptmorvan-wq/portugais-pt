@@ -17,6 +17,7 @@ import { useMotion } from './Motion'
 import { haptic, sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
 import { Drawn, Picture } from './Drawn'
+import { hintText } from '../core/hint'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -34,6 +35,10 @@ export interface Result {
   ms?: number
   /** Piège pour francophone : la réponse a été donnée avec assurance. */
   confident?: boolean
+  /** Indices utilisés (exercice écrit) : un mot trouvé avec aide n'est pas su. */
+  hints?: number
+  /** « Je ne sais pas » : réponse montrée tout de suite, sans deviner. */
+  gaveUp?: boolean
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -586,26 +591,51 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
   const [done, setDone] = useState(false)
   // Caractères spéciaux rangés derrière un bouton : ils ne s'affichent que si on en a besoin.
   const [accents, setAccents] = useState(false)
+  // Indice progressif : une lettre de plus à chaque appui, jamais le mot entier (voir core/hint.ts).
+  const [hints, setHints] = useState(0)
+  const plan = ex.hint
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => {
     setValue('')
     setDone(false)
     setAccents(false)
+    setHints(0)
   }, [ex])
   const check = () => {
     if (!value.trim()) return
     const m = matchAnswer(value, ex.accepted, ex.others, ex.near)
     setDone(true)
     // « Presque » : compté juste, mais noté « Difficile » pour revoir le mot attendu plus tôt.
-    onResult({ correct: m.ok, given: value, quality: m.quality, near: m.near, ...(m.quality === 'near' ? { ms: NEAR_MS } : {}) })
+    const slow = m.quality === 'near' || (m.ok && hints > 0)
+    onResult({ correct: m.ok, given: value, quality: m.quality, near: m.near, ...(slow ? { ms: NEAR_MS } : {}), ...(hints ? { hints } : {}) })
   }
+  const giveUp = () => {
+    setDone(true)
+    onResult({ correct: false, gaveUp: true, ...(hints ? { hints } : {}) })
+  }
+  const cells = plan && hints > 0 ? plan.steps[Math.min(hints, plan.max) - 1] : null
   return (
     <>
       <div className="ex-label">{TYPE_LABEL.type}</div>
       <div className="ex-title">{ex.prompt}</div>
-      <div className="prompt-word" style={{ marginBottom: 16 }}>
+      <div className="prompt-word" style={{ marginBottom: cells ? 8 : 16 }}>
         {ex.item.fr}
       </div>
+      {cells && (
+        <div className="hint-pattern" lang="pt-PT" aria-label={`Indice : ${hintText(cells)}`} data-hint={TEST ? hintText(cells) : undefined}>
+          {cells.map((c, i) =>
+            !c.letter && c.shown && !/\p{L}/u.test(c.ch) ? (
+              <span key={`${hints}-${i}`} className={c.ch === ' ' ? 'hint-gap' : 'hint-sep'} aria-hidden="true">
+                {c.ch === ' ' ? '' : c.ch}
+              </span>
+            ) : (
+              <span key={`${hints}-${i}`} className={`hint-cell${c.shown ? ' on' : ''}${c.letter ? '' : ' fixed'}`} aria-hidden="true">
+                {c.shown ? c.ch : ''}
+              </span>
+            ),
+          )}
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -656,6 +686,30 @@ export function TypeExercise({ ex, locked, onResult }: { ex: Exercise; locked: b
         </div>
         )}
       </form>
+      <div className="row type-help">
+        {plan && plan.max > 0 && (
+          <button
+            type="button"
+            className="btn ghost small"
+            disabled={done || locked || hints >= plan.max}
+            onClick={() => {
+              setHints((h) => Math.min(h + 1, plan.max))
+              ref.current?.focus()
+            }}
+            aria-label={`Indice, une lettre (${plan.max - hints} restant${plan.max - hints > 1 ? 's' : ''})`}
+          >
+            Indice
+            <span className="hint-dots" aria-hidden="true">
+              {Array.from({ length: plan.max }, (_, i) => (
+                <i key={i} className={i < hints ? 'used' : ''} />
+              ))}
+            </span>
+          </button>
+        )}
+        <button type="button" className="btn ghost small" disabled={done || locked} onClick={giveUp}>
+          Je ne sais pas
+        </button>
+      </div>
       <div style={{ marginTop: 'auto', paddingTop: 16 }}>
         <button className="btn block" disabled={!value.trim() || done || locked} onClick={check}>
           Vérifier
@@ -988,7 +1042,19 @@ export function FeedbackSheet({
         <div className="row spread">
           <h3>
           {ok ? <Lottie name="star" size={46} className="sheet-icon" /> : <Drawn name="ko" size={46} className="sheet-icon ko pop" />}
-          {ok ? (result.quality === 'near' ? 'Presque !' : praise) : result.confident ? 'Piège classique !' : result.selfAssessed ? 'Il reviendra bientôt' : 'Pas tout à fait'}
+          {ok
+            ? result.quality === 'near'
+              ? 'Presque !'
+              : result.hints
+                ? result.hints > 1
+                  ? 'Trouvé avec des indices'
+                  : 'Trouvé avec un indice'
+                : praise
+            : result.confident
+              ? 'Piège classique !'
+              : result.selfAssessed || result.gaveUp
+                ? 'Il reviendra bientôt'
+                : 'Pas tout à fait'}
         </h3>
           <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>

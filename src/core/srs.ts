@@ -51,10 +51,17 @@ export interface Outcome {
   ms: number
   /** Le mot a dû être produit (écrit, dit, construit) et pas seulement reconnu. */
   recall?: boolean
+  /** Retrouvé grâce à un indice pendant la session : jamais mieux que « Difficile ». */
+  hinted?: boolean
 }
 
 /** Traduit le comportement pendant la session en note FSRS. */
 export function gradeFromOutcome(isNew: boolean, o: Outcome): Grade {
+  const g = gradeRaw(isNew, o)
+  return o.hinted && g > Rating.Hard ? Rating.Hard : g
+}
+
+function gradeRaw(isNew: boolean, o: Outcome): Grade {
   if (isNew) {
     if (o.errors === 0) return Rating.Good
     if (o.errors === 1) return Rating.Hard

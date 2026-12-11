@@ -4,6 +4,7 @@ import type { SItem } from './session'
 import { type Rng, pick, shuffle } from './rng'
 import { normalize, stripAccents, tokenize } from './text'
 import { imageOf, trapOf } from './images'
+import { hintPlan, type HintPlan } from './hint'
 
 export interface Capabilities {
   audio: boolean
@@ -35,6 +36,8 @@ export interface Exercise {
   image?: string
   /** Faux ami : le sens qu'un francophone devine à tort. */
   trap?: string
+  /** Indices progressifs propres à ce mot (exercice écrit). */
+  hint?: HintPlan
 }
 
 const PROMPTS: Record<ExerciseType, string> = {
@@ -301,7 +304,7 @@ export function buildExercise(
       return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
     }
     case 'type':
-      return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers), near: item.near ?? [] }
+      return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers), near: item.near ?? [], hint: hintPlan(item, pool) }
     case 'speak':
     case 'say':
       return { ...base, answer: item.pt }
