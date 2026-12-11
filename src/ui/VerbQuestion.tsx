@@ -7,7 +7,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { verbData, shortTense } from '../core/verbs'
 import { diagnose, type DrillItem } from '../core/verbDrill'
-import { formChoices, questionFr, saidForm } from '../core/lessonVerbs'
+import { formChoices, heardOtherForm, questionFr, saidForm } from '../core/lessonVerbs'
+import { resolveSlips, type VerbSlip } from '../core/verbSlips'
+import type { CardResult } from './slips'
 import { Rating, type Grade } from '../core/srs'
 import { mulberry32 } from '../core/rng'
 import { compareSpeech } from '../core/text'
@@ -32,6 +34,10 @@ export interface VerbAnswer {
   given?: string
   /** micro (reconnaissance vocale), choix (sans micro) ou auto (jugé soi-même). */
   mode: 'micro' | 'choix' | 'auto'
+  /** Note de la carte travaillée si elle diffère de la réponse (faute ailleurs que dans le verbe) ; null = ne pas la noter. */
+  card?: CardResult | null
+  /** Verbes mal conjugués dans la phrase dite (comptés dans la section Verbes). */
+  slips?: VerbSlip[]
 }
 
 /** Réponse juste en moins de 10 s (question écoutée comprise) : « Bien » ; plus lent : « Presque ». */
@@ -197,7 +203,19 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     if (verdict) {
       setOwn({ said, fixed: verdict.fixed, note: verdict.note })
       setHint(verdict.note || null)
-      finish({ grade: Rating.Again, ok: false, ms, given: said, mode: 'micro' })
+      // Où est la faute ? Un verbe mal conjugué compte contre ce verbe et ce temps ; une faute
+      // de vocabulaire ou d'article ne pénalise pas la forme travaillée.
+      const slips = resolveSlips(verdict.verbs, data)
+      const otherForm = !usedForm && !!heardOtherForm(transcripts, v, ph.ans)
+      const onTarget = otherForm || slips.some((s) => s.inf === item.inf)
+      const card: CardResult | null = onTarget
+        ? { grade: Rating.Again, ok: false }
+        : usedForm
+          ? { grade: capGrade(Rating.Hard), ok: true }
+          : verdict.fault === 'autre'
+            ? null
+            : { grade: Rating.Again, ok: false }
+      finish({ grade: Rating.Again, ok: false, ms, given: said, mode: 'micro', card, slips })
       return
     }
     // Sardi ne peut pas juger (pas de réseau ou pas de clé) : l'élève juge lui-même sa réponse.
@@ -450,6 +468,17 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
             {item.inf} · {shortTense(item.tense)}
           </div>
           <MiniRow v={v} tense={item.tense} person={item.person} />
+          {result?.slips
+            ?.filter((s) => !(s.inf === item.inf && s.tense === item.tense && s.person === item.person) && data.verbs[s.inf])
+            .slice(0, 2)
+            .map((s) => (
+              <div key={`${s.inf}${s.tense}${s.person}`} className="vq-slip">
+                <div className="small muted" style={{ textAlign: 'center', marginTop: 8 }}>
+                  {s.inf} · {shortTense(s.tense)}
+                </div>
+                <MiniRow v={data.verbs[s.inf]} tense={s.tense} person={s.person} />
+              </div>
+            ))}
         </div>
       )}
 

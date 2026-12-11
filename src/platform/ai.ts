@@ -1,6 +1,9 @@
 // Petit tuteur IA : Gemini (Google), clé gratuite créée par l'utilisateur.
 // La clé reste sur l'appareil ; les questions partent directement chez Google.
 
+import { verbData } from '../core/verbs'
+import { slipTenses } from '../core/verbSlips'
+
 export interface ChatMsg {
   role: 'user' | 'model'
   text: string
@@ -208,6 +211,10 @@ export interface SpokenVerdict {
   fixed: string
   /** Une phrase courte en français pour l'élève. */
   note: string
+  /** Nature de la faute principale : conjugaison, autre chose (vocabulaire, article…), ou aucune. */
+  fault?: 'verbe' | 'autre' | 'aucune'
+  /** Verbes mal conjugués, tels que Sardi les décrit (vérifiés ensuite par resolveSlips). */
+  verbs?: unknown[]
 }
 
 export const JUDGE_PROMPT = `Tu corriges la réponse ORALE d'un élève francophone (niveau A2) qui apprend le portugais du Portugal (pt-PT).
@@ -219,17 +226,26 @@ Compte la réponse JUSTE (ok = true) si :
 Sois indulgent avec : accents, ponctuation, majuscules, hésitations (« hum », « euh », mots répétés), un mot visiblement mal transcrit par la dictée quand le reste montre ce que l'élève a voulu dire.
 Compte FAUX (ok = false) : une réponse hors sujet, en français, incompréhensible, ou avec une vraie faute de grammaire (mauvaise personne, mauvais temps, ser/estar, accord faux).
 Une forme seulement brésilienne (gérondif « estou fazendo », « você » en tutoiement…) : ok = true, mais signale-la dans la remarque avec la forme du Portugal.
+Verbes : liste chaque verbe MAL CONJUGUÉ dans la réponse de l'élève (mauvais temps, mauvaise personne, forme qui n'existe pas comme « fazi » ou « di »). N'y mets PAS : un autre temps correct qui répond aussi à la question (« fui » au lieu de « ia » si ça a du sens), le choix d'un autre verbe (ser/estar, saber/conhecer : c'est du vocabulaire), une erreur d'article, d'accord de nom, de préposition ou d'accent, ni un mot mal transcrit par la dictée.
 Réponds UNIQUEMENT avec ce JSON :
-{"ok": true ou false, "corrige": "la phrase de l'élève corrigée en pt-PT, avec accents et ponctuation (chaîne vide si elle était déjà juste)", "remarque": "une phrase courte en français, bienveillante : ce qui va, ou la faute à corriger"}`
+{"ok": true ou false, "corrige": "la phrase de l'élève corrigée en pt-PT, avec accents et ponctuation (chaîne vide si elle était déjà juste)", "remarque": "une phrase courte en français, bienveillante : ce qui va, ou la faute à corriger", "faute": "verbe" (conjugaison) ou "autre" ou "aucune", "verbes": [{"dit": "forme dite", "correct": "forme juste dans cette phrase", "infinitif": "infinitif", "temps": "un des temps de la liste", "personne": "eu, tu, ele, nós ou eles"}] (liste vide si aucun)}`
 
 /** Lit le JSON renvoyé par Sardi (parfois entouré de ```json). */
 export function parseVerdict(raw: string): SpokenVerdict | null {
   const m = raw.match(/\{[\s\S]*\}/)
   if (!m) return null
   try {
-    const d = JSON.parse(m[0]) as { ok?: unknown; corrige?: unknown; remarque?: unknown }
+    const d = JSON.parse(m[0]) as { ok?: unknown; corrige?: unknown; remarque?: unknown; faute?: unknown; verbes?: unknown }
     if (typeof d.ok !== 'boolean') return null
-    return { ok: d.ok, fixed: typeof d.corrige === 'string' ? d.corrige.trim() : '', note: typeof d.remarque === 'string' ? d.remarque.trim() : '' }
+    const fault = d.faute === 'verbe' || d.faute === 'autre' || d.faute === 'aucune' ? d.faute : undefined
+    return {
+      ok: d.ok,
+      fixed: typeof d.corrige === 'string' ? d.corrige.trim() : '',
+      note: typeof d.remarque === 'string' ? d.remarque.trim() : '',
+      ...(fault ? { fault } : {}),
+      // Une réponse juste n'a pas de verbe mal conjugué.
+      verbs: !d.ok && Array.isArray(d.verbes) ? d.verbes : [],
+    }
   } catch {
     return null
   }
@@ -247,11 +263,12 @@ export async function judgeSpokenAnswer(q: { question: string; model: string; sa
     `Question : ${q.question}`,
     `Réponse modèle (un exemple parmi d'autres) : ${q.model}`,
     `Réponse de l'élève (dictée) : ${q.said}`,
+    `Temps possibles pour « verbes » : ${slipTenses(verbData()).join(' ; ')}`,
   ]
     .filter(Boolean)
     .join('\n')
   try {
-    const raw = await generate(key, JUDGE_PROMPT, [{ role: 'user', parts: [{ text }] }], { temperature: 0, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
+    const raw = await generate(key, JUDGE_PROMPT, [{ role: 'user', parts: [{ text }] }], { temperature: 0, maxOutputTokens: 500, responseMimeType: 'application/json' }, () => undefined)
     return parseVerdict(raw)
   } catch {
     return null
