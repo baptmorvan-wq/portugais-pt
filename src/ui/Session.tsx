@@ -22,9 +22,10 @@ import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { FlashQ } from '../core/lessonVerbs'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, recordVerbCard, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
 import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
 import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
+import { recordVerbAnswer } from './slips'
 import { Flash, flashPoints, type FlashScore } from './Flash'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
@@ -296,7 +297,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const onVerbDone = async (index: number, e: Extract<LessonExtra, { kind: 'verb' }>, a: VerbAnswer) => {
     award(a.ok)
     try {
-      await recordVerbCard(e.item.cardId, a.grade, a.ok, new Date(), { mode: a.mode === 'choix' ? 'choix' : 'oral', tense: e.item.tense, given: a.given, ms: a.ms })
+      await recordVerbAnswer(e.item, a, catalog.items, a.mode === 'choix' ? 'choix' : 'oral')
     } catch (err) {
       setError('Erreur d’enregistrement : ' + String(err))
     }

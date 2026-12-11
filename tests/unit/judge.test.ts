@@ -7,6 +7,7 @@ describe('verdict de Sardi sur une réponse libre', () => {
       ok: true,
       fixed: 'Não, estava no trabalho.',
       note: 'Très bien.',
+      verbs: [],
     })
   })
   it('refuse une réponse illisible', () => {

@@ -21,7 +21,8 @@ import { mulberry32, shuffle } from '../core/rng'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, useSpeak } from './Audio'
-import { VerbQuestion } from './VerbQuestion'
+import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
+import { recordVerbAnswer } from './slips'
 import { Flash, type FlashScore } from './Flash'
 import { flashQuestions, knownVerbs } from '../core/lessonVerbs'
 import { isPaused, pause } from '../platform/pause'
@@ -342,8 +343,10 @@ function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { it
   const item = items[i]
   const done = i >= items.length
 
-  const next = async (grade: Grade, ok: boolean, ms: number) => {
-    await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
+  const { catalog } = useApp()
+  const next = async (grade: Grade, ok: boolean, ms: number, a?: VerbAnswer) => {
+    if (a) await recordVerbAnswer(item, a, catalog.items, mode)
+    else await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
     const tw = ok ? maybeTwist(item, tenses) : null
     if (tw) setItems((l) => [...l.slice(0, i + 1), tw, ...l.slice(i + 1)])
     setResults((r) => [...r, ok])
@@ -387,7 +390,7 @@ function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { it
         ))}
       </div>
       {item.reply && mode === 'oral' && item.phrase?.q && item.phrase.a ? (
-        <VerbQuestion key={i} item={item} onDone={(a) => void next(a.grade, a.ok, a.ms)} />
+        <VerbQuestion key={i} item={item} onDone={(a) => void next(a.grade, a.ok, a.ms, a)} />
       ) : (
         <DrillCard
           key={`${i}-${mode}`}

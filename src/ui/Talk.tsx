@@ -15,6 +15,10 @@ import { AudioButton, useSpeak } from './Audio'
 import { IconBack, IconMic } from './icons'
 import { HapticTap } from './Haptic'
 import { Drawn } from './Drawn'
+import { MiniRow } from './Verbs'
+import { recordSlips } from './slips'
+import { resolveSlips, type VerbSlip } from '../core/verbSlips'
+import { shortTense, verbData } from '../core/verbs'
 
 export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
   const { catalog } = useApp()
@@ -56,8 +60,10 @@ interface Line {
 }
 
 export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBack: () => void }) {
-  const { settings } = useApp()
+  const { settings, catalog } = useApp()
   const say = useSpeak()
+  /** Verbes mal conjugués dans ma dernière réponse : leur conjugaison s'affiche sous la correction. */
+  const [slips, setSlips] = useState<VerbSlip[]>([])
   const [turn, setTurn] = useState(0)
   const [mine, setMine] = useState<Line[]>([])
   const [showFr, setShowFr] = useState(false)
@@ -200,6 +206,10 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     if (verdict) {
       // Faux tout de suite (pas de « Réessaie ») : la bonne réponse s'affiche.
       setSpeechMsg(`« ${heard} » : ${verdict.note}${verdict.fixed ? ` On dirait : « ${verdict.fixed} ».` : ''}`)
+      // Un verbe mal conjugué compte comme une erreur sur ce verbe et ce temps (section Verbes).
+      const found = resolveSlips(verdict.verbs, verbData())
+      setSlips(found)
+      void recordSlips(found, catalog.items).catch(() => undefined)
       setPicked(-1)
       if (settings.sound) sfx.wrong()
       if (settings.haptics) haptic('wrong')
@@ -218,6 +228,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
     setPicked(null)
     setOptFr(false)
     setSpeechMsg(null)
+    setSlips([])
     setTurn((n) => n + 1)
   }
 
@@ -332,6 +343,14 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
             )}
             {judging && <div className="notice small">Sardi vérifie ta réponse…</div>}
             {speechMsg && <div className="notice small">{speechMsg}</div>}
+            {slips.slice(0, 2).map((s) => (
+              <div key={`${s.inf}${s.tense}${s.person}`} className="vq-slip">
+                <div className="small muted" style={{ textAlign: 'center' }}>
+                  {s.inf} · {shortTense(s.tense)}
+                </div>
+                <MiniRow v={verbData().verbs[s.inf]} tense={s.tense} person={s.person} />
+              </div>
+            ))}
             {picked !== null && (
               <button className="btn block" onClick={continueTurn}>
                 Continuer
