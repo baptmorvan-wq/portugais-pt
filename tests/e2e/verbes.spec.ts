@@ -9,6 +9,8 @@ test.beforeEach(async ({ page }) => {
 
 /** Marque des verbes comme appris directement dans la base locale. */
 async function learn(page: Page, ids: string[]) {
+  // Attendre que l'app ait créé sa base : sinon on ouvre une base vide, sans table « cards ».
+  await page.getByRole('button', { name: 'Verbes' }).waitFor()
   await page.evaluate(async (ids) => {
     const db: IDBDatabase = await new Promise((res, rej) => {
       const r = indexedDB.open('portugais-pt')
@@ -201,6 +203,16 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await expect(page.locator('.flash .vq-text')).toBeVisible()
   await page.locator('.flash .vq-text .gw').first().click()
   await expect(page.locator('.flash .gloss-pop')).toBeVisible()
+  // Chaque mot touché a une vraie traduction, le verbe conjugué compris (« fiz : j'ai fait »).
+  const words = page.locator('.flash .vq-text .gw')
+  await words.first().click()
+  for (let i = 0; i < (await words.count()); i++) {
+    await words.nth(i).click()
+    await expect(page.locator('.flash .gloss-pop')).toBeVisible()
+    await expect(page.locator('.flash .gloss-pop')).not.toContainText(' : —')
+    if (i === 1) await page.screenshot({ path: 'test-results/eclair-verbe-traduit.png' })
+    await words.nth(i).click()
+  }
   await page.screenshot({ path: 'test-results/eclair-reponse.png' })
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.locator('.flash .vq-text')).toHaveCount(0)

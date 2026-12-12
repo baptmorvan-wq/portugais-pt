@@ -136,6 +136,12 @@ for f in forms:
     assert w in allf or ' ' in w or '-' in w, (f['verb'], f['pt'])
 from phrases_verbes import build as build_phrases, LEVELS, STRUCTURES
 phrase_texts = build_phrases(verbs)
+# Traduction française de chaque forme (« levei » → « j'ai emporté / j'ai emmené »), pour le mot touché.
+with open(os.path.join(os.path.dirname(__file__), 'verbes_fr.json'), encoding='utf-8') as fh:
+    verbs_fr = json.load(fh)
+for inf, v in verbs.items():
+    assert inf in verbs_fr, f'Sens français manquant pour {inf} : ajouter dans content/verbes_fr.py puis lancer scripts/gen_verbes_fr.py'
+    v['frForms'] = verbs_fr[inf]
 paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
 dump('paradigmes.json', paradigms)
 dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,

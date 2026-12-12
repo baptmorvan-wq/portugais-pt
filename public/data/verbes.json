@@ -674,6 +674,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je mettrais / je poserais",
+     "tu mettrais / tu poserais",
+     "il/elle mettrait / il/elle poserait",
+     "nous mettrions / nous poserions",
+     "ils/elles mettraient / ils/elles poseraient"
+    ],
+    "Futur": [
+     "je mettrai / je poserai",
+     "tu mettras / tu poseras",
+     "il/elle mettra / il/elle posera",
+     "nous mettrons / nous poserons",
+     "ils/elles mettront / ils/elles poseront"
+    ],
+    "Imparfait": [
+     "je mettais / je posais",
+     "tu mettais / tu posais",
+     "il/elle mettait / il/elle posait",
+     "nous mettions / nous posions",
+     "ils/elles mettaient / ils/elles posaient"
+    ],
+    "Impératif": [
+     null,
+     "mets ! / pose !",
+     "mettez ! / posez !",
+     "mettons ! / posons !",
+     "mettez ! / posez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai mis / j'ai posé",
+     "tu as mis / tu as posé",
+     "il/elle a mis / il/elle a posé",
+     "nous avons mis / nous avons posé",
+     "ils/elles ont mis / ils/elles ont posé"
+    ],
+    "Présent": [
+     "je mets / je pose",
+     "tu mets / tu poses",
+     "il/elle met / il/elle pose",
+     "nous mettons / nous posons",
+     "ils/elles mettent / ils/elles posent"
+    ],
+    "Subjonctif futur": [
+     "quand je mettrai / quand je poserai",
+     "quand tu mettras / quand tu poseras",
+     "quand il/elle mettra / quand il/elle posera",
+     "quand nous mettrons / quand nous poserons",
+     "quand ils/elles mettront / quand ils/elles poseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je mettais / si je posais",
+     "si tu mettais / si tu posais",
+     "s'il/elle mettait / s'il/elle posait",
+     "si nous mettions / si nous posions",
+     "s'ils/elles mettaient / s'ils/elles posaient"
+    ],
+    "Subjonctif présent": [
+     "que je mette / que je pose",
+     "que tu mettes / que tu poses",
+     "qu'il/elle mette / qu'il/elle pose",
+     "que nous mettions / que nous posions",
+     "qu'ils/elles mettent / qu'ils/elles posent"
+    ]
    }
   },
   "fazer": {
@@ -1289,6 +1354,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je ferais",
+     "tu ferais",
+     "il/elle ferait",
+     "nous ferions",
+     "ils/elles feraient"
+    ],
+    "Futur": [
+     "je ferai",
+     "tu feras",
+     "il/elle fera",
+     "nous ferons",
+     "ils/elles feront"
+    ],
+    "Imparfait": [
+     "je faisais",
+     "tu faisais",
+     "il/elle faisait",
+     "nous faisions",
+     "ils/elles faisaient"
+    ],
+    "Impératif": [
+     null,
+     "fais !",
+     "faites !",
+     "faisons !",
+     "faites !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai fait",
+     "tu as fait",
+     "il/elle a fait",
+     "nous avons fait",
+     "ils/elles ont fait"
+    ],
+    "Présent": [
+     "je fais",
+     "tu fais",
+     "il/elle fait",
+     "nous faisons",
+     "ils/elles font"
+    ],
+    "Subjonctif futur": [
+     "quand je ferai",
+     "quand tu feras",
+     "quand il/elle fera",
+     "quand nous ferons",
+     "quand ils/elles feront"
+    ],
+    "Subjonctif imparfait": [
+     "si je faisais",
+     "si tu faisais",
+     "s'il/elle faisait",
+     "si nous faisions",
+     "s'ils/elles faisaient"
+    ],
+    "Subjonctif présent": [
+     "que je fasse",
+     "que tu fasses",
+     "qu'il/elle fasse",
+     "que nous fassions",
+     "qu'ils/elles fassent"
+    ]
    }
   },
   "querer": {
@@ -1577,6 +1707,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "vouloir aller à la plage"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je voudrais",
+     "tu voudrais",
+     "il/elle voudrait",
+     "nous voudrions",
+     "ils/elles voudraient"
+    ],
+    "Futur": [
+     "je voudrai",
+     "tu voudras",
+     "il/elle voudra",
+     "nous voudrons",
+     "ils/elles voudront"
+    ],
+    "Imparfait": [
+     "je voulais",
+     "tu voulais",
+     "il/elle voulait",
+     "nous voulions",
+     "ils/elles voulaient"
+    ],
+    "Impératif": [
+     null,
+     "veuille !",
+     "veuillez !",
+     "veuillons !",
+     "veuillez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai voulu",
+     "tu as voulu",
+     "il/elle a voulu",
+     "nous avons voulu",
+     "ils/elles ont voulu"
+    ],
+    "Présent": [
+     "je veux",
+     "tu veux",
+     "il/elle veut",
+     "nous voulons",
+     "ils/elles veulent"
+    ],
+    "Subjonctif futur": [
+     "quand je voudrai",
+     "quand tu voudras",
+     "quand il/elle voudra",
+     "quand nous voudrons",
+     "quand ils/elles voudront"
+    ],
+    "Subjonctif imparfait": [
+     "si je voulais",
+     "si tu voulais",
+     "s'il/elle voulait",
+     "si nous voulions",
+     "s'ils/elles voulaient"
+    ],
+    "Subjonctif présent": [
+     "que je veuille",
+     "que tu veuilles",
+     "qu'il/elle veuille",
+     "que nous voulions",
+     "qu'ils/elles veuillent"
     ]
    }
   },
@@ -1869,6 +2064,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "pouvoir partir plus tôt"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je pourrais",
+     "tu pourrais",
+     "il/elle pourrait",
+     "nous pourrions",
+     "ils/elles pourraient"
+    ],
+    "Futur": [
+     "je pourrai",
+     "tu pourras",
+     "il/elle pourra",
+     "nous pourrons",
+     "ils/elles pourront"
+    ],
+    "Imparfait": [
+     "je pouvais",
+     "tu pouvais",
+     "il/elle pouvait",
+     "nous pouvions",
+     "ils/elles pouvaient"
+    ],
+    "Impératif": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai pu",
+     "tu as pu",
+     "il/elle a pu",
+     "nous avons pu",
+     "ils/elles ont pu"
+    ],
+    "Présent": [
+     "je peux",
+     "tu peux",
+     "il/elle peut",
+     "nous pouvons",
+     "ils/elles peuvent"
+    ],
+    "Subjonctif futur": [
+     "quand je pourrai",
+     "quand tu pourras",
+     "quand il/elle pourra",
+     "quand nous pourrons",
+     "quand ils/elles pourront"
+    ],
+    "Subjonctif imparfait": [
+     "si je pouvais",
+     "si tu pouvais",
+     "s'il/elle pouvait",
+     "si nous pouvions",
+     "s'ils/elles pouvaient"
+    ],
+    "Subjonctif présent": [
+     "que je puisse",
+     "que tu puisses",
+     "qu'il/elle puisse",
+     "que nous puissions",
+     "qu'ils/elles puissent"
     ]
    }
   },
@@ -2314,6 +2574,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'aurais",
+     "tu aurais",
+     "il/elle aurait",
+     "nous aurions",
+     "ils/elles auraient"
+    ],
+    "Futur": [
+     "j'aurai",
+     "tu auras",
+     "il/elle aura",
+     "nous aurons",
+     "ils/elles auront"
+    ],
+    "Imparfait": [
+     "j'avais",
+     "tu avais",
+     "il/elle avait",
+     "nous avions",
+     "ils/elles avaient"
+    ],
+    "Impératif": [
+     null,
+     "aie !",
+     "ayez !",
+     "ayons !",
+     "ayez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai eu",
+     "tu as eu",
+     "il/elle a eu",
+     "nous avons eu",
+     "ils/elles ont eu"
+    ],
+    "Présent": [
+     "j'ai",
+     "tu as",
+     "il/elle a",
+     "nous avons",
+     "ils/elles ont"
+    ],
+    "Subjonctif futur": [
+     "quand j'aurai",
+     "quand tu auras",
+     "quand il/elle aura",
+     "quand nous aurons",
+     "quand ils/elles auront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'avais",
+     "si tu avais",
+     "s'il/elle avait",
+     "si nous avions",
+     "s'ils/elles avaient"
+    ],
+    "Subjonctif présent": [
+     "que j'aie",
+     "que tu aies",
+     "qu'il/elle ait",
+     "que nous ayons",
+     "qu'ils/elles aient"
+    ]
    }
   },
   "precisar": {
@@ -2579,6 +2904,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "avoir besoin d’aide"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'aurais besoin de",
+     "tu aurais besoin de",
+     "il/elle aurait besoin de",
+     "nous aurions besoin de",
+     "ils/elles auraient besoin de"
+    ],
+    "Futur": [
+     "j'aurai besoin de",
+     "tu auras besoin de",
+     "il/elle aura besoin de",
+     "nous aurons besoin de",
+     "ils/elles auront besoin de"
+    ],
+    "Imparfait": [
+     "j'avais besoin de",
+     "tu avais besoin de",
+     "il/elle avait besoin de",
+     "nous avions besoin de",
+     "ils/elles avaient besoin de"
+    ],
+    "Impératif": [
+     null,
+     "aie besoin de !",
+     "ayez besoin de !",
+     "ayons besoin de !",
+     "ayez besoin de !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai eu besoin de",
+     "tu as eu besoin de",
+     "il/elle a eu besoin de",
+     "nous avons eu besoin de",
+     "ils/elles ont eu besoin de"
+    ],
+    "Présent": [
+     "j'ai besoin de",
+     "tu as besoin de",
+     "il/elle a besoin de",
+     "nous avons besoin de",
+     "ils/elles ont besoin de"
+    ],
+    "Subjonctif futur": [
+     "quand j'aurai besoin de",
+     "quand tu auras besoin de",
+     "quand il/elle aura besoin de",
+     "quand nous aurons besoin de",
+     "quand ils/elles auront besoin de"
+    ],
+    "Subjonctif imparfait": [
+     "si j'avais besoin de",
+     "si tu avais besoin de",
+     "s'il/elle avait besoin de",
+     "si nous avions besoin de",
+     "s'ils/elles avaient besoin de"
+    ],
+    "Subjonctif présent": [
+     "que j'aie besoin de",
+     "que tu aies besoin de",
+     "qu'il/elle ait besoin de",
+     "que nous ayons besoin de",
+     "qu'ils/elles aient besoin de"
     ]
    }
   },
@@ -2897,6 +3287,71 @@
       "gloss": "essayer d’appeler Ana"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'essaierais",
+     "tu essaierais",
+     "il/elle essaierait",
+     "nous essaierions",
+     "ils/elles essaieraient"
+    ],
+    "Futur": [
+     "j'essaierai",
+     "tu essaieras",
+     "il/elle essaiera",
+     "nous essaierons",
+     "ils/elles essaieront"
+    ],
+    "Imparfait": [
+     "j'essayais",
+     "tu essayais",
+     "il/elle essayait",
+     "nous essayions",
+     "ils/elles essayaient"
+    ],
+    "Impératif": [
+     null,
+     "essaie !",
+     "essayez !",
+     "essayons !",
+     "essayez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai essayé",
+     "tu as essayé",
+     "il/elle a essayé",
+     "nous avons essayé",
+     "ils/elles ont essayé"
+    ],
+    "Présent": [
+     "j'essaie",
+     "tu essaies",
+     "il/elle essaie",
+     "nous essayons",
+     "ils/elles essaient"
+    ],
+    "Subjonctif futur": [
+     "quand j'essaierai",
+     "quand tu essaieras",
+     "quand il/elle essaiera",
+     "quand nous essaierons",
+     "quand ils/elles essaieront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'essayais",
+     "si tu essayais",
+     "s'il/elle essayait",
+     "si nous essayions",
+     "s'ils/elles essayaient"
+    ],
+    "Subjonctif présent": [
+     "que j'essaie",
+     "que tu essaies",
+     "qu'il/elle essaie",
+     "que nous essayions",
+     "qu'ils/elles essaient"
+    ]
    }
   },
   "conseguir": {
@@ -3167,6 +3622,71 @@
       "gloss": "réussir à bien dormir"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je réussirais à / j'arriverais à",
+     "tu réussirais à / tu arriverais à",
+     "il/elle réussirait à / il/elle arriverait à",
+     "nous réussirions à / nous arriverions à",
+     "ils/elles réussiraient à / ils/elles arriveraient à"
+    ],
+    "Futur": [
+     "je réussirai à / j'arriverai à",
+     "tu réussiras à / tu arriveras à",
+     "il/elle réussira à / il/elle arrivera à",
+     "nous réussirons à / nous arriverons à",
+     "ils/elles réussiront à / ils/elles arriveront à"
+    ],
+    "Imparfait": [
+     "je réussissais à / j'arrivais à",
+     "tu réussissais à / tu arrivais à",
+     "il/elle réussissait à / il/elle arrivait à",
+     "nous réussissions à / nous arrivions à",
+     "ils/elles réussissaient à / ils/elles arrivaient à"
+    ],
+    "Impératif": [
+     null,
+     "réussis à ! / arrive à !",
+     "réussissez à ! / arrivez à !",
+     "réussissons à ! / arrivons à !",
+     "réussissez à ! / arrivez à !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai réussi à / je suis arrivé à",
+     "tu as réussi à / tu es arrivé à",
+     "il/elle a réussi à / il/elle est arrivé à",
+     "nous avons réussi à / nous sommes arrivés à",
+     "ils/elles ont réussi à / ils/elles sont arrivés à"
+    ],
+    "Présent": [
+     "je réussis à / j'arrive à",
+     "tu réussis à / tu arrives à",
+     "il/elle réussit à / il/elle arrive à",
+     "nous réussissons à / nous arrivons à",
+     "ils/elles réussissent à / ils/elles arrivent à"
+    ],
+    "Subjonctif futur": [
+     "quand je réussirai à / quand j'arriverai à",
+     "quand tu réussiras à / quand tu arriveras à",
+     "quand il/elle réussira à / quand il/elle arrivera à",
+     "quand nous réussirons à / quand nous arriverons à",
+     "quand ils/elles réussiront à / quand ils/elles arriveront à"
+    ],
+    "Subjonctif imparfait": [
+     "si je réussissais à / si j'arrivais à",
+     "si tu réussissais à / si tu arrivais à",
+     "s'il/elle réussissait à / s'il/elle arrivait à",
+     "si nous réussissions à / si nous arrivions à",
+     "s'ils/elles réussissaient à / s'ils/elles arrivaient à"
+    ],
+    "Subjonctif présent": [
+     "que je réussisse à / que j'arrive à",
+     "que tu réussisses à / que tu arrives à",
+     "qu'il/elle réussisse à / qu'il/elle arrive à",
+     "que nous réussissions à / que nous arrivions à",
+     "qu'ils/elles réussissent à / qu'ils/elles arrivent à"
+    ]
    }
   },
   "achar": {
@@ -3354,6 +3874,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "trouver le film génial"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je penserais / je trouverais",
+     "tu penserais / tu trouverais",
+     "il/elle penserait / il/elle trouverait",
+     "nous penserions / nous trouverions",
+     "ils/elles penseraient / ils/elles trouveraient"
+    ],
+    "Futur": [
+     "je penserai / je trouverai",
+     "tu penseras / tu trouveras",
+     "il/elle pensera / il/elle trouvera",
+     "nous penserons / nous trouverons",
+     "ils/elles penseront / ils/elles trouveront"
+    ],
+    "Imparfait": [
+     "je pensais / je trouvais",
+     "tu pensais / tu trouvais",
+     "il/elle pensait / il/elle trouvait",
+     "nous pensions / nous trouvions",
+     "ils/elles pensaient / ils/elles trouvaient"
+    ],
+    "Impératif": [
+     null,
+     "pense ! / trouve !",
+     "pensez ! / trouvez !",
+     "pensons ! / trouvons !",
+     "pensez ! / trouvez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai pensé / j'ai trouvé",
+     "tu as pensé / tu as trouvé",
+     "il/elle a pensé / il/elle a trouvé",
+     "nous avons pensé / nous avons trouvé",
+     "ils/elles ont pensé / ils/elles ont trouvé"
+    ],
+    "Présent": [
+     "je pense / je trouve",
+     "tu penses / tu trouves",
+     "il/elle pense / il/elle trouve",
+     "nous pensons / nous trouvons",
+     "ils/elles pensent / ils/elles trouvent"
+    ],
+    "Subjonctif futur": [
+     "quand je penserai / quand je trouverai",
+     "quand tu penseras / quand tu trouveras",
+     "quand il/elle pensera / quand il/elle trouvera",
+     "quand nous penserons / quand nous trouverons",
+     "quand ils/elles penseront / quand ils/elles trouveront"
+    ],
+    "Subjonctif imparfait": [
+     "si je pensais / si je trouvais",
+     "si tu pensais / si tu trouvais",
+     "s'il/elle pensait / s'il/elle trouvait",
+     "si nous pensions / si nous trouvions",
+     "s'ils/elles pensaient / s'ils/elles trouvaient"
+    ],
+    "Subjonctif présent": [
+     "que je pense / que je trouve",
+     "que tu penses / que tu trouves",
+     "qu'il/elle pense / qu'il/elle trouve",
+     "que nous pensions / que nous trouvions",
+     "qu'ils/elles pensent / qu'ils/elles trouvent"
     ]
    }
   },
@@ -3787,6 +4372,71 @@
        "gloss": "attendre les amis"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'attendrais",
+     "tu attendrais",
+     "il/elle attendrait",
+     "nous attendrions",
+     "ils/elles attendraient"
+    ],
+    "Futur": [
+     "j'attendrai",
+     "tu attendras",
+     "il/elle attendra",
+     "nous attendrons",
+     "ils/elles attendront"
+    ],
+    "Imparfait": [
+     "j'attendais",
+     "tu attendais",
+     "il/elle attendait",
+     "nous attendions",
+     "ils/elles attendaient"
+    ],
+    "Impératif": [
+     null,
+     "attends !",
+     "attendez !",
+     "attendons !",
+     "attendez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai attendu",
+     "tu as attendu",
+     "il/elle a attendu",
+     "nous avons attendu",
+     "ils/elles ont attendu"
+    ],
+    "Présent": [
+     "j'attends",
+     "tu attends",
+     "il/elle attend",
+     "nous attendons",
+     "ils/elles attendent"
+    ],
+    "Subjonctif futur": [
+     "quand j'attendrai",
+     "quand tu attendras",
+     "quand il/elle attendra",
+     "quand nous attendrons",
+     "quand ils/elles attendront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'attendais",
+     "si tu attendais",
+     "s'il/elle attendait",
+     "si nous attendions",
+     "s'ils/elles attendaient"
+    ],
+    "Subjonctif présent": [
+     "que j'attende",
+     "que tu attendes",
+     "qu'il/elle attende",
+     "que nous attendions",
+     "qu'ils/elles attendent"
     ]
    }
   },
@@ -4295,6 +4945,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'apporterais",
+     "tu apporterais",
+     "il/elle apporterait",
+     "nous apporterions",
+     "ils/elles apporteraient"
+    ],
+    "Futur": [
+     "j'apporterai",
+     "tu apporteras",
+     "il/elle apportera",
+     "nous apporterons",
+     "ils/elles apporteront"
+    ],
+    "Imparfait": [
+     "j'apportais",
+     "tu apportais",
+     "il/elle apportait",
+     "nous apportions",
+     "ils/elles apportaient"
+    ],
+    "Impératif": [
+     null,
+     "apporte !",
+     "apportez !",
+     "apportons !",
+     "apportez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai apporté",
+     "tu as apporté",
+     "il/elle a apporté",
+     "nous avons apporté",
+     "ils/elles ont apporté"
+    ],
+    "Présent": [
+     "j'apporte",
+     "tu apportes",
+     "il/elle apporte",
+     "nous apportons",
+     "ils/elles apportent"
+    ],
+    "Subjonctif futur": [
+     "quand j'apporterai",
+     "quand tu apporteras",
+     "quand il/elle apportera",
+     "quand nous apporterons",
+     "quand ils/elles apporteront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'apportais",
+     "si tu apportais",
+     "s'il/elle apportait",
+     "si nous apportions",
+     "s'ils/elles apportaient"
+    ],
+    "Subjonctif présent": [
+     "que j'apporte",
+     "que tu apportes",
+     "qu'il/elle apporte",
+     "que nous apportions",
+     "qu'ils/elles apportent"
+    ]
    }
   },
   "levar": {
@@ -4728,6 +5443,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'emporterais / j'emmènerais",
+     "tu emporterais / tu emmènerais",
+     "il/elle emporterait / il/elle emmènerait",
+     "nous emporterions / nous emmènerions",
+     "ils/elles emporteraient / ils/elles emmèneraient"
+    ],
+    "Futur": [
+     "j'emporterai / j'emmènerai",
+     "tu emporteras / tu emmèneras",
+     "il/elle emportera / il/elle emmènera",
+     "nous emporterons / nous emmènerons",
+     "ils/elles emporteront / ils/elles emmèneront"
+    ],
+    "Imparfait": [
+     "j'emportais / j'emmenais",
+     "tu emportais / tu emmenais",
+     "il/elle emportait / il/elle emmenait",
+     "nous emportions / nous emmenions",
+     "ils/elles emportaient / ils/elles emmenaient"
+    ],
+    "Impératif": [
+     null,
+     "emporte ! / emmène !",
+     "emportez ! / emmenez !",
+     "emportons ! / emmenons !",
+     "emportez ! / emmenez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai emporté / j'ai emmené",
+     "tu as emporté / tu as emmené",
+     "il/elle a emporté / il/elle a emmené",
+     "nous avons emporté / nous avons emmené",
+     "ils/elles ont emporté / ils/elles ont emmené"
+    ],
+    "Présent": [
+     "j'emporte / j'emmène",
+     "tu emportes / tu emmènes",
+     "il/elle emporte / il/elle emmène",
+     "nous emportons / nous emmenons",
+     "ils/elles emportent / ils/elles emmènent"
+    ],
+    "Subjonctif futur": [
+     "quand j'emporterai / quand j'emmènerai",
+     "quand tu emporteras / quand tu emmèneras",
+     "quand il/elle emportera / quand il/elle emmènera",
+     "quand nous emporterons / quand nous emmènerons",
+     "quand ils/elles emporteront / quand ils/elles emmèneront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'emportais / si j'emmenais",
+     "si tu emportais / si tu emmenais",
+     "s'il/elle emportait / s'il/elle emmenait",
+     "si nous emportions / si nous emmenions",
+     "s'ils/elles emportaient / s'ils/elles emmenaient"
+    ],
+    "Subjonctif présent": [
+     "que j'emporte / que j'emmène",
+     "que tu emportes / que tu emmènes",
+     "qu'il/elle emporte / qu'il/elle emmène",
+     "que nous emportions / que nous emmenions",
+     "qu'ils/elles emportent / qu'ils/elles emmènent"
+    ]
    }
   },
   "tirar": {
@@ -5044,6 +5824,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "prendre des photos"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'enlèverais / je retirerais",
+     "tu enlèverais / tu retirerais",
+     "il/elle enlèverait / il/elle retirerait",
+     "nous enlèverions / nous retirerions",
+     "ils/elles enlèveraient / ils/elles retireraient"
+    ],
+    "Futur": [
+     "j'enlèverai / je retirerai",
+     "tu enlèveras / tu retireras",
+     "il/elle enlèvera / il/elle retirera",
+     "nous enlèverons / nous retirerons",
+     "ils/elles enlèveront / ils/elles retireront"
+    ],
+    "Imparfait": [
+     "j'enlevais / je retirais",
+     "tu enlevais / tu retirais",
+     "il/elle enlevait / il/elle retirait",
+     "nous enlevions / nous retirions",
+     "ils/elles enlevaient / ils/elles retiraient"
+    ],
+    "Impératif": [
+     null,
+     "enlève ! / retire !",
+     "enlevez ! / retirez !",
+     "enlevons ! / retirons !",
+     "enlevez ! / retirez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai enlevé / j'ai retiré",
+     "tu as enlevé / tu as retiré",
+     "il/elle a enlevé / il/elle a retiré",
+     "nous avons enlevé / nous avons retiré",
+     "ils/elles ont enlevé / ils/elles ont retiré"
+    ],
+    "Présent": [
+     "j'enlève / je retire",
+     "tu enlèves / tu retires",
+     "il/elle enlève / il/elle retire",
+     "nous enlevons / nous retirons",
+     "ils/elles enlèvent / ils/elles retirent"
+    ],
+    "Subjonctif futur": [
+     "quand j'enlèverai / quand je retirerai",
+     "quand tu enlèveras / quand tu retireras",
+     "quand il/elle enlèvera / quand il/elle retirera",
+     "quand nous enlèverons / quand nous retirerons",
+     "quand ils/elles enlèveront / quand ils/elles retireront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'enlevais / si je retirais",
+     "si tu enlevais / si tu retirais",
+     "s'il/elle enlevait / s'il/elle retirait",
+     "si nous enlevions / si nous retirions",
+     "s'ils/elles enlevaient / s'ils/elles retiraient"
+    ],
+    "Subjonctif présent": [
+     "que j'enlève / que je retire",
+     "que tu enlèves / que tu retires",
+     "qu'il/elle enlève / qu'il/elle retire",
+     "que nous enlevions / que nous retirions",
+     "qu'ils/elles enlèvent / qu'ils/elles retirent"
     ]
    }
   },
@@ -5362,6 +6207,71 @@
       "gloss": "laisser la voiture au garage"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je laisserais",
+     "tu laisserais",
+     "il/elle laisserait",
+     "nous laisserions",
+     "ils/elles laisseraient"
+    ],
+    "Futur": [
+     "je laisserai",
+     "tu laisseras",
+     "il/elle laissera",
+     "nous laisserons",
+     "ils/elles laisseront"
+    ],
+    "Imparfait": [
+     "je laissais",
+     "tu laissais",
+     "il/elle laissait",
+     "nous laissions",
+     "ils/elles laissaient"
+    ],
+    "Impératif": [
+     null,
+     "laisse !",
+     "laissez !",
+     "laissons !",
+     "laissez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai laissé",
+     "tu as laissé",
+     "il/elle a laissé",
+     "nous avons laissé",
+     "ils/elles ont laissé"
+    ],
+    "Présent": [
+     "je laisse",
+     "tu laisses",
+     "il/elle laisse",
+     "nous laissons",
+     "ils/elles laissent"
+    ],
+    "Subjonctif futur": [
+     "quand je laisserai",
+     "quand tu laisseras",
+     "quand il/elle laissera",
+     "quand nous laisserons",
+     "quand ils/elles laisseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je laissais",
+     "si tu laissais",
+     "s'il/elle laissait",
+     "si nous laissions",
+     "s'ils/elles laissaient"
+    ],
+    "Subjonctif présent": [
+     "que je laisse",
+     "que tu laisses",
+     "qu'il/elle laisse",
+     "que nous laissions",
+     "qu'ils/elles laissent"
+    ]
    }
   },
   "lembrar": {
@@ -5600,6 +6510,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "se souvenir de son nom"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je me souviendrais",
+     "tu te souviendrais",
+     "il/elle se souviendrait",
+     "nous nous souviendrions",
+     "ils/elles se souviendraient"
+    ],
+    "Futur": [
+     "je me souviendrai",
+     "tu te souviendras",
+     "il/elle se souviendra",
+     "nous nous souviendrons",
+     "ils/elles se souviendront"
+    ],
+    "Imparfait": [
+     "je me souvenais",
+     "tu te souvenais",
+     "il/elle se souvenait",
+     "nous nous souvenions",
+     "ils/elles se souvenaient"
+    ],
+    "Impératif": [
+     null,
+     "souviens-toi !",
+     "souvenez-vous !",
+     "souvenons-nous !",
+     "souvenez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis souvenu",
+     "tu t'es souvenu",
+     "il/elle s'est souvenu",
+     "nous nous sommes souvenus",
+     "ils/elles se sont souvenus"
+    ],
+    "Présent": [
+     "je me souviens",
+     "tu te souviens",
+     "il/elle se souvient",
+     "nous nous souvenons",
+     "ils/elles se souviennent"
+    ],
+    "Subjonctif futur": [
+     "quand je me souviendrai",
+     "quand tu te souviendras",
+     "quand il/elle se souviendra",
+     "quand nous nous souviendrons",
+     "quand ils/elles se souviendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je me souvenais",
+     "si tu te souvenais",
+     "s'il/elle se souvenait",
+     "si nous nous souvenions",
+     "s'ils/elles se souvenaient"
+    ],
+    "Subjonctif présent": [
+     "que je me souvienne",
+     "que tu te souviennes",
+     "qu'il/elle se souvienne",
+     "que nous nous souvenions",
+     "qu'ils/elles se souviennent"
     ]
    }
   },
@@ -5876,6 +6851,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "oublier les clés"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'oublierais",
+     "tu oublierais",
+     "il/elle oublierait",
+     "nous oublierions",
+     "ils/elles oublieraient"
+    ],
+    "Futur": [
+     "j'oublierai",
+     "tu oublieras",
+     "il/elle oubliera",
+     "nous oublierons",
+     "ils/elles oublieront"
+    ],
+    "Imparfait": [
+     "j'oubliais",
+     "tu oubliais",
+     "il/elle oubliait",
+     "nous oubliions",
+     "ils/elles oubliaient"
+    ],
+    "Impératif": [
+     null,
+     "oublie !",
+     "oubliez !",
+     "oublions !",
+     "oubliez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai oublié",
+     "tu as oublié",
+     "il/elle a oublié",
+     "nous avons oublié",
+     "ils/elles ont oublié"
+    ],
+    "Présent": [
+     "j'oublie",
+     "tu oublies",
+     "il/elle oublie",
+     "nous oublions",
+     "ils/elles oublient"
+    ],
+    "Subjonctif futur": [
+     "quand j'oublierai",
+     "quand tu oublieras",
+     "quand il/elle oubliera",
+     "quand nous oublierons",
+     "quand ils/elles oublieront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'oubliais",
+     "si tu oubliais",
+     "s'il/elle oubliait",
+     "si nous oubliions",
+     "s'ils/elles oubliaient"
+    ],
+    "Subjonctif présent": [
+     "que j'oublie",
+     "que tu oublies",
+     "qu'il/elle oublie",
+     "que nous oubliions",
+     "qu'ils/elles oublient"
     ]
    }
   },
@@ -6253,6 +7293,71 @@
       "gloss": "être très ponctuel"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je serais",
+     "tu serais",
+     "il/elle serait",
+     "nous serions",
+     "ils/elles seraient"
+    ],
+    "Futur": [
+     "je serai",
+     "tu seras",
+     "il/elle sera",
+     "nous serons",
+     "ils/elles seront"
+    ],
+    "Imparfait": [
+     "j'étais",
+     "tu étais",
+     "il/elle était",
+     "nous étions",
+     "ils/elles étaient"
+    ],
+    "Impératif": [
+     null,
+     "sois !",
+     "soyez !",
+     "soyons !",
+     "soyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai été",
+     "tu as été",
+     "il/elle a été",
+     "nous avons été",
+     "ils/elles ont été"
+    ],
+    "Présent": [
+     "je suis",
+     "tu es",
+     "il/elle est",
+     "nous sommes",
+     "ils/elles sont"
+    ],
+    "Subjonctif futur": [
+     "quand je serai",
+     "quand tu seras",
+     "quand il/elle sera",
+     "quand nous serons",
+     "quand ils/elles seront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'étais",
+     "si tu étais",
+     "s'il/elle était",
+     "si nous étions",
+     "s'ils/elles étaient"
+    ],
+    "Subjonctif présent": [
+     "que je sois",
+     "que tu sois",
+     "qu'il/elle soit",
+     "que nous soyons",
+     "qu'ils/elles soient"
+    ]
    }
   },
   "estar": {
@@ -6588,6 +7693,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "être à la maison"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je serais",
+     "tu serais",
+     "il/elle serait",
+     "nous serions",
+     "ils/elles seraient"
+    ],
+    "Futur": [
+     "je serai",
+     "tu seras",
+     "il/elle sera",
+     "nous serons",
+     "ils/elles seront"
+    ],
+    "Imparfait": [
+     "j'étais",
+     "tu étais",
+     "il/elle était",
+     "nous étions",
+     "ils/elles étaient"
+    ],
+    "Impératif": [
+     null,
+     "sois !",
+     "soyez !",
+     "soyons !",
+     "soyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai été",
+     "tu as été",
+     "il/elle a été",
+     "nous avons été",
+     "ils/elles ont été"
+    ],
+    "Présent": [
+     "je suis",
+     "tu es",
+     "il/elle est",
+     "nous sommes",
+     "ils/elles sont"
+    ],
+    "Subjonctif futur": [
+     "quand je serai",
+     "quand tu seras",
+     "quand il/elle sera",
+     "quand nous serons",
+     "quand ils/elles seront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'étais",
+     "si tu étais",
+     "s'il/elle était",
+     "si nous étions",
+     "s'ils/elles étaient"
+    ],
+    "Subjonctif présent": [
+     "que je sois",
+     "que tu sois",
+     "qu'il/elle soit",
+     "que nous soyons",
+     "qu'ils/elles soient"
     ]
    }
   },
@@ -7111,6 +8281,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'irais",
+     "tu irais",
+     "il/elle irait",
+     "nous irions",
+     "ils/elles iraient"
+    ],
+    "Futur": [
+     "j'irai",
+     "tu iras",
+     "il/elle ira",
+     "nous irons",
+     "ils/elles iront"
+    ],
+    "Imparfait": [
+     "j'allais",
+     "tu allais",
+     "il/elle allait",
+     "nous allions",
+     "ils/elles allaient"
+    ],
+    "Impératif": [
+     null,
+     "va !",
+     "allez !",
+     "allons !",
+     "allez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis allé",
+     "tu es allé",
+     "il/elle est allé",
+     "nous sommes allés",
+     "ils/elles sont allés"
+    ],
+    "Présent": [
+     "je vais",
+     "tu vas",
+     "il/elle va",
+     "nous allons",
+     "ils/elles vont"
+    ],
+    "Subjonctif futur": [
+     "quand j'irai",
+     "quand tu iras",
+     "quand il/elle ira",
+     "quand nous irons",
+     "quand ils/elles iront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'allais",
+     "si tu allais",
+     "s'il/elle allait",
+     "si nous allions",
+     "s'ils/elles allaient"
+    ],
+    "Subjonctif présent": [
+     "que j'aille",
+     "que tu ailles",
+     "qu'il/elle aille",
+     "que nous allions",
+     "qu'ils/elles aillent"
+    ]
    }
   },
   "vir": {
@@ -7567,6 +8802,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je viendrais",
+     "tu viendrais",
+     "il/elle viendrait",
+     "nous viendrions",
+     "ils/elles viendraient"
+    ],
+    "Futur": [
+     "je viendrai",
+     "tu viendras",
+     "il/elle viendra",
+     "nous viendrons",
+     "ils/elles viendront"
+    ],
+    "Imparfait": [
+     "je venais",
+     "tu venais",
+     "il/elle venait",
+     "nous venions",
+     "ils/elles venaient"
+    ],
+    "Impératif": [
+     null,
+     "viens !",
+     "venez !",
+     "venons !",
+     "venez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis venu",
+     "tu es venu",
+     "il/elle est venu",
+     "nous sommes venus",
+     "ils/elles sont venus"
+    ],
+    "Présent": [
+     "je viens",
+     "tu viens",
+     "il/elle vient",
+     "nous venons",
+     "ils/elles viennent"
+    ],
+    "Subjonctif futur": [
+     "quand je viendrai",
+     "quand tu viendras",
+     "quand il/elle viendra",
+     "quand nous viendrons",
+     "quand ils/elles viendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je venais",
+     "si tu venais",
+     "s'il/elle venait",
+     "si nous venions",
+     "s'ils/elles venaient"
+    ],
+    "Subjonctif présent": [
+     "que je vienne",
+     "que tu viennes",
+     "qu'il/elle vienne",
+     "que nous venions",
+     "qu'ils/elles viennent"
+    ]
    }
   },
   "saber": {
@@ -7851,6 +9151,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "savoir nager"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je saurais",
+     "tu saurais",
+     "il/elle saurait",
+     "nous saurions",
+     "ils/elles sauraient"
+    ],
+    "Futur": [
+     "je saurai",
+     "tu sauras",
+     "il/elle saura",
+     "nous saurons",
+     "ils/elles sauront"
+    ],
+    "Imparfait": [
+     "je savais",
+     "tu savais",
+     "il/elle savait",
+     "nous savions",
+     "ils/elles savaient"
+    ],
+    "Impératif": [
+     null,
+     "sache !",
+     "sachez !",
+     "sachons !",
+     "sachez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai su",
+     "tu as su",
+     "il/elle a su",
+     "nous avons su",
+     "ils/elles ont su"
+    ],
+    "Présent": [
+     "je sais",
+     "tu sais",
+     "il/elle sait",
+     "nous savons",
+     "ils/elles savent"
+    ],
+    "Subjonctif futur": [
+     "quand je saurai",
+     "quand tu sauras",
+     "quand il/elle saura",
+     "quand nous saurons",
+     "quand ils/elles sauront"
+    ],
+    "Subjonctif imparfait": [
+     "si je savais",
+     "si tu savais",
+     "s'il/elle savait",
+     "si nous savions",
+     "s'ils/elles savaient"
+    ],
+    "Subjonctif présent": [
+     "que je sache",
+     "que tu saches",
+     "qu'il/elle sache",
+     "que nous sachions",
+     "qu'ils/elles sachent"
     ]
    }
   },
@@ -8358,6 +9723,71 @@
        "gloss": "dire bonjour aux voisins"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je dirais",
+     "tu dirais",
+     "il/elle dirait",
+     "nous dirions",
+     "ils/elles diraient"
+    ],
+    "Futur": [
+     "je dirai",
+     "tu diras",
+     "il/elle dira",
+     "nous dirons",
+     "ils/elles diront"
+    ],
+    "Imparfait": [
+     "je disais",
+     "tu disais",
+     "il/elle disait",
+     "nous disions",
+     "ils/elles disaient"
+    ],
+    "Impératif": [
+     null,
+     "dis !",
+     "dites !",
+     "disons !",
+     "dites !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai dit",
+     "tu as dit",
+     "il/elle a dit",
+     "nous avons dit",
+     "ils/elles ont dit"
+    ],
+    "Présent": [
+     "je dis",
+     "tu dis",
+     "il/elle dit",
+     "nous disons",
+     "ils/elles disent"
+    ],
+    "Subjonctif futur": [
+     "quand je dirai",
+     "quand tu diras",
+     "quand il/elle dira",
+     "quand nous dirons",
+     "quand ils/elles diront"
+    ],
+    "Subjonctif imparfait": [
+     "si je disais",
+     "si tu disais",
+     "s'il/elle disait",
+     "si nous disions",
+     "s'ils/elles disaient"
+    ],
+    "Subjonctif présent": [
+     "que je dise",
+     "que tu dises",
+     "qu'il/elle dise",
+     "que nous disions",
+     "qu'ils/elles disent"
     ]
    }
   },
@@ -8900,6 +10330,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je parlerais",
+     "tu parlerais",
+     "il/elle parlerait",
+     "nous parlerions",
+     "ils/elles parleraient"
+    ],
+    "Futur": [
+     "je parlerai",
+     "tu parleras",
+     "il/elle parlera",
+     "nous parlerons",
+     "ils/elles parleront"
+    ],
+    "Imparfait": [
+     "je parlais",
+     "tu parlais",
+     "il/elle parlait",
+     "nous parlions",
+     "ils/elles parlaient"
+    ],
+    "Impératif": [
+     null,
+     "parle !",
+     "parlez !",
+     "parlons !",
+     "parlez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai parlé",
+     "tu as parlé",
+     "il/elle a parlé",
+     "nous avons parlé",
+     "ils/elles ont parlé"
+    ],
+    "Présent": [
+     "je parle",
+     "tu parles",
+     "il/elle parle",
+     "nous parlons",
+     "ils/elles parlent"
+    ],
+    "Subjonctif futur": [
+     "quand je parlerai",
+     "quand tu parleras",
+     "quand il/elle parlera",
+     "quand nous parlerons",
+     "quand ils/elles parleront"
+    ],
+    "Subjonctif imparfait": [
+     "si je parlais",
+     "si tu parlais",
+     "s'il/elle parlait",
+     "si nous parlions",
+     "s'ils/elles parlaient"
+    ],
+    "Subjonctif présent": [
+     "que je parle",
+     "que tu parles",
+     "qu'il/elle parle",
+     "que nous parlions",
+     "qu'ils/elles parlent"
+    ]
    }
   },
   "gostar": {
@@ -9126,6 +10621,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "aimer le poisson"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'aimerais",
+     "tu aimerais",
+     "il/elle aimerait",
+     "nous aimerions",
+     "ils/elles aimeraient"
+    ],
+    "Futur": [
+     "j'aimerai",
+     "tu aimeras",
+     "il/elle aimera",
+     "nous aimerons",
+     "ils/elles aimeront"
+    ],
+    "Imparfait": [
+     "j'aimais",
+     "tu aimais",
+     "il/elle aimait",
+     "nous aimions",
+     "ils/elles aimaient"
+    ],
+    "Impératif": [
+     null,
+     "aime !",
+     "aimez !",
+     "aimons !",
+     "aimez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai aimé",
+     "tu as aimé",
+     "il/elle a aimé",
+     "nous avons aimé",
+     "ils/elles ont aimé"
+    ],
+    "Présent": [
+     "j'aime",
+     "tu aimes",
+     "il/elle aime",
+     "nous aimons",
+     "ils/elles aiment"
+    ],
+    "Subjonctif futur": [
+     "quand j'aimerai",
+     "quand tu aimeras",
+     "quand il/elle aimera",
+     "quand nous aimerons",
+     "quand ils/elles aimeront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'aimais",
+     "si tu aimais",
+     "s'il/elle aimait",
+     "si nous aimions",
+     "s'ils/elles aimaient"
+    ],
+    "Subjonctif présent": [
+     "que j'aime",
+     "que tu aimes",
+     "qu'il/elle aime",
+     "que nous aimions",
+     "qu'ils/elles aiment"
     ]
    }
   },
@@ -9402,6 +10962,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "comprendre la question"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je comprendrais",
+     "tu comprendrais",
+     "il/elle comprendrait",
+     "nous comprendrions",
+     "ils/elles comprendraient"
+    ],
+    "Futur": [
+     "je comprendrai",
+     "tu comprendras",
+     "il/elle comprendra",
+     "nous comprendrons",
+     "ils/elles comprendront"
+    ],
+    "Imparfait": [
+     "je comprenais",
+     "tu comprenais",
+     "il/elle comprenait",
+     "nous comprenions",
+     "ils/elles comprenaient"
+    ],
+    "Impératif": [
+     null,
+     "comprends !",
+     "comprenez !",
+     "comprenons !",
+     "comprenez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai compris",
+     "tu as compris",
+     "il/elle a compris",
+     "nous avons compris",
+     "ils/elles ont compris"
+    ],
+    "Présent": [
+     "je comprends",
+     "tu comprends",
+     "il/elle comprend",
+     "nous comprenons",
+     "ils/elles comprennent"
+    ],
+    "Subjonctif futur": [
+     "quand je comprendrai",
+     "quand tu comprendras",
+     "quand il/elle comprendra",
+     "quand nous comprendrons",
+     "quand ils/elles comprendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je comprenais",
+     "si tu comprenais",
+     "s'il/elle comprenait",
+     "si nous comprenions",
+     "s'ils/elles comprenaient"
+    ],
+    "Subjonctif présent": [
+     "que je comprenne",
+     "que tu comprennes",
+     "qu'il/elle comprenne",
+     "que nous comprenions",
+     "qu'ils/elles comprennent"
     ]
    }
   },
@@ -9901,6 +11526,71 @@
        "gloss": "faire une promenade"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je donnerais",
+     "tu donnerais",
+     "il/elle donnerait",
+     "nous donnerions",
+     "ils/elles donneraient"
+    ],
+    "Futur": [
+     "je donnerai",
+     "tu donneras",
+     "il/elle donnera",
+     "nous donnerons",
+     "ils/elles donneront"
+    ],
+    "Imparfait": [
+     "je donnais",
+     "tu donnais",
+     "il/elle donnait",
+     "nous donnions",
+     "ils/elles donnaient"
+    ],
+    "Impératif": [
+     null,
+     "donne !",
+     "donnez !",
+     "donnons !",
+     "donnez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai donné",
+     "tu as donné",
+     "il/elle a donné",
+     "nous avons donné",
+     "ils/elles ont donné"
+    ],
+    "Présent": [
+     "je donne",
+     "tu donnes",
+     "il/elle donne",
+     "nous donnons",
+     "ils/elles donnent"
+    ],
+    "Subjonctif futur": [
+     "quand je donnerai",
+     "quand tu donneras",
+     "quand il/elle donnera",
+     "quand nous donnerons",
+     "quand ils/elles donneront"
+    ],
+    "Subjonctif imparfait": [
+     "si je donnais",
+     "si tu donnais",
+     "s'il/elle donnait",
+     "si nous donnions",
+     "s'ils/elles donnaient"
+    ],
+    "Subjonctif présent": [
+     "que je donne",
+     "que tu donnes",
+     "qu'il/elle donne",
+     "que nous donnions",
+     "qu'ils/elles donnent"
     ]
    }
   },
@@ -10477,6 +12167,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je verrais",
+     "tu verrais",
+     "il/elle verrait",
+     "nous verrions",
+     "ils/elles verraient"
+    ],
+    "Futur": [
+     "je verrai",
+     "tu verras",
+     "il/elle verra",
+     "nous verrons",
+     "ils/elles verront"
+    ],
+    "Imparfait": [
+     "je voyais",
+     "tu voyais",
+     "il/elle voyait",
+     "nous voyions",
+     "ils/elles voyaient"
+    ],
+    "Impératif": [
+     null,
+     "vois !",
+     "voyez !",
+     "voyons !",
+     "voyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai vu",
+     "tu as vu",
+     "il/elle a vu",
+     "nous avons vu",
+     "ils/elles ont vu"
+    ],
+    "Présent": [
+     "je vois",
+     "tu vois",
+     "il/elle voit",
+     "nous voyons",
+     "ils/elles voient"
+    ],
+    "Subjonctif futur": [
+     "quand je verrai",
+     "quand tu verras",
+     "quand il/elle verra",
+     "quand nous verrons",
+     "quand ils/elles verront"
+    ],
+    "Subjonctif imparfait": [
+     "si je voyais",
+     "si tu voyais",
+     "s'il/elle voyait",
+     "si nous voyions",
+     "s'ils/elles voyaient"
+    ],
+    "Subjonctif présent": [
+     "que je voie",
+     "que tu voies",
+     "qu'il/elle voie",
+     "que nous voyions",
+     "qu'ils/elles voient"
+    ]
    }
   },
   "ficar": {
@@ -10793,6 +12548,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "rester à la maison"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je resterais / je deviendrais",
+     "tu resterais / tu deviendrais",
+     "il/elle resterait / il/elle deviendrait",
+     "nous resterions / nous deviendrions",
+     "ils/elles resteraient / ils/elles deviendraient"
+    ],
+    "Futur": [
+     "je resterai / je deviendrai",
+     "tu resteras / tu deviendras",
+     "il/elle restera / il/elle deviendra",
+     "nous resterons / nous deviendrons",
+     "ils/elles resteront / ils/elles deviendront"
+    ],
+    "Imparfait": [
+     "je restais / je devenais",
+     "tu restais / tu devenais",
+     "il/elle restait / il/elle devenait",
+     "nous restions / nous devenions",
+     "ils/elles restaient / ils/elles devenaient"
+    ],
+    "Impératif": [
+     null,
+     "reste ! / deviens !",
+     "restez ! / devenez !",
+     "restons ! / devenons !",
+     "restez ! / devenez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis resté / je suis devenu",
+     "tu es resté / tu es devenu",
+     "il/elle est resté / il/elle est devenu",
+     "nous sommes restés / nous sommes devenus",
+     "ils/elles sont restés / ils/elles sont devenus"
+    ],
+    "Présent": [
+     "je reste / je deviens",
+     "tu restes / tu deviens",
+     "il/elle reste / il/elle devient",
+     "nous restons / nous devenons",
+     "ils/elles restent / ils/elles deviennent"
+    ],
+    "Subjonctif futur": [
+     "quand je resterai / quand je deviendrai",
+     "quand tu resteras / quand tu deviendras",
+     "quand il/elle restera / quand il/elle deviendra",
+     "quand nous resterons / quand nous deviendrons",
+     "quand ils/elles resteront / quand ils/elles deviendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je restais / si je devenais",
+     "si tu restais / si tu devenais",
+     "s'il/elle restait / s'il/elle devenait",
+     "si nous restions / si nous devenions",
+     "s'ils/elles restaient / s'ils/elles devenaient"
+    ],
+    "Subjonctif présent": [
+     "que je reste / que je devienne",
+     "que tu restes / que tu deviennes",
+     "qu'il/elle reste / qu'il/elle devienne",
+     "que nous restions / que nous devenions",
+     "qu'ils/elles restent / qu'ils/elles deviennent"
     ]
    }
   },
@@ -11236,6 +13056,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je sortirais / je partirais",
+     "tu sortirais / tu partirais",
+     "il/elle sortirait / il/elle partirait",
+     "nous sortirions / nous partirions",
+     "ils/elles sortiraient / ils/elles partiraient"
+    ],
+    "Futur": [
+     "je sortirai / je partirai",
+     "tu sortiras / tu partiras",
+     "il/elle sortira / il/elle partira",
+     "nous sortirons / nous partirons",
+     "ils/elles sortiront / ils/elles partiront"
+    ],
+    "Imparfait": [
+     "je sortais / je partais",
+     "tu sortais / tu partais",
+     "il/elle sortait / il/elle partait",
+     "nous sortions / nous partions",
+     "ils/elles sortaient / ils/elles partaient"
+    ],
+    "Impératif": [
+     null,
+     "sors ! / pars !",
+     "sortez ! / partez !",
+     "sortons ! / partons !",
+     "sortez ! / partez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis sorti / je suis parti",
+     "tu es sorti / tu es parti",
+     "il/elle est sorti / il/elle est parti",
+     "nous sommes sortis / nous sommes partis",
+     "ils/elles sont sortis / ils/elles sont partis"
+    ],
+    "Présent": [
+     "je sors / je pars",
+     "tu sors / tu pars",
+     "il/elle sort / il/elle part",
+     "nous sortons / nous partons",
+     "ils/elles sortent / ils/elles partent"
+    ],
+    "Subjonctif futur": [
+     "quand je sortirai / quand je partirai",
+     "quand tu sortiras / quand tu partiras",
+     "quand il/elle sortira / quand il/elle partira",
+     "quand nous sortirons / quand nous partirons",
+     "quand ils/elles sortiront / quand ils/elles partiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je sortais / si je partais",
+     "si tu sortais / si tu partais",
+     "s'il/elle sortait / s'il/elle partait",
+     "si nous sortions / si nous partions",
+     "s'ils/elles sortaient / s'ils/elles partaient"
+    ],
+    "Subjonctif présent": [
+     "que je sorte / que je parte",
+     "que tu sortes / que tu partes",
+     "qu'il/elle sorte / qu'il/elle parte",
+     "que nous sortions / que nous partions",
+     "qu'ils/elles sortent / qu'ils/elles partent"
+    ]
    }
   },
   "chegar": {
@@ -11617,6 +13502,71 @@
        "gloss": "arriver tôt au travail"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'arriverais",
+     "tu arriverais",
+     "il/elle arriverait",
+     "nous arriverions",
+     "ils/elles arriveraient"
+    ],
+    "Futur": [
+     "j'arriverai",
+     "tu arriveras",
+     "il/elle arrivera",
+     "nous arriverons",
+     "ils/elles arriveront"
+    ],
+    "Imparfait": [
+     "j'arrivais",
+     "tu arrivais",
+     "il/elle arrivait",
+     "nous arrivions",
+     "ils/elles arrivaient"
+    ],
+    "Impératif": [
+     null,
+     "arrive !",
+     "arrivez !",
+     "arrivons !",
+     "arrivez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis arrivé",
+     "tu es arrivé",
+     "il/elle est arrivé",
+     "nous sommes arrivés",
+     "ils/elles sont arrivés"
+    ],
+    "Présent": [
+     "j'arrive",
+     "tu arrives",
+     "il/elle arrive",
+     "nous arrivons",
+     "ils/elles arrivent"
+    ],
+    "Subjonctif futur": [
+     "quand j'arriverai",
+     "quand tu arriveras",
+     "quand il/elle arrivera",
+     "quand nous arriverons",
+     "quand ils/elles arriveront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'arrivais",
+     "si tu arrivais",
+     "s'il/elle arrivait",
+     "si nous arrivions",
+     "s'ils/elles arrivaient"
+    ],
+    "Subjonctif présent": [
+     "que j'arrive",
+     "que tu arrives",
+     "qu'il/elle arrive",
+     "que nous arrivions",
+     "qu'ils/elles arrivent"
     ]
    }
   },
@@ -12051,6 +14001,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je reviendrais / je rentrerais",
+     "tu reviendrais / tu rentrerais",
+     "il/elle reviendrait / il/elle rentrerait",
+     "nous reviendrions / nous rentrerions",
+     "ils/elles reviendraient / ils/elles rentreraient"
+    ],
+    "Futur": [
+     "je reviendrai / je rentrerai",
+     "tu reviendras / tu rentreras",
+     "il/elle reviendra / il/elle rentrera",
+     "nous reviendrons / nous rentrerons",
+     "ils/elles reviendront / ils/elles rentreront"
+    ],
+    "Imparfait": [
+     "je revenais / je rentrais",
+     "tu revenais / tu rentrais",
+     "il/elle revenait / il/elle rentrait",
+     "nous revenions / nous rentrions",
+     "ils/elles revenaient / ils/elles rentraient"
+    ],
+    "Impératif": [
+     null,
+     "reviens ! / rentre !",
+     "revenez ! / rentrez !",
+     "revenons ! / rentrons !",
+     "revenez ! / rentrez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis revenu / je suis rentré",
+     "tu es revenu / tu es rentré",
+     "il/elle est revenu / il/elle est rentré",
+     "nous sommes revenus / nous sommes rentrés",
+     "ils/elles sont revenus / ils/elles sont rentrés"
+    ],
+    "Présent": [
+     "je reviens / je rentre",
+     "tu reviens / tu rentres",
+     "il/elle revient / il/elle rentre",
+     "nous revenons / nous rentrons",
+     "ils/elles reviennent / ils/elles rentrent"
+    ],
+    "Subjonctif futur": [
+     "quand je reviendrai / quand je rentrerai",
+     "quand tu reviendras / quand tu rentreras",
+     "quand il/elle reviendra / quand il/elle rentrera",
+     "quand nous reviendrons / quand nous rentrerons",
+     "quand ils/elles reviendront / quand ils/elles rentreront"
+    ],
+    "Subjonctif imparfait": [
+     "si je revenais / si je rentrais",
+     "si tu revenais / si tu rentrais",
+     "s'il/elle revenait / s'il/elle rentrait",
+     "si nous revenions / si nous rentrions",
+     "s'ils/elles revenaient / s'ils/elles rentraient"
+    ],
+    "Subjonctif présent": [
+     "que je revienne / que je rentre",
+     "que tu reviennes / que tu rentres",
+     "qu'il/elle revienne / qu'il/elle rentre",
+     "que nous revenions / que nous rentrions",
+     "qu'ils/elles reviennent / qu'ils/elles rentrent"
+    ]
    }
   },
   "começar": {
@@ -12329,6 +14344,71 @@
       "gloss": "commencer à travailler à neuf heures"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je commencerais",
+     "tu commencerais",
+     "il/elle commencerait",
+     "nous commencerions",
+     "ils/elles commenceraient"
+    ],
+    "Futur": [
+     "je commencerai",
+     "tu commenceras",
+     "il/elle commencera",
+     "nous commencerons",
+     "ils/elles commenceront"
+    ],
+    "Imparfait": [
+     "je commençais",
+     "tu commençais",
+     "il/elle commençait",
+     "nous commencions",
+     "ils/elles commençaient"
+    ],
+    "Impératif": [
+     null,
+     "commence !",
+     "commencez !",
+     "commençons !",
+     "commencez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai commencé",
+     "tu as commencé",
+     "il/elle a commencé",
+     "nous avons commencé",
+     "ils/elles ont commencé"
+    ],
+    "Présent": [
+     "je commence",
+     "tu commences",
+     "il/elle commence",
+     "nous commençons",
+     "ils/elles commencent"
+    ],
+    "Subjonctif futur": [
+     "quand je commencerai",
+     "quand tu commenceras",
+     "quand il/elle commencera",
+     "quand nous commencerons",
+     "quand ils/elles commenceront"
+    ],
+    "Subjonctif imparfait": [
+     "si je commençais",
+     "si tu commençais",
+     "s'il/elle commençait",
+     "si nous commencions",
+     "s'ils/elles commençaient"
+    ],
+    "Subjonctif présent": [
+     "que je commence",
+     "que tu commences",
+     "qu'il/elle commence",
+     "que nous commencions",
+     "qu'ils/elles commencent"
+    ]
    }
   },
   "acabar": {
@@ -12606,6 +14686,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "finir le travail tôt"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je finirais",
+     "tu finirais",
+     "il/elle finirait",
+     "nous finirions",
+     "ils/elles finiraient"
+    ],
+    "Futur": [
+     "je finirai",
+     "tu finiras",
+     "il/elle finira",
+     "nous finirons",
+     "ils/elles finiront"
+    ],
+    "Imparfait": [
+     "je finissais",
+     "tu finissais",
+     "il/elle finissait",
+     "nous finissions",
+     "ils/elles finissaient"
+    ],
+    "Impératif": [
+     null,
+     "finis !",
+     "finissez !",
+     "finissons !",
+     "finissez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai fini",
+     "tu as fini",
+     "il/elle a fini",
+     "nous avons fini",
+     "ils/elles ont fini"
+    ],
+    "Présent": [
+     "je finis",
+     "tu finis",
+     "il/elle finit",
+     "nous finissons",
+     "ils/elles finissent"
+    ],
+    "Subjonctif futur": [
+     "quand je finirai",
+     "quand tu finiras",
+     "quand il/elle finira",
+     "quand nous finirons",
+     "quand ils/elles finiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je finissais",
+     "si tu finissais",
+     "s'il/elle finissait",
+     "si nous finissions",
+     "s'ils/elles finissaient"
+    ],
+    "Subjonctif présent": [
+     "que je finisse",
+     "que tu finisses",
+     "qu'il/elle finisse",
+     "que nous finissions",
+     "qu'ils/elles finissent"
     ]
    }
   },
@@ -12923,6 +15068,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "penser aux vacances"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je penserais",
+     "tu penserais",
+     "il/elle penserait",
+     "nous penserions",
+     "ils/elles penseraient"
+    ],
+    "Futur": [
+     "je penserai",
+     "tu penseras",
+     "il/elle pensera",
+     "nous penserons",
+     "ils/elles penseront"
+    ],
+    "Imparfait": [
+     "je pensais",
+     "tu pensais",
+     "il/elle pensait",
+     "nous pensions",
+     "ils/elles pensaient"
+    ],
+    "Impératif": [
+     null,
+     "pense !",
+     "pensez !",
+     "pensons !",
+     "pensez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai pensé",
+     "tu as pensé",
+     "il/elle a pensé",
+     "nous avons pensé",
+     "ils/elles ont pensé"
+    ],
+    "Présent": [
+     "je pense",
+     "tu penses",
+     "il/elle pense",
+     "nous pensons",
+     "ils/elles pensent"
+    ],
+    "Subjonctif futur": [
+     "quand je penserai",
+     "quand tu penseras",
+     "quand il/elle pensera",
+     "quand nous penserons",
+     "quand ils/elles penseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je pensais",
+     "si tu pensais",
+     "s'il/elle pensait",
+     "si nous pensions",
+     "s'ils/elles pensaient"
+    ],
+    "Subjonctif présent": [
+     "que je pense",
+     "que tu penses",
+     "qu'il/elle pense",
+     "que nous pensions",
+     "qu'ils/elles pensent"
     ]
    }
   },
@@ -13361,6 +15571,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'entendrais / j'écouterais",
+     "tu entendrais / tu écouterais",
+     "il/elle entendrait / il/elle écouterait",
+     "nous entendrions / nous écouterions",
+     "ils/elles entendraient / ils/elles écouteraient"
+    ],
+    "Futur": [
+     "j'entendrai / j'écouterai",
+     "tu entendras / tu écouteras",
+     "il/elle entendra / il/elle écoutera",
+     "nous entendrons / nous écouterons",
+     "ils/elles entendront / ils/elles écouteront"
+    ],
+    "Imparfait": [
+     "j'entendais / j'écoutais",
+     "tu entendais / tu écoutais",
+     "il/elle entendait / il/elle écoutait",
+     "nous entendions / nous écoutions",
+     "ils/elles entendaient / ils/elles écoutaient"
+    ],
+    "Impératif": [
+     null,
+     "entends ! / écoute !",
+     "entendez ! / écoutez !",
+     "entendons ! / écoutons !",
+     "entendez ! / écoutez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai entendu / j'ai écouté",
+     "tu as entendu / tu as écouté",
+     "il/elle a entendu / il/elle a écouté",
+     "nous avons entendu / nous avons écouté",
+     "ils/elles ont entendu / ils/elles ont écouté"
+    ],
+    "Présent": [
+     "j'entends / j'écoute",
+     "tu entends / tu écoutes",
+     "il/elle entend / il/elle écoute",
+     "nous entendons / nous écoutons",
+     "ils/elles entendent / ils/elles écoutent"
+    ],
+    "Subjonctif futur": [
+     "quand j'entendrai / quand j'écouterai",
+     "quand tu entendras / quand tu écouteras",
+     "quand il/elle entendra / quand il/elle écoutera",
+     "quand nous entendrons / quand nous écouterons",
+     "quand ils/elles entendront / quand ils/elles écouteront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'entendais / si j'écoutais",
+     "si tu entendais / si tu écoutais",
+     "s'il/elle entendait / s'il/elle écoutait",
+     "si nous entendions / si nous écoutions",
+     "s'ils/elles entendaient / s'ils/elles écoutaient"
+    ],
+    "Subjonctif présent": [
+     "que j'entende / que j'écoute",
+     "que tu entendes / que tu écoutes",
+     "qu'il/elle entende / qu'il/elle écoute",
+     "que nous entendions / que nous écoutions",
+     "qu'ils/elles entendent / qu'ils/elles écoutent"
+    ]
    }
   },
   "sentir": {
@@ -13591,6 +15866,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "se sentir fatigué"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je me sentirais",
+     "tu te sentirais",
+     "il/elle se sentirait",
+     "nous nous sentirions",
+     "ils/elles se sentiraient"
+    ],
+    "Futur": [
+     "je me sentirai",
+     "tu te sentiras",
+     "il/elle se sentira",
+     "nous nous sentirons",
+     "ils/elles se sentiront"
+    ],
+    "Imparfait": [
+     "je me sentais",
+     "tu te sentais",
+     "il/elle se sentait",
+     "nous nous sentions",
+     "ils/elles se sentaient"
+    ],
+    "Impératif": [
+     null,
+     "sens-toi !",
+     "sentez-vous !",
+     "sentons-nous !",
+     "sentez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis senti",
+     "tu t'es senti",
+     "il/elle s'est senti",
+     "nous nous sommes sentis",
+     "ils/elles se sont sentis"
+    ],
+    "Présent": [
+     "je me sens",
+     "tu te sens",
+     "il/elle se sent",
+     "nous nous sentons",
+     "ils/elles se sentent"
+    ],
+    "Subjonctif futur": [
+     "quand je me sentirai",
+     "quand tu te sentiras",
+     "quand il/elle se sentira",
+     "quand nous nous sentirons",
+     "quand ils/elles se sentiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je me sentais",
+     "si tu te sentais",
+     "s'il/elle se sentait",
+     "si nous nous sentions",
+     "s'ils/elles se sentaient"
+    ],
+    "Subjonctif présent": [
+     "que je me sente",
+     "que tu te sentes",
+     "qu'il/elle se sente",
+     "que nous nous sentions",
+     "qu'ils/elles se sentent"
     ]
    }
   },
@@ -13985,6 +16325,71 @@
        "gloss": "retrouver les amis en terrasse"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je trouverais / je retrouverais",
+     "tu trouverais / tu retrouverais",
+     "il/elle trouverait / il/elle retrouverait",
+     "nous trouverions / nous retrouverions",
+     "ils/elles trouveraient / ils/elles retrouveraient"
+    ],
+    "Futur": [
+     "je trouverai / je retrouverai",
+     "tu trouveras / tu retrouveras",
+     "il/elle trouvera / il/elle retrouvera",
+     "nous trouverons / nous retrouverons",
+     "ils/elles trouveront / ils/elles retrouveront"
+    ],
+    "Imparfait": [
+     "je trouvais / je retrouvais",
+     "tu trouvais / tu retrouvais",
+     "il/elle trouvait / il/elle retrouvait",
+     "nous trouvions / nous retrouvions",
+     "ils/elles trouvaient / ils/elles retrouvaient"
+    ],
+    "Impératif": [
+     null,
+     "trouve ! / retrouve !",
+     "trouvez ! / retrouvez !",
+     "trouvons ! / retrouvons !",
+     "trouvez ! / retrouvez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai trouvé / j'ai retrouvé",
+     "tu as trouvé / tu as retrouvé",
+     "il/elle a trouvé / il/elle a retrouvé",
+     "nous avons trouvé / nous avons retrouvé",
+     "ils/elles ont trouvé / ils/elles ont retrouvé"
+    ],
+    "Présent": [
+     "je trouve / je retrouve",
+     "tu trouves / tu retrouves",
+     "il/elle trouve / il/elle retrouve",
+     "nous trouvons / nous retrouvons",
+     "ils/elles trouvent / ils/elles retrouvent"
+    ],
+    "Subjonctif futur": [
+     "quand je trouverai / quand je retrouverai",
+     "quand tu trouveras / quand tu retrouveras",
+     "quand il/elle trouvera / quand il/elle retrouvera",
+     "quand nous trouverons / quand nous retrouverons",
+     "quand ils/elles trouveront / quand ils/elles retrouveront"
+    ],
+    "Subjonctif imparfait": [
+     "si je trouvais / si je retrouvais",
+     "si tu trouvais / si tu retrouvais",
+     "s'il/elle trouvait / s'il/elle retrouvait",
+     "si nous trouvions / si nous retrouvions",
+     "s'ils/elles trouvaient / s'ils/elles retrouvaient"
+    ],
+    "Subjonctif présent": [
+     "que je trouve / que je retrouve",
+     "que tu trouves / que tu retrouves",
+     "qu'il/elle trouve / qu'il/elle retrouve",
+     "que nous trouvions / que nous retrouvions",
+     "qu'ils/elles trouvent / qu'ils/elles retrouvent"
     ]
    }
   },
@@ -14423,6 +16828,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je demanderais / je commanderais",
+     "tu demanderais / tu commanderais",
+     "il/elle demanderait / il/elle commanderait",
+     "nous demanderions / nous commanderions",
+     "ils/elles demanderaient / ils/elles commanderaient"
+    ],
+    "Futur": [
+     "je demanderai / je commanderai",
+     "tu demanderas / tu commanderas",
+     "il/elle demandera / il/elle commandera",
+     "nous demanderons / nous commanderons",
+     "ils/elles demanderont / ils/elles commanderont"
+    ],
+    "Imparfait": [
+     "je demandais / je commandais",
+     "tu demandais / tu commandais",
+     "il/elle demandait / il/elle commandait",
+     "nous demandions / nous commandions",
+     "ils/elles demandaient / ils/elles commandaient"
+    ],
+    "Impératif": [
+     null,
+     "demande ! / commande !",
+     "demandez ! / commandez !",
+     "demandons ! / commandons !",
+     "demandez ! / commandez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai demandé / j'ai commandé",
+     "tu as demandé / tu as commandé",
+     "il/elle a demandé / il/elle a commandé",
+     "nous avons demandé / nous avons commandé",
+     "ils/elles ont demandé / ils/elles ont commandé"
+    ],
+    "Présent": [
+     "je demande / je commande",
+     "tu demandes / tu commandes",
+     "il/elle demande / il/elle commande",
+     "nous demandons / nous commandons",
+     "ils/elles demandent / ils/elles commandent"
+    ],
+    "Subjonctif futur": [
+     "quand je demanderai / quand je commanderai",
+     "quand tu demanderas / quand tu commanderas",
+     "quand il/elle demandera / quand il/elle commandera",
+     "quand nous demanderons / quand nous commanderons",
+     "quand ils/elles demanderont / quand ils/elles commanderont"
+    ],
+    "Subjonctif imparfait": [
+     "si je demandais / si je commandais",
+     "si tu demandais / si tu commandais",
+     "s'il/elle demandait / s'il/elle commandait",
+     "si nous demandions / si nous commandions",
+     "s'ils/elles demandaient / s'ils/elles commandaient"
+    ],
+    "Subjonctif présent": [
+     "que je demande / que je commande",
+     "que tu demandes / que tu commandes",
+     "qu'il/elle demande / qu'il/elle commande",
+     "que nous demandions / que nous commandions",
+     "qu'ils/elles demandent / qu'ils/elles commandent"
+    ]
    }
   },
   "perguntar": {
@@ -14739,6 +17209,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "demander le chemin"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je demanderais",
+     "tu demanderais",
+     "il/elle demanderait",
+     "nous demanderions",
+     "ils/elles demanderaient"
+    ],
+    "Futur": [
+     "je demanderai",
+     "tu demanderas",
+     "il/elle demandera",
+     "nous demanderons",
+     "ils/elles demanderont"
+    ],
+    "Imparfait": [
+     "je demandais",
+     "tu demandais",
+     "il/elle demandait",
+     "nous demandions",
+     "ils/elles demandaient"
+    ],
+    "Impératif": [
+     null,
+     "demande !",
+     "demandez !",
+     "demandons !",
+     "demandez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai demandé",
+     "tu as demandé",
+     "il/elle a demandé",
+     "nous avons demandé",
+     "ils/elles ont demandé"
+    ],
+    "Présent": [
+     "je demande",
+     "tu demandes",
+     "il/elle demande",
+     "nous demandons",
+     "ils/elles demandent"
+    ],
+    "Subjonctif futur": [
+     "quand je demanderai",
+     "quand tu demanderas",
+     "quand il/elle demandera",
+     "quand nous demanderons",
+     "quand ils/elles demanderont"
+    ],
+    "Subjonctif imparfait": [
+     "si je demandais",
+     "si tu demandais",
+     "s'il/elle demandait",
+     "si nous demandions",
+     "s'ils/elles demandaient"
+    ],
+    "Subjonctif présent": [
+     "que je demande",
+     "que tu demandes",
+     "qu'il/elle demande",
+     "que nous demandions",
+     "qu'ils/elles demandent"
     ]
    }
   },
@@ -15133,6 +17668,71 @@
        "gloss": "payer par carte"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je paierais",
+     "tu paierais",
+     "il/elle paierait",
+     "nous paierions",
+     "ils/elles paieraient"
+    ],
+    "Futur": [
+     "je paierai",
+     "tu paieras",
+     "il/elle paiera",
+     "nous paierons",
+     "ils/elles paieront"
+    ],
+    "Imparfait": [
+     "je payais",
+     "tu payais",
+     "il/elle payait",
+     "nous payions",
+     "ils/elles payaient"
+    ],
+    "Impératif": [
+     null,
+     "paie !",
+     "payez !",
+     "payons !",
+     "payez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai payé",
+     "tu as payé",
+     "il/elle a payé",
+     "nous avons payé",
+     "ils/elles ont payé"
+    ],
+    "Présent": [
+     "je paie",
+     "tu paies",
+     "il/elle paie",
+     "nous payons",
+     "ils/elles paient"
+    ],
+    "Subjonctif futur": [
+     "quand je paierai",
+     "quand tu paieras",
+     "quand il/elle paiera",
+     "quand nous paierons",
+     "quand ils/elles paieront"
+    ],
+    "Subjonctif imparfait": [
+     "si je payais",
+     "si tu payais",
+     "s'il/elle payait",
+     "si nous payions",
+     "s'ils/elles payaient"
+    ],
+    "Subjonctif présent": [
+     "que je paie",
+     "que tu paies",
+     "qu'il/elle paie",
+     "que nous payions",
+     "qu'ils/elles paient"
     ]
    }
   },
@@ -15675,6 +18275,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'achèterais",
+     "tu achèterais",
+     "il/elle achèterait",
+     "nous achèterions",
+     "ils/elles achèteraient"
+    ],
+    "Futur": [
+     "j'achèterai",
+     "tu achèteras",
+     "il/elle achètera",
+     "nous achèterons",
+     "ils/elles achèteront"
+    ],
+    "Imparfait": [
+     "j'achetais",
+     "tu achetais",
+     "il/elle achetait",
+     "nous achetions",
+     "ils/elles achetaient"
+    ],
+    "Impératif": [
+     null,
+     "achète !",
+     "achetez !",
+     "achetons !",
+     "achetez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai acheté",
+     "tu as acheté",
+     "il/elle a acheté",
+     "nous avons acheté",
+     "ils/elles ont acheté"
+    ],
+    "Présent": [
+     "j'achète",
+     "tu achètes",
+     "il/elle achète",
+     "nous achetons",
+     "ils/elles achètent"
+    ],
+    "Subjonctif futur": [
+     "quand j'achèterai",
+     "quand tu achèteras",
+     "quand il/elle achètera",
+     "quand nous achèterons",
+     "quand ils/elles achèteront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'achetais",
+     "si tu achetais",
+     "s'il/elle achetait",
+     "si nous achetions",
+     "s'ils/elles achetaient"
+    ],
+    "Subjonctif présent": [
+     "que j'achète",
+     "que tu achètes",
+     "qu'il/elle achète",
+     "que nous achetions",
+     "qu'ils/elles achètent"
+    ]
    }
   },
   "trabalhar": {
@@ -16107,6 +18772,71 @@
        "gloss": "travailler tard"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je travaillerais",
+     "tu travaillerais",
+     "il/elle travaillerait",
+     "nous travaillerions",
+     "ils/elles travailleraient"
+    ],
+    "Futur": [
+     "je travaillerai",
+     "tu travailleras",
+     "il/elle travaillera",
+     "nous travaillerons",
+     "ils/elles travailleront"
+    ],
+    "Imparfait": [
+     "je travaillais",
+     "tu travaillais",
+     "il/elle travaillait",
+     "nous travaillions",
+     "ils/elles travaillaient"
+    ],
+    "Impératif": [
+     null,
+     "travaille !",
+     "travaillez !",
+     "travaillons !",
+     "travaillez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai travaillé",
+     "tu as travaillé",
+     "il/elle a travaillé",
+     "nous avons travaillé",
+     "ils/elles ont travaillé"
+    ],
+    "Présent": [
+     "je travaille",
+     "tu travailles",
+     "il/elle travaille",
+     "nous travaillons",
+     "ils/elles travaillent"
+    ],
+    "Subjonctif futur": [
+     "quand je travaillerai",
+     "quand tu travailleras",
+     "quand il/elle travaillera",
+     "quand nous travaillerons",
+     "quand ils/elles travailleront"
+    ],
+    "Subjonctif imparfait": [
+     "si je travaillais",
+     "si tu travaillais",
+     "s'il/elle travaillait",
+     "si nous travaillions",
+     "s'ils/elles travaillaient"
+    ],
+    "Subjonctif présent": [
+     "que je travaille",
+     "que tu travailles",
+     "qu'il/elle travaille",
+     "que nous travaillions",
+     "qu'ils/elles travaillent"
     ]
    }
   },
@@ -16541,6 +19271,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'étudierais",
+     "tu étudierais",
+     "il/elle étudierait",
+     "nous étudierions",
+     "ils/elles étudieraient"
+    ],
+    "Futur": [
+     "j'étudierai",
+     "tu étudieras",
+     "il/elle étudiera",
+     "nous étudierons",
+     "ils/elles étudieront"
+    ],
+    "Imparfait": [
+     "j'étudiais",
+     "tu étudiais",
+     "il/elle étudiait",
+     "nous étudiions",
+     "ils/elles étudiaient"
+    ],
+    "Impératif": [
+     null,
+     "étudie !",
+     "étudiez !",
+     "étudions !",
+     "étudiez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai étudié",
+     "tu as étudié",
+     "il/elle a étudié",
+     "nous avons étudié",
+     "ils/elles ont étudié"
+    ],
+    "Présent": [
+     "j'étudie",
+     "tu étudies",
+     "il/elle étudie",
+     "nous étudions",
+     "ils/elles étudient"
+    ],
+    "Subjonctif futur": [
+     "quand j'étudierai",
+     "quand tu étudieras",
+     "quand il/elle étudiera",
+     "quand nous étudierons",
+     "quand ils/elles étudieront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'étudiais",
+     "si tu étudiais",
+     "s'il/elle étudiait",
+     "si nous étudiions",
+     "s'ils/elles étudiaient"
+    ],
+    "Subjonctif présent": [
+     "que j'étudie",
+     "que tu étudies",
+     "qu'il/elle étudie",
+     "que nous étudiions",
+     "qu'ils/elles étudient"
+    ]
    }
   },
   "morar": {
@@ -16728,6 +19523,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "habiter à Lisbonne"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'habiterais",
+     "tu habiterais",
+     "il/elle habiterait",
+     "nous habiterions",
+     "ils/elles habiteraient"
+    ],
+    "Futur": [
+     "j'habiterai",
+     "tu habiteras",
+     "il/elle habitera",
+     "nous habiterons",
+     "ils/elles habiteront"
+    ],
+    "Imparfait": [
+     "j'habitais",
+     "tu habitais",
+     "il/elle habitait",
+     "nous habitions",
+     "ils/elles habitaient"
+    ],
+    "Impératif": [
+     null,
+     "habite !",
+     "habitez !",
+     "habitons !",
+     "habitez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai habité",
+     "tu as habité",
+     "il/elle a habité",
+     "nous avons habité",
+     "ils/elles ont habité"
+    ],
+    "Présent": [
+     "j'habite",
+     "tu habites",
+     "il/elle habite",
+     "nous habitons",
+     "ils/elles habitent"
+    ],
+    "Subjonctif futur": [
+     "quand j'habiterai",
+     "quand tu habiteras",
+     "quand il/elle habitera",
+     "quand nous habiterons",
+     "quand ils/elles habiteront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'habitais",
+     "si tu habitais",
+     "s'il/elle habitait",
+     "si nous habitions",
+     "s'ils/elles habitaient"
+    ],
+    "Subjonctif présent": [
+     "que j'habite",
+     "que tu habites",
+     "qu'il/elle habite",
+     "que nous habitions",
+     "qu'ils/elles habitent"
     ]
    }
   },
@@ -16954,6 +19814,71 @@
       "gloss": "connaître tout le monde"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je connaîtrais",
+     "tu connaîtrais",
+     "il/elle connaîtrait",
+     "nous connaîtrions",
+     "ils/elles connaîtraient"
+    ],
+    "Futur": [
+     "je connaîtrai",
+     "tu connaîtras",
+     "il/elle connaîtra",
+     "nous connaîtrons",
+     "ils/elles connaîtront"
+    ],
+    "Imparfait": [
+     "je connaissais",
+     "tu connaissais",
+     "il/elle connaissait",
+     "nous connaissions",
+     "ils/elles connaissaient"
+    ],
+    "Impératif": [
+     null,
+     "connais !",
+     "connaissez !",
+     "connaissons !",
+     "connaissez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai connu",
+     "tu as connu",
+     "il/elle a connu",
+     "nous avons connu",
+     "ils/elles ont connu"
+    ],
+    "Présent": [
+     "je connais",
+     "tu connais",
+     "il/elle connaît",
+     "nous connaissons",
+     "ils/elles connaissent"
+    ],
+    "Subjonctif futur": [
+     "quand je connaîtrai",
+     "quand tu connaîtras",
+     "quand il/elle connaîtra",
+     "quand nous connaîtrons",
+     "quand ils/elles connaîtront"
+    ],
+    "Subjonctif imparfait": [
+     "si je connaissais",
+     "si tu connaissais",
+     "s'il/elle connaissait",
+     "si nous connaissions",
+     "s'ils/elles connaissaient"
+    ],
+    "Subjonctif présent": [
+     "que je connaisse",
+     "que tu connaisses",
+     "qu'il/elle connaisse",
+     "que nous connaissions",
+     "qu'ils/elles connaissent"
+    ]
    }
   },
   "parecer": {
@@ -17178,6 +20103,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "avoir l’air fatigué"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je semblerais / j'aurais l'air",
+     "tu semblerais / tu aurais l'air",
+     "il/elle semblerait / il/elle aurait l'air",
+     "nous semblerions / nous aurions l'air",
+     "ils/elles sembleraient / ils/elles auraient l'air"
+    ],
+    "Futur": [
+     "je semblerai / j'aurai l'air",
+     "tu sembleras / tu auras l'air",
+     "il/elle semblera / il/elle aura l'air",
+     "nous semblerons / nous aurons l'air",
+     "ils/elles sembleront / ils/elles auront l'air"
+    ],
+    "Imparfait": [
+     "je semblais / j'avais l'air",
+     "tu semblais / tu avais l'air",
+     "il/elle semblait / il/elle avait l'air",
+     "nous semblions / nous avions l'air",
+     "ils/elles semblaient / ils/elles avaient l'air"
+    ],
+    "Impératif": [
+     null,
+     "semble ! / aie l'air !",
+     "semblez ! / ayez l'air !",
+     "semblons ! / ayons l'air !",
+     "semblez ! / ayez l'air !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai semblé / j'ai eu l'air",
+     "tu as semblé / tu as eu l'air",
+     "il/elle a semblé / il/elle a eu l'air",
+     "nous avons semblé / nous avons eu l'air",
+     "ils/elles ont semblé / ils/elles ont eu l'air"
+    ],
+    "Présent": [
+     "je semble / j'ai l'air",
+     "tu sembles / tu as l'air",
+     "il/elle semble / il/elle a l'air",
+     "nous semblons / nous avons l'air",
+     "ils/elles semblent / ils/elles ont l'air"
+    ],
+    "Subjonctif futur": [
+     "quand je semblerai / quand j'aurai l'air",
+     "quand tu sembleras / quand tu auras l'air",
+     "quand il/elle semblera / quand il/elle aura l'air",
+     "quand nous semblerons / quand nous aurons l'air",
+     "quand ils/elles sembleront / quand ils/elles auront l'air"
+    ],
+    "Subjonctif imparfait": [
+     "si je semblais / si j'avais l'air",
+     "si tu semblais / si tu avais l'air",
+     "s'il/elle semblait / s'il/elle avait l'air",
+     "si nous semblions / si nous avions l'air",
+     "s'ils/elles semblaient / s'ils/elles avaient l'air"
+    ],
+    "Subjonctif présent": [
+     "que je semble / que j'aie l'air",
+     "que tu sembles / que tu aies l'air",
+     "qu'il/elle semble / qu'il/elle ait l'air",
+     "que nous semblions / que nous ayons l'air",
+     "qu'ils/elles semblent / qu'ils/elles aient l'air"
     ]
    }
   },
@@ -17495,6 +20485,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "aider la voisine"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'aiderais",
+     "tu aiderais",
+     "il/elle aiderait",
+     "nous aiderions",
+     "ils/elles aideraient"
+    ],
+    "Futur": [
+     "j'aiderai",
+     "tu aideras",
+     "il/elle aidera",
+     "nous aiderons",
+     "ils/elles aideront"
+    ],
+    "Imparfait": [
+     "j'aidais",
+     "tu aidais",
+     "il/elle aidait",
+     "nous aidions",
+     "ils/elles aidaient"
+    ],
+    "Impératif": [
+     null,
+     "aide !",
+     "aidez !",
+     "aidons !",
+     "aidez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai aidé",
+     "tu as aidé",
+     "il/elle a aidé",
+     "nous avons aidé",
+     "ils/elles ont aidé"
+    ],
+    "Présent": [
+     "j'aide",
+     "tu aides",
+     "il/elle aide",
+     "nous aidons",
+     "ils/elles aident"
+    ],
+    "Subjonctif futur": [
+     "quand j'aiderai",
+     "quand tu aideras",
+     "quand il/elle aidera",
+     "quand nous aiderons",
+     "quand ils/elles aideront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'aidais",
+     "si tu aidais",
+     "s'il/elle aidait",
+     "si nous aidions",
+     "s'ils/elles aidaient"
+    ],
+    "Subjonctif présent": [
+     "que j'aide",
+     "que tu aides",
+     "qu'il/elle aide",
+     "que nous aidions",
+     "qu'ils/elles aident"
     ]
    }
   },
@@ -17890,6 +20945,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'appellerais",
+     "tu appellerais",
+     "il/elle appellerait",
+     "nous appellerions",
+     "ils/elles appelleraient"
+    ],
+    "Futur": [
+     "j'appellerai",
+     "tu appelleras",
+     "il/elle appellera",
+     "nous appellerons",
+     "ils/elles appelleront"
+    ],
+    "Imparfait": [
+     "j'appelais",
+     "tu appelais",
+     "il/elle appelait",
+     "nous appelions",
+     "ils/elles appelaient"
+    ],
+    "Impératif": [
+     null,
+     "appelle !",
+     "appelez !",
+     "appelons !",
+     "appelez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai appelé",
+     "tu as appelé",
+     "il/elle a appelé",
+     "nous avons appelé",
+     "ils/elles ont appelé"
+    ],
+    "Présent": [
+     "j'appelle",
+     "tu appelles",
+     "il/elle appelle",
+     "nous appelons",
+     "ils/elles appellent"
+    ],
+    "Subjonctif futur": [
+     "quand j'appellerai",
+     "quand tu appelleras",
+     "quand il/elle appellera",
+     "quand nous appellerons",
+     "quand ils/elles appelleront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'appelais",
+     "si tu appelais",
+     "s'il/elle appelait",
+     "si nous appelions",
+     "s'ils/elles appelaient"
+    ],
+    "Subjonctif présent": [
+     "que j'appelle",
+     "que tu appelles",
+     "qu'il/elle appelle",
+     "que nous appelions",
+     "qu'ils/elles appellent"
+    ]
    }
   },
   "apanhar": {
@@ -18284,6 +21404,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je prendrais / j'attraperais",
+     "tu prendrais / tu attraperais",
+     "il/elle prendrait / il/elle attraperait",
+     "nous prendrions / nous attraperions",
+     "ils/elles prendraient / ils/elles attraperaient"
+    ],
+    "Futur": [
+     "je prendrai / j'attraperai",
+     "tu prendras / tu attraperas",
+     "il/elle prendra / il/elle attrapera",
+     "nous prendrons / nous attraperons",
+     "ils/elles prendront / ils/elles attraperont"
+    ],
+    "Imparfait": [
+     "je prenais / j'attrapais",
+     "tu prenais / tu attrapais",
+     "il/elle prenait / il/elle attrapait",
+     "nous prenions / nous attrapions",
+     "ils/elles prenaient / ils/elles attrapaient"
+    ],
+    "Impératif": [
+     null,
+     "prends ! / attrape !",
+     "prenez ! / attrapez !",
+     "prenons ! / attrapons !",
+     "prenez ! / attrapez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai pris / j'ai attrapé",
+     "tu as pris / tu as attrapé",
+     "il/elle a pris / il/elle a attrapé",
+     "nous avons pris / nous avons attrapé",
+     "ils/elles ont pris / ils/elles ont attrapé"
+    ],
+    "Présent": [
+     "je prends / j'attrape",
+     "tu prends / tu attrapes",
+     "il/elle prend / il/elle attrape",
+     "nous prenons / nous attrapons",
+     "ils/elles prennent / ils/elles attrapent"
+    ],
+    "Subjonctif futur": [
+     "quand je prendrai / quand j'attraperai",
+     "quand tu prendras / quand tu attraperas",
+     "quand il/elle prendra / quand il/elle attrapera",
+     "quand nous prendrons / quand nous attraperons",
+     "quand ils/elles prendront / quand ils/elles attraperont"
+    ],
+    "Subjonctif imparfait": [
+     "si je prenais / si j'attrapais",
+     "si tu prenais / si tu attrapais",
+     "s'il/elle prenait / s'il/elle attrapait",
+     "si nous prenions / si nous attrapions",
+     "s'ils/elles prenaient / s'ils/elles attrapaient"
+    ],
+    "Subjonctif présent": [
+     "que je prenne / que j'attrape",
+     "que tu prennes / que tu attrapes",
+     "qu'il/elle prenne / qu'il/elle attrape",
+     "que nous prenions / que nous attrapions",
+     "qu'ils/elles prennent / qu'ils/elles attrapent"
+    ]
    }
   },
   "passar": {
@@ -18600,6 +21785,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "passer le week-end à Sintra"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je passerais",
+     "tu passerais",
+     "il/elle passerait",
+     "nous passerions",
+     "ils/elles passeraient"
+    ],
+    "Futur": [
+     "je passerai",
+     "tu passeras",
+     "il/elle passera",
+     "nous passerons",
+     "ils/elles passeront"
+    ],
+    "Imparfait": [
+     "je passais",
+     "tu passais",
+     "il/elle passait",
+     "nous passions",
+     "ils/elles passaient"
+    ],
+    "Impératif": [
+     null,
+     "passe !",
+     "passez !",
+     "passons !",
+     "passez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis passé",
+     "tu es passé",
+     "il/elle est passé",
+     "nous sommes passés",
+     "ils/elles sont passés"
+    ],
+    "Présent": [
+     "je passe",
+     "tu passes",
+     "il/elle passe",
+     "nous passons",
+     "ils/elles passent"
+    ],
+    "Subjonctif futur": [
+     "quand je passerai",
+     "quand tu passeras",
+     "quand il/elle passera",
+     "quand nous passerons",
+     "quand ils/elles passeront"
+    ],
+    "Subjonctif imparfait": [
+     "si je passais",
+     "si tu passais",
+     "s'il/elle passait",
+     "si nous passions",
+     "s'ils/elles passaient"
+    ],
+    "Subjonctif présent": [
+     "que je passe",
+     "que tu passes",
+     "qu'il/elle passe",
+     "que nous passions",
+     "qu'ils/elles passent"
     ]
    }
   },
@@ -18985,6 +22235,71 @@
        "gloss": "perdre les clés"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je perdrais / je raterais",
+     "tu perdrais / tu raterais",
+     "il/elle perdrait / il/elle raterait",
+     "nous perdrions / nous raterions",
+     "ils/elles perdraient / ils/elles rateraient"
+    ],
+    "Futur": [
+     "je perdrai / je raterai",
+     "tu perdras / tu rateras",
+     "il/elle perdra / il/elle ratera",
+     "nous perdrons / nous raterons",
+     "ils/elles perdront / ils/elles rateront"
+    ],
+    "Imparfait": [
+     "je perdais / je ratais",
+     "tu perdais / tu ratais",
+     "il/elle perdait / il/elle ratait",
+     "nous perdions / nous rations",
+     "ils/elles perdaient / ils/elles rataient"
+    ],
+    "Impératif": [
+     null,
+     "perds ! / rate !",
+     "perdez ! / ratez !",
+     "perdons ! / ratons !",
+     "perdez ! / ratez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai perdu / j'ai raté",
+     "tu as perdu / tu as raté",
+     "il/elle a perdu / il/elle a raté",
+     "nous avons perdu / nous avons raté",
+     "ils/elles ont perdu / ils/elles ont raté"
+    ],
+    "Présent": [
+     "je perds / je rate",
+     "tu perds / tu rates",
+     "il/elle perd / il/elle rate",
+     "nous perdons / nous ratons",
+     "ils/elles perdent / ils/elles ratent"
+    ],
+    "Subjonctif futur": [
+     "quand je perdrai / quand je raterai",
+     "quand tu perdras / quand tu rateras",
+     "quand il/elle perdra / quand il/elle ratera",
+     "quand nous perdrons / quand nous raterons",
+     "quand ils/elles perdront / quand ils/elles rateront"
+    ],
+    "Subjonctif imparfait": [
+     "si je perdais / si je ratais",
+     "si tu perdais / si tu ratais",
+     "s'il/elle perdait / s'il/elle ratait",
+     "si nous perdions / si nous rations",
+     "s'ils/elles perdaient / s'ils/elles rataient"
+    ],
+    "Subjonctif présent": [
+     "que je perde / que je rate",
+     "que tu perdes / que tu rates",
+     "qu'il/elle perde / qu'il/elle rate",
+     "que nous perdions / que nous rations",
+     "qu'ils/elles perdent / qu'ils/elles ratent"
     ]
    }
   },
@@ -19419,6 +22734,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je dînerais",
+     "tu dînerais",
+     "il/elle dînerait",
+     "nous dînerions",
+     "ils/elles dîneraient"
+    ],
+    "Futur": [
+     "je dînerai",
+     "tu dîneras",
+     "il/elle dînera",
+     "nous dînerons",
+     "ils/elles dîneront"
+    ],
+    "Imparfait": [
+     "je dînais",
+     "tu dînais",
+     "il/elle dînait",
+     "nous dînions",
+     "ils/elles dînaient"
+    ],
+    "Impératif": [
+     null,
+     "dîne !",
+     "dînez !",
+     "dînons !",
+     "dînez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai dîné",
+     "tu as dîné",
+     "il/elle a dîné",
+     "nous avons dîné",
+     "ils/elles ont dîné"
+    ],
+    "Présent": [
+     "je dîne",
+     "tu dînes",
+     "il/elle dîne",
+     "nous dînons",
+     "ils/elles dînent"
+    ],
+    "Subjonctif futur": [
+     "quand je dînerai",
+     "quand tu dîneras",
+     "quand il/elle dînera",
+     "quand nous dînerons",
+     "quand ils/elles dîneront"
+    ],
+    "Subjonctif imparfait": [
+     "si je dînais",
+     "si tu dînais",
+     "s'il/elle dînait",
+     "si nous dînions",
+     "s'ils/elles dînaient"
+    ],
+    "Subjonctif présent": [
+     "que je dîne",
+     "que tu dînes",
+     "qu'il/elle dîne",
+     "que nous dînions",
+     "qu'ils/elles dînent"
+    ]
    }
   },
   "almoçar": {
@@ -19852,6 +23232,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je déjeunerais",
+     "tu déjeunerais",
+     "il/elle déjeunerait",
+     "nous déjeunerions",
+     "ils/elles déjeuneraient"
+    ],
+    "Futur": [
+     "je déjeunerai",
+     "tu déjeuneras",
+     "il/elle déjeunera",
+     "nous déjeunerons",
+     "ils/elles déjeuneront"
+    ],
+    "Imparfait": [
+     "je déjeunais",
+     "tu déjeunais",
+     "il/elle déjeunait",
+     "nous déjeunions",
+     "ils/elles déjeunaient"
+    ],
+    "Impératif": [
+     null,
+     "déjeune !",
+     "déjeunez !",
+     "déjeunons !",
+     "déjeunez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai déjeuné",
+     "tu as déjeuné",
+     "il/elle a déjeuné",
+     "nous avons déjeuné",
+     "ils/elles ont déjeuné"
+    ],
+    "Présent": [
+     "je déjeune",
+     "tu déjeunes",
+     "il/elle déjeune",
+     "nous déjeunons",
+     "ils/elles déjeunent"
+    ],
+    "Subjonctif futur": [
+     "quand je déjeunerai",
+     "quand tu déjeuneras",
+     "quand il/elle déjeunera",
+     "quand nous déjeunerons",
+     "quand ils/elles déjeuneront"
+    ],
+    "Subjonctif imparfait": [
+     "si je déjeunais",
+     "si tu déjeunais",
+     "s'il/elle déjeunait",
+     "si nous déjeunions",
+     "s'ils/elles déjeunaient"
+    ],
+    "Subjonctif présent": [
+     "que je déjeune",
+     "que tu déjeunes",
+     "qu'il/elle déjeune",
+     "que nous déjeunions",
+     "qu'ils/elles déjeunent"
+    ]
    }
   },
   "beber": {
@@ -20282,6 +23727,71 @@
        "gloss": "boire du vin au dîner"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je boirais",
+     "tu boirais",
+     "il/elle boirait",
+     "nous boirions",
+     "ils/elles boiraient"
+    ],
+    "Futur": [
+     "je boirai",
+     "tu boiras",
+     "il/elle boira",
+     "nous boirons",
+     "ils/elles boiront"
+    ],
+    "Imparfait": [
+     "je buvais",
+     "tu buvais",
+     "il/elle buvait",
+     "nous buvions",
+     "ils/elles buvaient"
+    ],
+    "Impératif": [
+     null,
+     "bois !",
+     "buvez !",
+     "buvons !",
+     "buvez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai bu",
+     "tu as bu",
+     "il/elle a bu",
+     "nous avons bu",
+     "ils/elles ont bu"
+    ],
+    "Présent": [
+     "je bois",
+     "tu bois",
+     "il/elle boit",
+     "nous buvons",
+     "ils/elles boivent"
+    ],
+    "Subjonctif futur": [
+     "quand je boirai",
+     "quand tu boiras",
+     "quand il/elle boira",
+     "quand nous boirons",
+     "quand ils/elles boiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je buvais",
+     "si tu buvais",
+     "s'il/elle buvait",
+     "si nous buvions",
+     "s'ils/elles buvaient"
+    ],
+    "Subjonctif présent": [
+     "que je boive",
+     "que tu boives",
+     "qu'il/elle boive",
+     "que nous buvions",
+     "qu'ils/elles boivent"
     ]
    }
   },
@@ -20822,6 +24332,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je mangerais",
+     "tu mangerais",
+     "il/elle mangerait",
+     "nous mangerions",
+     "ils/elles mangeraient"
+    ],
+    "Futur": [
+     "je mangerai",
+     "tu mangeras",
+     "il/elle mangera",
+     "nous mangerons",
+     "ils/elles mangeront"
+    ],
+    "Imparfait": [
+     "je mangeais",
+     "tu mangeais",
+     "il/elle mangeait",
+     "nous mangions",
+     "ils/elles mangeaient"
+    ],
+    "Impératif": [
+     null,
+     "mange !",
+     "mangez !",
+     "mangeons !",
+     "mangez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai mangé",
+     "tu as mangé",
+     "il/elle a mangé",
+     "nous avons mangé",
+     "ils/elles ont mangé"
+    ],
+    "Présent": [
+     "je mange",
+     "tu manges",
+     "il/elle mange",
+     "nous mangeons",
+     "ils/elles mangent"
+    ],
+    "Subjonctif futur": [
+     "quand je mangerai",
+     "quand tu mangeras",
+     "quand il/elle mangera",
+     "quand nous mangerons",
+     "quand ils/elles mangeront"
+    ],
+    "Subjonctif imparfait": [
+     "si je mangeais",
+     "si tu mangeais",
+     "s'il/elle mangeait",
+     "si nous mangions",
+     "s'ils/elles mangeaient"
+    ],
+    "Subjonctif présent": [
+     "que je mange",
+     "que tu manges",
+     "qu'il/elle mange",
+     "que nous mangions",
+     "qu'ils/elles mangent"
+    ]
    }
   },
   "dormir": {
@@ -21259,6 +24834,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je dormirais",
+     "tu dormirais",
+     "il/elle dormirait",
+     "nous dormirions",
+     "ils/elles dormiraient"
+    ],
+    "Futur": [
+     "je dormirai",
+     "tu dormiras",
+     "il/elle dormira",
+     "nous dormirons",
+     "ils/elles dormiront"
+    ],
+    "Imparfait": [
+     "je dormais",
+     "tu dormais",
+     "il/elle dormait",
+     "nous dormions",
+     "ils/elles dormaient"
+    ],
+    "Impératif": [
+     null,
+     "dors !",
+     "dormez !",
+     "dormons !",
+     "dormez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai dormi",
+     "tu as dormi",
+     "il/elle a dormi",
+     "nous avons dormi",
+     "ils/elles ont dormi"
+    ],
+    "Présent": [
+     "je dors",
+     "tu dors",
+     "il/elle dort",
+     "nous dormons",
+     "ils/elles dorment"
+    ],
+    "Subjonctif futur": [
+     "quand je dormirai",
+     "quand tu dormiras",
+     "quand il/elle dormira",
+     "quand nous dormirons",
+     "quand ils/elles dormiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je dormais",
+     "si tu dormais",
+     "s'il/elle dormait",
+     "si nous dormions",
+     "s'ils/elles dormaient"
+    ],
+    "Subjonctif présent": [
+     "que je dorme",
+     "que tu dormes",
+     "qu'il/elle dorme",
+     "que nous dormions",
+     "qu'ils/elles dorment"
+    ]
    }
   },
   "acordar": {
@@ -21536,6 +25176,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "se réveiller tôt"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je me réveillerais",
+     "tu te réveillerais",
+     "il/elle se réveillerait",
+     "nous nous réveillerions",
+     "ils/elles se réveilleraient"
+    ],
+    "Futur": [
+     "je me réveillerai",
+     "tu te réveilleras",
+     "il/elle se réveillera",
+     "nous nous réveillerons",
+     "ils/elles se réveilleront"
+    ],
+    "Imparfait": [
+     "je me réveillais",
+     "tu te réveillais",
+     "il/elle se réveillait",
+     "nous nous réveillions",
+     "ils/elles se réveillaient"
+    ],
+    "Impératif": [
+     null,
+     "réveille-toi !",
+     "réveillez-vous !",
+     "réveillons-nous !",
+     "réveillez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis réveillé",
+     "tu t'es réveillé",
+     "il/elle s'est réveillé",
+     "nous nous sommes réveillés",
+     "ils/elles se sont réveillés"
+    ],
+    "Présent": [
+     "je me réveille",
+     "tu te réveilles",
+     "il/elle se réveille",
+     "nous nous réveillons",
+     "ils/elles se réveillent"
+    ],
+    "Subjonctif futur": [
+     "quand je me réveillerai",
+     "quand tu te réveilleras",
+     "quand il/elle se réveillera",
+     "quand nous nous réveillerons",
+     "quand ils/elles se réveilleront"
+    ],
+    "Subjonctif imparfait": [
+     "si je me réveillais",
+     "si tu te réveillais",
+     "s'il/elle se réveillait",
+     "si nous nous réveillions",
+     "s'ils/elles se réveillaient"
+    ],
+    "Subjonctif présent": [
+     "que je me réveille",
+     "que tu te réveilles",
+     "qu'il/elle se réveille",
+     "que nous nous réveillions",
+     "qu'ils/elles se réveillent"
     ]
    }
   },
@@ -21815,6 +25520,71 @@
       "gloss": "se lever à sept heures"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je me lèverais",
+     "tu te lèverais",
+     "il/elle se lèverait",
+     "nous nous lèverions",
+     "ils/elles se lèveraient"
+    ],
+    "Futur": [
+     "je me lèverai",
+     "tu te lèveras",
+     "il/elle se lèvera",
+     "nous nous lèverons",
+     "ils/elles se lèveront"
+    ],
+    "Imparfait": [
+     "je me levais",
+     "tu te levais",
+     "il/elle se levait",
+     "nous nous levions",
+     "ils/elles se levaient"
+    ],
+    "Impératif": [
+     null,
+     "lève-toi !",
+     "levez-vous !",
+     "levons-nous !",
+     "levez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis levé",
+     "tu t'es levé",
+     "il/elle s'est levé",
+     "nous nous sommes levés",
+     "ils/elles se sont levés"
+    ],
+    "Présent": [
+     "je me lève",
+     "tu te lèves",
+     "il/elle se lève",
+     "nous nous levons",
+     "ils/elles se lèvent"
+    ],
+    "Subjonctif futur": [
+     "quand je me lèverai",
+     "quand tu te lèveras",
+     "quand il/elle se lèvera",
+     "quand nous nous lèverons",
+     "quand ils/elles se lèveront"
+    ],
+    "Subjonctif imparfait": [
+     "si je me levais",
+     "si tu te levais",
+     "s'il/elle se levait",
+     "si nous nous levions",
+     "s'ils/elles se levaient"
+    ],
+    "Subjonctif présent": [
+     "que je me lève",
+     "que tu te lèves",
+     "qu'il/elle se lève",
+     "que nous nous levions",
+     "qu'ils/elles se lèvent"
+    ]
    }
   },
   "abrir": {
@@ -22090,6 +25860,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "ouvrir la fenêtre"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'ouvrirais",
+     "tu ouvrirais",
+     "il/elle ouvrirait",
+     "nous ouvririons",
+     "ils/elles ouvriraient"
+    ],
+    "Futur": [
+     "j'ouvrirai",
+     "tu ouvriras",
+     "il/elle ouvrira",
+     "nous ouvrirons",
+     "ils/elles ouvriront"
+    ],
+    "Imparfait": [
+     "j'ouvrais",
+     "tu ouvrais",
+     "il/elle ouvrait",
+     "nous ouvrions",
+     "ils/elles ouvraient"
+    ],
+    "Impératif": [
+     null,
+     "ouvre !",
+     "ouvrez !",
+     "ouvrons !",
+     "ouvrez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai ouvert",
+     "tu as ouvert",
+     "il/elle a ouvert",
+     "nous avons ouvert",
+     "ils/elles ont ouvert"
+    ],
+    "Présent": [
+     "j'ouvre",
+     "tu ouvres",
+     "il/elle ouvre",
+     "nous ouvrons",
+     "ils/elles ouvrent"
+    ],
+    "Subjonctif futur": [
+     "quand j'ouvrirai",
+     "quand tu ouvriras",
+     "quand il/elle ouvrira",
+     "quand nous ouvrirons",
+     "quand ils/elles ouvriront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'ouvrais",
+     "si tu ouvrais",
+     "s'il/elle ouvrait",
+     "si nous ouvrions",
+     "s'ils/elles ouvraient"
+    ],
+    "Subjonctif présent": [
+     "que j'ouvre",
+     "que tu ouvres",
+     "qu'il/elle ouvre",
+     "que nous ouvrions",
+     "qu'ils/elles ouvrent"
     ]
    }
   },
@@ -22368,6 +26203,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "fermer la porte à clé"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je fermerais",
+     "tu fermerais",
+     "il/elle fermerait",
+     "nous fermerions",
+     "ils/elles fermeraient"
+    ],
+    "Futur": [
+     "je fermerai",
+     "tu fermeras",
+     "il/elle fermera",
+     "nous fermerons",
+     "ils/elles fermeront"
+    ],
+    "Imparfait": [
+     "je fermais",
+     "tu fermais",
+     "il/elle fermait",
+     "nous fermions",
+     "ils/elles fermaient"
+    ],
+    "Impératif": [
+     null,
+     "ferme !",
+     "fermez !",
+     "fermons !",
+     "fermez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai fermé",
+     "tu as fermé",
+     "il/elle a fermé",
+     "nous avons fermé",
+     "ils/elles ont fermé"
+    ],
+    "Présent": [
+     "je ferme",
+     "tu fermes",
+     "il/elle ferme",
+     "nous fermons",
+     "ils/elles ferment"
+    ],
+    "Subjonctif futur": [
+     "quand je fermerai",
+     "quand tu fermeras",
+     "quand il/elle fermera",
+     "quand nous fermerons",
+     "quand ils/elles fermeront"
+    ],
+    "Subjonctif imparfait": [
+     "si je fermais",
+     "si tu fermais",
+     "s'il/elle fermait",
+     "si nous fermions",
+     "s'ils/elles fermaient"
+    ],
+    "Subjonctif présent": [
+     "que je ferme",
+     "que tu fermes",
+     "qu'il/elle ferme",
+     "que nous fermions",
+     "qu'ils/elles ferment"
     ]
    }
   },
@@ -22689,6 +26589,71 @@
       "gloss": "conduire jusqu’au travail"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je conduirais",
+     "tu conduirais",
+     "il/elle conduirait",
+     "nous conduirions",
+     "ils/elles conduiraient"
+    ],
+    "Futur": [
+     "je conduirai",
+     "tu conduiras",
+     "il/elle conduira",
+     "nous conduirons",
+     "ils/elles conduiront"
+    ],
+    "Imparfait": [
+     "je conduisais",
+     "tu conduisais",
+     "il/elle conduisait",
+     "nous conduisions",
+     "ils/elles conduisaient"
+    ],
+    "Impératif": [
+     null,
+     "conduis !",
+     "conduisez !",
+     "conduisons !",
+     "conduisez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai conduit",
+     "tu as conduit",
+     "il/elle a conduit",
+     "nous avons conduit",
+     "ils/elles ont conduit"
+    ],
+    "Présent": [
+     "je conduis",
+     "tu conduis",
+     "il/elle conduit",
+     "nous conduisons",
+     "ils/elles conduisent"
+    ],
+    "Subjonctif futur": [
+     "quand je conduirai",
+     "quand tu conduiras",
+     "quand il/elle conduira",
+     "quand nous conduirons",
+     "quand ils/elles conduiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je conduisais",
+     "si tu conduisais",
+     "s'il/elle conduisait",
+     "si nous conduisions",
+     "s'ils/elles conduisaient"
+    ],
+    "Subjonctif présent": [
+     "que je conduise",
+     "que tu conduises",
+     "qu'il/elle conduise",
+     "que nous conduisions",
+     "qu'ils/elles conduisent"
+    ]
    }
   },
   "arranjar": {
@@ -23005,6 +26970,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "réparer le vélo"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je trouverais / je réparerais",
+     "tu trouverais / tu réparerais",
+     "il/elle trouverait / il/elle réparerait",
+     "nous trouverions / nous réparerions",
+     "ils/elles trouveraient / ils/elles répareraient"
+    ],
+    "Futur": [
+     "je trouverai / je réparerai",
+     "tu trouveras / tu répareras",
+     "il/elle trouvera / il/elle réparera",
+     "nous trouverons / nous réparerons",
+     "ils/elles trouveront / ils/elles répareront"
+    ],
+    "Imparfait": [
+     "je trouvais / je réparais",
+     "tu trouvais / tu réparais",
+     "il/elle trouvait / il/elle réparait",
+     "nous trouvions / nous réparions",
+     "ils/elles trouvaient / ils/elles réparaient"
+    ],
+    "Impératif": [
+     null,
+     "trouve ! / répare !",
+     "trouvez ! / réparez !",
+     "trouvons ! / réparons !",
+     "trouvez ! / réparez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai trouvé / j'ai réparé",
+     "tu as trouvé / tu as réparé",
+     "il/elle a trouvé / il/elle a réparé",
+     "nous avons trouvé / nous avons réparé",
+     "ils/elles ont trouvé / ils/elles ont réparé"
+    ],
+    "Présent": [
+     "je trouve / je répare",
+     "tu trouves / tu répares",
+     "il/elle trouve / il/elle répare",
+     "nous trouvons / nous réparons",
+     "ils/elles trouvent / ils/elles réparent"
+    ],
+    "Subjonctif futur": [
+     "quand je trouverai / quand je réparerai",
+     "quand tu trouveras / quand tu répareras",
+     "quand il/elle trouvera / quand il/elle réparera",
+     "quand nous trouverons / quand nous réparerons",
+     "quand ils/elles trouveront / quand ils/elles répareront"
+    ],
+    "Subjonctif imparfait": [
+     "si je trouvais / si je réparais",
+     "si tu trouvais / si tu réparais",
+     "s'il/elle trouvait / s'il/elle réparait",
+     "si nous trouvions / si nous réparions",
+     "s'ils/elles trouvaient / s'ils/elles réparaient"
+    ],
+    "Subjonctif présent": [
+     "que je trouve / que je répare",
+     "que tu trouves / que tu répares",
+     "qu'il/elle trouve / qu'il/elle répare",
+     "que nous trouvions / que nous réparions",
+     "qu'ils/elles trouvent / qu'ils/elles réparent"
     ]
    }
   },
@@ -23323,6 +27353,71 @@
       "gloss": "réserver une table"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je réserverais / je fixerais",
+     "tu réserverais / tu fixerais",
+     "il/elle réserverait / il/elle fixerait",
+     "nous réserverions / nous fixerions",
+     "ils/elles réserveraient / ils/elles fixeraient"
+    ],
+    "Futur": [
+     "je réserverai / je fixerai",
+     "tu réserveras / tu fixeras",
+     "il/elle réservera / il/elle fixera",
+     "nous réserverons / nous fixerons",
+     "ils/elles réserveront / ils/elles fixeront"
+    ],
+    "Imparfait": [
+     "je réservais / je fixais",
+     "tu réservais / tu fixais",
+     "il/elle réservait / il/elle fixait",
+     "nous réservions / nous fixions",
+     "ils/elles réservaient / ils/elles fixaient"
+    ],
+    "Impératif": [
+     null,
+     "réserve ! / fixe !",
+     "réservez ! / fixez !",
+     "réservons ! / fixons !",
+     "réservez ! / fixez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai réservé / j'ai fixé",
+     "tu as réservé / tu as fixé",
+     "il/elle a réservé / il/elle a fixé",
+     "nous avons réservé / nous avons fixé",
+     "ils/elles ont réservé / ils/elles ont fixé"
+    ],
+    "Présent": [
+     "je réserve / je fixe",
+     "tu réserves / tu fixes",
+     "il/elle réserve / il/elle fixe",
+     "nous réservons / nous fixons",
+     "ils/elles réservent / ils/elles fixent"
+    ],
+    "Subjonctif futur": [
+     "quand je réserverai / quand je fixerai",
+     "quand tu réserveras / quand tu fixeras",
+     "quand il/elle réservera / quand il/elle fixera",
+     "quand nous réserverons / quand nous fixerons",
+     "quand ils/elles réserveront / quand ils/elles fixeront"
+    ],
+    "Subjonctif imparfait": [
+     "si je réservais / si je fixais",
+     "si tu réservais / si tu fixais",
+     "s'il/elle réservait / s'il/elle fixait",
+     "si nous réservions / si nous fixions",
+     "s'ils/elles réservaient / s'ils/elles fixaient"
+    ],
+    "Subjonctif présent": [
+     "que je réserve / que je fixe",
+     "que tu réserves / que tu fixes",
+     "qu'il/elle réserve / qu'il/elle fixe",
+     "que nous réservions / que nous fixions",
+     "qu'ils/elles réservent / qu'ils/elles fixent"
+    ]
    }
   },
   "combinar": {
@@ -23639,6 +27734,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "prévoir un dîner entre amis"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je conviendrais / je prévoirais",
+     "tu conviendrais / tu prévoirais",
+     "il/elle conviendrait / il/elle prévoirait",
+     "nous conviendrions / nous prévoirions",
+     "ils/elles conviendraient / ils/elles prévoiraient"
+    ],
+    "Futur": [
+     "je conviendrai / je prévoirai",
+     "tu conviendras / tu prévoiras",
+     "il/elle conviendra / il/elle prévoira",
+     "nous conviendrons / nous prévoirons",
+     "ils/elles conviendront / ils/elles prévoiront"
+    ],
+    "Imparfait": [
+     "je convenais / je prévoyais",
+     "tu convenais / tu prévoyais",
+     "il/elle convenait / il/elle prévoyait",
+     "nous convenions / nous prévoyions",
+     "ils/elles convenaient / ils/elles prévoyaient"
+    ],
+    "Impératif": [
+     null,
+     "conviens ! / prévois !",
+     "convenez ! / prévoyez !",
+     "convenons ! / prévoyons !",
+     "convenez ! / prévoyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai convenu / j'ai prévu",
+     "tu as convenu / tu as prévu",
+     "il/elle a convenu / il/elle a prévu",
+     "nous avons convenu / nous avons prévu",
+     "ils/elles ont convenu / ils/elles ont prévu"
+    ],
+    "Présent": [
+     "je conviens / je prévois",
+     "tu conviens / tu prévois",
+     "il/elle convient / il/elle prévoit",
+     "nous convenons / nous prévoyons",
+     "ils/elles conviennent / ils/elles prévoient"
+    ],
+    "Subjonctif futur": [
+     "quand je conviendrai / quand je prévoirai",
+     "quand tu conviendras / quand tu prévoiras",
+     "quand il/elle conviendra / quand il/elle prévoira",
+     "quand nous conviendrons / quand nous prévoirons",
+     "quand ils/elles conviendront / quand ils/elles prévoiront"
+    ],
+    "Subjonctif imparfait": [
+     "si je convenais / si je prévoyais",
+     "si tu convenais / si tu prévoyais",
+     "s'il/elle convenait / s'il/elle prévoyait",
+     "si nous convenions / si nous prévoyions",
+     "s'ils/elles convenaient / s'ils/elles prévoyaient"
+    ],
+    "Subjonctif présent": [
+     "que je convienne / que je prévoie",
+     "que tu conviennes / que tu prévoies",
+     "qu'il/elle convienne / qu'il/elle prévoie",
+     "que nous convenions / que nous prévoyions",
+     "qu'ils/elles conviennent / qu'ils/elles prévoient"
     ]
    }
   },
@@ -23957,6 +28117,71 @@
       "gloss": "profiter du soleil"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je profiterais",
+     "tu profiterais",
+     "il/elle profiterait",
+     "nous profiterions",
+     "ils/elles profiteraient"
+    ],
+    "Futur": [
+     "je profiterai",
+     "tu profiteras",
+     "il/elle profitera",
+     "nous profiterons",
+     "ils/elles profiteront"
+    ],
+    "Imparfait": [
+     "je profitais",
+     "tu profitais",
+     "il/elle profitait",
+     "nous profitions",
+     "ils/elles profitaient"
+    ],
+    "Impératif": [
+     null,
+     "profite !",
+     "profitez !",
+     "profitons !",
+     "profitez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai profité",
+     "tu as profité",
+     "il/elle a profité",
+     "nous avons profité",
+     "ils/elles ont profité"
+    ],
+    "Présent": [
+     "je profite",
+     "tu profites",
+     "il/elle profite",
+     "nous profitons",
+     "ils/elles profitent"
+    ],
+    "Subjonctif futur": [
+     "quand je profiterai",
+     "quand tu profiteras",
+     "quand il/elle profitera",
+     "quand nous profiterons",
+     "quand ils/elles profiteront"
+    ],
+    "Subjonctif imparfait": [
+     "si je profitais",
+     "si tu profitais",
+     "s'il/elle profitait",
+     "si nous profitions",
+     "s'ils/elles profitaient"
+    ],
+    "Subjonctif présent": [
+     "que je profite",
+     "que tu profites",
+     "qu'il/elle profite",
+     "que nous profitions",
+     "qu'ils/elles profitent"
+    ]
    }
   },
   "mudar": {
@@ -24144,6 +28369,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "déménager"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je changerais / je déménagerais",
+     "tu changerais / tu déménagerais",
+     "il/elle changerait / il/elle déménagerait",
+     "nous changerions / nous déménagerions",
+     "ils/elles changeraient / ils/elles déménageraient"
+    ],
+    "Futur": [
+     "je changerai / je déménagerai",
+     "tu changeras / tu déménageras",
+     "il/elle changera / il/elle déménagera",
+     "nous changerons / nous déménagerons",
+     "ils/elles changeront / ils/elles déménageront"
+    ],
+    "Imparfait": [
+     "je changeais / je déménageais",
+     "tu changeais / tu déménageais",
+     "il/elle changeait / il/elle déménageait",
+     "nous changions / nous déménagions",
+     "ils/elles changeaient / ils/elles déménageaient"
+    ],
+    "Impératif": [
+     null,
+     "change ! / déménage !",
+     "changez ! / déménagez !",
+     "changeons ! / déménageons !",
+     "changez ! / déménagez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai changé / j'ai déménagé",
+     "tu as changé / tu as déménagé",
+     "il/elle a changé / il/elle a déménagé",
+     "nous avons changé / nous avons déménagé",
+     "ils/elles ont changé / ils/elles ont déménagé"
+    ],
+    "Présent": [
+     "je change / je déménage",
+     "tu changes / tu déménages",
+     "il/elle change / il/elle déménage",
+     "nous changeons / nous déménageons",
+     "ils/elles changent / ils/elles déménagent"
+    ],
+    "Subjonctif futur": [
+     "quand je changerai / quand je déménagerai",
+     "quand tu changeras / quand tu déménageras",
+     "quand il/elle changera / quand il/elle déménagera",
+     "quand nous changerons / quand nous déménagerons",
+     "quand ils/elles changeront / quand ils/elles déménageront"
+    ],
+    "Subjonctif imparfait": [
+     "si je changeais / si je déménageais",
+     "si tu changeais / si tu déménageais",
+     "s'il/elle changeait / s'il/elle déménageait",
+     "si nous changions / si nous déménagions",
+     "s'ils/elles changeaient / s'ils/elles déménageaient"
+    ],
+    "Subjonctif présent": [
+     "que je change / que je déménage",
+     "que tu changes / que tu déménages",
+     "qu'il/elle change / qu'il/elle déménage",
+     "que nous changions / que nous déménagions",
+     "qu'ils/elles changent / qu'ils/elles déménagent"
     ]
    }
   },
@@ -24371,6 +28661,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "s’inquiéter pour le travail"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je m'inquiéterais",
+     "tu t'inquiéterais",
+     "il/elle s'inquiéterait",
+     "nous nous inquiéterions",
+     "ils/elles s'inquiéteraient"
+    ],
+    "Futur": [
+     "je m'inquiéterai",
+     "tu t'inquiéteras",
+     "il/elle s'inquiétera",
+     "nous nous inquiéterons",
+     "ils/elles s'inquiéteront"
+    ],
+    "Imparfait": [
+     "je m'inquiétais",
+     "tu t'inquiétais",
+     "il/elle s'inquiétait",
+     "nous nous inquiétions",
+     "ils/elles s'inquiétaient"
+    ],
+    "Impératif": [
+     null,
+     "inquiète-toi !",
+     "inquiétez-vous !",
+     "inquiétons-nous !",
+     "inquiétez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis inquiété",
+     "tu t'es inquiété",
+     "il/elle s'est inquiété",
+     "nous nous sommes inquiétés",
+     "ils/elles se sont inquiétés"
+    ],
+    "Présent": [
+     "je m'inquiète",
+     "tu t'inquiètes",
+     "il/elle s'inquiète",
+     "nous nous inquiétons",
+     "ils/elles s'inquiètent"
+    ],
+    "Subjonctif futur": [
+     "quand je m'inquiéterai",
+     "quand tu t'inquiéteras",
+     "quand il/elle s'inquiétera",
+     "quand nous nous inquiéterons",
+     "quand ils/elles s'inquiéteront"
+    ],
+    "Subjonctif imparfait": [
+     "si je m'inquiétais",
+     "si tu t'inquiétais",
+     "s'il/elle s'inquiétait",
+     "si nous nous inquiétions",
+     "s'ils/elles s'inquiétaient"
+    ],
+    "Subjonctif présent": [
+     "que je m'inquiète",
+     "que tu t'inquiètes",
+     "qu'il/elle s'inquiète",
+     "que nous nous inquiétions",
+     "qu'ils/elles s'inquiètent"
     ]
    }
   },
@@ -24692,6 +29047,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "s’amuser énormément"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je m'amuserais",
+     "tu t'amuserais",
+     "il/elle s'amuserait",
+     "nous nous amuserions",
+     "ils/elles s'amuseraient"
+    ],
+    "Futur": [
+     "je m'amuserai",
+     "tu t'amuseras",
+     "il/elle s'amusera",
+     "nous nous amuserons",
+     "ils/elles s'amuseront"
+    ],
+    "Imparfait": [
+     "je m'amusais",
+     "tu t'amusais",
+     "il/elle s'amusait",
+     "nous nous amusions",
+     "ils/elles s'amusaient"
+    ],
+    "Impératif": [
+     null,
+     "amuse-toi !",
+     "amusez-vous !",
+     "amusons-nous !",
+     "amusez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis amusé",
+     "tu t'es amusé",
+     "il/elle s'est amusé",
+     "nous nous sommes amusés",
+     "ils/elles se sont amusés"
+    ],
+    "Présent": [
+     "je m'amuse",
+     "tu t'amuses",
+     "il/elle s'amuse",
+     "nous nous amusons",
+     "ils/elles s'amusent"
+    ],
+    "Subjonctif futur": [
+     "quand je m'amuserai",
+     "quand tu t'amuseras",
+     "quand il/elle s'amusera",
+     "quand nous nous amuserons",
+     "quand ils/elles s'amuseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je m'amusais",
+     "si tu t'amusais",
+     "s'il/elle s'amusait",
+     "si nous nous amusions",
+     "s'ils/elles s'amusaient"
+    ],
+    "Subjonctif présent": [
+     "que je m'amuse",
+     "que tu t'amuses",
+     "qu'il/elle s'amuse",
+     "que nous nous amusions",
+     "qu'ils/elles s'amusent"
     ]
    }
   },
@@ -25142,6 +29562,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je lirais",
+     "tu lirais",
+     "il/elle lirait",
+     "nous lirions",
+     "ils/elles liraient"
+    ],
+    "Futur": [
+     "je lirai",
+     "tu liras",
+     "il/elle lira",
+     "nous lirons",
+     "ils/elles liront"
+    ],
+    "Imparfait": [
+     "je lisais",
+     "tu lisais",
+     "il/elle lisait",
+     "nous lisions",
+     "ils/elles lisaient"
+    ],
+    "Impératif": [
+     null,
+     "lis !",
+     "lisez !",
+     "lisons !",
+     "lisez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai lu",
+     "tu as lu",
+     "il/elle a lu",
+     "nous avons lu",
+     "ils/elles ont lu"
+    ],
+    "Présent": [
+     "je lis",
+     "tu lis",
+     "il/elle lit",
+     "nous lisons",
+     "ils/elles lisent"
+    ],
+    "Subjonctif futur": [
+     "quand je lirai",
+     "quand tu liras",
+     "quand il/elle lira",
+     "quand nous lirons",
+     "quand ils/elles liront"
+    ],
+    "Subjonctif imparfait": [
+     "si je lisais",
+     "si tu lisais",
+     "s'il/elle lisait",
+     "si nous lisions",
+     "s'ils/elles lisaient"
+    ],
+    "Subjonctif présent": [
+     "que je lise",
+     "que tu lises",
+     "qu'il/elle lise",
+     "que nous lisions",
+     "qu'ils/elles lisent"
+    ]
    }
   },
   "escrever": {
@@ -25572,6 +30057,71 @@
        "gloss": "écrire des messages"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'écrirais",
+     "tu écrirais",
+     "il/elle écrirait",
+     "nous écririons",
+     "ils/elles écriraient"
+    ],
+    "Futur": [
+     "j'écrirai",
+     "tu écriras",
+     "il/elle écrira",
+     "nous écrirons",
+     "ils/elles écriront"
+    ],
+    "Imparfait": [
+     "j'écrivais",
+     "tu écrivais",
+     "il/elle écrivait",
+     "nous écrivions",
+     "ils/elles écrivaient"
+    ],
+    "Impératif": [
+     null,
+     "écris !",
+     "écrivez !",
+     "écrivons !",
+     "écrivez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai écrit",
+     "tu as écrit",
+     "il/elle a écrit",
+     "nous avons écrit",
+     "ils/elles ont écrit"
+    ],
+    "Présent": [
+     "j'écris",
+     "tu écris",
+     "il/elle écrit",
+     "nous écrivons",
+     "ils/elles écrivent"
+    ],
+    "Subjonctif futur": [
+     "quand j'écrirai",
+     "quand tu écriras",
+     "quand il/elle écrira",
+     "quand nous écrirons",
+     "quand ils/elles écriront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'écrivais",
+     "si tu écrivais",
+     "s'il/elle écrivait",
+     "si nous écrivions",
+     "s'ils/elles écrivaient"
+    ],
+    "Subjonctif présent": [
+     "que j'écrive",
+     "que tu écrives",
+     "qu'il/elle écrive",
+     "que nous écrivions",
+     "qu'ils/elles écrivent"
     ]
    }
   },
@@ -26006,6 +30556,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je jouerais",
+     "tu jouerais",
+     "il/elle jouerait",
+     "nous jouerions",
+     "ils/elles joueraient"
+    ],
+    "Futur": [
+     "je jouerai",
+     "tu joueras",
+     "il/elle jouera",
+     "nous jouerons",
+     "ils/elles joueront"
+    ],
+    "Imparfait": [
+     "je jouais",
+     "tu jouais",
+     "il/elle jouait",
+     "nous jouions",
+     "ils/elles jouaient"
+    ],
+    "Impératif": [
+     null,
+     "joue !",
+     "jouez !",
+     "jouons !",
+     "jouez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai joué",
+     "tu as joué",
+     "il/elle a joué",
+     "nous avons joué",
+     "ils/elles ont joué"
+    ],
+    "Présent": [
+     "je joue",
+     "tu joues",
+     "il/elle joue",
+     "nous jouons",
+     "ils/elles jouent"
+    ],
+    "Subjonctif futur": [
+     "quand je jouerai",
+     "quand tu joueras",
+     "quand il/elle jouera",
+     "quand nous jouerons",
+     "quand ils/elles joueront"
+    ],
+    "Subjonctif imparfait": [
+     "si je jouais",
+     "si tu jouais",
+     "s'il/elle jouait",
+     "si nous jouions",
+     "s'ils/elles jouaient"
+    ],
+    "Subjonctif présent": [
+     "que je joue",
+     "que tu joues",
+     "qu'il/elle joue",
+     "que nous jouions",
+     "qu'ils/elles jouent"
+    ]
    }
   },
   "alugar": {
@@ -26323,6 +30938,71 @@
       "gloss": "louer une voiture"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je louerais",
+     "tu louerais",
+     "il/elle louerait",
+     "nous louerions",
+     "ils/elles loueraient"
+    ],
+    "Futur": [
+     "je louerai",
+     "tu loueras",
+     "il/elle louera",
+     "nous louerons",
+     "ils/elles loueront"
+    ],
+    "Imparfait": [
+     "je louais",
+     "tu louais",
+     "il/elle louait",
+     "nous louions",
+     "ils/elles louaient"
+    ],
+    "Impératif": [
+     null,
+     "loue !",
+     "louez !",
+     "louons !",
+     "louez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai loué",
+     "tu as loué",
+     "il/elle a loué",
+     "nous avons loué",
+     "ils/elles ont loué"
+    ],
+    "Présent": [
+     "je loue",
+     "tu loues",
+     "il/elle loue",
+     "nous louons",
+     "ils/elles louent"
+    ],
+    "Subjonctif futur": [
+     "quand je louerai",
+     "quand tu loueras",
+     "quand il/elle louera",
+     "quand nous louerons",
+     "quand ils/elles loueront"
+    ],
+    "Subjonctif imparfait": [
+     "si je louais",
+     "si tu louais",
+     "s'il/elle louait",
+     "si nous louions",
+     "s'ils/elles louaient"
+    ],
+    "Subjonctif présent": [
+     "que je loue",
+     "que tu loues",
+     "qu'il/elle loue",
+     "que nous louions",
+     "qu'ils/elles louent"
+    ]
    }
   },
   "ganhar": {
@@ -26589,6 +31269,71 @@
       "gloss": "gagner le match"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je gagnerais",
+     "tu gagnerais",
+     "il/elle gagnerait",
+     "nous gagnerions",
+     "ils/elles gagneraient"
+    ],
+    "Futur": [
+     "je gagnerai",
+     "tu gagneras",
+     "il/elle gagnera",
+     "nous gagnerons",
+     "ils/elles gagneront"
+    ],
+    "Imparfait": [
+     "je gagnais",
+     "tu gagnais",
+     "il/elle gagnait",
+     "nous gagnions",
+     "ils/elles gagnaient"
+    ],
+    "Impératif": [
+     null,
+     "gagne !",
+     "gagnez !",
+     "gagnons !",
+     "gagnez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai gagné",
+     "tu as gagné",
+     "il/elle a gagné",
+     "nous avons gagné",
+     "ils/elles ont gagné"
+    ],
+    "Présent": [
+     "je gagne",
+     "tu gagnes",
+     "il/elle gagne",
+     "nous gagnons",
+     "ils/elles gagnent"
+    ],
+    "Subjonctif futur": [
+     "quand je gagnerai",
+     "quand tu gagneras",
+     "quand il/elle gagnera",
+     "quand nous gagnerons",
+     "quand ils/elles gagneront"
+    ],
+    "Subjonctif imparfait": [
+     "si je gagnais",
+     "si tu gagnais",
+     "s'il/elle gagnait",
+     "si nous gagnions",
+     "s'ils/elles gagnaient"
+    ],
+    "Subjonctif présent": [
+     "que je gagne",
+     "que tu gagnes",
+     "qu'il/elle gagne",
+     "que nous gagnions",
+     "qu'ils/elles gagnent"
+    ]
    }
   },
   "alinhar": {
@@ -26665,7 +31410,72 @@
      "alinhem"
     ]
    },
-   "irr": []
+   "irr": [],
+   "frForms": {
+    "Conditionnel": [
+     "je serais partant",
+     "tu serais partant",
+     "il/elle serait partant",
+     "nous serions partants",
+     "ils/elles seraient partants"
+    ],
+    "Futur": [
+     "je serai partant",
+     "tu seras partant",
+     "il/elle sera partant",
+     "nous serons partants",
+     "ils/elles seront partants"
+    ],
+    "Imparfait": [
+     "j'étais partant",
+     "tu étais partant",
+     "il/elle était partant",
+     "nous étions partants",
+     "ils/elles étaient partants"
+    ],
+    "Impératif": [
+     null,
+     "sois partant !",
+     "soyez partant !",
+     "soyons partants !",
+     "soyez partants !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai été partant",
+     "tu as été partant",
+     "il/elle a été partant",
+     "nous avons été partants",
+     "ils/elles ont été partants"
+    ],
+    "Présent": [
+     "je suis partant",
+     "tu es partant",
+     "il/elle est partant",
+     "nous sommes partants",
+     "ils/elles sont partants"
+    ],
+    "Subjonctif futur": [
+     "quand je serai partant",
+     "quand tu seras partant",
+     "quand il/elle sera partant",
+     "quand nous serons partants",
+     "quand ils/elles seront partants"
+    ],
+    "Subjonctif imparfait": [
+     "si j'étais partant",
+     "si tu étais partant",
+     "s'il/elle était partant",
+     "si nous étions partants",
+     "s'ils/elles étaient partants"
+    ],
+    "Subjonctif présent": [
+     "que je sois partant",
+     "que tu sois partant",
+     "qu'il/elle soit partant",
+     "que nous soyons partants",
+     "qu'ils/elles soient partants"
+    ]
+   }
   },
   "andar": {
    "inf": "andar",
@@ -27097,6 +31907,71 @@
        "gloss": "faire du vélo"
       }
      ]
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je marcherais",
+     "tu marcherais",
+     "il/elle marcherait",
+     "nous marcherions",
+     "ils/elles marcheraient"
+    ],
+    "Futur": [
+     "je marcherai",
+     "tu marcheras",
+     "il/elle marchera",
+     "nous marcherons",
+     "ils/elles marcheront"
+    ],
+    "Imparfait": [
+     "je marchais",
+     "tu marchais",
+     "il/elle marchait",
+     "nous marchions",
+     "ils/elles marchaient"
+    ],
+    "Impératif": [
+     null,
+     "marche !",
+     "marchez !",
+     "marchons !",
+     "marchez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai marché",
+     "tu as marché",
+     "il/elle a marché",
+     "nous avons marché",
+     "ils/elles ont marché"
+    ],
+    "Présent": [
+     "je marche",
+     "tu marches",
+     "il/elle marche",
+     "nous marchons",
+     "ils/elles marchent"
+    ],
+    "Subjonctif futur": [
+     "quand je marcherai",
+     "quand tu marcheras",
+     "quand il/elle marchera",
+     "quand nous marcherons",
+     "quand ils/elles marcheront"
+    ],
+    "Subjonctif imparfait": [
+     "si je marchais",
+     "si tu marchais",
+     "s'il/elle marchait",
+     "si nous marchions",
+     "s'ils/elles marchaient"
+    ],
+    "Subjonctif présent": [
+     "que je marche",
+     "que tu marches",
+     "qu'il/elle marche",
+     "que nous marchions",
+     "qu'ils/elles marchent"
     ]
    }
   },
@@ -27531,6 +32406,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je prendrais",
+     "tu prendrais",
+     "il/elle prendrait",
+     "nous prendrions",
+     "ils/elles prendraient"
+    ],
+    "Futur": [
+     "je prendrai",
+     "tu prendras",
+     "il/elle prendra",
+     "nous prendrons",
+     "ils/elles prendront"
+    ],
+    "Imparfait": [
+     "je prenais",
+     "tu prenais",
+     "il/elle prenait",
+     "nous prenions",
+     "ils/elles prenaient"
+    ],
+    "Impératif": [
+     null,
+     "prends !",
+     "prenez !",
+     "prenons !",
+     "prenez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai pris",
+     "tu as pris",
+     "il/elle a pris",
+     "nous avons pris",
+     "ils/elles ont pris"
+    ],
+    "Présent": [
+     "je prends",
+     "tu prends",
+     "il/elle prend",
+     "nous prenons",
+     "ils/elles prennent"
+    ],
+    "Subjonctif futur": [
+     "quand je prendrai",
+     "quand tu prendras",
+     "quand il/elle prendra",
+     "quand nous prendrons",
+     "quand ils/elles prendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je prenais",
+     "si tu prenais",
+     "s'il/elle prenait",
+     "si nous prenions",
+     "s'ils/elles prenaient"
+    ],
+    "Subjonctif présent": [
+     "que je prenne",
+     "que tu prennes",
+     "qu'il/elle prenne",
+     "que nous prenions",
+     "qu'ils/elles prennent"
+    ]
    }
   },
   "chamar": {
@@ -27607,7 +32547,72 @@
      "chamem"
     ]
    },
-   "irr": []
+   "irr": [],
+   "frForms": {
+    "Conditionnel": [
+     "je m'appellerais",
+     "tu t'appellerais",
+     "il/elle s'appellerait",
+     "nous nous appellerions",
+     "ils/elles s'appelleraient"
+    ],
+    "Futur": [
+     "je m'appellerai",
+     "tu t'appelleras",
+     "il/elle s'appellera",
+     "nous nous appellerons",
+     "ils/elles s'appelleront"
+    ],
+    "Imparfait": [
+     "je m'appelais",
+     "tu t'appelais",
+     "il/elle s'appelait",
+     "nous nous appelions",
+     "ils/elles s'appelaient"
+    ],
+    "Impératif": [
+     null,
+     "appelle-toi !",
+     "appelez-vous !",
+     "appelons-nous !",
+     "appelez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je me suis appelé",
+     "tu t'es appelé",
+     "il/elle s'est appelé",
+     "nous nous sommes appelés",
+     "ils/elles se sont appelés"
+    ],
+    "Présent": [
+     "je m'appelle",
+     "tu t'appelles",
+     "il/elle s'appelle",
+     "nous nous appelons",
+     "ils/elles s'appellent"
+    ],
+    "Subjonctif futur": [
+     "quand je m'appellerai",
+     "quand tu t'appelleras",
+     "quand il/elle s'appellera",
+     "quand nous nous appellerons",
+     "quand ils/elles s'appelleront"
+    ],
+    "Subjonctif imparfait": [
+     "si je m'appelais",
+     "si tu t'appelais",
+     "s'il/elle s'appelait",
+     "si nous nous appelions",
+     "s'ils/elles s'appelaient"
+    ],
+    "Subjonctif présent": [
+     "que je m'appelle",
+     "que tu t'appelles",
+     "qu'il/elle s'appelle",
+     "que nous nous appelions",
+     "qu'ils/elles s'appellent"
+    ]
+   }
   },
   "vender": {
    "inf": "vender",
@@ -27921,6 +32926,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "vendre des fruits au marché"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je vendrais",
+     "tu vendrais",
+     "il/elle vendrait",
+     "nous vendrions",
+     "ils/elles vendraient"
+    ],
+    "Futur": [
+     "je vendrai",
+     "tu vendras",
+     "il/elle vendra",
+     "nous vendrons",
+     "ils/elles vendront"
+    ],
+    "Imparfait": [
+     "je vendais",
+     "tu vendais",
+     "il/elle vendait",
+     "nous vendions",
+     "ils/elles vendaient"
+    ],
+    "Impératif": [
+     null,
+     "vends !",
+     "vendez !",
+     "vendons !",
+     "vendez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai vendu",
+     "tu as vendu",
+     "il/elle a vendu",
+     "nous avons vendu",
+     "ils/elles ont vendu"
+    ],
+    "Présent": [
+     "je vends",
+     "tu vends",
+     "il/elle vend",
+     "nous vendons",
+     "ils/elles vendent"
+    ],
+    "Subjonctif futur": [
+     "quand je vendrai",
+     "quand tu vendras",
+     "quand il/elle vendra",
+     "quand nous vendrons",
+     "quand ils/elles vendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je vendais",
+     "si tu vendais",
+     "s'il/elle vendait",
+     "si nous vendions",
+     "s'ils/elles vendaient"
+    ],
+    "Subjonctif présent": [
+     "que je vende",
+     "que tu vendes",
+     "qu'il/elle vende",
+     "que nous vendions",
+     "qu'ils/elles vendent"
     ]
    }
   },
@@ -28355,6 +33425,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je laverais",
+     "tu laverais",
+     "il/elle laverait",
+     "nous laverions",
+     "ils/elles laveraient"
+    ],
+    "Futur": [
+     "je laverai",
+     "tu laveras",
+     "il/elle lavera",
+     "nous laverons",
+     "ils/elles laveront"
+    ],
+    "Imparfait": [
+     "je lavais",
+     "tu lavais",
+     "il/elle lavait",
+     "nous lavions",
+     "ils/elles lavaient"
+    ],
+    "Impératif": [
+     null,
+     "lave !",
+     "lavez !",
+     "lavons !",
+     "lavez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai lavé",
+     "tu as lavé",
+     "il/elle a lavé",
+     "nous avons lavé",
+     "ils/elles ont lavé"
+    ],
+    "Présent": [
+     "je lave",
+     "tu laves",
+     "il/elle lave",
+     "nous lavons",
+     "ils/elles lavent"
+    ],
+    "Subjonctif futur": [
+     "quand je laverai",
+     "quand tu laveras",
+     "quand il/elle lavera",
+     "quand nous laverons",
+     "quand ils/elles laveront"
+    ],
+    "Subjonctif imparfait": [
+     "si je lavais",
+     "si tu lavais",
+     "s'il/elle lavait",
+     "si nous lavions",
+     "s'ils/elles lavaient"
+    ],
+    "Subjonctif présent": [
+     "que je lave",
+     "que tu laves",
+     "qu'il/elle lave",
+     "que nous lavions",
+     "qu'ils/elles lavent"
+    ]
    }
   },
   "cozinhar": {
@@ -28788,6 +33923,71 @@
       }
      ]
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je cuisinerais",
+     "tu cuisinerais",
+     "il/elle cuisinerait",
+     "nous cuisinerions",
+     "ils/elles cuisineraient"
+    ],
+    "Futur": [
+     "je cuisinerai",
+     "tu cuisineras",
+     "il/elle cuisinera",
+     "nous cuisinerons",
+     "ils/elles cuisineront"
+    ],
+    "Imparfait": [
+     "je cuisinais",
+     "tu cuisinais",
+     "il/elle cuisinait",
+     "nous cuisinions",
+     "ils/elles cuisinaient"
+    ],
+    "Impératif": [
+     null,
+     "cuisine !",
+     "cuisinez !",
+     "cuisinons !",
+     "cuisinez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai cuisiné",
+     "tu as cuisiné",
+     "il/elle a cuisiné",
+     "nous avons cuisiné",
+     "ils/elles ont cuisiné"
+    ],
+    "Présent": [
+     "je cuisine",
+     "tu cuisines",
+     "il/elle cuisine",
+     "nous cuisinons",
+     "ils/elles cuisinent"
+    ],
+    "Subjonctif futur": [
+     "quand je cuisinerai",
+     "quand tu cuisineras",
+     "quand il/elle cuisinera",
+     "quand nous cuisinerons",
+     "quand ils/elles cuisineront"
+    ],
+    "Subjonctif imparfait": [
+     "si je cuisinais",
+     "si tu cuisinais",
+     "s'il/elle cuisinait",
+     "si nous cuisinions",
+     "s'ils/elles cuisinaient"
+    ],
+    "Subjonctif présent": [
+     "que je cuisine",
+     "que tu cuisines",
+     "qu'il/elle cuisine",
+     "que nous cuisinions",
+     "qu'ils/elles cuisinent"
+    ]
    }
   },
   "limpar": {
@@ -29105,6 +34305,71 @@
       "gloss": "nettoyer la maison"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je nettoierais",
+     "tu nettoierais",
+     "il/elle nettoierait",
+     "nous nettoierions",
+     "ils/elles nettoieraient"
+    ],
+    "Futur": [
+     "je nettoierai",
+     "tu nettoieras",
+     "il/elle nettoiera",
+     "nous nettoierons",
+     "ils/elles nettoieront"
+    ],
+    "Imparfait": [
+     "je nettoyais",
+     "tu nettoyais",
+     "il/elle nettoyait",
+     "nous nettoyions",
+     "ils/elles nettoyaient"
+    ],
+    "Impératif": [
+     null,
+     "nettoie !",
+     "nettoyez !",
+     "nettoyons !",
+     "nettoyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai nettoyé",
+     "tu as nettoyé",
+     "il/elle a nettoyé",
+     "nous avons nettoyé",
+     "ils/elles ont nettoyé"
+    ],
+    "Présent": [
+     "je nettoie",
+     "tu nettoies",
+     "il/elle nettoie",
+     "nous nettoyons",
+     "ils/elles nettoient"
+    ],
+    "Subjonctif futur": [
+     "quand je nettoierai",
+     "quand tu nettoieras",
+     "quand il/elle nettoiera",
+     "quand nous nettoierons",
+     "quand ils/elles nettoieront"
+    ],
+    "Subjonctif imparfait": [
+     "si je nettoyais",
+     "si tu nettoyais",
+     "s'il/elle nettoyait",
+     "si nous nettoyions",
+     "s'ils/elles nettoyaient"
+    ],
+    "Subjonctif présent": [
+     "que je nettoie",
+     "que tu nettoies",
+     "qu'il/elle nettoie",
+     "que nous nettoyions",
+     "qu'ils/elles nettoient"
+    ]
    }
   },
   "entrar": {
@@ -29382,6 +34647,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "entrer par la porte de derrière"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'entrerais",
+     "tu entrerais",
+     "il/elle entrerait",
+     "nous entrerions",
+     "ils/elles entreraient"
+    ],
+    "Futur": [
+     "j'entrerai",
+     "tu entreras",
+     "il/elle entrera",
+     "nous entrerons",
+     "ils/elles entreront"
+    ],
+    "Imparfait": [
+     "j'entrais",
+     "tu entrais",
+     "il/elle entrait",
+     "nous entrions",
+     "ils/elles entraient"
+    ],
+    "Impératif": [
+     null,
+     "entre !",
+     "entrez !",
+     "entrons !",
+     "entrez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis entré",
+     "tu es entré",
+     "il/elle est entré",
+     "nous sommes entrés",
+     "ils/elles sont entrés"
+    ],
+    "Présent": [
+     "j'entre",
+     "tu entres",
+     "il/elle entre",
+     "nous entrons",
+     "ils/elles entrent"
+    ],
+    "Subjonctif futur": [
+     "quand j'entrerai",
+     "quand tu entreras",
+     "quand il/elle entrera",
+     "quand nous entrerons",
+     "quand ils/elles entreront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'entrais",
+     "si tu entrais",
+     "s'il/elle entrait",
+     "si nous entrions",
+     "s'ils/elles entraient"
+    ],
+    "Subjonctif présent": [
+     "que j'entre",
+     "que tu entres",
+     "qu'il/elle entre",
+     "que nous entrions",
+     "qu'ils/elles entrent"
     ]
    }
   },
@@ -29673,6 +35003,71 @@
       "gloss": "monter les escaliers"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je monterais",
+     "tu monterais",
+     "il/elle monterait",
+     "nous monterions",
+     "ils/elles monteraient"
+    ],
+    "Futur": [
+     "je monterai",
+     "tu monteras",
+     "il/elle montera",
+     "nous monterons",
+     "ils/elles monteront"
+    ],
+    "Imparfait": [
+     "je montais",
+     "tu montais",
+     "il/elle montait",
+     "nous montions",
+     "ils/elles montaient"
+    ],
+    "Impératif": [
+     null,
+     "monte !",
+     "montez !",
+     "montons !",
+     "montez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis monté",
+     "tu es monté",
+     "il/elle est monté",
+     "nous sommes montés",
+     "ils/elles sont montés"
+    ],
+    "Présent": [
+     "je monte",
+     "tu montes",
+     "il/elle monte",
+     "nous montons",
+     "ils/elles montent"
+    ],
+    "Subjonctif futur": [
+     "quand je monterai",
+     "quand tu monteras",
+     "quand il/elle montera",
+     "quand nous monterons",
+     "quand ils/elles monteront"
+    ],
+    "Subjonctif imparfait": [
+     "si je montais",
+     "si tu montais",
+     "s'il/elle montait",
+     "si nous montions",
+     "s'ils/elles montaient"
+    ],
+    "Subjonctif présent": [
+     "que je monte",
+     "que tu montes",
+     "qu'il/elle monte",
+     "que nous montions",
+     "qu'ils/elles montent"
+    ]
    }
   },
   "descer": {
@@ -29948,6 +35343,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "descendre les escaliers"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je descendrais",
+     "tu descendrais",
+     "il/elle descendrait",
+     "nous descendrions",
+     "ils/elles descendraient"
+    ],
+    "Futur": [
+     "je descendrai",
+     "tu descendras",
+     "il/elle descendra",
+     "nous descendrons",
+     "ils/elles descendront"
+    ],
+    "Imparfait": [
+     "je descendais",
+     "tu descendais",
+     "il/elle descendait",
+     "nous descendions",
+     "ils/elles descendaient"
+    ],
+    "Impératif": [
+     null,
+     "descends !",
+     "descendez !",
+     "descendons !",
+     "descendez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis descendu",
+     "tu es descendu",
+     "il/elle est descendu",
+     "nous sommes descendus",
+     "ils/elles sont descendus"
+    ],
+    "Présent": [
+     "je descends",
+     "tu descends",
+     "il/elle descend",
+     "nous descendons",
+     "ils/elles descendent"
+    ],
+    "Subjonctif futur": [
+     "quand je descendrai",
+     "quand tu descendras",
+     "quand il/elle descendra",
+     "quand nous descendrons",
+     "quand ils/elles descendront"
+    ],
+    "Subjonctif imparfait": [
+     "si je descendais",
+     "si tu descendais",
+     "s'il/elle descendait",
+     "si nous descendions",
+     "s'ils/elles descendaient"
+    ],
+    "Subjonctif présent": [
+     "que je descende",
+     "que tu descendes",
+     "qu'il/elle descende",
+     "que nous descendions",
+     "qu'ils/elles descendent"
     ]
    }
   },
@@ -30266,6 +35726,71 @@
       "gloss": "montrer la ville aux amis"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je montrerais",
+     "tu montrerais",
+     "il/elle montrerait",
+     "nous montrerions",
+     "ils/elles montreraient"
+    ],
+    "Futur": [
+     "je montrerai",
+     "tu montreras",
+     "il/elle montrera",
+     "nous montrerons",
+     "ils/elles montreront"
+    ],
+    "Imparfait": [
+     "je montrais",
+     "tu montrais",
+     "il/elle montrait",
+     "nous montrions",
+     "ils/elles montraient"
+    ],
+    "Impératif": [
+     null,
+     "montre !",
+     "montrez !",
+     "montrons !",
+     "montrez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai montré",
+     "tu as montré",
+     "il/elle a montré",
+     "nous avons montré",
+     "ils/elles ont montré"
+    ],
+    "Présent": [
+     "je montre",
+     "tu montres",
+     "il/elle montre",
+     "nous montrons",
+     "ils/elles montrent"
+    ],
+    "Subjonctif futur": [
+     "quand je montrerai",
+     "quand tu montreras",
+     "quand il/elle montrera",
+     "quand nous montrerons",
+     "quand ils/elles montreront"
+    ],
+    "Subjonctif imparfait": [
+     "si je montrais",
+     "si tu montrais",
+     "s'il/elle montrait",
+     "si nous montrions",
+     "s'ils/elles montraient"
+    ],
+    "Subjonctif présent": [
+     "que je montre",
+     "que tu montres",
+     "qu'il/elle montre",
+     "que nous montrions",
+     "qu'ils/elles montrent"
+    ]
    }
   },
   "usar": {
@@ -30492,6 +36017,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "porter des lunettes"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'utiliserais / je porterais",
+     "tu utiliserais / tu porterais",
+     "il/elle utiliserait / il/elle porterait",
+     "nous utiliserions / nous porterions",
+     "ils/elles utiliseraient / ils/elles porteraient"
+    ],
+    "Futur": [
+     "j'utiliserai / je porterai",
+     "tu utiliseras / tu porteras",
+     "il/elle utilisera / il/elle portera",
+     "nous utiliserons / nous porterons",
+     "ils/elles utiliseront / ils/elles porteront"
+    ],
+    "Imparfait": [
+     "j'utilisais / je portais",
+     "tu utilisais / tu portais",
+     "il/elle utilisait / il/elle portait",
+     "nous utilisions / nous portions",
+     "ils/elles utilisaient / ils/elles portaient"
+    ],
+    "Impératif": [
+     null,
+     "utilise ! / porte !",
+     "utilisez ! / portez !",
+     "utilisons ! / portons !",
+     "utilisez ! / portez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai utilisé / j'ai porté",
+     "tu as utilisé / tu as porté",
+     "il/elle a utilisé / il/elle a porté",
+     "nous avons utilisé / nous avons porté",
+     "ils/elles ont utilisé / ils/elles ont porté"
+    ],
+    "Présent": [
+     "j'utilise / je porte",
+     "tu utilises / tu portes",
+     "il/elle utilise / il/elle porte",
+     "nous utilisons / nous portons",
+     "ils/elles utilisent / ils/elles portent"
+    ],
+    "Subjonctif futur": [
+     "quand j'utiliserai / quand je porterai",
+     "quand tu utiliseras / quand tu porteras",
+     "quand il/elle utilisera / quand il/elle portera",
+     "quand nous utiliserons / quand nous porterons",
+     "quand ils/elles utiliseront / quand ils/elles porteront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'utilisais / si je portais",
+     "si tu utilisais / si tu portais",
+     "s'il/elle utilisait / s'il/elle portait",
+     "si nous utilisions / si nous portions",
+     "s'ils/elles utilisaient / s'ils/elles portaient"
+    ],
+    "Subjonctif présent": [
+     "que j'utilise / que je porte",
+     "que tu utilises / que tu portes",
+     "qu'il/elle utilise / qu'il/elle porte",
+     "que nous utilisions / que nous portions",
+     "qu'ils/elles utilisent / qu'ils/elles portent"
     ]
    }
   },
@@ -30814,6 +36404,71 @@
       "gloss": "mettre un manteau"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je mettrais / j'enfilerais",
+     "tu mettrais / tu enfilerais",
+     "il/elle mettrait / il/elle enfilerait",
+     "nous mettrions / nous enfilerions",
+     "ils/elles mettraient / ils/elles enfileraient"
+    ],
+    "Futur": [
+     "je mettrai / j'enfilerai",
+     "tu mettras / tu enfileras",
+     "il/elle mettra / il/elle enfilera",
+     "nous mettrons / nous enfilerons",
+     "ils/elles mettront / ils/elles enfileront"
+    ],
+    "Imparfait": [
+     "je mettais / j'enfilais",
+     "tu mettais / tu enfilais",
+     "il/elle mettait / il/elle enfilait",
+     "nous mettions / nous enfilions",
+     "ils/elles mettaient / ils/elles enfilaient"
+    ],
+    "Impératif": [
+     null,
+     "mets ! / enfile !",
+     "mettez ! / enfilez !",
+     "mettons ! / enfilons !",
+     "mettez ! / enfilez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai mis / j'ai enfilé",
+     "tu as mis / tu as enfilé",
+     "il/elle a mis / il/elle a enfilé",
+     "nous avons mis / nous avons enfilé",
+     "ils/elles ont mis / ils/elles ont enfilé"
+    ],
+    "Présent": [
+     "je mets / j'enfile",
+     "tu mets / tu enfiles",
+     "il/elle met / il/elle enfile",
+     "nous mettons / nous enfilons",
+     "ils/elles mettent / ils/elles enfilent"
+    ],
+    "Subjonctif futur": [
+     "quand je mettrai / quand j'enfilerai",
+     "quand tu mettras / quand tu enfileras",
+     "quand il/elle mettra / quand il/elle enfilera",
+     "quand nous mettrons / quand nous enfilerons",
+     "quand ils/elles mettront / quand ils/elles enfileront"
+    ],
+    "Subjonctif imparfait": [
+     "si je mettais / si j'enfilais",
+     "si tu mettais / si tu enfilais",
+     "s'il/elle mettait / s'il/elle enfilait",
+     "si nous mettions / si nous enfilions",
+     "s'ils/elles mettaient / s'ils/elles enfilaient"
+    ],
+    "Subjonctif présent": [
+     "que je mette / que j'enfile",
+     "que tu mettes / que tu enfiles",
+     "qu'il/elle mette / qu'il/elle enfile",
+     "que nous mettions / que nous enfilions",
+     "qu'ils/elles mettent / qu'ils/elles enfilent"
+    ]
    }
   },
   "nadar": {
@@ -31130,6 +36785,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "nager dans la mer"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je nagerais",
+     "tu nagerais",
+     "il/elle nagerait",
+     "nous nagerions",
+     "ils/elles nageraient"
+    ],
+    "Futur": [
+     "je nagerai",
+     "tu nageras",
+     "il/elle nagera",
+     "nous nagerons",
+     "ils/elles nageront"
+    ],
+    "Imparfait": [
+     "je nageais",
+     "tu nageais",
+     "il/elle nageait",
+     "nous nagions",
+     "ils/elles nageaient"
+    ],
+    "Impératif": [
+     null,
+     "nage !",
+     "nagez !",
+     "nageons !",
+     "nagez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai nagé",
+     "tu as nagé",
+     "il/elle a nagé",
+     "nous avons nagé",
+     "ils/elles ont nagé"
+    ],
+    "Présent": [
+     "je nage",
+     "tu nages",
+     "il/elle nage",
+     "nous nageons",
+     "ils/elles nagent"
+    ],
+    "Subjonctif futur": [
+     "quand je nagerai",
+     "quand tu nageras",
+     "quand il/elle nagera",
+     "quand nous nagerons",
+     "quand ils/elles nageront"
+    ],
+    "Subjonctif imparfait": [
+     "si je nageais",
+     "si tu nageais",
+     "s'il/elle nageait",
+     "si nous nagions",
+     "s'ils/elles nageaient"
+    ],
+    "Subjonctif présent": [
+     "que je nage",
+     "que tu nages",
+     "qu'il/elle nage",
+     "que nous nagions",
+     "qu'ils/elles nagent"
     ]
    }
   },
@@ -31448,6 +37168,71 @@
       "gloss": "chanter sous la douche"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je chanterais",
+     "tu chanterais",
+     "il/elle chanterait",
+     "nous chanterions",
+     "ils/elles chanteraient"
+    ],
+    "Futur": [
+     "je chanterai",
+     "tu chanteras",
+     "il/elle chantera",
+     "nous chanterons",
+     "ils/elles chanteront"
+    ],
+    "Imparfait": [
+     "je chantais",
+     "tu chantais",
+     "il/elle chantait",
+     "nous chantions",
+     "ils/elles chantaient"
+    ],
+    "Impératif": [
+     null,
+     "chante !",
+     "chantez !",
+     "chantons !",
+     "chantez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai chanté",
+     "tu as chanté",
+     "il/elle a chanté",
+     "nous avons chanté",
+     "ils/elles ont chanté"
+    ],
+    "Présent": [
+     "je chante",
+     "tu chantes",
+     "il/elle chante",
+     "nous chantons",
+     "ils/elles chantent"
+    ],
+    "Subjonctif futur": [
+     "quand je chanterai",
+     "quand tu chanteras",
+     "quand il/elle chantera",
+     "quand nous chanterons",
+     "quand ils/elles chanteront"
+    ],
+    "Subjonctif imparfait": [
+     "si je chantais",
+     "si tu chantais",
+     "s'il/elle chantait",
+     "si nous chantions",
+     "s'ils/elles chantaient"
+    ],
+    "Subjonctif présent": [
+     "que je chante",
+     "que tu chantes",
+     "qu'il/elle chante",
+     "que nous chantions",
+     "qu'ils/elles chantent"
+    ]
    }
   },
   "dançar": {
@@ -31764,6 +37549,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "danser toute la nuit"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je danserais",
+     "tu danserais",
+     "il/elle danserait",
+     "nous danserions",
+     "ils/elles danseraient"
+    ],
+    "Futur": [
+     "je danserai",
+     "tu danseras",
+     "il/elle dansera",
+     "nous danserons",
+     "ils/elles danseront"
+    ],
+    "Imparfait": [
+     "je dansais",
+     "tu dansais",
+     "il/elle dansait",
+     "nous dansions",
+     "ils/elles dansaient"
+    ],
+    "Impératif": [
+     null,
+     "danse !",
+     "dansez !",
+     "dansons !",
+     "dansez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai dansé",
+     "tu as dansé",
+     "il/elle a dansé",
+     "nous avons dansé",
+     "ils/elles ont dansé"
+    ],
+    "Présent": [
+     "je danse",
+     "tu danses",
+     "il/elle danse",
+     "nous dansons",
+     "ils/elles dansent"
+    ],
+    "Subjonctif futur": [
+     "quand je danserai",
+     "quand tu danseras",
+     "quand il/elle dansera",
+     "quand nous danserons",
+     "quand ils/elles danseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je dansais",
+     "si tu dansais",
+     "s'il/elle dansait",
+     "si nous dansions",
+     "s'ils/elles dansaient"
+    ],
+    "Subjonctif présent": [
+     "que je danse",
+     "que tu danses",
+     "qu'il/elle danse",
+     "que nous dansions",
+     "qu'ils/elles dansent"
     ]
    }
   },
@@ -32082,6 +37932,71 @@
       "gloss": "voyager en train"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je voyagerais",
+     "tu voyagerais",
+     "il/elle voyagerait",
+     "nous voyagerions",
+     "ils/elles voyageraient"
+    ],
+    "Futur": [
+     "je voyagerai",
+     "tu voyageras",
+     "il/elle voyagera",
+     "nous voyagerons",
+     "ils/elles voyageront"
+    ],
+    "Imparfait": [
+     "je voyageais",
+     "tu voyageais",
+     "il/elle voyageait",
+     "nous voyagions",
+     "ils/elles voyageaient"
+    ],
+    "Impératif": [
+     null,
+     "voyage !",
+     "voyagez !",
+     "voyageons !",
+     "voyagez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai voyagé",
+     "tu as voyagé",
+     "il/elle a voyagé",
+     "nous avons voyagé",
+     "ils/elles ont voyagé"
+    ],
+    "Présent": [
+     "je voyage",
+     "tu voyages",
+     "il/elle voyage",
+     "nous voyageons",
+     "ils/elles voyagent"
+    ],
+    "Subjonctif futur": [
+     "quand je voyagerai",
+     "quand tu voyageras",
+     "quand il/elle voyagera",
+     "quand nous voyagerons",
+     "quand ils/elles voyageront"
+    ],
+    "Subjonctif imparfait": [
+     "si je voyageais",
+     "si tu voyageais",
+     "s'il/elle voyageait",
+     "si nous voyagions",
+     "s'ils/elles voyageaient"
+    ],
+    "Subjonctif présent": [
+     "que je voyage",
+     "que tu voyages",
+     "qu'il/elle voyage",
+     "que nous voyagions",
+     "qu'ils/elles voyagent"
+    ]
    }
   },
   "explicar": {
@@ -32399,6 +38314,71 @@
       "gloss": "expliquer la règle"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'expliquerais",
+     "tu expliquerais",
+     "il/elle expliquerait",
+     "nous expliquerions",
+     "ils/elles expliqueraient"
+    ],
+    "Futur": [
+     "j'expliquerai",
+     "tu expliqueras",
+     "il/elle expliquera",
+     "nous expliquerons",
+     "ils/elles expliqueront"
+    ],
+    "Imparfait": [
+     "j'expliquais",
+     "tu expliquais",
+     "il/elle expliquait",
+     "nous expliquions",
+     "ils/elles expliquaient"
+    ],
+    "Impératif": [
+     null,
+     "explique !",
+     "expliquez !",
+     "expliquons !",
+     "expliquez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai expliqué",
+     "tu as expliqué",
+     "il/elle a expliqué",
+     "nous avons expliqué",
+     "ils/elles ont expliqué"
+    ],
+    "Présent": [
+     "j'explique",
+     "tu expliques",
+     "il/elle explique",
+     "nous expliquons",
+     "ils/elles expliquent"
+    ],
+    "Subjonctif futur": [
+     "quand j'expliquerai",
+     "quand tu expliqueras",
+     "quand il/elle expliquera",
+     "quand nous expliquerons",
+     "quand ils/elles expliqueront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'expliquais",
+     "si tu expliquais",
+     "s'il/elle expliquait",
+     "si nous expliquions",
+     "s'ils/elles expliquaient"
+    ],
+    "Subjonctif présent": [
+     "que j'explique",
+     "que tu expliques",
+     "qu'il/elle explique",
+     "que nous expliquions",
+     "qu'ils/elles expliquent"
+    ]
    }
   },
   "aprender": {
@@ -32713,6 +38693,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "apprendre des mots nouveaux"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'apprendrais",
+     "tu apprendrais",
+     "il/elle apprendrait",
+     "nous apprendrions",
+     "ils/elles apprendraient"
+    ],
+    "Futur": [
+     "j'apprendrai",
+     "tu apprendras",
+     "il/elle apprendra",
+     "nous apprendrons",
+     "ils/elles apprendront"
+    ],
+    "Imparfait": [
+     "j'apprenais",
+     "tu apprenais",
+     "il/elle apprenait",
+     "nous apprenions",
+     "ils/elles apprenaient"
+    ],
+    "Impératif": [
+     null,
+     "apprends !",
+     "apprenez !",
+     "apprenons !",
+     "apprenez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai appris",
+     "tu as appris",
+     "il/elle a appris",
+     "nous avons appris",
+     "ils/elles ont appris"
+    ],
+    "Présent": [
+     "j'apprends",
+     "tu apprends",
+     "il/elle apprend",
+     "nous apprenons",
+     "ils/elles apprennent"
+    ],
+    "Subjonctif futur": [
+     "quand j'apprendrai",
+     "quand tu apprendras",
+     "quand il/elle apprendra",
+     "quand nous apprendrons",
+     "quand ils/elles apprendront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'apprenais",
+     "si tu apprenais",
+     "s'il/elle apprenait",
+     "si nous apprenions",
+     "s'ils/elles apprenaient"
+    ],
+    "Subjonctif présent": [
+     "que j'apprenne",
+     "que tu apprennes",
+     "qu'il/elle apprenne",
+     "que nous apprenions",
+     "qu'ils/elles apprennent"
     ]
    }
   },
@@ -33031,6 +39076,71 @@
       "gloss": "enseigner le français"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'enseignerais",
+     "tu enseignerais",
+     "il/elle enseignerait",
+     "nous enseignerions",
+     "ils/elles enseigneraient"
+    ],
+    "Futur": [
+     "j'enseignerai",
+     "tu enseigneras",
+     "il/elle enseignera",
+     "nous enseignerons",
+     "ils/elles enseigneront"
+    ],
+    "Imparfait": [
+     "j'enseignais",
+     "tu enseignais",
+     "il/elle enseignait",
+     "nous enseignions",
+     "ils/elles enseignaient"
+    ],
+    "Impératif": [
+     null,
+     "enseigne !",
+     "enseignez !",
+     "enseignons !",
+     "enseignez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai enseigné",
+     "tu as enseigné",
+     "il/elle a enseigné",
+     "nous avons enseigné",
+     "ils/elles ont enseigné"
+    ],
+    "Présent": [
+     "j'enseigne",
+     "tu enseignes",
+     "il/elle enseigne",
+     "nous enseignons",
+     "ils/elles enseignent"
+    ],
+    "Subjonctif futur": [
+     "quand j'enseignerai",
+     "quand tu enseigneras",
+     "quand il/elle enseignera",
+     "quand nous enseignerons",
+     "quand ils/elles enseigneront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'enseignais",
+     "si tu enseignais",
+     "s'il/elle enseignait",
+     "si nous enseignions",
+     "s'ils/elles enseignaient"
+    ],
+    "Subjonctif présent": [
+     "que j'enseigne",
+     "que tu enseignes",
+     "qu'il/elle enseigne",
+     "que nous enseignions",
+     "qu'ils/elles enseignent"
+    ]
    }
   },
   "responder": {
@@ -33346,6 +39456,71 @@
       "gloss": "répondre au message"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je répondrais",
+     "tu répondrais",
+     "il/elle répondrait",
+     "nous répondrions",
+     "ils/elles répondraient"
+    ],
+    "Futur": [
+     "je répondrai",
+     "tu répondras",
+     "il/elle répondra",
+     "nous répondrons",
+     "ils/elles répondront"
+    ],
+    "Imparfait": [
+     "je répondais",
+     "tu répondais",
+     "il/elle répondait",
+     "nous répondions",
+     "ils/elles répondaient"
+    ],
+    "Impératif": [
+     null,
+     "réponds !",
+     "répondez !",
+     "répondons !",
+     "répondez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai répondu",
+     "tu as répondu",
+     "il/elle a répondu",
+     "nous avons répondu",
+     "ils/elles ont répondu"
+    ],
+    "Présent": [
+     "je réponds",
+     "tu réponds",
+     "il/elle répond",
+     "nous répondons",
+     "ils/elles répondent"
+    ],
+    "Subjonctif futur": [
+     "quand je répondrai",
+     "quand tu répondras",
+     "quand il/elle répondra",
+     "quand nous répondrons",
+     "quand ils/elles répondront"
+    ],
+    "Subjonctif imparfait": [
+     "si je répondais",
+     "si tu répondais",
+     "s'il/elle répondait",
+     "si nous répondions",
+     "s'ils/elles répondaient"
+    ],
+    "Subjonctif présent": [
+     "que je réponde",
+     "que tu répondes",
+     "qu'il/elle réponde",
+     "que nous répondions",
+     "qu'ils/elles répondent"
+    ]
    }
   },
   "receber": {
@@ -33622,6 +39797,71 @@
       "gloss": "recevoir un colis"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je recevrais",
+     "tu recevrais",
+     "il/elle recevrait",
+     "nous recevrions",
+     "ils/elles recevraient"
+    ],
+    "Futur": [
+     "je recevrai",
+     "tu recevras",
+     "il/elle recevra",
+     "nous recevrons",
+     "ils/elles recevront"
+    ],
+    "Imparfait": [
+     "je recevais",
+     "tu recevais",
+     "il/elle recevait",
+     "nous recevions",
+     "ils/elles recevaient"
+    ],
+    "Impératif": [
+     null,
+     "reçois !",
+     "recevez !",
+     "recevons !",
+     "recevez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai reçu",
+     "tu as reçu",
+     "il/elle a reçu",
+     "nous avons reçu",
+     "ils/elles ont reçu"
+    ],
+    "Présent": [
+     "je reçois",
+     "tu reçois",
+     "il/elle reçoit",
+     "nous recevons",
+     "ils/elles reçoivent"
+    ],
+    "Subjonctif futur": [
+     "quand je recevrai",
+     "quand tu recevras",
+     "quand il/elle recevra",
+     "quand nous recevrons",
+     "quand ils/elles recevront"
+    ],
+    "Subjonctif imparfait": [
+     "si je recevais",
+     "si tu recevais",
+     "s'il/elle recevait",
+     "si nous recevions",
+     "s'ils/elles recevaient"
+    ],
+    "Subjonctif présent": [
+     "que je reçoive",
+     "que tu reçoives",
+     "qu'il/elle reçoive",
+     "que nous recevions",
+     "qu'ils/elles reçoivent"
+    ]
    }
   },
   "acontecer": {
@@ -33698,7 +39938,72 @@
      "aconteçam"
     ]
    },
-   "irr": []
+   "irr": [],
+   "frForms": {
+    "Conditionnel": [
+     "j'arriverais / je me passerais",
+     "tu arriverais / tu te passerais",
+     "il/elle arriverait / il/elle se passerait",
+     "nous arriverions / nous nous passerions",
+     "ils/elles arriveraient / ils/elles se passeraient"
+    ],
+    "Futur": [
+     "j'arriverai / je me passerai",
+     "tu arriveras / tu te passeras",
+     "il/elle arrivera / il/elle se passera",
+     "nous arriverons / nous nous passerons",
+     "ils/elles arriveront / ils/elles se passeront"
+    ],
+    "Imparfait": [
+     "j'arrivais / je me passais",
+     "tu arrivais / tu te passais",
+     "il/elle arrivait / il/elle se passait",
+     "nous arrivions / nous nous passions",
+     "ils/elles arrivaient / ils/elles se passaient"
+    ],
+    "Impératif": [
+     null,
+     "arrive ! / passe-toi !",
+     "arrivez ! / passez-vous !",
+     "arrivons ! / passons-nous !",
+     "arrivez ! / passez-vous !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis arrivé / je me suis passé",
+     "tu es arrivé / tu t'es passé",
+     "il/elle est arrivé / il/elle s'est passé",
+     "nous sommes arrivés / nous nous sommes passés",
+     "ils/elles sont arrivés / ils/elles se sont passés"
+    ],
+    "Présent": [
+     "j'arrive / je me passe",
+     "tu arrives / tu te passes",
+     "il/elle arrive / il/elle se passe",
+     "nous arrivons / nous nous passons",
+     "ils/elles arrivent / ils/elles se passent"
+    ],
+    "Subjonctif futur": [
+     "quand j'arriverai / quand je me passerai",
+     "quand tu arriveras / quand tu te passeras",
+     "quand il/elle arrivera / quand il/elle se passera",
+     "quand nous arriverons / quand nous nous passerons",
+     "quand ils/elles arriveront / quand ils/elles se passeront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'arrivais / si je me passais",
+     "si tu arrivais / si tu te passais",
+     "s'il/elle arrivait / s'il/elle se passait",
+     "si nous arrivions / si nous nous passions",
+     "s'ils/elles arrivaient / s'ils/elles se passaient"
+    ],
+    "Subjonctif présent": [
+     "que j'arrive / que je me passe",
+     "que tu arrives / que tu te passes",
+     "qu'il/elle arrive / qu'il/elle se passe",
+     "que nous arrivions / que nous nous passions",
+     "qu'ils/elles arrivent / qu'ils/elles se passent"
+    ]
+   }
   },
   "cair": {
    "inf": "cair",
@@ -34012,6 +40317,71 @@
       "gloss": "tomber dans la rue"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je tomberais",
+     "tu tomberais",
+     "il/elle tomberait",
+     "nous tomberions",
+     "ils/elles tomberaient"
+    ],
+    "Futur": [
+     "je tomberai",
+     "tu tomberas",
+     "il/elle tombera",
+     "nous tomberons",
+     "ils/elles tomberont"
+    ],
+    "Imparfait": [
+     "je tombais",
+     "tu tombais",
+     "il/elle tombait",
+     "nous tombions",
+     "ils/elles tombaient"
+    ],
+    "Impératif": [
+     null,
+     "tombe !",
+     "tombez !",
+     "tombons !",
+     "tombez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "je suis tombé",
+     "tu es tombé",
+     "il/elle est tombé",
+     "nous sommes tombés",
+     "ils/elles sont tombés"
+    ],
+    "Présent": [
+     "je tombe",
+     "tu tombes",
+     "il/elle tombe",
+     "nous tombons",
+     "ils/elles tombent"
+    ],
+    "Subjonctif futur": [
+     "quand je tomberai",
+     "quand tu tomberas",
+     "quand il/elle tombera",
+     "quand nous tomberons",
+     "quand ils/elles tomberont"
+    ],
+    "Subjonctif imparfait": [
+     "si je tombais",
+     "si tu tombais",
+     "s'il/elle tombait",
+     "si nous tombions",
+     "s'ils/elles tombaient"
+    ],
+    "Subjonctif présent": [
+     "que je tombe",
+     "que tu tombes",
+     "qu'il/elle tombe",
+     "que nous tombions",
+     "qu'ils/elles tombent"
+    ]
    }
   },
   "partir": {
@@ -34275,6 +40645,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "casser un verre"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je casserais",
+     "tu casserais",
+     "il/elle casserait",
+     "nous casserions",
+     "ils/elles casseraient"
+    ],
+    "Futur": [
+     "je casserai",
+     "tu casseras",
+     "il/elle cassera",
+     "nous casserons",
+     "ils/elles casseront"
+    ],
+    "Imparfait": [
+     "je cassais",
+     "tu cassais",
+     "il/elle cassait",
+     "nous cassions",
+     "ils/elles cassaient"
+    ],
+    "Impératif": [
+     null,
+     "casse !",
+     "cassez !",
+     "cassons !",
+     "cassez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai cassé",
+     "tu as cassé",
+     "il/elle a cassé",
+     "nous avons cassé",
+     "ils/elles ont cassé"
+    ],
+    "Présent": [
+     "je casse",
+     "tu casses",
+     "il/elle casse",
+     "nous cassons",
+     "ils/elles cassent"
+    ],
+    "Subjonctif futur": [
+     "quand je casserai",
+     "quand tu casseras",
+     "quand il/elle cassera",
+     "quand nous casserons",
+     "quand ils/elles casseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je cassais",
+     "si tu cassais",
+     "s'il/elle cassait",
+     "si nous cassions",
+     "s'ils/elles cassaient"
+    ],
+    "Subjonctif présent": [
+     "que je casse",
+     "que tu casses",
+     "qu'il/elle casse",
+     "que nous cassions",
+     "qu'ils/elles cassent"
     ]
    }
   },
@@ -34593,6 +41028,71 @@
       "gloss": "envoyer un message"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "j'enverrais",
+     "tu enverrais",
+     "il/elle enverrait",
+     "nous enverrions",
+     "ils/elles enverraient"
+    ],
+    "Futur": [
+     "j'enverrai",
+     "tu enverras",
+     "il/elle enverra",
+     "nous enverrons",
+     "ils/elles enverront"
+    ],
+    "Imparfait": [
+     "j'envoyais",
+     "tu envoyais",
+     "il/elle envoyait",
+     "nous envoyions",
+     "ils/elles envoyaient"
+    ],
+    "Impératif": [
+     null,
+     "envoie !",
+     "envoyez !",
+     "envoyons !",
+     "envoyez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai envoyé",
+     "tu as envoyé",
+     "il/elle a envoyé",
+     "nous avons envoyé",
+     "ils/elles ont envoyé"
+    ],
+    "Présent": [
+     "j'envoie",
+     "tu envoies",
+     "il/elle envoie",
+     "nous envoyons",
+     "ils/elles envoient"
+    ],
+    "Subjonctif futur": [
+     "quand j'enverrai",
+     "quand tu enverras",
+     "quand il/elle enverra",
+     "quand nous enverrons",
+     "quand ils/elles enverront"
+    ],
+    "Subjonctif imparfait": [
+     "si j'envoyais",
+     "si tu envoyais",
+     "s'il/elle envoyait",
+     "si nous envoyions",
+     "s'ils/elles envoyaient"
+    ],
+    "Subjonctif présent": [
+     "que j'envoie",
+     "que tu envoies",
+     "qu'il/elle envoie",
+     "que nous envoyions",
+     "qu'ils/elles envoient"
+    ]
    }
   },
   "chover": {
@@ -34669,7 +41169,72 @@
      "chovam"
     ]
    },
-   "irr": []
+   "irr": [],
+   "frForms": {
+    "Conditionnel": [
+     null,
+     null,
+     "il/elle pleuvrait",
+     null,
+     "ils/elles pleuvraient"
+    ],
+    "Futur": [
+     null,
+     null,
+     "il/elle pleuvra",
+     null,
+     "ils/elles pleuvront"
+    ],
+    "Imparfait": [
+     null,
+     null,
+     "il/elle pleuvait",
+     null,
+     "ils/elles pleuvaient"
+    ],
+    "Impératif": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "Passé (pretérito perfeito)": [
+     null,
+     null,
+     "il/elle a plu",
+     null,
+     "ils/elles ont plu"
+    ],
+    "Présent": [
+     null,
+     null,
+     "il/elle pleut",
+     null,
+     "ils/elles pleuvent"
+    ],
+    "Subjonctif futur": [
+     null,
+     null,
+     "quand il/elle pleuvra",
+     null,
+     "quand ils/elles pleuvront"
+    ],
+    "Subjonctif imparfait": [
+     null,
+     null,
+     "s'il/elle pleuvait",
+     null,
+     "s'ils/elles pleuvaient"
+    ],
+    "Subjonctif présent": [
+     null,
+     null,
+     "qu'il/elle pleuve",
+     null,
+     "qu'ils/elles pleuvent"
+    ]
+   }
   },
   "preferir": {
    "inf": "preferir",
@@ -34899,6 +41464,71 @@
       "cue": "S’ils… (plus tard)",
       "gloss": "préférer rester à la maison"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je préférerais",
+     "tu préférerais",
+     "il/elle préférerait",
+     "nous préférerions",
+     "ils/elles préféreraient"
+    ],
+    "Futur": [
+     "je préférerai",
+     "tu préféreras",
+     "il/elle préférera",
+     "nous préférerons",
+     "ils/elles préféreront"
+    ],
+    "Imparfait": [
+     "je préférais",
+     "tu préférais",
+     "il/elle préférait",
+     "nous préférions",
+     "ils/elles préféraient"
+    ],
+    "Impératif": [
+     null,
+     "préfère !",
+     "préférez !",
+     "préférons !",
+     "préférez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai préféré",
+     "tu as préféré",
+     "il/elle a préféré",
+     "nous avons préféré",
+     "ils/elles ont préféré"
+    ],
+    "Présent": [
+     "je préfère",
+     "tu préfères",
+     "il/elle préfère",
+     "nous préférons",
+     "ils/elles préfèrent"
+    ],
+    "Subjonctif futur": [
+     "quand je préférerai",
+     "quand tu préféreras",
+     "quand il/elle préférera",
+     "quand nous préférerons",
+     "quand ils/elles préféreront"
+    ],
+    "Subjonctif imparfait": [
+     "si je préférais",
+     "si tu préférais",
+     "s'il/elle préférait",
+     "si nous préférions",
+     "s'ils/elles préféraient"
+    ],
+    "Subjonctif présent": [
+     "que je préfère",
+     "que tu préfères",
+     "qu'il/elle préfère",
+     "que nous préférions",
+     "qu'ils/elles préfèrent"
     ]
    }
   },
@@ -35217,6 +41847,71 @@
       "gloss": "chercher un logement"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je chercherais",
+     "tu chercherais",
+     "il/elle chercherait",
+     "nous chercherions",
+     "ils/elles chercheraient"
+    ],
+    "Futur": [
+     "je chercherai",
+     "tu chercheras",
+     "il/elle cherchera",
+     "nous chercherons",
+     "ils/elles chercheront"
+    ],
+    "Imparfait": [
+     "je cherchais",
+     "tu cherchais",
+     "il/elle cherchait",
+     "nous cherchions",
+     "ils/elles cherchaient"
+    ],
+    "Impératif": [
+     null,
+     "cherche !",
+     "cherchez !",
+     "cherchons !",
+     "cherchez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai cherché",
+     "tu as cherché",
+     "il/elle a cherché",
+     "nous avons cherché",
+     "ils/elles ont cherché"
+    ],
+    "Présent": [
+     "je cherche",
+     "tu cherches",
+     "il/elle cherche",
+     "nous cherchons",
+     "ils/elles cherchent"
+    ],
+    "Subjonctif futur": [
+     "quand je chercherai",
+     "quand tu chercheras",
+     "quand il/elle cherchera",
+     "quand nous chercherons",
+     "quand ils/elles chercheront"
+    ],
+    "Subjonctif imparfait": [
+     "si je cherchais",
+     "si tu cherchais",
+     "s'il/elle cherchait",
+     "si nous cherchions",
+     "s'ils/elles cherchaient"
+    ],
+    "Subjonctif présent": [
+     "que je cherche",
+     "que tu cherches",
+     "qu'il/elle cherche",
+     "que nous cherchions",
+     "qu'ils/elles cherchent"
+    ]
    }
   },
   "puxar": {
@@ -35533,6 +42228,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "tirer la porte"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je tirerais",
+     "tu tirerais",
+     "il/elle tirerait",
+     "nous tirerions",
+     "ils/elles tireraient"
+    ],
+    "Futur": [
+     "je tirerai",
+     "tu tireras",
+     "il/elle tirera",
+     "nous tirerons",
+     "ils/elles tireront"
+    ],
+    "Imparfait": [
+     "je tirais",
+     "tu tirais",
+     "il/elle tirait",
+     "nous tirions",
+     "ils/elles tiraient"
+    ],
+    "Impératif": [
+     null,
+     "tire !",
+     "tirez !",
+     "tirons !",
+     "tirez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai tiré",
+     "tu as tiré",
+     "il/elle a tiré",
+     "nous avons tiré",
+     "ils/elles ont tiré"
+    ],
+    "Présent": [
+     "je tire",
+     "tu tires",
+     "il/elle tire",
+     "nous tirons",
+     "ils/elles tirent"
+    ],
+    "Subjonctif futur": [
+     "quand je tirerai",
+     "quand tu tireras",
+     "quand il/elle tirera",
+     "quand nous tirerons",
+     "quand ils/elles tireront"
+    ],
+    "Subjonctif imparfait": [
+     "si je tirais",
+     "si tu tirais",
+     "s'il/elle tirait",
+     "si nous tirions",
+     "s'ils/elles tiraient"
+    ],
+    "Subjonctif présent": [
+     "que je tire",
+     "que tu tires",
+     "qu'il/elle tire",
+     "que nous tirions",
+     "qu'ils/elles tirent"
     ]
    }
   },
@@ -35851,6 +42611,71 @@
       "gloss": "pousser la porte"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je pousserais",
+     "tu pousserais",
+     "il/elle pousserait",
+     "nous pousserions",
+     "ils/elles pousseraient"
+    ],
+    "Futur": [
+     "je pousserai",
+     "tu pousseras",
+     "il/elle poussera",
+     "nous pousserons",
+     "ils/elles pousseront"
+    ],
+    "Imparfait": [
+     "je poussais",
+     "tu poussais",
+     "il/elle poussait",
+     "nous poussions",
+     "ils/elles poussaient"
+    ],
+    "Impératif": [
+     null,
+     "pousse !",
+     "poussez !",
+     "poussons !",
+     "poussez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai poussé",
+     "tu as poussé",
+     "il/elle a poussé",
+     "nous avons poussé",
+     "ils/elles ont poussé"
+    ],
+    "Présent": [
+     "je pousse",
+     "tu pousses",
+     "il/elle pousse",
+     "nous poussons",
+     "ils/elles poussent"
+    ],
+    "Subjonctif futur": [
+     "quand je pousserai",
+     "quand tu pousseras",
+     "quand il/elle poussera",
+     "quand nous pousserons",
+     "quand ils/elles pousseront"
+    ],
+    "Subjonctif imparfait": [
+     "si je poussais",
+     "si tu poussais",
+     "s'il/elle poussait",
+     "si nous poussions",
+     "s'ils/elles poussaient"
+    ],
+    "Subjonctif présent": [
+     "que je pousse",
+     "que tu pousses",
+     "qu'il/elle pousse",
+     "que nous poussions",
+     "qu'ils/elles poussent"
+    ]
    }
   },
   "atender": {
@@ -36166,6 +42991,71 @@
       "gloss": "répondre au téléphone"
      }
     ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je répondrais / je servirais",
+     "tu répondrais / tu servirais",
+     "il/elle répondrait / il/elle servirait",
+     "nous répondrions / nous servirions",
+     "ils/elles répondraient / ils/elles serviraient"
+    ],
+    "Futur": [
+     "je répondrai / je servirai",
+     "tu répondras / tu serviras",
+     "il/elle répondra / il/elle servira",
+     "nous répondrons / nous servirons",
+     "ils/elles répondront / ils/elles serviront"
+    ],
+    "Imparfait": [
+     "je répondais / je servais",
+     "tu répondais / tu servais",
+     "il/elle répondait / il/elle servait",
+     "nous répondions / nous servions",
+     "ils/elles répondaient / ils/elles servaient"
+    ],
+    "Impératif": [
+     null,
+     "réponds ! / sers !",
+     "répondez ! / servez !",
+     "répondons ! / servons !",
+     "répondez ! / servez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai répondu / j'ai servi",
+     "tu as répondu / tu as servi",
+     "il/elle a répondu / il/elle a servi",
+     "nous avons répondu / nous avons servi",
+     "ils/elles ont répondu / ils/elles ont servi"
+    ],
+    "Présent": [
+     "je réponds / je sers",
+     "tu réponds / tu sers",
+     "il/elle répond / il/elle sert",
+     "nous répondons / nous servons",
+     "ils/elles répondent / ils/elles servent"
+    ],
+    "Subjonctif futur": [
+     "quand je répondrai / quand je servirai",
+     "quand tu répondras / quand tu serviras",
+     "quand il/elle répondra / quand il/elle servira",
+     "quand nous répondrons / quand nous servirons",
+     "quand ils/elles répondront / quand ils/elles serviront"
+    ],
+    "Subjonctif imparfait": [
+     "si je répondais / si je servais",
+     "si tu répondais / si tu servais",
+     "s'il/elle répondait / s'il/elle servait",
+     "si nous répondions / si nous servions",
+     "s'ils/elles répondaient / s'ils/elles servaient"
+    ],
+    "Subjonctif présent": [
+     "que je réponde / que je serve",
+     "que tu répondes / que tu serves",
+     "qu'il/elle réponde / qu'il/elle serve",
+     "que nous répondions / que nous servions",
+     "qu'ils/elles répondent / qu'ils/elles servent"
+    ]
    }
   },
   "reparar": {
@@ -36353,6 +43243,71 @@
       "cue": "Quand ils… (plus tard)",
       "gloss": "remarquer un détail"
      }
+    ]
+   },
+   "frForms": {
+    "Conditionnel": [
+     "je remarquerais",
+     "tu remarquerais",
+     "il/elle remarquerait",
+     "nous remarquerions",
+     "ils/elles remarqueraient"
+    ],
+    "Futur": [
+     "je remarquerai",
+     "tu remarqueras",
+     "il/elle remarquera",
+     "nous remarquerons",
+     "ils/elles remarqueront"
+    ],
+    "Imparfait": [
+     "je remarquais",
+     "tu remarquais",
+     "il/elle remarquait",
+     "nous remarquions",
+     "ils/elles remarquaient"
+    ],
+    "Impératif": [
+     null,
+     "remarque !",
+     "remarquez !",
+     "remarquons !",
+     "remarquez !"
+    ],
+    "Passé (pretérito perfeito)": [
+     "j'ai remarqué",
+     "tu as remarqué",
+     "il/elle a remarqué",
+     "nous avons remarqué",
+     "ils/elles ont remarqué"
+    ],
+    "Présent": [
+     "je remarque",
+     "tu remarques",
+     "il/elle remarque",
+     "nous remarquons",
+     "ils/elles remarquent"
+    ],
+    "Subjonctif futur": [
+     "quand je remarquerai",
+     "quand tu remarqueras",
+     "quand il/elle remarquera",
+     "quand nous remarquerons",
+     "quand ils/elles remarqueront"
+    ],
+    "Subjonctif imparfait": [
+     "si je remarquais",
+     "si tu remarquais",
+     "s'il/elle remarquait",
+     "si nous remarquions",
+     "s'ils/elles remarquaient"
+    ],
+    "Subjonctif présent": [
+     "que je remarque",
+     "que tu remarques",
+     "qu'il/elle remarque",
+     "que nous remarquions",
+     "qu'ils/elles remarquent"
     ]
    }
   }

@@ -20,6 +20,8 @@ export interface VerbEntry {
   phrases?: Record<string, (VerbPhrase | null)[]>
   /** Autres situations pour les verbes courants (même temps, même personne) : la question change d'une fois à l'autre. */
   more?: Record<string, (VerbPhrase | null)[][]>
+  /** Traduction française de chaque forme, par temps et personne (« j'ai emporté / j'ai emmené »). */
+  frForms?: Record<string, (string | null)[]>
 }
 export interface VerbPhrase {
   /** Phrase pt-PT complète (« Ontem fizemos o jantar. »). */
@@ -181,4 +183,13 @@ export function cliticHint(word: string): string | null {
   const full = pro === 'nos' && head.endsWith('mo') ? `${head}s` : head
   const dropped = full !== head ? ` (le -s de ${full} tombe devant nos)` : ''
   return `Le tiret accroche le pronom « ${pro} » (${CLITIC[pro]}) au verbe ${full}${dropped}.`
+}
+
+/** Traduction française d'une forme touchée : la case conjuguée, sinon le sens de l'infinitif. */
+export function verbGloss(h: VerbHit): string | null {
+  for (const [t, p] of h.cells) {
+    const f = h.verb.frForms?.[t]?.[p]
+    if (f) return f
+  }
+  return h.verb.fr ? h.verb.fr.charAt(0).toLowerCase() + h.verb.fr.slice(1) : null
 }
