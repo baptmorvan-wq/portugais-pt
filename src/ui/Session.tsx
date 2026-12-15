@@ -1,3 +1,4 @@
+import { TramTrack } from './TramTrack'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   addPending,
@@ -332,29 +333,17 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         <button className="icon-btn" onClick={exit} aria-label="Quitter la session (ta progression est enregistrée)">
           <IconClose />
         </button>
-        <div className="progress-wrap">
-          {/* Les rails sont la barre de progression : le tram roule jusqu'à la gare. */}
-          <div className={`track${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
-            <div className="track-line">
-              <div style={{ width: `${pct}%` }} data-shine={hops % 2 ? 'a' : 'b'} className={`track-done${hops ? ' shine' : ''}`} />
-              <div className="tram-rail" style={{ transform: `translateX(calc(${Math.max(pct, 12)}% - 100%))` }} aria-hidden>
-                <span key={hops} className={`tram${hops ? ' hop' : ''}${combo >= 3 ? ' hot' : ''}`}>
-                  <Drawn name="tram" size={34} className="tram-svg" />
-                  {combo >= 3 && <i className="spark" />}
-                </span>
-              </div>
-            </div>
-            <Drawn name="station" size={28} className={`station${pct >= 100 ? ' arrived' : ''}`} />
-          </div>
-        </div>
-        <span className="small muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 700 }}>
+        <span className="small muted session-count">
           {state.mode === 'learn' ? `${introducedCount(state)} mot${introducedCount(state) > 1 ? 's' : ''}` : `${state.items.filter((i) => i.done).length}/${progressCount(state)}`}
         </span>
-        {exercise && !result && (
-          <TutorButton
-            context={`${itemContext(exercise.item, `En plein exercice (${exercise.type}) : ne donne pas la réponse, seulement un indice si l’élève le demande`)}`}
-          />
-        )}
+        {/* Place toujours réservée pour Sardi : rien ne bouge quand elle apparaît ou disparaît. */}
+        <span className="tutor-slot">
+          {exercise && !result && (
+            <TutorButton
+              context={`${itemContext(exercise.item, `En plein exercice (${exercise.type}) : ne donne pas la réponse, seulement un indice si l’élève le demande`)}`}
+            />
+          )}
+        </span>
         <span className="xp-wrap">
           <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} pastéis de nata`}>
             <Drawn name="nata" className="ic" />
@@ -367,6 +356,8 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           )}
         </span>
       </div>
+      {/* Les rails sont la barre de progression : le tram roule jusqu'à la gare. */}
+      <TramTrack pct={pct} hops={hops} hot={combo >= 3} />
       {error && <div className="notice err">{error}</div>}
       <PauseBanner key={pauses} />
       <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>

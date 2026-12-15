@@ -71,7 +71,7 @@ test('quitter en pleine session puis reprendre', async ({ page }) => {
   await page.reload()
   await expect(page.getByRole('button', { name: 'Reprendre ma leçon' })).toBeVisible()
   await page.getByRole('button', { name: 'Reprendre ma leçon' }).click()
-  await expect(page.locator(".track")).toBeVisible()
+  await expect(page.locator(".tram-scene")).toBeVisible()
 })
 
 test('une mauvaise réponse est signalée et la bonne réponse affichée', async ({ page }) => {
@@ -132,7 +132,7 @@ test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bo
   // Rien à réviser ce soir : la leçon suivante reprend les 5 mots (dont 3 à chaud) pour s'entraîner,
   // plus 4 nouveaux (le soir, un de plus).
   await page.getByRole('button', { name: 'Encore une leçon' }).click()
-  await expect(page.locator(".track")).toBeVisible()
+  await expect(page.locator(".tram-scene")).toBeVisible()
   await playUntilDone(page)
   await expect(page.getByText(/5 mots revus · 4 nouveaux mots · 2e leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()

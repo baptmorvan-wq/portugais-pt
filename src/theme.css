@@ -1040,103 +1040,128 @@ details.derived > summary::-webkit-details-marker { display: none; }
   --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
-/* ---------- Barre de progression : rails, tram 28 et gare d'arrivée ---------- */
-.progress-wrap {
-  flex: 1;
+/* ---------- Barre de progression : tram 28 en relief, rails, gare d'arrivée ---------- */
+/* La voie a sa propre ligne, sur toute la largeur : sa taille ne bouge jamais pendant la leçon. */
+.tram-scene {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 0;
+  height: 62px;
+  margin: 2px 0 4px;
+  --station-w: 60px;
+  --tram-w: 84px;
 }
-.track {
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 40px;
-  min-width: 0;
-}
-/* Voie vue de côté : un rail, des traverses dessous. Le trajet parcouru est jaune. */
-.track-line {
-  position: relative;
-  flex: 1;
-  height: 9px;
-  margin-bottom: 3px;
-  border-top: 2.5px solid var(--ink-2);
-  border-radius: 2px;
-  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 10px);
-}
-.track-done {
+.rails {
   position: absolute;
   left: 0;
-  top: -2.5px;
+  right: calc(var(--station-w) - 12px);
   bottom: 0;
-  min-width: 12px;
-  border-top: 2.5px solid var(--ink);
-  border-radius: 2px;
-  background: repeating-linear-gradient(90deg, var(--sun) 0 4px, transparent 4px 10px);
-  transition: width 600ms var(--spring);
-  overflow: hidden;
+  height: 16px;
 }
-.track.hot .track-done { background: repeating-linear-gradient(90deg, var(--coral) 0 4px, transparent 4px 10px); }
-.track-done.shine::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
-  transform: translateX(-110%);
-  pointer-events: none;
-}
-.track-done[data-shine='a'].shine::before { animation: shineA 700ms var(--ease-out) 120ms; }
-.track-done[data-shine='b'].shine::before { animation: shineB 700ms var(--ease-out) 120ms; }
-@keyframes shineA { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
-@keyframes shineB { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
-.station { flex: none; display: block; margin-bottom: 1px; color: var(--ink); }
-.station.arrived { animation: tramHop 460ms var(--ease-out); }
-
-.tram-rail {
+/* Ballast vu en perspective */
+.rails-bed {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 5px;
-  display: flex;
-  justify-content: flex-end;
+  bottom: 2px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(120, 104, 80, 0.10), rgba(120, 104, 80, 0.22));
+}
+/* Traverses en bois, inclinées comme la projection du tram */
+.rails-sleepers {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 10px;
+  transform: skewX(-51deg);
+  transform-origin: bottom left;
+  background: repeating-linear-gradient(90deg, #8a6a48 0 3.5px, #5f4630 3.5px 5px, transparent 5px 12px);
+  opacity: 0.85;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #c9ced8 0 35%, #6c7385 35% 100%);
+}
+.rail.far { bottom: 10px; height: 2px; opacity: 0.85; }
+.rail.near { bottom: 4px; height: 2.6px; }
+/* Trajet parcouru : rails polis, couleur or (corail pendant une série) */
+.rails-done {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  /* S'arrête sous le milieu du tram (mêmes mesures que .tram3d-wrap). */
+  width: calc(var(--p) * (100% - 86px) + 42px);
+  overflow: hidden;
+  transition: width 700ms var(--ease-out);
+}
+.rails-done .rail { background: linear-gradient(180deg, #fff3b0 0 35%, var(--sun-deep) 35% 100%); box-shadow: 0 0 4px rgba(255, 194, 26, 0.55); }
+.tram-scene.hot .rails-done .rail { background: linear-gradient(180deg, #ffd2c2 0 35%, var(--coral) 35% 100%); box-shadow: 0 0 5px rgba(255, 110, 80, 0.6); }
+/* Heurtoir au bout de la voie */
+.buffer-stop {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  width: 5px;
+  height: 11px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #e2574c 0 50%, #f5f5f5 50% 100%);
+  box-shadow: inset 0 0 0 0.7px #5a2a20;
+}
+.tram-run {
+  position: absolute;
+  left: 0;
+  right: var(--station-w);
+  bottom: 0;
+  height: 100%;
   pointer-events: none;
-  transition: transform 600ms var(--spring);
 }
-.tram {
-  position: relative;
-  display: block;
-  margin-right: -2px;
+.tram3d-wrap {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--p) * (100% - var(--tram-w) + 10px));
+  width: var(--tram-w);
   line-height: 0;
-  color: var(--ink);
-  filter: drop-shadow(0 2px 0 rgba(27, 36, 64, 0.18));
+  transition: left 700ms var(--ease-out);
+  transform-origin: 70% 100%;
 }
-.tram-svg { display: block; }
-.tram.hop { animation: tramHop 460ms var(--ease-out); }
+.tram3d-wrap.hop { animation: tramHop 520ms var(--ease-out); }
+/* Le tram vit en continu : léger balancement de la suspension */
+.tram3d-body { display: block; animation: tramSway 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.tram3d { display: block; overflow: visible; }
+.tram3d-spark { animation: spark 520ms steps(2, jump-none) infinite; filter: drop-shadow(0 0 3px #5ab8ff); }
+@keyframes tramSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.6px) rotate(-0.4deg); }
+}
 @keyframes tramHop {
   0% { transform: none; }
-  30% { transform: translateY(-5px) rotate(-4deg); }
-  60% { transform: translateY(0) rotate(1.5deg); }
+  30% { transform: translateY(-4px) rotate(-2deg); }
+  60% { transform: translateY(0) rotate(0.8deg); }
   100% { transform: none; }
 }
-/* Série en cours : petites étincelles bleues au bout de la perche */
-.tram .spark {
+.station3d-wrap {
   position: absolute;
-  left: 6px;
-  top: -2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8fd3ff;
-  box-shadow: 0 0 6px 2px rgba(80, 180, 255, 0.8);
-  animation: spark 520ms steps(2, jump-none) infinite;
+  right: 0;
+  bottom: 0;
+  width: var(--station-w);
+  line-height: 0;
+}
+.station3d { display: block; }
+.station3d-wrap.arrived .station3d { animation: stationGlow 1.8s ease-in-out infinite; }
+@keyframes stationGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 200, 60, 0)); }
+  50% { filter: drop-shadow(0 0 6px rgba(255, 200, 60, 0.7)); }
 }
 @keyframes spark {
   0% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.6) translate(-2px, 1px); }
   100% { opacity: 1; transform: scale(1.1); }
 }
+.no-anim .tram3d-body, .no-anim .station3d { animation: none; }
 
 /* ---------- +natas qui monte vers le compteur ---------- */
 .xp-wrap {
@@ -1365,8 +1390,9 @@ details.derived > summary::-webkit-details-marker { display: none; }
 
 /* « Réduire les animations » : on garde de simples fondus, sans mouvement */
 @media (prefers-reduced-motion: reduce) {
-  .tram-rail { transition: none; }
-  .tram .spark, .tile-burst { display: none; }
+  .tram3d-wrap, .rails-done { transition: none; }
+  .tram3d-body, .station3d { animation: none; }
+  .tram3d-spark, .tile-burst { display: none; }
 }
 
 /* Leçon d'entraînement libre (accueil) : même relief que la carte Conversations, en violet. */
@@ -2224,3 +2250,7 @@ select {
   100% { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .live-word { animation: none; } }
+
+/* Haut de leçon : compteur à gauche, emplacement fixe pour Sardi, pastéis à droite (largeurs stables). */
+.session-count { flex: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tutor-slot { display: inline-flex; justify-content: center; min-width: 58px; }
