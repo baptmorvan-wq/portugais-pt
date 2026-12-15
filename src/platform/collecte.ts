@@ -9,9 +9,9 @@ import { isNativeApp } from './native'
 // Tant que COLLECTE_URL / COLLECTE_KEY sont vides, rien n'est envoyé ni affiché.
 
 /** Adresse du projet Supabase (ex. https://abcd.supabase.co). Publique, sans danger. */
-export const COLLECTE_URL = ''
+export const COLLECTE_URL = 'https://ihczigdbelczzwlkjook.supabase.co'
 /** Clé publique du projet (« publishable » sb_publishable_… ou ancienne clé « anon »). Publique, sans danger. */
-export const COLLECTE_KEY = ''
+export const COLLECTE_KEY = 'sb_publishable_q20oXgL2el9yogUCFBt80A_ZzDPHQol'
 
 const TABLE = 'questions_sardi'
 const CONSENT = 'fala.partageQuestions'
