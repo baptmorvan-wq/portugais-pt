@@ -151,6 +151,20 @@ UNITS = [
 
 UNIT_TENSES = [P, PS, I]
 
+# Paires pièges : deux formes proches de verbes ou de temps différents, à distinguer par le sens.
+# Elles ne se travaillent qu'une fois chacune déjà réussie seule (jamais introduites ensemble).
+TRAPS = [
+    [['pôr', PS, 0], ['poder', PS, 0]],
+    [['pôr', PS, 2], ['poder', PS, 2]],
+    [['ver', PS, 0], ['vir', PS, 0]],
+    [['ver', PS, 2], ['vir', PS, 2]],
+    [['ver', PS, 3], ['vir', PS, 3]],
+    [['fazer', PS, 0], ['fazer', PS, 2]],
+    [['ter', PS, 0], ['ter', PS, 2]],
+    [['estar', PS, 0], ['estar', PS, 2]],
+    [['falar', P, 3], ['falar', PS, 3]],
+]
+
 
 def check(verbs, irr_of):
     """Chaque case irrégulière du présent, du passé et de l'imparfait appartient à une seule unité,
@@ -188,3 +202,12 @@ def check(verbs, irr_of):
             if t in UNIT_TENSES:
                 assert (inf, t, p) in owner, f'Case irrégulière sans unité : {inf} {t} {p}'
     return texts
+
+
+def check_traps(verbs):
+    for a, b in TRAPS:
+        fa = verbs[a[0]]['tenses'][a[1]][a[2]]
+        fb = verbs[b[0]]['tenses'][b[1]][b[2]]
+        assert fa and fb and fa != fb, (a, b)
+        for inf, t, p in (a, b):
+            assert verbs[inf].get('phrases', {}).get(t, [None] * 5)[p], f'Paire piège sans phrase : {inf} {t} {p}'

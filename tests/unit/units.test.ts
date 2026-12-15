@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { setVerbs, type VerbData } from '../../src/core/verbs'
-import { allUnits, cardAllowed, cellCardIds, gridGroups, groupState, nextUnit, openUnits, unitCardIds, unitOfCard } from '../../src/core/units'
-import { cardIdFor, pickDrill, retestOf } from '../../src/core/verbDrill'
+import { allUnits, cardAllowed, cardState, cellCardIds, gridGroups, groupFast, groupState, nextUnit, openUnits, readyTraps, unitCardIds, unitOfCard } from '../../src/core/units'
+import { cardIdFor, isFast, pickDrill, retestOf } from '../../src/core/verbDrill'
 import { phrasesFor } from '../../src/core/verbs'
 import { newCardRecord, type CardRecord } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
@@ -95,5 +95,40 @@ describe('livraison 2 : reprise dans la séance, formes déjà sues, ratées d�
     expect(first[0].seen).toBe(true)
     const fresh = pickDrill(data, ['fazer'], [PS], new Map(), 5, mulberry32(2))
     expect(fresh.every((i) => !i.seen)).toBe(true)
+  })
+})
+
+describe('livraison 3 : maîtrise = juste et rapide sur deux jours, paires pièges', () => {
+  const m = (id: string, okDays: string[], fast: boolean, extra: Partial<CardRecord> = {}): CardRecord => ({ ...rec(id, okDays.length), okDays, fast, ...extra })
+  it('acquis seulement juste ET rapide, sur deux jours différents', () => {
+    expect(cardState(m('x', ['2026-12-14'], true))).toBe('ouvert')
+    expect(cardState(m('x', ['2026-12-14', '2026-12-15'], false))).toBe('ouvert')
+    expect(cardState(m('x', ['2026-12-14', '2026-12-15'], true))).toBe('acquis')
+    expect(cardState(m('x', ['2026-12-14', '2026-12-15'], true, { lastCorrect: false }))).toBe('ouvert')
+    const solid = m('x', ['2026-12-14', '2026-12-15'], true)
+    expect(cardState({ ...solid, fsrs: { ...solid.fsrs, stability: 30 } })).toBe('solide')
+    expect(groupFast(['a', 'b'], map(m('a', ['d'], true)))).toBe(true)
+    expect(groupFast(['a', 'b'], map(m('a', ['d'], true), m('b', ['d'], false)))).toBe(false)
+    expect(isFast('oral', 2500)).toBe(true)
+    expect(isFast('oral', 3500)).toBe(false)
+    expect(isFast('ecrit', 4500)).toBe(true)
+  })
+  it('unité suivante : 80 % acquis, ou 7 jours après l’ouverture', () => {
+    const reg = unitCardIds(allUnits(data)[0], data).slice(0, 5)
+    const days = ['2026-12-14', '2026-12-15']
+    const four = map(...reg.slice(0, 4).map((id) => m(id, days, true)), m(reg[4], days, false))
+    expect(nextUnit(data, four)?.ready).toBe(true) // 4/5 = 80 %
+    const three = map(...reg.slice(0, 3).map((id) => m(id, days, true)), ...reg.slice(3).map((id) => m(id, days, false)))
+    expect(nextUnit(data, three)?.ready).toBe(false)
+    const old = new Date(Date.now() - 8 * 864e5)
+    const week = map(...reg.map((id) => m(id, ['d'], false, { introducedAt: old })))
+    expect(nextUnit(data, week)?.ready).toBe(true)
+  })
+  it('paires pièges : prêtes quand chaque forme a déjà été réussie seule', () => {
+    const pus = cardIdFor(V['pôr'], PS, 0, data).id
+    const pude = cardIdFor(V.poder, PS, 0, data).id
+    expect(readyTraps(data, map(rec(pus, 1)))).toHaveLength(0)
+    const r = readyTraps(data, map(rec(pus, 1), rec(pude, 1)))
+    expect(r.map(([a, b]) => `${a[0]}/${b[0]}`)).toContain('pôr/poder')
   })
 })
