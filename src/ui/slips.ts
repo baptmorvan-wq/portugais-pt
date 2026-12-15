@@ -5,7 +5,7 @@ import { knownVerbs } from '../core/lessonVerbs'
 import { slipCards, type VerbSlip } from '../core/verbSlips'
 import { verbData } from '../core/verbs'
 import { Rating, type Grade } from '../core/srs'
-import type { DrillItem } from '../core/verbDrill'
+import { isFast, type DrillItem } from '../core/verbDrill'
 import type { Item } from '../core/types'
 import { verbOf } from './Verbs'
 
@@ -32,12 +32,12 @@ export async function recordSlips(slips: VerbSlip[] | undefined, items: Item[], 
  */
 export async function recordVerbAnswer(
   item: DrillItem,
-  a: { grade: Grade; ok: boolean; ms: number; given?: string; card?: CardResult | null; slips?: VerbSlip[] },
+  a: { grade: Grade; ok: boolean; ms: number; given?: string; card?: CardResult | null; slips?: VerbSlip[]; mode?: string },
   items: Item[],
   mode: string,
 ): Promise<void> {
   const now = new Date()
   const c = a.card === undefined ? { grade: a.grade, ok: a.ok } : a.card
-  if (c) await recordVerbCard(item.cardId, c.grade, c.ok, now, { mode, tense: item.tense, given: a.given, ms: a.ms })
+  if (c) await recordVerbCard(item.cardId, c.grade, c.ok, now, { mode, tense: item.tense, given: a.given, ms: a.ms, fast: isFast(a.mode ?? mode, a.ms) })
   await recordSlips(a.slips, items, [item.cardId], now)
 }

@@ -1,6 +1,6 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { getCards, recordVerbCard } from '../data/repo'
+import { getCards, recordVerbCard, verbSpeed } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
 import { isIrregularCell, verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
 import {
@@ -13,6 +13,7 @@ import {
   twistOf,
   withReplies,
   cardIdFor,
+  isFast,
   retestOf,
   RETEST_GAP,
   type DrillItem,
@@ -29,7 +30,7 @@ import { isPaused, pause } from '../platform/pause'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
 import { useHideSardiFab } from './Tutor'
-import { unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
+import { readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 /** Une manche : une minute environ (on finit la question en cours), au plus DRILL_SIZE formes. */
@@ -58,7 +59,12 @@ export function VerbsScreen() {
   const [showOthers, setShowOthers] = useState(false)
   const known = useKnownVerbs(cards)
 
-  const reload = () => void getCards().then(setCards)
+  const [speed, setSpeed] = useState<{ now: number | null; before: number | null }>()
+  const [traps, setTraps] = useState(false)
+  const reload = () => {
+    void getCards().then(setCards)
+    void verbSpeed().then(setSpeed)
+  }
   useEffect(reload, [])
   const switchMode = () => {
     const m: Mode = mode === 'oral' ? 'ecrit' : 'oral'
@@ -76,9 +82,19 @@ export function VerbsScreen() {
   }
 
   // En exercice, Sardi ne doit masquer aucun bouton (« Je ne peux pas écouter », réponses…).
-  useHideSardiFab(flash || drill !== null || intro !== null)
+  useHideSardiFab(flash || traps || drill !== null || intro !== null)
 
   if (flash) return <FlashGame known={[...known]} onExit={() => setFlash(false)} />
+  if (traps)
+    return (
+      <TrapRound
+        cards={cards}
+        onExit={() => {
+          setTraps(false)
+          reload()
+        }}
+      />
+    )
 
   const unit = intro ? allUnits(data).find((u) => u.id === intro) : undefined
   if (unit)
@@ -165,8 +181,13 @@ export function VerbsScreen() {
       <button className="btn ghost block flash-go" style={{ marginTop: 8 }} onClick={() => setFlash(true)}>
         <Drawn name="bolt" className="ic" />Écoute éclair · 1 minute{flashBest() ? ` · record ${flashBest()}` : ''}
       </button>
+      {readyTraps(data, cards).length > 0 && (
+        <button className="btn ghost block traps-go" style={{ marginTop: 8 }} onClick={() => setTraps(true)}>
+          Paires pièges · <span lang="pt-PT">pus / pude</span>
+        </button>
+      )}
 
-      <ConjGrid cards={cards} onOpen={setOpen} onUnit={setIntro} />
+      <ConjGrid cards={cards} onOpen={setOpen} onUnit={setIntro} speed={speed} />
 
       <details className="card verbs-all">
         <summary>Tous les verbes</summary>
@@ -201,15 +222,19 @@ const REG_ROWS: [string, string][] = [
 ]
 
 /** La carte de la branche : les verbes × les temps, rangés par familles ; chaque case montre où on en est. */
-function ConjGrid({ cards, onOpen, onUnit }: { cards: Map<string, CardRecord>; onOpen: (inf: string) => void; onUnit: (id: string) => void }) {
+const fmtS = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`
+
+function ConjGrid({ cards, onOpen, onUnit, speed }: { cards: Map<string, CardRecord>; onOpen: (inf: string) => void; onUnit: (id: string) => void; speed?: { now: number | null; before: number | null } }) {
   const data = verbData()
   const groups = gridGroups(data)
   const fp = allUnits(data).filter((u) => data.structures?.[u.tense] && !u.later)
   const cell = (v: VerbEntry, t: string) => {
-    const st = groupState(cellCardIds(v, t, data), cards)
+    const ids = cellCardIds(v, t, data)
+    const st = groupState(ids, cards)
+    const fast = st !== 'vide' && groupFast(ids, cards)
     const f = v.tenses[t]?.[0]
     return (
-      <td key={t} className={`cg-cell s-${st}`} aria-label={`${f} : ${STATE_LABEL[st]}`}>
+      <td key={t} className={`cg-cell s-${st}${fast ? ' fast' : ''}`} aria-label={`${f} : ${STATE_LABEL[st]}${fast ? ', rapide' : ''}`}>
         <span lang="pt-PT">{f}</span>
       </td>
     )
@@ -232,7 +257,17 @@ function ConjGrid({ cards, onOpen, onUnit }: { cards: Map<string, CardRecord>; o
             {STATE_LABEL[s]}
           </span>
         ))}
+        <span>
+          <i className="cg-dot fast-dot" />
+          rapide
+        </span>
       </div>
+      {speed?.now && (
+        <div className="cg-speed small">
+          <Drawn name="bolt" className="ic" />
+          {fmtS(speed.now)} par réponse{speed.before ? ` · ${fmtS(speed.before)} il y a deux semaines` : ''}
+        </div>
+      )}
       <div className="cg-chips">
         {fp.map((u) => {
           const st = groupState(unitCardIds(u, data), cards)
@@ -456,7 +491,7 @@ function VerbDrill({
   const { catalog } = useApp()
   const next = async (grade: Grade, ok: boolean, ms: number, a?: VerbAnswer) => {
     if (a) await recordVerbAnswer(item, a, catalog.items, mode)
-    else await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
+    else await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms, fast: isFast(mode, ms) })
     const rng = mulberry32(Date.now() & 0xffffffff)
     // Ratée : elle revient un peu plus loin, dans une autre phrase. Réussie : parfois « change une chose ».
     const cand = ok ? maybeTwist(item, tenses) : retestOf(item, verbData(), rng)
@@ -938,6 +973,135 @@ function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known
       <button className="btn block" style={{ marginTop: 12 }} onClick={() => setStep('build')}>
         À toi de construire
       </button>
+    </div>
+  )
+}
+
+// ---------- Paires pièges ----------
+
+const TRAP_ROUND = 8
+
+interface TrapQ {
+  phrase: VerbPhrase
+  right: string
+  wrong: string
+  options: string[]
+  cardId: string
+  tense: string
+}
+
+/**
+ * Deux formes proches (pus / pude, vi / vim, falamos / falámos) : la phrase et son sens en français,
+ * on choisit la bonne. Une erreur compte sur la forme ; une bonne réponse ne change pas le planning.
+ */
+function TrapRound({ cards, onExit }: { cards: Map<string, CardRecord>; onExit: () => void }) {
+  const data = verbData()
+  const say = useSpeak()
+  const [round, setRound] = useState(0)
+  const qs = useMemo(() => {
+    const rng = mulberry32((Date.now() + round) & 0xffffffff)
+    const pairs = readyTraps(data, cards)
+    const out: TrapQ[] = []
+    for (let k = 0; k < TRAP_ROUND && pairs.length; k++) {
+      const pair = pairs[k % pairs.length]
+      const side = rng() < 0.5 ? 0 : 1
+      const [inf, t, p] = pair[side]
+      const [oinf, ot, op] = pair[1 - side]
+      const v = data.verbs[inf]
+      const phrase = v.phrases?.[t]?.[p]
+      const right = v.tenses[t][p]
+      const wrong = data.verbs[oinf].tenses[ot][op]
+      if (!phrase) continue
+      out.push({ phrase, right, wrong, options: shuffle([right, wrong], rng), cardId: cardIdFor(v, t, p, data).id, tense: t })
+    }
+    return shuffle(out, rng)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round])
+  const [i, setI] = useState(0)
+  const [picked, setPicked] = useState<string | null>(null)
+  const [score, setScore] = useState(0)
+  const q = qs[i]
+
+  if (!q)
+    return (
+      <div className="page">
+        <h1>Paires pièges</h1>
+        <div className="card" style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: 40, fontWeight: 800 }}>
+            {score} / {qs.length}
+          </div>
+          <div className="muted">bien distinguées</div>
+        </div>
+        <button
+          className="btn block"
+          onClick={() => {
+            setI(0)
+            setScore(0)
+            setPicked(null)
+            setRound((r) => r + 1)
+          }}
+        >
+          Encore une
+        </button>
+        <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
+          Retour aux verbes
+        </button>
+      </div>
+    )
+
+  const [before, after] = splitAt(q.phrase)
+  const pick = (o: string) => {
+    if (picked) return
+    setPicked(o)
+    void say(q.phrase.pt).catch(() => undefined)
+    if (o === q.right) setScore((n) => n + 1)
+    else void recordVerbCard(q.cardId, Rating.Again, false, new Date(), { mode: 'piege', tense: q.tense, given: o })
+  }
+  return (
+    <div className="page">
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <button className="btn ghost small" onClick={onExit}>
+          <Drawn name="close" className="ic" />Arrêter
+        </button>
+        <span className="small muted">
+          {i + 1} / {qs.length}
+        </span>
+      </div>
+      <div className="drill-prompt phrase">
+        <div className="who">{q.phrase.cue}</div>
+        <div className="what">{q.phrase.gloss}</div>
+      </div>
+      <div className="drill-blank" lang="pt-PT">
+        {before}
+        <span className={`blank${picked ? ' filled' : ''}`}>{picked ? q.right : '____'}</span>
+        {after}
+      </div>
+      <div className="choices trap-choices">
+        {q.options.map((o) => (
+          <button
+            key={o}
+            lang="pt-PT"
+            className={`choice${picked ? (o === q.right ? ' right' : o === picked ? ' wrong' : '') : ''}`}
+            data-correct={TEST && o === q.right ? 'true' : undefined}
+            disabled={!!picked}
+            onClick={() => pick(o)}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+      {picked && (
+        <button
+          className="btn block"
+          style={{ marginTop: 12 }}
+          onClick={() => {
+            setPicked(null)
+            setI((n) => n + 1)
+          }}
+        >
+          Continuer
+        </button>
+      )}
     </div>
   )
 }

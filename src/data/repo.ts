@@ -634,17 +634,45 @@ export async function getCustomItems(): Promise<Item[]> {
 // ---------- Section Verbes ----------
 
 /** Enregistre une forme travaillée dans la section Verbes (cartes « vb: » / « vp: », hors catalogue). */
+function localDay(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+/** Temps médian des bonnes réponses de verbes : 7 derniers jours, et la même semaine il y a deux semaines. */
+export async function verbSpeed(now = new Date()): Promise<{ now: number | null; before: number | null }> {
+  const day = 864e5
+  const logs = await db.logs.where('at').above(new Date(now.getTime() - 21 * day)).toArray()
+  const med = (xs: number[]) => {
+    if (xs.length < 5) return null
+    const s = [...xs].sort((a, b) => a - b)
+    return s[Math.floor(s.length / 2)]
+  }
+  const ms = (from: number, to: number) =>
+    logs
+      .filter((l) => l.exercise === 'verbe-oral' && l.correct && l.ms > 0 && l.ms < 30000)
+      .filter((l) => {
+        const t = new Date(l.at).getTime()
+        return t >= now.getTime() - from * day && t < now.getTime() - to * day
+      })
+      .map((l) => l.ms)
+  return { now: med(ms(7, 0)), before: med(ms(21, 14)) }
+}
+
 export async function recordVerbCard(
   id: string,
   grade: Grade,
   ok: boolean,
   now = new Date(),
-  log?: { mode: string; tense: string; given?: string; ms?: number },
+  log?: { mode: string; tense: string; given?: string; ms?: number; fast?: boolean },
 ): Promise<CardRecord> {
   return db.transaction('rw', [db.cards, db.logs, db.days, db.reviews], async () => {
     const rec = (await db.cards.get(id)) ?? newCardRecord(id, now)
     await db.reviews.add({ itemId: id, at: now, rating: grade, state: rec.fsrs.state })
-    const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now }, grade, now)
+    // Maîtrise : jours différents où la forme a été réussie, et vitesse de la dernière bonne réponse.
+    const day = localDay(now)
+    const okDays = ok ? [...(rec.okDays ?? []).filter((d) => d !== day), day].slice(-5) : (rec.okDays ?? [])
+    const fast = ok ? !!log?.fast : false
+    const next = applyGrade({ ...rec, correct: rec.correct + (ok ? 1 : 0), wrong: rec.wrong + (ok ? 0 : 1), lastCorrect: ok, lastSeen: now, okDays, fast }, grade, now)
     await db.cards.put(next)
     // Journal : sert aux statistiques (réussite par temps verbal) et compte pour la série du jour.
     if (log) {

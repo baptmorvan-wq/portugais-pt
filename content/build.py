@@ -144,9 +144,10 @@ for inf, v in verbs.items():
     v['frForms'] = verbs_fr[inf]
 paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
 dump('paradigmes.json', paradigms)
-from unites_verbes import UNITS, check as check_units
+from unites_verbes import UNITS, TRAPS, check as check_units, check_traps
 unit_texts = check_units(verbs, lambda inf: [tuple(x) for x in verbs[inf].get('irr', [])])
-dump('verbes.json', {'units': UNITS, 'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
+check_traps(verbs)
+dump('verbes.json', {'units': UNITS, 'traps': TRAPS, 'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
                      'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS,
                      'levels': LEVELS, 'structures': STRUCTURES, 'verbs': verbs})
 dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})

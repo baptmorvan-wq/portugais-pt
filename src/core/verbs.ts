@@ -35,6 +35,11 @@ export interface VerbPhrase {
   /** « Réponds » (eu, nós) : question posée à « tu » / « vocês », et la réponse attendue. */
   q?: string
   a?: string
+  /** La question et la réponse balisées ([[repère]], **verbe**), en portugais puis en français. */
+  qc?: string
+  ac?: string
+  qf?: string
+  af?: string
   /** Écoute éclair : la même phrase sans repère de temps (« Ele fez o jantar. »). */
   bare?: string
 }
@@ -185,11 +190,34 @@ export function cliticHint(word: string): string | null {
   return `Le tiret accroche le pronom « ${pro} » (${CLITIC[pro]}) au verbe ${full}${dropped}.`
 }
 
+/** La forme touchée s'écrit comme l'infinitif (« nadar ») : on la lit comme l'infinitif. */
+export function isInfinitive(h: VerbHit): boolean {
+  return !h.cells.length || bare(h.form) === h.verb.inf
+}
+
 /** Traduction française d'une forme touchée : la case conjuguée, sinon le sens de l'infinitif. */
 export function verbGloss(h: VerbHit): string | null {
-  for (const [t, p] of h.cells) {
+  // « nadar » après « estou a » : l'infinitif, pas le subjonctif futur qui s'écrit pareil.
+  if (!isInfinitive(h)) for (const [t, p] of h.cells) {
     const f = h.verb.frForms?.[t]?.[p]
     if (f) return f
   }
   return h.verb.fr ? h.verb.fr.charAt(0).toLowerCase() + h.verb.fr.slice(1) : null
+}
+
+/**
+ * Écoute éclair avant la réponse : un mot qui porte le temps (forme conjuguée du verbe de la phrase,
+ * ou de ir / estar, les auxiliaires de « vai falar » et « está a falar ») ne donne que le sens du verbe
+ * (« fez » → fazer, faire), jamais sa traduction conjuguée ni son temps : on comprend la phrase sans
+ * qu'on nous souffle la réponse. null : mot ordinaire, traduit normalement.
+ */
+export function tenseFreeGloss(word: string, inf: string): { inf: string; fr: string } | null {
+  const w = bare(word.replace(/[.,!?;:…»«"]/g, ''))
+  // Directement dans l'index : « como » (mis de côté ailleurs, « comment ») est bien « je mange » ici.
+  const found = (index.get(w) ?? []).filter((f) => f.tense)
+  const hit = found.find((f) => f.inf === inf) ?? found.find((f) => f.inf === 'ir' || f.inf === 'estar')
+  if (!hit || w === hit.inf) return null
+  const v = data.verbs[hit.inf]
+  const fr = v?.fr ? v.fr.charAt(0).toLowerCase() + v.fr.slice(1) : '—'
+  return { inf: hit.inf, fr }
 }
