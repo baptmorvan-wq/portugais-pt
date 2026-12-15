@@ -47,6 +47,7 @@ CHOIX = {
     'next': ('uisfx@0.4.0', 'sounds/zen/forward.mp3', -26, 0.4),
     'goal': ('@fastmotion/sfx@0.6.0', 'sounds/logo-stings/sting-bold-short.flac', -20, 2.0),
 }
+# + 'streak' (mélange de deux sons @fastmotion/sfx, voir choix()).
 
 
 def rms_db(path):
@@ -76,6 +77,18 @@ def choix():
             gain = target - rms_db(wav)
             to_mp3(wav, dst, None, maxd, round(gain, 1))
             print(name, f'{gain:+.1f} dB')
+        # Série prolongée : souffle qui monte (0 → 0,7 s) puis étincelle pile quand la flamme s'allume (0,7 s,
+        # calé sur l'animation de StreakCelebration.tsx). Pas de coupe des silences : le timing compte.
+        fm = os.path.join(tmp, '@fastmotion_sfx@0.6.0', 'package', 'sounds')
+        wav = os.path.join(tmp, 'streak.wav')
+        run('ffmpeg', '-y', '-v', 'error', '-ss', '0.45', '-i', os.path.join(fm, 'reverse-whooshes/reverse-whoosh-long-soft.flac'),
+            '-i', os.path.join(fm, 'notifications/notification-success-sparkle.flac'), '-filter_complex',
+            '[0]volume=0.9[a];[1]adelay=690,volume=1.0[b];[a][b]amix=inputs=2:duration=longest:normalize=0',
+            '-ac', '1', '-ar', str(SR), '-t', '1.6', wav)
+        gain = -20 - rms_db(wav)
+        run('ffmpeg', '-y', '-v', 'error', '-i', wav, '-af', f'volume={round(gain, 1)}dB,afade=t=out:st=1.5:d=0.1',
+            '-c:a', 'libmp3lame', '-b:a', '96k', os.path.join(OUT, 'streak.mp3'))
+        print('streak', f'{gain:+.1f} dB')
 
 
 def run(*a):

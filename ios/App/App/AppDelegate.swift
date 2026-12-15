@@ -123,6 +123,13 @@ private let patterns: [String: (taps: [Tap], swells: [Swell])] = [
     // Objectif du jour atteint : montée rapide et accord plein.
     "goal": ([Tap(t: 0.1, i: 0.4, s: 0.4), Tap(t: 0.22, i: 0.8, s: 0.4)],
              [Swell(t: 0.22, d: 0.6, i: 0.45, s: 0.15)]),
+    // Série prolongée : la mèche couve (tapes qui accélèrent et montent), la flamme prend à 0,7 s
+    // (coup franc + grondement chaud qui s'éteint), le chiffre roule (0,82 s), le jour se coche (1,05 s).
+    "streak": ([Tap(t: 0.06, i: 0.16, s: 0.3), Tap(t: 0.22, i: 0.2, s: 0.32), Tap(t: 0.35, i: 0.25, s: 0.34),
+                Tap(t: 0.45, i: 0.3, s: 0.36), Tap(t: 0.53, i: 0.35, s: 0.38), Tap(t: 0.59, i: 0.4, s: 0.4),
+                Tap(t: 0.645, i: 0.46, s: 0.42), Tap(t: 0.7, i: 0.95, s: 0.45),
+                Tap(t: 0.82, i: 0.45, s: 0.7), Tap(t: 1.05, i: 0.55, s: 0.6)],
+               [Swell(t: 0.7, d: 0.9, i: 0.5, s: 0.12)]),
 ]
 
 @objc(FalaHapticsPlugin)
@@ -192,7 +199,7 @@ public class FalaHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     private func fallback(_ name: String) {
         switch name {
         case "wrong": UINotificationFeedbackGenerator().notificationOccurred(.error)
-        case "complete", "goal", "combo": UINotificationFeedbackGenerator().notificationOccurred(.success)
+        case "complete", "goal", "combo", "streak": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "next", "pair": UISelectionFeedbackGenerator().selectionChanged()
         default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
         }

@@ -660,3 +660,22 @@ export async function getAnalytics(catalog: Catalog, now = new Date()): Promise<
   const hard = new Set(hardIds(diff, cards, catalog))
   return computeAnalytics(logs, cards, catalog.byId, catalog.items.length, hard, now)
 }
+
+/**
+ * Semaine en cours (lundi → dimanche) pour l'écran « Série prolongée » :
+ * vrai pour chaque jour où la série a tenu (au moins une leçon terminée).
+ */
+export async function streakWeek(now = new Date()): Promise<boolean[]> {
+  const days = await db.days.toArray()
+  const dayMap = new Map(days.map((d) => [d.day, d]))
+  const monday = new Date(now)
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday)
+    d.setDate(monday.getDate() + i)
+    const k = dayKey(d)
+    const s = dayMap.get(k)
+    if (!s) return false
+    return k >= LESSON_STREAK_FROM ? (s.lessons ?? 0) > 0 : s.correct + s.wrong > 0
+  })
+}

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { playUntilDone } from './helpers'
+import { backHome, playUntilDone } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -30,7 +30,7 @@ test('« Je connais déjà » puis objectif du jour en trois jauges', async ({ p
   await page.screenshot({ path: 'test-results/objectif-rappel.png' })
 
   await playUntilDone(page)
-  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await backHome(page)
   // 5 nouveaux mots appris (premier jour) ; le mot déjà connu ne compte pas dans le plafond.
   await expect(gauges).toContainText('5/10')
   await page.screenshot({ path: 'test-results/objectif-accueil.png' })
@@ -44,7 +44,7 @@ test('plafond atteint : la journée est finie, les leçons suivantes sont de l�
     if (await done.count()) break
     await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
     await playUntilDone(page)
-    await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+    await backHome(page)
   }
   await expect(page.locator('.ring.full')).toBeVisible()
   await expect(page.getByLabel('Objectif du jour', { exact: true })).toContainText('10/10')

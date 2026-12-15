@@ -100,3 +100,18 @@ export async function bigNumber(page: Page) {
 export async function skipTriage(page: Page) {
   await page.getByRole('button', { name: 'Je ne les connais pas, on continue' }).click()
 }
+
+/**
+ * Fin de leçon → accueil. Après la première leçon du jour, l'écran « Série prolongée »
+ * passe d'abord (bouton « Continuer »), son « Retour à l'accueil » ramène à l'accueil.
+ */
+export async function backHome(page: Page) {
+  const cont = page.getByRole('button', { name: 'Continuer', exact: true })
+  const back = page.getByRole('button', { name: 'Retour à l’accueil' })
+  await expect(cont.or(back).first()).toBeVisible()
+  if (await cont.isVisible()) {
+    await cont.click()
+    await expect(page.locator('.streak-up')).toBeVisible()
+  }
+  await back.click()
+}
