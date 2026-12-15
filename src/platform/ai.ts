@@ -3,6 +3,8 @@
 
 import { verbData } from '../core/verbs'
 import { slipTenses } from '../core/verbSlips'
+import { cleanMnemo, MNEMO_PROMPT, mnemoRequest } from '../core/mnemonic'
+import type { Item } from '../core/types'
 
 export interface ChatMsg {
   role: 'user' | 'model'
@@ -273,6 +275,16 @@ export async function judgeSpokenAnswer(q: { question: string; model: string; sa
   } catch {
     return null
   }
+}
+
+/** Astuce mnémotechnique pour un mot difficile. Lève une erreur sans clé ni réseau. */
+export async function askMnemonic(item: Item, avoid: string[] = []): Promise<string> {
+  const key = getAiKey()
+  if (!key) throw new Error('Pas de clé')
+  const raw = await generate(key, MNEMO_PROMPT, [{ role: 'user', parts: [{ text: mnemoRequest(item, avoid) }] }], { temperature: avoid.length ? 1 : 0.8, maxOutputTokens: 200 }, () => undefined)
+  const t = cleanMnemo(raw)
+  if (!t) throw new Error('Réponse vide')
+  return t
 }
 
 // ---------- Ouverture du robot et contexte de la page ----------

@@ -10,6 +10,8 @@ import { effectiveDue, LONG_RULE, MASTER_RULE, nextStepHint, type MemoryState } 
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, AudioPair } from './Audio'
+import { MnemoTip } from './Mnemo'
+import { prefetchMnemos } from '../platform/mnemo'
 
 export type Filter = 'tous' | 'appris' | 'nouveaux' | 'difficiles'
 
@@ -61,6 +63,13 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
     if (filter === 'difficiles') out.sort((a, b) => (diff.get(a.id)?.rate ?? 0) - (diff.get(b.id)?.rate ?? 0))
     return out
   }, [catalog, cards, diff, q, filter, theme]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Astuces de Sardi préparées d'avance pour les mots difficiles (lisibles ensuite hors ligne).
+  useEffect(() => {
+    if (filter !== 'difficiles' || !hardCount) return
+    void prefetchMnemos(list)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, hardCount])
 
   return (
     <div className="page">
@@ -143,6 +152,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                     <AudioButton text={it.pt} />
                     <AudioButton text={it.pt} slow />
                   </div>
+                  {hard && <MnemoTip key={it.id} item={it} />}
                   <p style={{ marginBottom: 2, fontWeight: 700 }}>
                     <PtText text={it.ex.pt} />
                   </p>
