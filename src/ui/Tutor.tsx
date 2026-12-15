@@ -9,6 +9,7 @@ import { openQueuePanel, QueueStrip } from './TutorQueue'
 import { Rich } from './Rich'
 import { Sardi } from './Sardi'
 import { Drawn } from './Drawn'
+import { collectQuestion, collecteActive, getConsent, setConsent, subscribeConsent } from '../platform/collecte'
 
 /** Message affiché dans la fenêtre de Sardi ; `queued` : gardé dans la file, réponse au retour du réseau. */
 type Msg = ChatMsg & { queued?: boolean; voice?: number }
@@ -98,6 +99,8 @@ export function TutorSheet() {
 
   /** Sans réseau : la question est gardée sur le téléphone. */
   async function queue(text: string, audio?: { base64: string; type: string; seconds: number }) {
+    // Texte écrit avant un enregistrement gardé hors ligne (le texte seul passe déjà par send).
+    if (audio && text) collectQuestion(text, st.context, 'ecrit')
     await enqueueQuestion({
       conv: conv.current,
       context: st.context,
@@ -211,9 +214,10 @@ export function TutorSheet() {
 
   if (!st.open) return null
 
-  const send = async (q: string) => {
+  const send = async (q: string, origine: 'ecrit' | 'suggestion' = 'ecrit') => {
     if (!q.trim() || busy) return
     setErr(null)
+    collectQuestion(q, st.context, origine)
     if (!online || !key) {
       setInput('')
       await queue(q.trim()).catch((e) => setErr(String(e)))
@@ -301,6 +305,7 @@ export function TutorSheet() {
                   Ajoute ta clé Gemini (Réglages) pour que Sardi réponde. En attendant, tes questions sont gardées.
                 </div>
               )}
+              <ShareNotice />
               {msgs.length === 0 && (
                 <div className="small muted">Pose ta question sur ce que tu as à l’écran : un mot, une phrase, une conjugaison, une différence…</div>
               )}
@@ -327,7 +332,7 @@ export function TutorSheet() {
             {msgs.length === 0 && !input.trim() && voice === 'idle' && (
               <div className="tutor-sugg">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} className="chip" onClick={() => void send(s)}>
+                  <button key={s} className="chip" onClick={() => void send(s, 'suggestion')}>
                     {s}
                   </button>
                 ))}
@@ -405,6 +410,44 @@ export function TutorSheet() {
           </>
         )}
       </div>
+    </div>
+  )
+}
+
+/** Avertissement (une seule fois) : les questions posées à Sardi sont partagées anonymement, refus possible. */
+function ShareNotice() {
+  const consent = useSyncExternalStore(subscribeConsent, getConsent)
+  if (!collecteActive() || consent !== null) return null
+  return (
+    <div className="notice info small stack share-notice" role="status" data-testid="partage-questions">
+      <div>
+        Pour améliorer Fala, tes questions à Sardi peuvent être envoyées <b>anonymement</b> (sans ton nom ni ta clé). Elles servent seulement à savoir quoi ajouter
+        dans l’app. Tu peux changer d’avis dans les Réglages.
+      </div>
+      <div className="row" style={{ gap: 8 }}>
+        <button type="button" className="btn small" onClick={() => setConsent('oui')}>
+          D’accord
+        </button>
+        <button type="button" className="btn ghost small" onClick={() => setConsent('non')}>
+          Non merci
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Réglages : partager ou non ses questions à Sardi (anonymement). */
+export function ShareQuestionsSetting() {
+  const consent = useSyncExternalStore(subscribeConsent, getConsent)
+  if (!collecteActive()) return null
+  const on = consent === 'oui'
+  return (
+    <div className="setting">
+      <div>
+        <div style={{ fontWeight: 700 }}>Partager mes questions à Sardi</div>
+        <div className="small muted">Envoyées anonymement, sans ton nom ni ta clé, pour savoir quoi ajouter dans Fala.</div>
+      </div>
+      <button className="toggle" role="switch" aria-checked={on} aria-label="Partager mes questions à Sardi" onClick={() => setConsent(on ? 'non' : 'oui')} />
     </div>
   )
 }

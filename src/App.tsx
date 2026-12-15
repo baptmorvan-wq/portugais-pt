@@ -11,6 +11,7 @@ import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
 import { setAudioFiles, setPiperFiles, setSlowFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
+import { startCollecte } from './platform/collecte'
 import { hideSplash } from './platform/splash'
 import { onWidgetOpen } from './platform/widget'
 import { markDataReady } from './platform/startup'
@@ -69,6 +70,8 @@ export default function App() {
     void requestPersistence()
     // Hors ligne déjà téléchargé : on le garde complet tout seul (nouveaux mots, nouvelle version).
     startOfflineKeeper()
+    // Questions posées à Sardi (si l'utilisateur a accepté) restées sur le téléphone sans réseau.
+    startCollecte()
     // iOS n'autorise l'audio qu'à la fin d'un toucher (touchend / click), pas au pointerdown :
     // on relance à chaque toucher tant que le son n'est pas actif (il peut être interrompu plus tard).
     const unlock = () => sfx.unlock()

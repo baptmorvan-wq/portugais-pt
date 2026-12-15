@@ -3,6 +3,7 @@
 // envoie à Gemini une par une et range les réponses, à lire quand on veut.
 import { db, type QueuedQuestion } from '../data/db'
 import { askTutor, isNetworkError, transcribeAudio, type ChatMsg } from './ai'
+import { collectQuestion } from './collecte'
 
 export type { QueuedQuestion }
 
@@ -109,6 +110,8 @@ async function run(key: string, onProgress: (p: SendProgress) => void): Promise<
         onProgress({ done: i, total: todo.length, step: 'Sardi écoute ta question vocale…' })
         q.transcript = await transcribeAudio(key, q.audio, q.audioType ?? 'audio/mp4', q.context)
         await db.tutorQueue.update(q.id!, { transcript: q.transcript })
+        // Question vocale gardée hors ligne : son texte n'est connu qu'ici (le texte écrit, lui, est déjà noté).
+        collectQuestion(q.transcript, q.context, 'vocal')
       }
       const text = questionText(q)
       if (!text) {
