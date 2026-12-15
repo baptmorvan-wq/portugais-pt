@@ -48,9 +48,19 @@ export function Tram3D({ glow }: { glow?: boolean }) {
       </g>
     )
   }
-  const [px, py] = proj(T, [22, YR, 7.5]).split(',').map(Number)
+  // Perche : du toit jusqu'au fil (dont le haut de la roulette affleure le haut du dessin).
+  const base = proj(T, [22.5, YR + 1.6, 7.5]).split(',').map(Number)
+  const tip = [11, -1.2]
+  const len = Math.hypot(tip[0] - base[0], tip[1] - base[1])
+  const ux = (tip[0] - base[0]) / len
+  const uy = (tip[1] - base[1]) / len
+  const nx = -uy
+  const ny = ux
+  const ra = [base[0] + ux * len * 0.82, base[1] + uy * len * 0.82]
+  const rb = proj(T, [0.6, YT - 6, 0]).split(',').map(Number)
+  const rope = { a: ra, b: rb, c: [(ra[0] + rb[0]) / 2 - 3, Math.max(ra[1], rb[1]) + 2] }
   return (
-    <svg className="tram3d" viewBox="0 0 92 64" width={84} height={58} aria-hidden>
+    <svg className="tram3d" viewBox="0 -4 92 68" width={84} height={62} aria-hidden>
       <defs>
         <linearGradient id="tr-side" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffd84a" />
@@ -78,6 +88,11 @@ export function Tram3D({ glow }: { glow?: boolean }) {
           <stop offset="0" stopColor="#5a6172" />
           <stop offset="1" stopColor="#23283a" />
         </radialGradient>
+        <radialGradient id="tr-spark">
+          <stop offset="0" stopColor="rgba(255,255,255,0.95)" />
+          <stop offset="0.35" stopColor="rgba(150,215,255,0.8)" />
+          <stop offset="1" stopColor="rgba(90,170,255,0)" />
+        </radialGradient>
         <radialGradient id="tr-shadow">
           <stop offset="0" stopColor="rgba(20,24,40,0.38)" />
           <stop offset="1" stopColor="rgba(20,24,40,0)" />
@@ -85,11 +100,6 @@ export function Tram3D({ glow }: { glow?: boolean }) {
       </defs>
       {/* Ombre portée sur la voie */}
       <ellipse cx="48" cy="56.5" rx="44" ry="5" fill="url(#tr-shadow)" />
-
-      {/* Perche (traîne vers l'arrière) et son frotteur */}
-      <path d={`M${px},${py} L${px - 20},${py - 19}`} stroke="#5f6679" strokeWidth={1.3} strokeLinecap="round" />
-      <path d={`M${px - 22.5},${py - 19.5} L${px - 17.5},${py - 18.5}`} stroke="#5f6679" strokeWidth={1.8} strokeLinecap="round" />
-      {glow && <circle className="tram3d-spark" cx={px - 20} cy={py - 19.5} r={2.6} fill="#9ad8ff" />}
 
       {/* Bogies sous la caisse */}
       <polygon points={poly(T, [[5, 1.5, 3], [59, 1.5, 3], [59, Y0, 3], [5, Y0, 3]])} fill="#2b3042" />
@@ -100,6 +110,24 @@ export function Tram3D({ glow }: { glow?: boolean }) {
       <polygon points={poly(T, [[3, YT, 0], [TL - 3, YT, 0], [TL - 5, YR, 3], [5, YR, 3]])} fill="#e6e9ee" stroke="#8b93a3" strokeWidth={0.4} />
       <polygon points={poly(T, [[5, YR, 3], [TL - 5, YR, 3], [TL - 5, YR, TD - 3], [5, YR, TD - 3]])} fill="#fbfcfd" stroke="#8b93a3" strokeWidth={0.4} />
       <polygon points={poly(T, [[TL - 3, YT, 0], [TL, YT, 0], [TL, YT, TD], [TL - 5, YR, TD - 3], [TL - 5, YR, 3]])} fill="#cfd4dc" stroke="#8b93a3" strokeWidth={0.4} />
+
+      {/* Perche : embase et ressorts sur le toit, perche effilée, roulette qui frotte sur le fil, corde de rappel */}
+      <polygon points={poly(T, [[19.5, YR, 5.5], [25.5, YR, 5.5], [25.5, YR, 9.5], [19.5, YR, 9.5]])} fill="#4a5063" />
+      <polygon points={poly(T, [[19.5, YR - 0.01, 5.5], [25.5, YR - 0.01, 5.5], [25.5, YR + 1.6, 5.5], [19.5, YR + 1.6, 5.5]])} fill="#2b3042" />
+      <polygon points={poly(T, [[19.5, YR + 1.6, 5.5], [25.5, YR + 1.6, 5.5], [25.5, YR + 1.6, 9.5], [19.5, YR + 1.6, 9.5]])} fill="#5d6477" />
+      <path d={`M${rope.a[0]},${rope.a[1]} Q${rope.c[0]},${rope.c[1]} ${rope.b[0]},${rope.b[1]}`} fill="none" stroke="#8a7a5c" strokeWidth={0.35} />
+      <polygon points={`${base[0] - 0.75 * nx},${base[1] - 0.75 * ny} ${base[0] + 0.75 * nx},${base[1] + 0.75 * ny} ${tip[0] + 0.35 * nx},${tip[1] + 0.35 * ny} ${tip[0] - 0.35 * nx},${tip[1] - 0.35 * ny}`} fill="#3d4354" />
+      <line x1={base[0] - 0.4 * nx} y1={base[1] - 0.4 * ny} x2={tip[0] - 0.2 * nx} y2={tip[1] - 0.2 * ny} stroke="#a7aebd" strokeWidth={0.3} />
+      <line x1={base[0] + ux * 1.2} y1={base[1] + uy * 1.2} x2={base[0] + ux * 5} y2={base[1] + uy * 5} stroke="#7d8496" strokeWidth={2} strokeDasharray="0.45 0.35" />
+      <path d={`M${tip[0] - 0.9},${tip[1] + 1.6} L${tip[0]},${tip[1]} L${tip[0] + 0.9},${tip[1] + 1.6}`} fill="none" stroke="#3d4354" strokeWidth={0.5} />
+      <circle cx={tip[0]} cy={tip[1] - 0.4} r={1.25} fill="#2b3042" stroke="#6b7285" strokeWidth={0.3} />
+      <circle cx={tip[0]} cy={tip[1] - 0.4} r={0.35} fill="#c9ced8" />
+      {glow && (
+        <g className="tram3d-spark" style={{ transformOrigin: `${tip[0]}px ${tip[1] - 1.7}px` }}>
+          <circle cx={tip[0]} cy={tip[1] - 1.7} r={4} fill="url(#tr-spark)" />
+          <path d={`M${tip[0]},${tip[1] - 4.2} L${tip[0] + 0.45},${tip[1] - 2.15} L${tip[0] + 2.6},${tip[1] - 1.7} L${tip[0] + 0.45},${tip[1] - 1.25} L${tip[0]},${tip[1] + 0.6} L${tip[0] - 0.45},${tip[1] - 1.25} L${tip[0] - 2.6},${tip[1] - 1.7} L${tip[0] - 0.45},${tip[1] - 2.15} Z`} fill="#ffffff" />
+        </g>
+      )}
 
       {/* Flanc : bas jaune, bandeau crème des vitres, liseré, jupe sombre */}
       <polygon points={sideRect(0, Y0, TL, YB)} fill="url(#tr-side)" />
@@ -139,6 +167,16 @@ const GL = 40
 const GD = 20
 const GH = 24
 const GR = 34 // faîtage
+// Tour de l'horloge : carrée, à cheval sur le faîtage.
+const TW = 9.5
+const TX = GL / 2 - TW / 2
+const TZ = GD / 2 - TW / 2
+const TT = 49 // haut de la tour
+const TS = 64 // pointe de la flèche
+/** Hauteur du toit à la profondeur z (pan avant puis pan arrière). */
+function roofAt(z: number): number {
+  return z <= GD / 2 ? GH - 0.5 + ((GR - GH + 0.5) * (z + 1.5)) / (GD / 2 + 1.5) : GR - ((GR - GH + 0.5) * (z - GD / 2)) / (GD / 2 + 1.5)
+}
 
 export function Station3D({ arrived }: { arrived?: boolean }) {
   const side = (x1: number, y1: number, x2: number, y2: number) => poly(G, [[x1, y1, 0], [x2, y1, 0], [x2, y2, 0], [x1, y2, 0]])
@@ -148,10 +186,22 @@ export function Station3D({ arrived }: { arrived?: boolean }) {
     const r = (b[0] - a[0]) / 2
     return `M${a[0]},${a[1]} L${a[0]},${b[1] + r} A${r},${r} 0 0 1 ${b[0]},${b[1] + r} L${b[0]},${a[1]} Z`
   }
-  const [cx, cy] = proj(G, [GL, GH - 6, GD / 2]).split(',').map(Number)
+  // Fenêtre en arc sur la face avant de la tour (plan z = TZ).
+  const archT = (x: number, w: number, y1: number, y2: number) => {
+    const a = proj(G, [x, y1, TZ]).split(',').map(Number)
+    const b = proj(G, [x + w, y2, TZ]).split(',').map(Number)
+    const r = (b[0] - a[0]) / 2
+    return `M${a[0]},${a[1]} L${a[0]},${b[1] + r} A${r},${r} 0 0 1 ${b[0]},${b[1] + r} L${b[0]},${a[1]} Z`
+  }
+  const [ox, oy] = proj(G, [GL, GH - 5, GD / 2]).split(',').map(Number)
+  const [cx, cy] = proj(G, [TX + TW / 2, 42, TZ]).split(',').map(Number)
+  const ticks = [0, 90, 180, 270].map((a) => {
+    const r = (a * Math.PI) / 180
+    return `M${cx + Math.sin(r) * 2.6},${cy - Math.cos(r) * 2.6} L${cx + Math.sin(r) * 3.2},${cy - Math.cos(r) * 3.2}`
+  }).join(' ')
   const lit = arrived ? '#ffd76a' : 'url(#st-dark)'
   return (
-    <svg className="station3d" viewBox="0 0 64 64" width={60} height={60} aria-hidden>
+    <svg className="station3d" viewBox="0 -16 64 80" width={56} height={70} aria-hidden>
       <defs>
         <linearGradient id="st-wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fffaf0" />
@@ -174,6 +224,10 @@ export function Station3D({ arrived }: { arrived?: boolean }) {
           <path d="M1.6,0.3 L2.9,1.6 L1.6,2.9 L0.3,1.6 Z" fill="#2f63b8" />
           <circle cx="1.6" cy="1.6" r="0.45" fill="#f4f8ff" />
         </pattern>
+        <linearGradient id="st-spire" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#4a5d86" />
+          <stop offset="1" stopColor="#33446a" />
+        </linearGradient>
         <radialGradient id="st-shadow">
           <stop offset="0" stopColor="rgba(20,24,40,0.32)" />
           <stop offset="1" stopColor="rgba(20,24,40,0)" />
@@ -183,10 +237,9 @@ export function Station3D({ arrived }: { arrived?: boolean }) {
 
       {/* Pan arrière du toit (dépasse à droite derrière le pignon) */}
       <polygon points={poly(G, [[-1, GR, GD / 2], [GL + 0.6, GR, GD / 2], [GL + 0.6, GH - 0.5, GD + 1.5], [-1, GH - 0.5, GD + 1.5]])} fill="#a9472a" stroke="#7a2e16" strokeWidth={0.6} />
-      {/* Pignon (côté droit) avec horloge */}
+      {/* Pignon (côté droit) avec un œil-de-bœuf */}
       <polygon points={poly(G, [[GL, 0, 0], [GL, 0, GD], [GL, GH, GD], [GL, GR, GD / 2], [GL, GH, 0]])} fill="url(#st-gable)" stroke="#5a4a2c" strokeWidth={0.6} />
-      <circle cx={cx} cy={cy} r={3.3} fill="#fffdf6" stroke="#5a4a2c" strokeWidth={0.6} />
-      <path d={`M${cx},${cy} L${cx},${cy - 2.2} M${cx},${cy} L${cx + 1.6},${cy + 0.6}`} stroke="#1b2033" strokeWidth={0.55} strokeLinecap="round" />
+      <circle cx={ox} cy={oy} r={2} fill={lit} stroke="#5a4a2c" strokeWidth={0.5} />
 
       {/* Façade : soubassement d'azulejos, arcades */}
       <polygon points={side(0, 0, GL, GH)} fill="url(#st-wall)" />
@@ -206,6 +259,25 @@ export function Station3D({ arrived }: { arrived?: boolean }) {
         return <polyline key={f} points={poly(G, [[-1, y, z], [GL + 0.6, y, z]])} fill="none" stroke="#9a3c1f" strokeWidth={0.45} />
       })}
       <polyline points={poly(G, [[-1, GR, GD / 2], [GL + 0.6, GR, GD / 2]])} fill="none" stroke="#7a2e16" strokeWidth={1} strokeLinecap="round" />
+
+      {/* Tour de l'horloge au milieu du toit, coiffée d'une flèche en ardoise et d'un épi doré */}
+      <polygon points={poly(G, [[TX, roofAt(TZ), TZ], [TX + TW, roofAt(TZ), TZ], [TX + TW, TT, TZ], [TX, TT, TZ]])} fill="url(#st-wall)" stroke="#5a4a2c" strokeWidth={0.5} />
+      <polygon points={poly(G, [[TX + TW, roofAt(TZ), TZ], [TX + TW, GR, GD / 2], [TX + TW, roofAt(TZ + TW), TZ + TW], [TX + TW, TT, TZ + TW], [TX + TW, TT, TZ]])} fill="url(#st-gable)" stroke="#5a4a2c" strokeWidth={0.5} />
+      <path d={archT(TX + TW / 2 - 1.4, 2.8, roofAt(TZ) + 0.8, 36.5)} fill={lit} stroke="#5a4a2c" strokeWidth={0.4} />
+      <polygon points={poly(G, [[TX, 45.8, TZ], [TX + TW, 45.8, TZ], [TX + TW, 46.8, TZ], [TX, 46.8, TZ]])} fill="#2f63b8" />
+      <polygon points={poly(G, [[TX + TW, 45.8, TZ], [TX + TW, 45.8, TZ + TW], [TX + TW, 46.8, TZ + TW], [TX + TW, 46.8, TZ]])} fill="#264f94" />
+      <circle cx={cx} cy={cy} r={3.6} fill="#fffdf6" stroke="#3a3020" strokeWidth={0.5} />
+      <path d={ticks} stroke="#1b2033" strokeWidth={0.45} />
+      <path d={`M${cx},${cy} L${cx},${cy - 2} M${cx},${cy} L${cx + 1.5},${cy + 0.5}`} stroke="#1b2033" strokeWidth={0.5} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={0.35} fill="#1b2033" />
+      {/* Corniche */}
+      <polygon points={poly(G, [[TX - 0.7, TT, TZ - 0.7], [TX + TW + 0.7, TT, TZ - 0.7], [TX + TW + 0.7, TT + 1.4, TZ - 0.7], [TX - 0.7, TT + 1.4, TZ - 0.7]])} fill="#efe3c8" stroke="#5a4a2c" strokeWidth={0.45} />
+      <polygon points={poly(G, [[TX + TW + 0.7, TT, TZ - 0.7], [TX + TW + 0.7, TT, TZ + TW + 0.7], [TX + TW + 0.7, TT + 1.4, TZ + TW + 0.7], [TX + TW + 0.7, TT + 1.4, TZ - 0.7]])} fill="#d4c29c" stroke="#5a4a2c" strokeWidth={0.45} />
+      {/* Flèche */}
+      <polygon points={poly(G, [[TX - 0.4, TT + 1.4, TZ - 0.4], [TX + TW + 0.4, TT + 1.4, TZ - 0.4], [TX + TW / 2, TS, TZ + TW / 2]])} fill="url(#st-spire)" stroke="#1f2a44" strokeWidth={0.45} />
+      <polygon points={poly(G, [[TX + TW + 0.4, TT + 1.4, TZ - 0.4], [TX + TW + 0.4, TT + 1.4, TZ + TW + 0.4], [TX + TW / 2, TS, TZ + TW / 2]])} fill="#2a3858" stroke="#1f2a44" strokeWidth={0.45} />
+      <polyline points={poly(G, [[TX + TW / 2, TS, TZ + TW / 2], [TX + TW / 2, TS + 2.6, TZ + TW / 2]])} stroke="#b8861b" strokeWidth={0.5} />
+      <circle cx={proj(G, [TX + TW / 2, TS + 3.1, TZ + TW / 2]).split(',')[0]} cy={proj(G, [TX + TW / 2, TS + 3.1, TZ + TW / 2]).split(',')[1]} r={0.8} fill="#f2c14e" stroke="#8a6410" strokeWidth={0.3} />
     </svg>
   )
 }
@@ -215,6 +287,8 @@ export function TramTrack({ pct, hops, hot }: { pct: number; hops: number; hot: 
   const p = Math.max(0, Math.min(100, pct))
   return (
     <div className={`tram-scene${hot ? ' hot' : ''}`} style={{ ['--p' as string]: p / 100 }} role="progressbar" aria-valuenow={p} aria-valuemin={0} aria-valuemax={100} aria-label="Progression de la session">
+      {/* Fil électrique tendu entre deux poteaux : la perche du tram frotte dessous. */}
+      <div className="tram-wire" aria-hidden />
       <div className="rails">
         <div className="rails-bed" />
         <div className="rails-sleepers" />
