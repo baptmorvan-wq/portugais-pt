@@ -176,7 +176,7 @@ test('question posée tout de suite ; « Je ne comprends pas la question » : tr
   await expect(page.getByRole('button', { name: 'À moi' })).toHaveCount(0)
   await expect(page.locator('.vq-timer')).toBeVisible()
   await page.getByRole('button', { name: 'Je ne comprends pas la question' }).click()
-  await expect(page.locator('.vq-help-fr')).toContainText(/(tu|vous)… \(.+\) \?/)
+  await expect(page.locator('.vq-help-fr')).toContainText(/\b(tu|vous) .+ \?$/)
   await expect(page.locator('.vq-help-sardi')).toContainText('On te demande')
   await page.getByRole('button', { name: 'Aide-moi à répondre' }).click()
   await expect(page.locator('.vq-help-gap .gap')).toBeVisible()
@@ -228,4 +228,43 @@ test('la transcription se corrige au clavier avant « Envoyer », puis juste ou 
   expect(asked[0]).toContain('Não vou estar')
   await expect(page.getByRole('button', { name: 'Continuer' })).toBeVisible()
   await expect(page.getByText(/Réessaie/)).toHaveCount(0)
+})
+
+test('« FR » à garder appuyé : la même phrase en français, mêmes couleurs ; on relâche, retour au portugais', async ({ page }) => {
+  await openQuestion(page)
+  const see = page.getByRole('button', { name: 'Voir la question' })
+  if (await see.isVisible()) await see.click()
+  const pt = page.locator('.vq-text[lang="pt-PT"]')
+  await expect(pt.locator('.qa-when')).toBeVisible()
+  await expect(pt.locator('.qa-verb')).toBeVisible()
+  const ptText = (await pt.locator('> span').textContent())!
+  expect(ptText).toMatch(/\?$/)
+
+  const fr = page.getByRole('button', { name: 'Garder appuyé pour voir en français' })
+  const box = (await fr.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  const frLine = page.locator('.vq-fr')
+  await expect(frLine).toBeVisible()
+  await expect(frLine).toContainText(/ \?$/)
+  await expect(frLine.locator('.qa-when')).toBeVisible()
+  await expect(frLine.locator('.qa-verb')).toHaveText(/^(tu|vous) /)
+  await expect(pt).toHaveCount(0)
+  await page.screenshot({ path: 'test-results/fr-question.png' })
+  await page.mouse.up()
+  await expect(frLine).toHaveCount(0)
+  await expect(pt.locator('> span')).toHaveText(ptText)
+
+  // Réponse affichée : le même bouton la met aussi en français.
+  await page.locator('[data-correct="true"]').first().click()
+  const answer = page.locator('.drill-answer')
+  await expect(answer.locator('.qa-verb')).toBeVisible()
+  const box2 = (await fr.boundingBox())!
+  await page.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2)
+  await page.mouse.down()
+  await expect(answer).toContainText(/^Oui, /)
+  await expect(page.locator('.vq-fr')).toBeVisible()
+  await page.screenshot({ path: 'test-results/fr-reponse.png' })
+  await page.mouse.up()
+  await expect(answer).toContainText(/^Sim, /)
 })

@@ -9,6 +9,9 @@
 # Pas de repère qui attire le pronom avant le verbe (já, sempre, também, não…) :
 # les verbes pronominaux restent en enclise (levanto-me), comme à l'oral pt-PT.
 
+import json
+import os
+
 P, PS, I = 'Présent', 'Passé (pretérito perfeito)', 'Imparfait'
 # Structures de l'oral : auxiliaire au présent + infinitif (vou fazer, estou a fazer).
 FP, EC = 'Futur proche (ir + infinitif)', 'En cours (estar a + infinitif)'
@@ -233,6 +236,17 @@ def _chunk(form, p, refl):
     return f'{form}-{CLITIC[p]}'
 
 
+with open(os.path.join(os.path.dirname(__file__), 'qa_fr.json'), encoding='utf-8') as _fh:
+    QA_FR = json.load(_fh)
+
+
+def _mark(text, chunk):
+    """« Ontem fizeste o jantar? » → « [[Ontem]] **fizeste** o jantar? » (repère, verbe)."""
+    i = text.find(chunk)
+    assert i > 0, (text, chunk)
+    return f'[[{text[:i]}]] **{chunk.strip()}**{text[i + len(chunk) - 1:]}'
+
+
 def _qa(row, texts):
     """« Réponds » : la question vient de « tu » ou « vocês », on répond avec « eu » ou « nós »."""
     for p, asker in ((0, 1), (3, 4)):
@@ -244,6 +258,14 @@ def _qa(row, texts):
         me['q'] = q
         me['a'] = 'Sim, ' + said[0].lower() + said[1:]
         texts += [q, me['a']]
+        # Bouton à garder appuyé : la même phrase en français, mêmes couleurs (repère, verbe).
+        me['qc'] = _mark(q, f" {PT_SUBJ[asker].replace('eles', 'vocês')}{a_ph['ans']} ")
+        me['ac'] = 'Sim, ' + _mark(me['a'][5:], f" {me['ans']} ")
+        fr = QA_FR.get(q)
+        if not fr and os.environ.get('QA_FR_SKIP'):
+            continue
+        assert fr, f'Traduction manquante pour « {q} » : lancer scripts/gen_qa_fr.py (voir son en-tête)'
+        me['qf'], me['af'] = fr['q'], fr['a']
 
 
 def _rows(v, inf, t, k, comp, gloss, marks, texts):
