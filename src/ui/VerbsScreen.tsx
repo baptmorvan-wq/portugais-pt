@@ -1,20 +1,18 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { getCards, recordVerbCard } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
-import { verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
+import { isIrregularCell, verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
 import {
   diagnose,
   dueVerbCards,
   gradeForSpeed,
-  nextLevel,
-  openLevels,
   openTenses,
   pickDrill,
   PERSONS_FR,
   twistOf,
   withReplies,
-  SOLID_TO_UNLOCK,
+  cardIdFor,
   type DrillItem,
 } from '../core/verbDrill'
 import { mulberry32, shuffle } from '../core/rng'
@@ -26,10 +24,10 @@ import { recordVerbAnswer } from './slips'
 import { Flash, type FlashScore } from './Flash'
 import { flashQuestions, knownVerbs } from '../core/lessonVerbs'
 import { isPaused, pause } from '../platform/pause'
-import { canSpeak } from '../platform/tts'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
 import { useHideSardiFab } from './Tutor'
+import { allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const DRILL_SIZE = 10
@@ -47,7 +45,7 @@ export function VerbsScreen() {
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
   const [open, setOpen] = useState<string | null>(null)
   const [drill, setDrill] = useState<DrillItem[] | null>(null)
-  const [intro, setIntro] = useState<number | null>(null)
+  const [intro, setIntro] = useState<string | null>(null)
   const [flash, setFlash] = useState(false)
   const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
   const data = verbData()
@@ -63,10 +61,12 @@ export function VerbsScreen() {
     setMode(m)
   }
 
-  // Les paliers ouverts sont mélangés : plus dur sur le moment, mieux retenu.
-  const start = (infs: string[], ts: string[], c = cards) => {
+  // Les unités ouvertes sont mélangées : plus dur sur le moment, mieux retenu.
+  const start = (infs: string[] | null, c = cards) => {
     const rng = mulberry32(Date.now() & 0xffffffff)
-    const items = withReplies(pickDrill(data, infs, ts, c, DRILL_SIZE, rng), rng)
+    const opened = openUnits(data, c)
+    const pool = infs ?? [...new Set([...known, ...unitVerbs(data, opened)])]
+    const items = withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened)), rng)
     if (items.length) setDrill(items)
   }
 
@@ -75,10 +75,11 @@ export function VerbsScreen() {
 
   if (flash) return <FlashGame known={[...known]} onExit={() => setFlash(false)} />
 
-  if (intro !== null)
+  const unit = intro ? allUnits(data).find((u) => u.id === intro) : undefined
+  if (unit)
     return (
-      <LevelIntro
-        level={intro}
+      <UnitIntro
+        unit={unit}
         known={[...known]}
         cards={cards}
         mode={mode}
@@ -103,19 +104,19 @@ export function VerbsScreen() {
           setDrill(null)
           void getCards().then((c) => {
             setCards(c)
-            start([...known], openTenses(data, c), c)
+            start(null, c)
           })
         }}
       />
     )
 
   if (open && data.verbs[open])
-    return <VerbDetail v={data.verbs[open]} known={known.has(open)} onBack={() => setOpen(null)} onPractice={() => start([open], openTenses(data, cards))} />
+    return <VerbDetail v={data.verbs[open]} known={known.has(open)} onBack={() => setOpen(null)} onPractice={() => start([open])} />
 
   const due = dueVerbCards(cards)
-  const levels = data.levels ?? []
-  const opened = openLevels(data, cards)
-  const next = nextLevel(data, cards)
+  const opened = openUnits(data, cards)
+  const next = nextUnit(data, cards)
+  const canTrain = known.size > 0 || unitVerbs(data, opened).length > 0
   const all = Object.values(data.verbs).sort((a, b) => a.inf.localeCompare(b.inf, 'pt'))
   const match = (v: VerbEntry) => !q || stripAccents(`${v.inf} ${v.fr}`.toLowerCase()).includes(stripAccents(q.toLowerCase()))
   const mine = all.filter((v) => known.has(v.inf) && match(v))
@@ -124,64 +125,56 @@ export function VerbsScreen() {
   return (
     <div className="page">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1 style={{ margin: 0 }}>Verbes</h1>
+        <h1 style={{ margin: 0 }}>Conjugaison</h1>
         <button className="btn ghost small" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
           {mode === 'oral' ? <><Drawn name="speak" className="ic" />à voix haute</> : <><Drawn name="keyboard" className="ic" />à l’écrit</>}
         </button>
       </div>
 
-      {known.size === 0 ? (
+      {next && (
+        <div className={`card unit-next${next.ready ? ' ready' : ''}`}>
+          <div className="unit-next-text">
+            <span className="small muted">{shortTense(next.unit.tense)}</span>
+            <b>{next.unit.name}</b>
+            <span className="small" lang="pt-PT">
+              {next.unit.ex}
+            </span>
+          </div>
+          <button className={`btn small${next.ready ? '' : ' ghost'}`} onClick={() => setIntro(next.unit.id)}>
+            Découvrir
+          </button>
+        </div>
+      )}
+
+      {canTrain ? (
+        <button className="btn block verbs-go" style={{ marginTop: 12 }} onClick={() => start(null)}>
+          S’entraîner{due ? ` · ${due} à revoir` : ''}
+        </button>
+      ) : (
         <div className="notice info" style={{ marginTop: 12 }}>
           Apprends d’abord quelques verbes : ils apparaîtront ici.
         </div>
-      ) : (
-        <button className="btn block verbs-go" style={{ marginTop: 12 }} onClick={() => start([...known], openTenses(data, cards))}>
-          S’entraîner{due ? ` · ${due} à revoir` : ''}
-        </button>
       )}
       <button className="btn ghost block flash-go" style={{ marginTop: 8 }} onClick={() => setFlash(true)}>
         <Drawn name="bolt" className="ic" />Écoute éclair · 1 minute{flashBest() ? ` · record ${flashBest()}` : ''}
       </button>
 
-      {levels.length > 0 && (
-        <ol className="levels" aria-label="Paliers">
-          {levels.map((l, i) => {
-            const isOpen = opened.includes(i)
-            const isNext = next?.index === i
-            return (
-              <li key={l.name} className={`level${isOpen ? ' open' : ''}${isNext ? ' next' : ''}`}>
-                <span className="level-dot" aria-hidden="true">
-                  {isOpen ? '✓' : i + 1}
-                </span>
-                <span className="level-text">
-                  <b>{l.name}</b>
-                  <span className="small muted" lang="pt-PT">
-                    {l.ex}
-                  </span>
-                </span>
-                {isNext && known.size > 0 && (
-                  <button className={`btn small${next.ready ? '' : ' ghost'}`} onClick={() => setIntro(i)}>
-                    {next.ready ? 'Découvrir' : `${Math.min(next.solid, SOLID_TO_UNLOCK)}/${SOLID_TO_UNLOCK}`}
-                  </button>
-                )}
-              </li>
-            )
-          })}
-        </ol>
-      )}
+      <ConjGrid cards={cards} onOpen={setOpen} onUnit={setIntro} />
 
-      <h2>Tes verbes</h2>
-      <input className="text-input" placeholder="Chercher un verbe" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Chercher un verbe" />
-      {mine.length === 0 && <p className="small muted">Aucun pour l’instant.</p>}
-      <VerbList verbs={mine} onOpen={setOpen} />
-      {others.length > 0 && (
-        <>
-          <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => setShowOthers((x) => !x)} aria-expanded={showOthers}>
-            À découvrir ({others.length})
-          </button>
-          {showOthers && <VerbList verbs={others} onOpen={setOpen} dim />}
-        </>
-      )}
+      <details className="card verbs-all">
+        <summary>Tous les verbes</summary>
+        <input className="text-input" placeholder="Chercher un verbe" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Chercher un verbe" />
+        {mine.length === 0 && <p className="small muted">Aucun pour l’instant.</p>}
+        <VerbList verbs={mine} onOpen={setOpen} />
+        {others.length > 0 && (
+          <>
+            <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => setShowOthers((x) => !x)} aria-expanded={showOthers}>
+              À découvrir ({others.length})
+            </button>
+            {showOthers && <VerbList verbs={others} onOpen={setOpen} dim />}
+          </>
+        )}
+      </details>
 
       <details className="card verbs-system">
         <summary>Le système en 30 secondes</summary>
@@ -189,6 +182,87 @@ export function VerbsScreen() {
         <Bridges />
       </details>
     </div>
+  )
+}
+
+const GRID_TENSES = ['Présent', 'Passé (pretérito perfeito)', 'Imparfait']
+const STATE_LABEL: Record<CellState, string> = { vide: 'pas encore ouvert', ouvert: 'ouvert', acquis: 'acquis', solide: 'solide' }
+const REG_ROWS: [string, string][] = [
+  ['-ar', 'falar'],
+  ['-er', 'comer'],
+  ['-ir', 'abrir'],
+]
+
+/** La carte de la branche : les verbes × les temps, rangés par familles ; chaque case montre où on en est. */
+function ConjGrid({ cards, onOpen, onUnit }: { cards: Map<string, CardRecord>; onOpen: (inf: string) => void; onUnit: (id: string) => void }) {
+  const data = verbData()
+  const groups = gridGroups(data)
+  const fp = allUnits(data).filter((u) => data.structures?.[u.tense] && !u.later)
+  const cell = (v: VerbEntry, t: string) => {
+    const st = groupState(cellCardIds(v, t, data), cards)
+    const f = v.tenses[t]?.[0]
+    return (
+      <td key={t} className={`cg-cell s-${st}`} aria-label={`${f} : ${STATE_LABEL[st]}`}>
+        <span lang="pt-PT">{f}</span>
+      </td>
+    )
+  }
+  const row = (v: VerbEntry, label?: string) => (
+    <tr key={label ?? v.inf} className="cg-row" onClick={() => onOpen(v.inf)}>
+      <th scope="row" lang="pt-PT">
+        {label ?? v.inf}
+      </th>
+      {GRID_TENSES.map((t) => cell(v, t))}
+    </tr>
+  )
+  return (
+    <section className="conj-map" aria-label="Carte de la conjugaison">
+      <h2>Ta carte</h2>
+      <div className="cg-legend small muted" aria-hidden="true">
+        {(['ouvert', 'acquis', 'solide'] as CellState[]).map((s) => (
+          <span key={s}>
+            <i className={`cg-dot s-${s}`} />
+            {STATE_LABEL[s]}
+          </span>
+        ))}
+      </div>
+      <div className="cg-chips">
+        {fp.map((u) => {
+          const st = groupState(unitCardIds(u, data), cards)
+          return (
+            <button key={u.id} className={`cg-chip s-${st}`} onClick={() => onUnit(u.id)} aria-label={`${u.name} : ${STATE_LABEL[st]}`}>
+              <b>{u.name}</b> <span lang="pt-PT">{u.ex.split(',')[0]}</span>
+            </button>
+          )
+        })}
+      </div>
+      <table className="conj-grid">
+        <thead>
+          <tr>
+            <th />
+            {GRID_TENSES.map((t) => (
+              <th key={t} scope="col">
+                {shortTense(t)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="cg-fam">
+            <td colSpan={4}>Les réguliers</td>
+          </tr>
+          {REG_ROWS.map(([g, inf]) => data.verbs[inf] && row(data.verbs[inf], g))}
+          {groups.map((g) => (
+            <Fragment key={g.name}>
+              <tr className="cg-fam">
+                <td colSpan={4}>{g.name}</td>
+              </tr>
+              {g.verbs.map((inf) => row(data.verbs[inf]))}
+            </Fragment>
+          ))}
+        </tbody>
+      </table>
+    </section>
   )
 }
 
@@ -287,6 +361,7 @@ function Bridges() {
 
 function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boolean; onBack: () => void; onPractice: () => void }) {
   const { families } = verbData()
+  const rules = allUnits(verbData()).filter((u) => u.verbs.includes(v.inf) && !u.later)
   const bases = [
     ['présent', v.tenses['Présent']?.[0]],
     ['passé', v.tenses['Passé (pretérito perfeito)']?.[0]],
@@ -314,7 +389,15 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
             </span>
           ))}
         </div>
-        {v.family && families?.[v.family] && (
+        {rules.map((u) => (
+          <div key={u.id} className="notice info unit-rule" style={{ marginTop: 10 }}>
+            <b>
+              {shortTense(u.tense)} · {u.name}
+            </b>{' '}
+            : {u.rule}
+          </div>
+        ))}
+        {!rules.length && v.family && families?.[v.family] && (
           <div className="notice info" style={{ marginTop: 10 }}>
             <b>Famille « {v.family} »</b> : {families[v.family]}
           </div>
@@ -637,136 +720,161 @@ function maybeTwist(item: DrillItem, tenses: string[]): DrillItem | null {
   return twistOf(item, verbData(), tenses, rng)
 }
 
-// ---------- Ouvrir un palier ----------
+// ---------- Découvrir une unité ----------
 
-/** Ce que dit chaque temps, en mots simples (choix de l'écoute). */
-const MEANING: Record<string, string> = {
-  'Présent': 'en général',
-  'Futur proche (ir + infinitif)': 'bientôt',
-  'En cours (estar a + infinitif)': 'en ce moment même',
-  'Passé (pretérito perfeito)': 'c’est fait, fini',
-  'Imparfait': 'avant, ça durait',
-  'Impératif': 'une demande à quelqu’un',
-  'Subjonctif futur': 'si / quand… plus tard',
-}
-const LISTEN = 4
-const INTRO_SAY = 6
-/** Formes du nouveau palier dans sa découverte ; le reste vient des paliers déjà ouverts. */
-const INTRO_NEW = 4
+const BUILD_MAX = 6
+const PS_TENSE = 'Passé (pretérito perfeito)'
 
-interface ListenQ {
-  text: string
-  tense: string
-  options: string[]
-}
-
-/** Écoute : quelques formes sans repère, à classer par le sens ; puis le palier seul, à dire. */
-function LevelIntro({ level, known, cards, mode, onExit }: { level: number; known: string[]; cards: Map<string, CardRecord>; mode: Mode; onExit: () => void }) {
+/** Les formes à construire soi-même : celles de l'unité, plus « tu / nós » tirés de « eles » au passé. */
+function buildItems(unit: VerbUnit, known: string[], cards: Map<string, CardRecord>, rng: () => number): DrillItem[] {
   const data = verbData()
-  const lvl = data.levels![level]
-  const [step, setStep] = useState(0)
-  const [picked, setPicked] = useState<string | null>(null)
-  const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
-  const say = useSpeak()
-  const { listen, items } = useMemo(() => {
-    const rng = mulberry32(Date.now() & 0xffffffff)
-    const before = openTenses(data, cards)
-    const pool = [...new Set([...lvl.tenses, ...before])].filter((t) => MEANING[t])
-    const listen: ListenQ[] = []
-    for (let k = 0; k < LISTEN && known.length; k++) {
-      const tense = k % 2 === 0 ? lvl.tenses[(k / 2) % lvl.tenses.length] : pool[Math.floor(rng() * pool.length)]
-      const vs = known.filter((inf) => data.verbs[inf]?.phrases?.[tense])
-      if (!vs.length) continue
-      const v = data.verbs[vs[Math.floor(rng() * vs.length)]]
-      const p = Math.floor(rng() * 5)
-      const row = v.phrases![tense]
-      const p2 = row[p] ? p : row.findIndex(Boolean)
-      const form = row[p2]!.ans
-      const others = shuffle(pool.filter((t) => t !== tense), rng).slice(0, 2)
-      const pron = tense === 'Impératif' ? '' : `${data.sayPronouns?.[p2] ?? ''} `
-      listen.push({ text: `${pron}${form}`, tense, options: shuffle([tense, ...others], rng) })
-    }
-    // Le nouveau temps est tout de suite mélangé aux temps déjà vus (mieux retenu qu'un temps seul).
-    const old = before.filter((t) => !lvl.tenses.includes(t))
-    const fresh = pickDrill(data, known, lvl.tenses, cards, old.length ? INTRO_NEW : INTRO_SAY, rng)
-    const mixed = old.length ? pickDrill(data, known, old, cards, INTRO_SAY - fresh.length, rng) : []
-    return { listen, items: shuffle([...fresh, ...mixed], rng) }
-  }, [level])
-  const q = listen[step]
-  useEffect(() => {
-    if (q && !noAudio) void say(q.text).catch(() => undefined)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step])
+  if (data.structures?.[unit.tense]) return pickDrill(data, known.length ? known : Object.keys(data.verbs), [unit.tense], cards, 5, rng)
+  const pron = data.sayPronouns ?? []
+  return unit.build.slice(0, BUILD_MAX).flatMap(([inf, person]) => {
+    const v = data.verbs[inf]
+    const answer = v?.tenses[unit.tense]?.[person]
+    if (!answer) return []
+    const { id, kind } = cardIdFor(v, unit.tense, person, data)
+    let twist: string | undefined
+    if (unit.tense === PS_TENSE && (person === 1 || person === 3)) twist = `eles ${v.tenses[PS_TENSE][4]} → ${pron[person]} ?`
+    else if (unit.reg && !v.irr?.length && !known.includes(inf)) twist = 'Un verbe que tu n’as jamais conjugué'
+    return [{ inf, tense: unit.tense, person, answer, cardId: id, kind, ...(twist ? { twist } : {}) }]
+  })
+}
 
-  if (q)
+function PairSide({ side, tense }: { side: [string, number] | string; tense: string }) {
+  const data = verbData()
+  if (typeof side === 'string')
     return (
+      <span className="unit-pair-side">
+        <b lang="pt-PT">{side}</b>
+        <AudioButton text={side} />
+      </span>
+    )
+  const [inf, p] = side
+  const f = data.verbs[inf].tenses[tense][p]
+  const text = `${data.sayPronouns?.[p] ?? ''} ${f}`
+  return (
+    <span className="unit-pair-side">
+      <span lang="pt-PT">
+        <span className="pers">{data.sayPronouns?.[p]}</span> <ConjForm form={f} person={p} />
+      </span>
+      <AudioButton text={text} />
+    </span>
+  )
+}
+
+/**
+ * Découverte d'une unité (1 à 3 min) : écouter des paires en contraste, trouver ce qui change,
+ * lire la règle en une ligne, puis construire soi-même les formes (règle trouvée > règle donnée).
+ */
+function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known: string[]; cards: Map<string, CardRecord>; mode: Mode; onExit: () => void }) {
+  const data = verbData()
+  const [step, setStep] = useState<'listen' | 'ask' | 'rule' | 'build'>('listen')
+  const [picked, setPicked] = useState<string | null>(null)
+  const options = useMemo(() => (unit.ask ? shuffle([...unit.ask], mulberry32(Date.now() & 0xffffffff)) : []), [unit.id])
+  const items = useMemo(() => buildItems(unit, known, cards, mulberry32(Date.now() & 0xffffffff)), [unit.id])
+  const sample = (unit.verbs.length ? unit.verbs : ['falar', 'comer', 'abrir']).filter((inf) => data.verbs[inf]?.tenses[unit.tense]).slice(0, 3)
+  const pron = data.sayPronouns ?? []
+
+  if (step === 'build')
+    return items.length ? (
+      <VerbDrill items={items} mode={mode} tenses={[unit.tense]} onExit={onExit} onAgain={onExit} />
+    ) : (
       <div className="page">
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <button className="btn ghost small" onClick={onExit}>
-            <Drawn name="close" className="ic" />Arrêter
-          </button>
-          <b>{lvl.name}</b>
-          <span className="small muted">
-            {step + 1} / {listen.length}
-          </span>
-        </div>
-        <div className="drill-prompt">
-          <div className="who">C’est quand ?</div>
-          {noAudio ? (
-            <div className="vq-text" lang="pt-PT">
-              {q.text}
+        <div className="notice info">Apprends d’abord quelques verbes pour t’entraîner ici.</div>
+        <button className="btn block" onClick={onExit}>
+          Retour
+        </button>
+      </div>
+    )
+
+  const head = (
+    <div className="row" style={{ justifyContent: 'space-between' }}>
+      <button className="btn ghost small" onClick={onExit}>
+        <Drawn name="close" className="ic" />Arrêter
+      </button>
+      <span className="small muted">
+        {shortTense(unit.tense)} · {unit.name}
+      </span>
+    </div>
+  )
+
+  if (step === 'listen' || step === 'ask')
+    return (
+      <div className="page unit-intro">
+        {head}
+        <h1>Écoute</h1>
+        <div className="unit-pairs">
+          {unit.pairs.map((pair, k) => (
+            <div key={k} className="unit-pair card">
+              <PairSide side={pair[0]} tense={unit.tense} />
+              <span className="unit-vs" aria-hidden="true">
+                ·
+              </span>
+              <PairSide side={pair[1]} tense={unit.tense} />
             </div>
-          ) : (
-            <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
-              <AudioButton text={q.text} />
-            </div>
-          )}
-        </div>
-        <div className="choices">
-          {q.options.map((t) => (
-            <button
-              key={t}
-              className={`choice${picked ? (t === q.tense ? ' correct' : t === picked ? ' wrong' : '') : ''}`}
-              data-correct={TEST && t === q.tense ? 'true' : undefined}
-              disabled={!!picked}
-              onClick={() => setPicked(t)}
-            >
-              {MEANING[t]}
-            </button>
           ))}
         </div>
-        {picked && (
-          <>
-            <div className="drill-answer phrase" lang="pt-PT" style={{ marginTop: 10 }}>
-              {q.text}
-            </div>
-            <button
-              className="btn block"
-              style={{ marginTop: 12 }}
-              onClick={() => {
-                setPicked(null)
-                setStep((n) => n + 1)
-              }}
-            >
-              Continuer
-            </button>
-          </>
-        )}
-        {!picked && !noAudio && (
-          <button
-            className="btn ghost block"
-            style={{ marginTop: 16 }}
-            onClick={() => {
-              pause('audio')
-              setNoAudio(true)
-            }}
-          >
-            Je ne peux pas écouter maintenant
+        {step === 'listen' ? (
+          <button className="btn block" style={{ marginTop: 12 }} onClick={() => setStep(unit.ask ? 'ask' : 'rule')}>
+            Continuer
           </button>
+        ) : (
+          <>
+            <h2>Qu’est-ce qui change ?</h2>
+            <div className="choices">
+              {options.map((o) => (
+                <button
+                  key={o}
+                  className={`choice${picked ? (o === unit.ask![0] ? ' right' : o === picked ? ' wrong' : '') : ''}`}
+                  data-correct={TEST && o === unit.ask![0] ? 'true' : undefined}
+                  disabled={!!picked}
+                  onClick={() => setPicked(o)}
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+            {picked && (
+              <button className="btn block" style={{ marginTop: 12 }} onClick={() => setStep('rule')}>
+                Continuer
+              </button>
+            )}
+          </>
         )}
       </div>
     )
-  return <VerbDrill items={items} mode={mode} tenses={lvl.tenses} onExit={onExit} onAgain={onExit} />
+
+  return (
+    <div className="page unit-intro">
+      {head}
+      <h1>La règle</h1>
+      <div className="card unit-rule-card">
+        <p className="unit-rule-text">{unit.rule}</p>
+        {unit.fr && <p className="small muted unit-fr">{unit.fr}</p>}
+        {!data.structures?.[unit.tense] && (
+          <div className="tense-grid">
+            {sample.map((inf) => (
+              <div key={inf} className="tense">
+                <div className="tense-name" lang="pt-PT">
+                  {inf}
+                </div>
+                {data.verbs[inf].tenses[unit.tense].map((f, p) => (
+                  <div key={p} className={`conj-row${isIrregularCell(data.verbs[inf], unit.tense, p) ? ' irr' : ''}`}>
+                    <span className="pers">{pron[p]}</span> <ConjForm form={f} person={p} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <button className="btn block" style={{ marginTop: 12 }} onClick={() => setStep('build')}>
+        À toi de construire
+      </button>
+    </div>
+  )
 }
 
 // ---------- Écoute éclair (1 minute) ----------

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 /** Marque des verbes comme appris directement dans la base locale. */
 async function learn(page: Page, ids: string[]) {
   // Attendre que l'app ait créé sa base : sinon on ouvre une base vide, sans table « cards ».
-  await page.getByRole('button', { name: 'Verbes' }).waitFor()
+  await page.getByRole('button', { name: 'Conjugaison' }).waitFor()
   await page.evaluate(async (ids) => {
     const db: IDBDatabase = await new Promise((res, rej) => {
       const r = indexedDB.open('portugais-pt')
@@ -34,20 +34,39 @@ async function learn(page: Page, ids: string[]) {
   }, ids)
 }
 
-test('section Verbes : paliers, entraînement en phrases, ouverture d’un palier', async ({ page }) => {
+/** Répond juste à l'écrit jusqu'à la fin de l'entraînement ; renvoie les réponses. */
+async function answerAll(page: Page): Promise<string[]> {
+  const back = page.getByRole('button', { name: 'Retour aux verbes' })
+  const answers: string[] = []
+  while (!(await back.isVisible().catch(() => false))) {
+    const inp = page.locator('input[data-answer]')
+    const ans = (await inp.getAttribute('data-answer'))!
+    answers.push(ans)
+    await inp.fill(ans)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+    await expect(page.locator('input[data-answer]').or(back)).toBeVisible()
+  }
+  return answers
+}
+
+test('branche Conjugaison : carte, entraînement en phrases, découverte d’une unité', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
   await expect(page.getByText('Apprends d’abord quelques verbes')).toBeVisible()
 
   await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer'])
   await page.reload()
-  await page.getByRole('button', { name: 'Verbes' }).click()
-  await expect(page.locator('.level.open')).toHaveCount(1)
-  await expect(page.locator('.level.next')).toContainText('Bientôt et en ce moment')
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
+  // Prochaine unité et carte verbes × temps rangée par familles.
+  await expect(page.locator('.unit-next')).toContainText('Les 4 piliers')
+  await expect(page.locator('.cg-fam', { hasText: 'Fiz, disse, quis' })).toBeVisible()
+  await expect(page.locator('.cg-row', { hasText: 'fazer' }).locator('.cg-cell.s-vide')).toHaveCount(3)
 
-  // Fiche d'un verbe : formes clés, famille, tables avec subjonctifs repliés.
-  await page.locator('.verb-item', { hasText: 'fazer' }).first().click()
-  await expect(page.getByText('Famille « prétérit fort »')).toBeVisible()
+  // Fiche d'un verbe : formes clés, règles de ses familles, tables avec subjonctifs repliés.
+  await page.locator('.cg-row', { hasText: 'fazer' }).click()
+  await expect(page.locator('.unit-rule', { hasText: 'Fiz, disse, quis' })).toBeVisible()
+  await expect(page.locator('.unit-rule', { hasText: 'Seul « eu » change' })).toBeVisible()
   await expect(page.locator('.conj-row.irr', { hasText: 'fiz' }).first()).toBeVisible()
   await page.getByText('Subjonctifs et impératif').click()
   await expect(page.getByText('faça', { exact: true }).first()).toBeVisible()
@@ -55,7 +74,6 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
 
   // Oral : un repère de temps, dire, révéler, s'auto-noter.
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
-  // Phrases (ou questions « Réponds »), parfois suivies de « Change une chose ».
   const doneText = page.getByText('phrases réussies')
   let n = 0
   while (!(await doneText.isVisible().catch(() => false))) {
@@ -63,7 +81,6 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
     const counter = page.getByText(/^\d+ \/ \d+$/)
     const at = await counter.textContent()
     if (await page.locator('.vq').isVisible()) {
-      // « Réponds » : une question entendue, la réponse dite au micro (simulée ici).
       await expect(page.locator('.vq-question')).toBeVisible()
       await page.getByRole('button', { name: '(test) juste' }).click()
       await expect(page.locator('.mini-row .cell.target')).toBeVisible()
@@ -77,9 +94,11 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
     await expect(counter.filter({ hasNotText: at! }).or(doneText)).toBeVisible()
     n++
   }
-  expect(n).toBeGreaterThanOrEqual(10)
+  // Seule l'unité ouverte (réguliers du présent) : faço, faz attendent leur famille.
+  expect(n).toBeGreaterThanOrEqual(5)
   await expect(page.getByText(`${n} / ${n}`)).toBeVisible()
   await page.getByRole('button', { name: 'Retour aux verbes' }).click()
+  await expect(page.locator('.cg-row', { hasText: '-er' }).locator('.cg-cell').first()).toHaveClass(/s-ouvert/)
 
   // Écrit : une erreur donne un indice sans la réponse, puis on corrige.
   await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
@@ -93,48 +112,32 @@ test('section Verbes : paliers, entraînement en phrases, ouverture d’un palie
   await page.getByRole('button', { name: 'Vérifier' }).click()
   await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
-  await expect(page.getByText(/^2 \/ 1[01]$/)).toBeVisible()
   await page.getByRole('button', { name: 'Arrêter' }).click()
 
-  // Palier suivant : ouvert quand assez de formes sont solides (ici, on le force).
-  await page.evaluate(async () => {
-    const db: IDBDatabase = await new Promise((res) => {
-      const r = indexedDB.open('portugais-pt')
-      r.onsuccess = () => res(r.result)
-    })
-    const store = db.transaction('cards', 'readwrite').objectStore('cards')
-    const all: { id: string; correct: number; lastCorrect?: boolean }[] = await new Promise((res) => {
-      const r = store.getAll()
-      r.onsuccess = () => res(r.result)
-    })
-    const tx = db.transaction('cards', 'readwrite')
-    for (const c of all.filter((c) => /^v[bp]:/.test(c.id))) tx.objectStore('cards').put({ ...c, correct: 2, lastCorrect: true })
-    await new Promise((r) => (tx.oncomplete = r))
-  })
-  await page.reload()
-  await page.getByRole('button', { name: 'Verbes' }).click()
+  // Découverte des 4 piliers (pas de question) : écouter, la règle, construire soi-même.
   await page.getByRole('button', { name: 'Découvrir', exact: true }).click()
-  for (let i = 0; i < 4; i++) {
-    await page.locator('[data-correct="true"]').click()
-    await page.getByRole('button', { name: 'Continuer' }).click()
-  }
-  // Puis le nouveau palier, déjà mélangé aux temps vus (vou fazer / estou a fazer + présent), à l'écrit.
-  const back = page.getByRole('button', { name: 'Retour aux verbes' })
-  const answers: string[] = []
-  while (!(await back.isVisible().catch(() => false))) {
-    const inp = page.locator('input[data-answer]')
-    const ans = (await inp.getAttribute('data-answer'))!
-    answers.push(ans)
-    await inp.fill(ans)
-    await page.getByRole('button', { name: 'Vérifier' }).click()
-    await page.getByRole('button', { name: 'Continuer' }).click()
-    await expect(page.locator('input[data-answer]').or(back)).toBeVisible()
-  }
-  const isNew = (a: string) => /^(vou|vais|vai|vamos|vão|estou|estás|está|estamos|estão) /.test(a)
-  expect(answers.filter(isNew).length).toBeGreaterThanOrEqual(3)
-  expect(answers.some((a) => !isNew(a))).toBe(true)
-  await back.click()
-  await expect(page.locator('.level.open')).toHaveCount(2)
+  await expect(page.locator('.unit-pair')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page.locator('.unit-rule-text')).toContainText('à retenir tels quels')
+  await page.getByRole('button', { name: 'À toi de construire' }).click()
+  const built = await answerAll(page)
+  expect(built).toContain('é')
+  await page.getByRole('button', { name: 'Retour aux verbes' }).click()
+  await expect(page.locator('.cg-row', { hasText: 'ser' }).first().locator('.cg-cell').first()).toHaveClass(/s-ouvert/)
+
+  // Unité suivante : « Seul eu change », avec la question « qu'est-ce qui change ? ».
+  await expect(page.locator('.unit-next')).toContainText('Seul « eu » change')
+  await page.getByRole('button', { name: 'Découvrir', exact: true }).click()
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await page.locator('[data-correct="true"]').click()
+  await expect(page.locator('.choice.right')).toHaveText('Seule la forme « eu » est spéciale')
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page.locator('.unit-rule-text')).toContainText('faço')
+  await page.getByRole('button', { name: 'À toi de construire' }).click()
+  const eu = await answerAll(page)
+  expect(eu).toContain('faço')
+  await page.getByRole('button', { name: 'Retour aux verbes' }).click()
+  await expect(page.locator('.unit-next')).toContainText('Comme tenho')
 })
 
 test('leçon du jour : une question de verbe entendue, réponse au micro ou sans micro', async ({ page }) => {
@@ -188,7 +191,7 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir', 'v.comer', 'v.falar'])
   await page.reload()
-  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
   await page.getByRole('button', { name: /Écoute éclair/ }).click()
   await expect(page.locator('.flash-timer')).toBeVisible()
   // Avec du son, la phrase n'est pas écrite avant la réponse : on l'écoute.

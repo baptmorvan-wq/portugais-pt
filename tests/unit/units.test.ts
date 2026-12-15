@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { setVerbs, type VerbData } from '../../src/core/verbs'
+import { allUnits, cardAllowed, cellCardIds, gridGroups, groupState, nextUnit, openUnits, unitCardIds, unitOfCard } from '../../src/core/units'
+import { cardIdFor, pickDrill } from '../../src/core/verbDrill'
+import { newCardRecord, type CardRecord } from '../../src/core/srs'
+import { mulberry32 } from '../../src/core/rng'
+
+const data: VerbData = JSON.parse(readFileSync('public/data/verbes.json', 'utf-8'))
+setVerbs(data)
+const V = data.verbs
+const PS = 'Passé (pretérito perfeito)'
+const rec = (id: string, correct = 0, stability = 5): CardRecord => {
+  const r = newCardRecord(id, new Date())
+  return { ...r, correct, lastCorrect: true, fsrs: { ...r.fsrs, stability } }
+}
+const map = (...rs: CardRecord[]) => new Map(rs.map((r) => [r.id, r]))
+
+describe('branche Conjugaison : unités', () => {
+  it('ordre : présent, futur proche, passé, imparfait ; impératif et subjonctif plus tard', () => {
+    const us = allUnits(data)
+    expect(us[0].id).toBe('p-reg')
+    const order = us.filter((u) => !u.later).map((u) => u.tense)
+    expect(order.indexOf('Futur proche (ir + infinitif)')).toBeGreaterThan(order.lastIndexOf('Présent'))
+    expect(order.indexOf(PS)).toBeGreaterThan(order.indexOf('Futur proche (ir + infinitif)'))
+    expect(order.indexOf('Imparfait')).toBeGreaterThan(order.lastIndexOf(PS))
+    expect(us.filter((u) => u.later).map((u) => u.id)).toEqual(['imp', 'sf'])
+  })
+  it('chaque carte appartient à sa famille : fiz → « Fiz, disse, quis », pus loin de pude', () => {
+    expect(unitOfCard(cardIdFor(V.fazer, PS, 0, data).id, data)?.id).toBe('ps-fiz')
+    expect(unitOfCard(cardIdFor(V.fazer, 'Présent', 0, data).id, data)?.id).toBe('p-eu')
+    expect(unitOfCard(cardIdFor(V.falar, PS, 3, data).id, data)?.id).toBe('ps-reg')
+    expect(unitOfCard('vs:fp:2', data)?.id).toBe('fp')
+    const ids = allUnits(data).map((u) => u.id)
+    expect(ids.indexOf('ps-pus') - ids.indexOf('ps-pude')).toBeGreaterThanOrEqual(1)
+    expect(ids.indexOf('ps-vir')).toBeGreaterThan(ids.indexOf('ps-court')) // vi avant vim
+  })
+  it('une unité s’ouvre quand une de ses cartes existe ; seules ses cartes sont travaillées', () => {
+    expect([...openUnits(data, new Map())]).toEqual(['p-reg'])
+    const fiz = cardIdFor(V.fazer, PS, 0, data).id
+    const open = openUnits(data, map(rec(fiz)))
+    expect(open.has('ps-fiz')).toBe(true)
+    expect(cardAllowed(cardIdFor(V.pôr, PS, 0, data).id, data, open)).toBe(false)
+    const items = pickDrill(data, ['fazer', 'pôr', 'falar'], [PS], new Map(), 50, mulberry32(1), new Date(), (id) => cardAllowed(id, data, open))
+    expect(items.length).toBeGreaterThan(0)
+    expect(items.every((i) => i.inf !== 'pôr')).toBe(true)
+    expect(items.some((i) => i.inf === 'fazer' && i.kind === 'forme')).toBe(true)
+  })
+  it('prochaine unité : conseillée quand l’unité d’avant est acquise à 60 %', () => {
+    expect(nextUnit(data, new Map())?.unit.id).toBe('p-base')
+    const reg = unitCardIds(allUnits(data)[0], data).slice(0, 5)
+    expect(nextUnit(data, map(...reg.map((id) => rec(id, 1))))?.ready).toBe(false)
+    expect(nextUnit(data, map(...reg.map((id) => rec(id, 2))))?.ready).toBe(true)
+  })
+  it('grille : états d’une case et lignes rangées par familles', () => {
+    const ids = cellCardIds(V.fazer, PS, data)
+    expect(ids).toHaveLength(5)
+    expect(groupState(ids, new Map())).toBe('vide')
+    expect(groupState(ids, map(rec(ids[0], 2)))).toBe('ouvert')
+    expect(groupState(ids, map(...ids.map((id) => rec(id, 2))))).toBe('acquis')
+    expect(groupState(ids, map(...ids.map((id) => rec(id, 3, 30))))).toBe('solide')
+    // Case régulière (pedir au passé) : le motif des verbes en -ir.
+    expect(cellCardIds(V.pedir, PS, data)[0]).toMatch(/^vp:-ir:/)
+    const g = gridGroups(data)
+    expect(g[0]).toEqual({ name: 'Ser = ir', verbs: ['ser', 'ir'] })
+    const placed = g.flatMap((x) => x.verbs)
+    expect(new Set(placed).size).toBe(placed.length)
+    for (const v of ['fazer', 'pôr', 'poder', 'sentir', 'ler', 'conduzir']) expect(placed).toContain(v)
+  })
+})

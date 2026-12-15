@@ -8,6 +8,7 @@ import { isIrregularCell, personMarker, phrasesFor, shortTense, type VerbData, t
 import { isDue, Rating, type CardRecord, type Grade } from './srs'
 import { shuffle, type Rng } from './rng'
 import { stripAccents } from './text'
+import { allUnits, openUnits } from './units'
 
 export interface DrillItem {
   inf: string
@@ -80,44 +81,11 @@ export function tenseOfCard(id: string, data: VerbData): string | undefined {
   return m ? data.tenses[Number(m[1])] : undefined
 }
 
-/** Un palier est ouvert dès qu'une de ses formes a été travaillée (le premier l'est toujours). */
-export function openLevels(data: VerbData, cards: Map<string, CardRecord>): number[] {
-  const levels = data.levels ?? [{ name: '', tenses: data.practice ?? ['Présent'], ex: '' }]
-  const used = new Set<string>()
-  for (const id of cards.keys()) {
-    const t = isVerbCardId(id) ? tenseOfCard(id, data) : undefined
-    if (t) used.add(t)
-  }
-  return levels.map((_, i) => i).filter((i) => i === 0 || levels[i].tenses.some((t) => used.has(t)))
-}
-
 export function openTenses(data: VerbData, cards: Map<string, CardRecord>): string[] {
-  const levels = data.levels ?? [{ name: '', tenses: data.practice ?? ['Présent'], ex: '' }]
-  return openLevels(data, cards).flatMap((i) => levels[i].tenses)
-}
-
-/** Formes « solides » : réussies au moins deux fois, la dernière juste. */
-export const SOLID_TO_UNLOCK = 8
-
-export interface NextLevel {
-  index: number
-  solid: number
-  ready: boolean
-}
-
-/** Le prochain palier à ouvrir, et s'il est prêt (assez de formes solides dans les paliers ouverts). */
-export function nextLevel(data: VerbData, cards: Map<string, CardRecord>): NextLevel | null {
-  const levels = data.levels ?? []
-  const open = openLevels(data, cards)
-  const index = levels.findIndex((_, i) => !open.includes(i))
-  if (index < 0) return null
-  const tenses = new Set(open.flatMap((i) => levels[i].tenses))
-  let solid = 0
-  for (const c of cards.values()) {
-    const t = isVerbCardId(c.id) ? tenseOfCard(c.id, data) : undefined
-    if (t && tenses.has(t) && c.correct >= 2 && c.lastCorrect !== false) solid++
-  }
-  return { index, solid, ready: solid >= SOLID_TO_UNLOCK }
+  // Branche Conjugaison : un temps est ouvert dès qu'une de ses unités l'est.
+  const open = openUnits(data, cards)
+  const ts = [...new Set(allUnits(data).filter((u) => open.has(u.id)).map((u) => u.tense))]
+  return ts.length ? ts : ['Présent']
 }
 
 /**
@@ -133,6 +101,8 @@ export function pickDrill(
   n: number,
   rng: Rng,
   now = new Date(),
+  /** Cartes permises (unités ouvertes) ; par défaut toutes. */
+  allow: (cardId: string) => boolean = () => true,
 ): DrillItem[] {
   const byCard = new Map<string, DrillItem[]>()
   for (const inf of infs) {
@@ -146,6 +116,7 @@ export function pickDrill(
         if (!answer) return
         if (needPhrase && !v.phrases?.[tense]?.[person]) return
         const { id, kind } = cardIdFor(v, tense, person, data)
+        if (!allow(id)) return
         const l = byCard.get(id) ?? []
         // Une situation au hasard parmi celles du verbe : pas toujours la même phrase.
         const all = phrasesFor(v, tense, person)

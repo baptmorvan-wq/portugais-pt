@@ -2429,3 +2429,40 @@ select {
 .mnemo-text { font-size: 15px; line-height: 1.35; }
 .mnemo-text p:last-child { margin-bottom: 2px !important; }
 .mnemo .linkish { display: block; padding: 0; margin: 2px 0 0; text-align: left; min-height: 0; }
+
+/* ---------- Branche Conjugaison (15/12) ---------- */
+.unit-next { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; }
+.unit-next.ready { outline: 2px solid var(--sun); }
+.unit-next-text { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.unit-next-text b { font-size: 17px; }
+.conj-map h2 { margin-bottom: 4px; }
+.cg-legend { display: flex; gap: 14px; margin-bottom: 8px; }
+.cg-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cg-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.cg-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.cg-chip { font: inherit; color: inherit; padding: 6px 12px; border-radius: 999px; border: 1.5px dashed var(--line); background: transparent; cursor: pointer; font-size: 14px; }
+.conj-grid { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.conj-grid thead th { font-size: 12px; font-weight: 600; color: var(--ink-2); text-transform: lowercase; text-align: center; }
+.conj-grid thead th:first-child { width: 28%; }
+.cg-fam td { padding: 10px 2px 0; font-size: 12px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.cg-row { cursor: pointer; }
+.cg-row th { text-align: left; font-weight: 700; font-size: 15px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cg-cell { text-align: center; font-size: 14px; padding: 7px 2px; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .3s var(--ease); }
+.cg-row:active .cg-cell { transform: scale(0.97); }
+/* Quatre états : pas ouvert (pâle), ouvert (contour), acquis (à moitié), solide (plein). */
+.s-vide { background: transparent; color: var(--ink-2); opacity: .45; border: 1.5px dashed var(--line); }
+.s-ouvert { background: var(--surface); border: 1.5px solid var(--blue); }
+.s-acquis { background: linear-gradient(to top, var(--mint-soft) 50%, var(--surface) 50%); border: 1.5px solid var(--mint); }
+.s-solide { background: var(--mint); color: #fff; border: 1.5px solid var(--mint-deep); font-weight: 700; }
+.cg-dot.s-vide { opacity: 1; }
+.cg-chip.s-ouvert, .cg-chip.s-acquis, .cg-chip.s-solide { border-style: solid; }
+.verbs-all { margin-top: 18px; }
+.verbs-all summary, .verbs-system summary { font-weight: 700; cursor: pointer; }
+.unit-pairs { display: flex; flex-direction: column; gap: 10px; }
+.unit-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; }
+.unit-pair-side { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; flex: 1; }
+.unit-pair-side:last-child { justify-content: flex-end; }
+.unit-pair .pers { color: var(--ink-2); font-size: 15px; }
+.unit-vs { color: var(--ink-2); font-weight: 800; }
+.unit-rule-text { font-size: 19px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; }
+.unit-fr { margin: 0 0 10px; }

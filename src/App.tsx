@@ -26,7 +26,7 @@ import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
-const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Verbes', talk: 'Parler', settings: 'Réglages' }
+const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
 
 /** Phrases de l'écoute éclair glissée dans une leçon (la partie complète est dans l'onglet Verbes). */
 const FLASH_IN_LESSON = 4
@@ -210,7 +210,7 @@ export default function App() {
                   [
                     ['home', 'Accueil', IconHome],
                     ['words', 'Mots', IconBook],
-                    ['verbs', 'Verbes', IconLink],
+                    ['verbs', 'Conjugaison', IconLink],
                     ['talk', 'Parler', IconChat],
                     ['settings', 'Réglages', IconGear],
                   ] as const
