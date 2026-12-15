@@ -62,14 +62,20 @@ async function openQuestion(page: Page) {
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer', 'v.estar', 'v.ir', 'v.ter', 'v.ser'])
   await page.reload()
-  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
 
   // Avance jusqu'à une question « Réponds ».
   const reveal = page.getByRole('button', { name: 'Voir la réponse' })
+  const again = page.getByRole('button', { name: 'Encore', exact: true })
   for (let i = 0; i < 30; i++) {
-    await expect(page.locator('.vq').or(reveal)).toBeVisible()
+    await expect(page.locator('.vq').or(reveal).or(again)).toBeVisible()
     if (await page.locator('.vq').isVisible()) break
+    // Peu de formes ouvertes au début : l'entraînement peut finir avant une question, on relance.
+    if (await again.isVisible()) {
+      await again.click()
+      continue
+    }
     await reveal.click()
     await page.locator('[data-correct="true"]').first().click()
     await page.waitForTimeout(150)

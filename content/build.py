@@ -144,7 +144,9 @@ for inf, v in verbs.items():
     v['frForms'] = verbs_fr[inf]
 paradigms = {v: sorted({x for t in ('Présent', 'Passé (pretérito perfeito)', 'Imparfait') for x in verbs[v]['tenses'][t]}) for v in VERB_ITEM}
 dump('paradigmes.json', paradigms)
-dump('verbes.json', {'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
+from unites_verbes import UNITS, check as check_units
+unit_texts = check_units(verbs, lambda inf: [tuple(x) for x in verbs[inf].get('irr', [])])
+dump('verbes.json', {'units': UNITS, 'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
                      'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS,
                      'levels': LEVELS, 'structures': STRUCTURES, 'verbs': verbs})
 dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
@@ -165,6 +167,7 @@ for v in verbs.values():
         for p, form in enumerate(v['tenses'][t]):
             texts.add(f'{SAY_PRONOUNS[p]} {form}')
 texts.update(phrase_texts)
+texts.update(unit_texts)
 with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
     json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
 print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')

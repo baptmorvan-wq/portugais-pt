@@ -62,7 +62,7 @@ async function openQuestion(page: Page) {
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer', 'v.estar', 'v.ir', 'v.ter', 'v.ser'])
   await page.reload()
-  await page.getByRole('button', { name: 'Verbes' }).click()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
 
   // Avance jusqu'à une question « Réponds ».

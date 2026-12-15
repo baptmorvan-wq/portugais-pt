@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { findVerbs, personMarker, setVerbs, verbData, type VerbData } from '../../src/core/verbs'
-import { cardIdFor, diagnose, gradeForSpeed, nextLevel, twistOf, withReplies, openLevels, openTenses, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
+import { cardIdFor, diagnose, gradeForSpeed, twistOf, withReplies, openTenses, pickDrill, regularGuess, splitClitic, type DrillItem } from '../../src/core/verbDrill'
 import { Rating } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord } from '../../src/core/srs'
@@ -165,18 +165,10 @@ describe('paliers et structures de l’oral', () => {
     const c = diagnose('faço', it0, V.fazer, data)
     expect(!c.ok && c.kind).toBe('temps')
   })
-  it('un palier s’ouvre quand une de ses formes est travaillée', () => {
-    expect(openLevels(data, new Map())).toEqual([0])
+  it('un temps est ouvert dès qu’une de ses unités l’est', () => {
     expect(openTenses(data, new Map())).toEqual(['Présent'])
     const cards = new Map([['vs:fp:0', rec('vs:fp:0')]])
-    expect(openLevels(data, cards)).toEqual([0, 1])
-    expect(openTenses(data, cards)).toContain(EC)
-  })
-  it('le palier suivant est prêt après 8 formes solides', () => {
-    const few = new Map(Array.from({ length: 7 }, (_, i) => [`vp:-ar:0:${i}`, rec(`vp:-ar:0:${i}`, 2)] as const))
-    expect(nextLevel(data, few)).toEqual({ index: 1, solid: 7, ready: false })
-    const many = new Map(Array.from({ length: 8 }, (_, i) => [`vp:-er:0:${i}`, rec(`vp:-er:0:${i}`, 2)] as const))
-    expect(nextLevel(data, many)?.ready).toBe(true)
+    expect(openTenses(data, cards)).toContain('Futur proche (ir + infinitif)')
   })
 })
 
