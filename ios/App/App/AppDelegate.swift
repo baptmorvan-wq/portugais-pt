@@ -91,47 +91,57 @@ private struct Tap {
     let s: Float
 }
 
-/// Une vibration continue : `fade` = elle s'éteint doucement (fin de jingle), sinon un bourdonnement franc.
+/// Forme d'une vibration continue : qui s'éteint, plate (bourdonnement franc) ou qui monte (élan).
+private enum Shape { case fade, flat, rise }
+
+/// Une vibration continue, qui donne de la matière entre les coups.
 private struct Swell {
     let t: Double
     let d: Double
     let i: Float
     let s: Float
-    var fade = true
+    var shape: Shape = .fade
 }
 
 /// Motifs calés sur les sons de Fala (public/sfx), à l'instant près des attaques de chaque son.
-/// Franc et bien ressenti, façon Duolingo : les moments forts vont jusqu'à l'intensité maximale.
+/// Franc et bien ressenti, façon Duolingo : de vrais motifs (élan, coups, écho, scintillement),
+/// pas un simple bip. Seul le tic des boutons reste un coup unique, comme un vrai bouton.
 private let patterns: [String: (taps: [Tap], swells: [Swell])] = [
-    // Bonne réponse : « ti-ding », deux tapes nettes qui montent, sur les deux notes du son.
-    "correct": ([Tap(t: 0.0, i: 0.75, s: 0.55), Tap(t: 0.1, i: 1.0, s: 0.75)], []),
-    // Réponse presque juste : une tape franche puis un écho, sur les deux notes.
-    "almost": ([Tap(t: 0.0, i: 0.7, s: 0.45), Tap(t: 0.26, i: 0.5, s: 0.35)], []),
-    // Erreur : « toum toum », deux coups lourds et sourds avec un bref grondement.
+    // Bonne réponse : petit élan, « ti-ding » sur les deux notes, puis un scintillement.
+    "correct": ([Tap(t: 0.0, i: 0.7, s: 0.55), Tap(t: 0.1, i: 1.0, s: 0.8), Tap(t: 0.17, i: 0.45, s: 1.0)],
+                [Swell(t: 0.0, d: 0.1, i: 0.45, s: 0.4, shape: .rise)]),
+    // Réponse presque juste : une tape franche qui résonne, puis un écho qui s'éloigne.
+    "almost": ([Tap(t: 0.0, i: 0.7, s: 0.45), Tap(t: 0.26, i: 0.5, s: 0.35), Tap(t: 0.34, i: 0.3, s: 0.3)],
+               [Swell(t: 0.0, d: 0.14, i: 0.35, s: 0.2)]),
+    // Erreur : « toum toum », deux coups lourds avec grondement, puis une traîne qui s'éteint.
     "wrong": ([Tap(t: 0.0, i: 1.0, s: 0.15), Tap(t: 0.07, i: 1.0, s: 0.1)],
-              [Swell(t: 0.0, d: 0.05, i: 0.7, s: 0.05, fade: false),
-               Swell(t: 0.07, d: 0.09, i: 0.8, s: 0.05, fade: false)]),
-    // Mauvaise paire (Associer) : un seul « toum » sourd, plus court que l'erreur.
-    "mismatch": ([Tap(t: 0.0, i: 0.9, s: 0.15)], [Swell(t: 0.0, d: 0.06, i: 0.6, s: 0.05, fade: false)]),
-    // Question suivante : une tape légère sur le souffle.
-    "next": ([Tap(t: 0.05, i: 0.5, s: 0.65)], []),
+              [Swell(t: 0.0, d: 0.05, i: 0.7, s: 0.05, shape: .flat),
+               Swell(t: 0.07, d: 0.09, i: 0.8, s: 0.05, shape: .flat),
+               Swell(t: 0.16, d: 0.16, i: 0.45, s: 0.05)]),
+    // Mauvaise paire (Associer) : « tu-tum » sourd et bref, plus léger que l'erreur.
+    "mismatch": ([Tap(t: 0.0, i: 0.85, s: 0.2), Tap(t: 0.06, i: 0.75, s: 0.1)],
+                 [Swell(t: 0.0, d: 0.1, i: 0.5, s: 0.05, shape: .flat)]),
+    // Question suivante : un glissé qui monte et se pose d'une tape, comme une carte qu'on pousse.
+    "next": ([Tap(t: 0.07, i: 0.6, s: 0.7)], [Swell(t: 0.0, d: 0.07, i: 0.45, s: 0.5, shape: .rise)]),
     // Toucher d'un bouton : un tic sec, comme un vrai bouton.
     "tap": ([Tap(t: 0.0, i: 0.55, s: 0.9)], []),
-    // Nouveau mot : frémissement qui monte, puis une tape nette quand l'étiquette surgit.
-    "newword": ([Tap(t: 0.0, i: 0.4, s: 0.5), Tap(t: 0.1, i: 0.6, s: 0.55), Tap(t: 0.22, i: 0.95, s: 0.6)], []),
-    // Paire trouvée : une goutte nette, sur l'attaque du son.
-    "pair": ([Tap(t: 0.03, i: 0.85, s: 0.8)], []),
-    // Série (3, 5, 10 d'affilée) : quatre tapes qui montent, sur les quatre notes, la dernière au max.
+    // Nouveau mot : frémissement qui monte, tape nette quand l'étiquette surgit, puis elle résonne.
+    "newword": ([Tap(t: 0.0, i: 0.4, s: 0.5), Tap(t: 0.1, i: 0.6, s: 0.55), Tap(t: 0.22, i: 1.0, s: 0.65)],
+                [Swell(t: 0.0, d: 0.22, i: 0.5, s: 0.4, shape: .rise), Swell(t: 0.22, d: 0.2, i: 0.4, s: 0.3)]),
+    // Paire trouvée : une goutte nette qui rebondit et tinte.
+    "pair": ([Tap(t: 0.03, i: 0.9, s: 0.8), Tap(t: 0.1, i: 0.4, s: 0.95)],
+             [Swell(t: 0.03, d: 0.14, i: 0.3, s: 0.9)]),
+    // Série (3, 5, 10 d'affilée) : quatre tapes qui montent sur les quatre notes, la dernière au max et tenue.
     "combo": ([Tap(t: 0.0, i: 0.55, s: 0.5), Tap(t: 0.18, i: 0.7, s: 0.55),
-               Tap(t: 0.36, i: 0.85, s: 0.6), Tap(t: 0.56, i: 1.0, s: 0.7)],
-              [Swell(t: 0.56, d: 0.3, i: 0.5, s: 0.3)]),
-    // Fin de séance : le jingle monte, puis le gros accord vers 0,74 s, tenu et qui s'éteint.
-    "complete": ([Tap(t: 0.0, i: 0.35, s: 0.3), Tap(t: 0.25, i: 0.45, s: 0.3),
-                  Tap(t: 0.5, i: 0.55, s: 0.35), Tap(t: 0.74, i: 1.0, s: 0.45)],
-                 [Swell(t: 0.74, d: 0.8, i: 0.65, s: 0.2)]),
-    // Objectif du jour atteint : montée rapide et accord plein.
-    "goal": ([Tap(t: 0.1, i: 0.6, s: 0.4), Tap(t: 0.2, i: 1.0, s: 0.5)],
-             [Swell(t: 0.2, d: 0.7, i: 0.7, s: 0.2)]),
+               Tap(t: 0.36, i: 0.85, s: 0.6), Tap(t: 0.56, i: 1.0, s: 0.75), Tap(t: 0.66, i: 0.45, s: 1.0)],
+              [Swell(t: 0.36, d: 0.2, i: 0.4, s: 0.4, shape: .rise), Swell(t: 0.56, d: 0.35, i: 0.55, s: 0.3)]),
+    // Fin de séance : le jingle monte, un élan grandit jusqu'au gros accord (0,74 s), tenu, puis des scintillements.
+    "complete": ([Tap(t: 0.0, i: 0.35, s: 0.3), Tap(t: 0.25, i: 0.45, s: 0.3), Tap(t: 0.5, i: 0.55, s: 0.35),
+                  Tap(t: 0.74, i: 1.0, s: 0.45), Tap(t: 0.92, i: 0.5, s: 0.95), Tap(t: 1.06, i: 0.35, s: 1.0)],
+                 [Swell(t: 0.5, d: 0.24, i: 0.5, s: 0.3, shape: .rise), Swell(t: 0.74, d: 0.8, i: 0.7, s: 0.2)]),
+    // Objectif du jour atteint : élan rapide, accord plein, puis scintillements.
+    "goal": ([Tap(t: 0.1, i: 0.6, s: 0.4), Tap(t: 0.2, i: 1.0, s: 0.5), Tap(t: 0.38, i: 0.5, s: 0.95), Tap(t: 0.5, i: 0.35, s: 1.0)],
+             [Swell(t: 0.0, d: 0.2, i: 0.55, s: 0.35, shape: .rise), Swell(t: 0.2, d: 0.7, i: 0.7, s: 0.2)]),
 ]
 
 @objc(FalaHapticsPlugin)
@@ -180,22 +190,26 @@ public class FalaHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: $0.s),
             ], relativeTime: $0.t)
         }
-        var curves: [CHHapticParameterCurve] = []
+        // Les formes sont faites de petits paliers successifs, et non de courbes d'intensité :
+        // une courbe agirait sur TOUT le motif (elle étoufferait les coups joués au même moment).
         for w in p.swells {
-            events.append(CHHapticEvent(eventType: .hapticContinuous, parameters: [
-                CHHapticEventParameter(parameterID: .hapticIntensity, value: w.i),
-                CHHapticEventParameter(parameterID: .hapticSharpness, value: w.s),
-            ], relativeTime: w.t, duration: w.d))
-            // Extinction progressive : agréable, pas un bourdonnement.
-            guard w.fade else { continue }
-            curves.append(CHHapticParameterCurve(parameterID: .hapticIntensityControl, controlPoints: [
-                .init(relativeTime: 0, value: 1),
-                .init(relativeTime: w.d * 0.3, value: 0.6),
-                .init(relativeTime: w.d, value: 0),
-            ], relativeTime: w.t))
+            let steps = w.shape == .flat ? 1 : max(3, Int(w.d / 0.03))
+            for k in 0..<steps {
+                let x = (Double(k) + 0.5) / Double(steps)
+                let level: Double
+                switch w.shape {
+                case .flat: level = 1
+                case .rise: level = 0.2 + 0.8 * x
+                case .fade: level = pow(1 - x, 1.5)
+                }
+                events.append(CHHapticEvent(eventType: .hapticContinuous, parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: w.i * Float(level)),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: w.s),
+                ], relativeTime: w.t + w.d * Double(k) / Double(steps), duration: w.d / Double(steps)))
+            }
         }
         do {
-            let pattern = try CHHapticPattern(events: events, parameterCurves: curves)
+            let pattern = try CHHapticPattern(events: events, parameters: [])
             try e.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
             return true
         } catch {
