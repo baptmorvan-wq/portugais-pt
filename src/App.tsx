@@ -1,3 +1,4 @@
+import { applyTheme } from './platform/theme'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
 import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
@@ -95,6 +96,10 @@ export default function App() {
   useEffect(() => {
     setSoundChoices({ success: settings.successSound, pair: settings.pairSound })
   }, [settings.successSound, settings.pairSound])
+
+  useEffect(() => {
+    if (settings.theme) applyTheme(settings.theme)
+  }, [settings.theme])
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => {

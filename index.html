@@ -57,6 +57,16 @@
       }
       @media (prefers-reduced-motion: reduce) { #splash *, #splash .sw { animation: none !important; } #splash .b1 { opacity: 0.9; transform: translate(-2px, -16px); } }
     </style>
+    <script>
+      // Mode jour / nuit choisi dans Réglages (src/platform/theme.ts) : appliqué dès l'écran de démarrage.
+      try {
+        var m = localStorage.getItem('fala-theme')
+        if (m === 'light' || m === 'dark')
+          for (var r of document.styleSheets[document.styleSheets.length - 1].cssRules)
+            if (r.media && r.media.mediaText.indexOf('prefers-color-scheme: dark') >= 0)
+              r.media.mediaText = r.media.mediaText.split('(prefers-color-scheme: dark)').join(m === 'dark' ? '(min-width: 0px)' : '(max-width: 0px)')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="splash" role="status" aria-label="Chargement de Fala">

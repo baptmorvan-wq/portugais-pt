@@ -2170,7 +2170,8 @@ details.derived > summary::-webkit-details-marker { display: none; }
    double toucher ni en touchant un champ de saisie (iOS zoome sous 16 px).
    --------------------------------------------------------------------- */
 html {
-  touch-action: pan-x pan-y;
+  /* Seulement haut / bas : aucun glissement de côté (voir aussi overflow-x plus bas). */
+  touch-action: pan-y;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -2471,3 +2472,19 @@ select {
 .vq-retry-said { font-size: 18px; font-weight: 600; }
 .vq-wrong { background: var(--coral-soft); color: var(--coral-deep); border-radius: 6px; padding: 0 3px; text-decoration: underline wavy; text-underline-offset: 3px; }
 .why-rule b { color: var(--ink); }
+
+/* Écran fixe en largeur : on ne glisse que vers le haut ou le bas, jamais de côté
+   (un texte trop long passe à la ligne au lieu d'élargir la page). */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+.app {
+  overflow-x: clip;
+}
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

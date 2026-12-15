@@ -4,6 +4,10 @@ import '@fontsource-variable/fredoka'
 import './index.css'
 import './theme.css'
 import App from './App'
+import { initTheme } from './platform/theme'
+
+// Mode jour / nuit choisi dans Réglages, appliqué avant le premier affichage.
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
