@@ -67,7 +67,7 @@ async function openQuestion(page: Page) {
 
   // Avance jusqu'à une question « Réponds ».
   const reveal = page.getByRole('button', { name: 'Voir la réponse' })
-  const again = page.getByRole('button', { name: 'Encore', exact: true })
+  const again = page.getByRole('button', { name: 'Encore une', exact: true })
   for (let i = 0; i < 30; i++) {
     await expect(page.locator('.vq').or(reveal).or(again)).toBeVisible()
     if (await page.locator('.vq').isVisible()) break

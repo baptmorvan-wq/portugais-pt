@@ -85,7 +85,7 @@ export function lessonVerbItems(data: VerbData, known: string[], cards: Map<stri
     const free = opts.filter((o) => !usedVerbs.has(o.inf))
     const it = (free.length ? free : opts)[Math.floor(rng() * (free.length || opts.length))]
     usedVerbs.add(it.inf)
-    out.push({ item: it, isNew })
+    out.push({ item: { ...it, seen: (cards.get(it.cardId)?.correct ?? 0) > 0 }, isNew })
   }
   // 1. Formes à revoir, les plus en retard d'abord.
   const due = [...byCard.keys()]

@@ -13,6 +13,8 @@ import {
   twistOf,
   withReplies,
   cardIdFor,
+  retestOf,
+  RETEST_GAP,
   type DrillItem,
 } from '../core/verbDrill'
 import { mulberry32, shuffle } from '../core/rng'
@@ -27,10 +29,13 @@ import { isPaused, pause } from '../platform/pause'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
 import { useHideSardiFab } from './Tutor'
-import { allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
+import { unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
-const DRILL_SIZE = 10
+/** Une manche : une minute environ (on finit la question en cours), au plus DRILL_SIZE formes. */
+const DRILL_SIZE = 8
+const ROUND_MS = 60_000
+const ROUND_MIN = 4
 const MODE_KEY = 'fala.verbMode'
 
 export type Mode = 'oral' | 'ecrit'
@@ -93,6 +98,8 @@ export function VerbsScreen() {
   if (drill)
     return (
       <VerbDrill
+        timed
+        allow={(id) => cardAllowed(id, data, openUnits(data, cards))}
         items={drill}
         mode={mode}
         tenses={openTenses(data, cards)}
@@ -417,22 +424,53 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
 
 // ---------- Entraînement ----------
 
-function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { items: DrillItem[]; mode: Mode; tenses: string[]; onExit: () => void; onAgain: () => void }) {
+function VerbDrill({
+  items: start,
+  mode: chosen,
+  tenses,
+  onExit,
+  onAgain,
+  timed = false,
+  allow = () => true,
+}: {
+  items: DrillItem[]
+  mode: Mode
+  tenses: string[]
+  onExit: () => void
+  onAgain: () => void
+  /** Manche d'une minute, puis « Encore une ? » (l'entraînement) ; sinon toute la liste (découverte). */
+  timed?: boolean
+  /** Cartes permises (unités ouvertes) : « change une chose » ne doit pas ouvrir une autre famille. */
+  allow?: (cardId: string) => boolean
+}) {
   // « Je ne peux pas parler » : la suite de l'entraînement passe à l'écrit (comme pendant 15 min partout).
   const [mode, setMode] = useState<Mode>(chosen === 'oral' && isPaused('mic') ? 'ecrit' : chosen)
   const [items, setItems] = useState(start)
   const [i, setI] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
+  const [t0] = useState(() => Date.now())
+  const [stopped, setStopped] = useState(false)
   const item = items[i]
-  const done = i >= items.length
+  const done = stopped || i >= items.length
 
   const { catalog } = useApp()
   const next = async (grade: Grade, ok: boolean, ms: number, a?: VerbAnswer) => {
     if (a) await recordVerbAnswer(item, a, catalog.items, mode)
     else await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms })
-    const tw = ok ? maybeTwist(item, tenses) : null
-    if (tw) setItems((l) => [...l.slice(0, i + 1), tw, ...l.slice(i + 1)])
+    const rng = mulberry32(Date.now() & 0xffffffff)
+    // Ratée : elle revient un peu plus loin, dans une autre phrase. Réussie : parfois « change une chose ».
+    const cand = ok ? maybeTwist(item, tenses) : retestOf(item, verbData(), rng)
+    const extra = cand && allow(cand.cardId) ? cand : null
+    let list = items
+    if (extra) {
+      const at = ok ? i + 1 : Math.min(i + 1 + RETEST_GAP, items.length)
+      list = [...items.slice(0, at), extra, ...items.slice(at)]
+      setItems(list)
+    }
     setResults((r) => [...r, ok])
+    // Fin de manche après une minute, sauf si une forme ratée attend encore sa reprise.
+    const pendingRetest = list.slice(i + 1).some((x) => x.again)
+    if (timed && Date.now() - t0 >= ROUND_MS && results.length + 1 >= ROUND_MIN && !pendingRetest) setStopped(true)
     setI((n) => n + 1)
   }
 
@@ -440,19 +478,32 @@ function VerbDrill({ items: start, mode: chosen, tenses, onExit, onAgain }: { it
     const ok = results.filter(Boolean).length
     return (
       <div className="page">
-        <h1>Bien joué</h1>
+        <h1>{timed ? 'Manche finie' : 'Bien joué'}</h1>
         <div className="card" style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 40, fontWeight: 800 }}>
             {ok} / {results.length}
           </div>
           <div className="muted">phrases réussies</div>
         </div>
-        <button className="btn block" onClick={onAgain}>
-          Encore
-        </button>
-        <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
-          Retour aux verbes
-        </button>
+        {timed ? (
+          <>
+            <button className="btn block round-again" onClick={onAgain}>
+              Encore une
+            </button>
+            <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
+              Retour aux verbes
+            </button>
+          </>
+        ) : (
+          <>
+            <button className="btn block" onClick={onAgain}>
+              Encore
+            </button>
+            <button className="btn ghost block" style={{ marginTop: 8 }} onClick={onExit}>
+              Retour aux verbes
+            </button>
+          </>
+        )}
       </div>
     )
   }
@@ -522,9 +573,15 @@ export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; 
     if (d.ok) {
       setVerdict({ ok: true, grade: gradeForSpeed(took, 'ecrit', tries === 0) })
       reveal()
-    } else if (tries === 0) {
+    } else if (tries === 0 && item.seen) {
+      // Forme déjà réussie une fois : un indice, et on la retrouve soi-même.
       setTries(1)
       setHint(d.hint)
+    } else if (tries === 0) {
+      // Jamais réussie : un indice ne la ferait pas venir. On montre le modèle et sa règle.
+      setHint(null)
+      setVerdict({ ok: false, grade: Rating.Again })
+      reveal()
     } else {
       setHint(d.hint)
       setVerdict({ ok: false, grade: Rating.Again })
@@ -590,6 +647,7 @@ export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; 
             lang="pt-PT"
             aria-label="Le verbe conjugué"
             data-answer={TEST ? (ph?.ans ?? item.answer) : undefined}
+            data-seen={TEST ? String(!!item.seen) : undefined}
           />
           {hint && (
             <div className="notice info drill-hint" role="status">
@@ -619,7 +677,7 @@ export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; 
         <div className="card" style={{ marginTop: 8 }}>
           {verdict && (
             <div className={`notice ${verdict.ok ? 'ok' : 'err'}`} style={{ marginBottom: 8 }}>
-              {verdict.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : hint}
+              {verdict.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : (hint ?? 'Voici la forme. Elle reviendra un peu plus loin.')}
             </div>
           )}
           <div className={`drill-answer row${ph ? " phrase" : ""}`} style={{ justifyContent: "center", gap: 10 }}>
@@ -705,6 +763,13 @@ function Why({ v, item }: { v: VerbEntry; item: DrillItem }) {
     )
   if (item.kind === 'motif')
     return <div className="small muted" style={{ marginTop: 8, textAlign: 'center' }}>Même terminaison pour tous les verbes en {v.group} à ce temps.</div>
+  const unit = unitOfCard(item.cardId, verbData())
+  if (unit && !unit.reg)
+    return (
+      <div className="small muted why-rule" style={{ marginTop: 8, textAlign: 'center' }}>
+        <b>{unit.name}</b> : {unit.rule}
+      </div>
+    )
   return (
     <div className="small muted" style={{ marginTop: 8, textAlign: 'center' }}>
       Forme irrégulière à retenir telle quelle.
@@ -779,7 +844,7 @@ function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known
 
   if (step === 'build')
     return items.length ? (
-      <VerbDrill items={items} mode={mode} tenses={[unit.tense]} onExit={onExit} onAgain={onExit} />
+      <VerbDrill items={items} mode={mode} tenses={[unit.tense]} onExit={onExit} onAgain={onExit} allow={(id) => cardAllowed(id, data, new Set([...openUnits(data, cards), unit.id]))} />
     ) : (
       <div className="page">
         <div className="notice info">Apprends d’abord quelques verbes pour t’entraîner ici.</div>

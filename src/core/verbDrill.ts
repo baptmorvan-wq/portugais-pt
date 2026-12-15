@@ -23,6 +23,35 @@ export interface DrillItem {
   reply?: boolean
   /** « Change une chose » : la même phrase, une seule différence (« Et avec nous ? »). */
   twist?: string
+  /** Forme déjà réussie au moins une fois : en cas d'erreur, un indice et un 2e essai (sinon, le modèle). */
+  seen?: boolean
+  /** Reprise d'une forme ratée plus tôt dans la séance (autre phrase). */
+  again?: boolean
+}
+
+/** Combien d'items plus loin revient une forme ratée. */
+export const RETEST_GAP = 3
+
+/**
+ * Une forme ratée revient plus loin dans la même séance, dans une autre phrase
+ * (réapprentissage : la réussir avant de la quitter, sans réciter la même phrase).
+ */
+export function retestOf(item: DrillItem, data: VerbData, rng: Rng): DrillItem | null {
+  if (item.again) return null
+  const v = data.verbs[item.inf]
+  if (!v) return null
+  const all = phrasesFor(v, item.tense, item.person)
+  const others = all.filter((p) => p.pt !== item.phrase?.pt)
+  const phrase = others.length ? others[Math.floor(rng() * others.length)] : item.phrase
+  const { twist: _t, reply: _r, ...rest } = item
+  void _t
+  void _r
+  const out: DrillItem = { ...rest, again: true, seen: true }
+  if (phrase) {
+    out.phrase = phrase
+    if (phrase.q && rng() < 0.5) out.reply = true
+  } else delete out.phrase
+  return out
 }
 
 /** Une phrase sur deux qui s'y prête devient une question à laquelle répondre. */
@@ -121,7 +150,8 @@ export function pickDrill(
         // Une situation au hasard parmi celles du verbe : pas toujours la même phrase.
         const all = phrasesFor(v, tense, person)
         const phrase = all.length ? all[Math.floor(rng() * all.length)] : undefined
-        l.push({ inf, tense, person, answer, cardId: id, kind, ...(phrase ? { phrase } : {}) })
+        const seen = (cards.get(id)?.correct ?? 0) > 0
+        l.push({ inf, tense, person, answer, cardId: id, kind, seen, ...(phrase ? { phrase } : {}) })
         byCard.set(id, l)
       })
     }
@@ -130,7 +160,7 @@ export function pickDrill(
   const score = (id: string) => {
     const c = cards.get(id)
     if (!c) return 1 // nouvelle
-    if (isDue(c, now)) return 0 // à revoir
+    if (isDue(c, now)) return c.lastCorrect === false ? -1 : 0 // à revoir, les ratées (dont les fautes de l'oral) d'abord
     return 2 + c.fsrs.stability / 100
   }
   const chosen = ids.sort((a, b) => score(a) - score(b)).slice(0, n)
