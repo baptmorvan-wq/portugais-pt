@@ -1044,9 +1044,9 @@ details.derived > summary::-webkit-details-marker { display: none; }
 /* La voie a sa propre ligne, sur toute la largeur : sa taille ne bouge jamais pendant la leçon. */
 .tram-scene {
   position: relative;
-  height: 62px;
-  margin: 2px 0 4px;
-  --station-w: 60px;
+  height: 72px;
+  margin: 0 0 4px;
+  --station-w: 56px;
   --tram-w: 84px;
 }
 .rails {
@@ -1094,7 +1094,7 @@ details.derived > summary::-webkit-details-marker { display: none; }
   top: 0;
   bottom: 0;
   /* S'arrête sous le milieu du tram (mêmes mesures que .tram3d-wrap). */
-  width: calc(var(--p) * (100% - 86px) + 42px);
+  width: calc(var(--p) * (100% - 96px) + 42px);
   overflow: hidden;
   transition: width 700ms var(--ease-out);
 }
@@ -1122,7 +1122,7 @@ details.derived > summary::-webkit-details-marker { display: none; }
 .tram3d-wrap {
   position: absolute;
   bottom: 0;
-  left: calc(var(--p) * (100% - var(--tram-w) + 10px));
+  left: calc(var(--p) * (100% - var(--tram-w)));
   width: var(--tram-w);
   line-height: 0;
   transition: left 700ms var(--ease-out);
@@ -1132,7 +1132,25 @@ details.derived > summary::-webkit-details-marker { display: none; }
 /* Le tram vit en continu : léger balancement de la suspension */
 .tram3d-body { display: block; animation: tramSway 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
 .tram3d { display: block; overflow: visible; }
-.tram3d-spark { animation: spark 520ms steps(2, jump-none) infinite; filter: drop-shadow(0 0 3px #5ab8ff); }
+/* Étincelle au contact du fil : scintille de façon irrégulière, comme un vrai arc électrique. */
+.tram3d-spark { animation: arc 900ms linear infinite; filter: drop-shadow(0 0 2px #7cc8ff); }
+@keyframes arc {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  12% { opacity: 0.25; transform: scale(0.55) rotate(20deg); }
+  20% { opacity: 1; transform: scale(1.15) rotate(-10deg); }
+  41% { opacity: 0.6; transform: scale(0.8) rotate(35deg); }
+  48% { opacity: 0; transform: scale(0.4); }
+  63% { opacity: 1; transform: scale(1.05) rotate(10deg); }
+  80% { opacity: 0.4; transform: scale(0.7) rotate(-20deg); }
+}
+.tram-wire {
+  position: absolute;
+  top: calc(100% - 60px);
+  left: 0;
+  right: calc(var(--station-w) + 4px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 50%, transparent) 6%, color-mix(in srgb, var(--ink) 50%, transparent) 94%, transparent);
+}
 @keyframes tramSway {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-0.6px) rotate(-0.4deg); }
@@ -1392,7 +1410,8 @@ details.derived > summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tram3d-wrap, .rails-done { transition: none; }
   .tram3d-body, .station3d { animation: none; }
-  .tram3d-spark, .tile-burst { display: none; }
+  .tram3d-spark { animation: none; }
+  .tile-burst { display: none; }
 }
 
 /* Leçon d'entraînement libre (accueil) : même relief que la carte Conversations, en violet. */
