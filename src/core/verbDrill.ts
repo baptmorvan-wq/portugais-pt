@@ -181,6 +181,15 @@ export function gradeForSpeed(ms: number, mode: 'oral' | 'ecrit', firstTry = tru
   return ms <= WRITTEN_FAST_MS ? Rating.Easy : ms <= WRITTEN_SLOW_MS ? Rating.Good : Rating.Hard
 }
 export const ORAL_SLOW_MS = 6000
+
+/**
+ * Réponse « rapide » (maîtrise) : dite en 3 s à l'oral après la consigne. Les autres modes ont leur propre
+ * seuil, car le temps mesuré n'est pas le même (taper ; question entendue puis micro ; choisir).
+ */
+export const FAST_MS: Record<string, number> = { oral: 3000, ecrit: 5000, micro: 6000, choix: 4000, auto: 6000 }
+export function isFast(mode: string, ms: number | undefined): boolean {
+  return !!ms && ms > 0 && ms <= (FAST_MS[mode] ?? 3000)
+}
 export const WRITTEN_FAST_MS = 5000
 export const WRITTEN_SLOW_MS = 10000
 

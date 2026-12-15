@@ -84,11 +84,24 @@ export function unitCardIds(u: VerbUnit, data: VerbData): string[] {
 
 export type CellState = 'vide' | 'ouvert' | 'acquis' | 'solide'
 
-/** Acquis : réussi au moins deux fois, la dernière juste. Solide : en plus, retenu pour 3 semaines. */
+/**
+ * Acquis : juste sur deux jours différents, et la dernière bonne réponse rapide (≤ 3 s à l'oral).
+ * Juste mais lent reste « ouvert » : c'est la vitesse qui montre l'automatisme.
+ * Solide : acquis et retenu pour 3 semaines (FSRS). Une erreur fait redescendre.
+ * Cartes d'avant la livraison 3 (sans jours ni vitesse) : réussies deux fois, la dernière juste.
+ */
 export function cardState(c: CardRecord | undefined): CellState {
   if (!c) return 'vide'
-  if (c.correct >= 2 && c.lastCorrect !== false) return c.fsrs.stability >= 21 ? 'solide' : 'acquis'
-  return 'ouvert'
+  if (c.lastCorrect === false) return 'ouvert'
+  const acquired = c.okDays ? c.okDays.length >= 2 && !!c.fast : c.correct >= 2
+  if (!acquired) return 'ouvert'
+  return c.fsrs.stability >= 21 ? 'solide' : 'acquis'
+}
+
+/** Toutes les formes déjà travaillées de ce groupe ont été dites vite la dernière fois. */
+export function groupFast(ids: string[], cards: Map<string, CardRecord>): boolean {
+  const have = ids.map((id) => cards.get(id)).filter((c): c is CardRecord => !!c)
+  return have.length > 0 && have.every((c) => c.fast && c.lastCorrect !== false)
 }
 
 const RANK: CellState[] = ['vide', 'ouvert', 'acquis', 'solide']
@@ -129,7 +142,7 @@ export interface NextUnit {
 }
 
 /** La prochaine unité à découvrir, dans l'ordre (les unités « plus tard » ne sont pas proposées). */
-export function nextUnit(data: VerbData, cards: Map<string, CardRecord>): NextUnit | null {
+export function nextUnit(data: VerbData, cards: Map<string, CardRecord>, now = new Date()): NextUnit | null {
   const us = units(data)
   const open = openUnits(data, cards)
   const i = us.findIndex((u) => !u.later && !open.has(u.id))
@@ -137,7 +150,46 @@ export function nextUnit(data: VerbData, cards: Map<string, CardRecord>): NextUn
   const prev = [...us.slice(0, i)].reverse().find((u) => open.has(u.id))
   if (!prev) return { unit: us[i], ready: true }
   const { seen, acquired } = unitProgress(prev, data, cards)
-  return { unit: us[i], ready: seen >= 3 && acquired / seen >= 0.6 }
+  // Maîtrisée : 80 % de ses formes acquises (justes et rapides). Sinon, au bout de 7 jours quand même.
+  const since = unitOpenedAt(prev, data, cards)
+  const week = since !== null && now.getTime() - since >= 7 * 864e5
+  return { unit: us[i], ready: (seen >= 3 && acquired / seen >= MASTERED) || week }
+}
+
+/** Part des formes acquises pour qu'une unité compte comme maîtrisée. */
+export const MASTERED = 0.8
+
+/** Date d'ouverture d'une unité : sa première carte. */
+export function unitOpenedAt(u: VerbUnit, data: VerbData, cards: Map<string, CardRecord>): number | null {
+  let min: number | null = null
+  for (const id of unitCardIds(u, data)) {
+    const c = cards.get(id)
+    if (!c) continue
+    const t = new Date(c.introducedAt).getTime()
+    if (min === null || t < min) min = t
+  }
+  return min
+}
+
+export type TrapCell = [string, string, number]
+
+/** Paires pièges prêtes : chaque forme déjà réussie seule au moins une fois. */
+export function readyTraps(data: VerbData, cards: Map<string, CardRecord>): [TrapCell, TrapCell][] {
+  const traps = (data as VerbData & { traps?: [TrapCell, TrapCell][] }).traps ?? []
+  const ok = ([inf, t, p]: TrapCell) => {
+    const v = data.verbs[inf]
+    if (!v) return false
+    const { id } = cellCard(v, t, p, data)
+    return (cards.get(id)?.correct ?? 0) > 0
+  }
+  return traps.filter(([a, b]) => ok(a) && ok(b))
+}
+
+/** Identifiant de carte d'une case (même règle que la section Verbes). */
+function cellCard(v: VerbEntry, tense: string, person: number, data: VerbData): { id: string } {
+  const t = data.tenses.indexOf(tense)
+  if (isIrregularCell(v, tense, person)) return { id: `vb:${v.inf}:${t}:${person}` }
+  return { id: `vp:${v.group}:${t}:${person}` }
 }
 
 /** Tous les verbes des unités ouvertes (les irréguliers de la branche, même pas encore appris comme mots). */

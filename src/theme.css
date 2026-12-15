@@ -2471,3 +2471,12 @@ select {
 .vq-retry-said { font-size: 18px; font-weight: 600; }
 .vq-wrong { background: var(--coral-soft); color: var(--coral-deep); border-radius: 6px; padding: 0 3px; text-decoration: underline wavy; text-underline-offset: 3px; }
 .why-rule b { color: var(--ink); }
+/* Livraison 3 : vitesse (forme dite en 3 s) et paires pièges. */
+.cg-cell { position: relative; }
+.cg-cell.fast::after { content: ''; position: absolute; top: 3px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 1.5px var(--surface); }
+.cg-dot.fast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
+.cg-speed { display: flex; align-items: center; gap: 6px; margin: -2px 0 10px; color: var(--ink-2); }
+.cg-speed .ic { width: 18px; height: 18px; }
+.trap-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trap-choices .choice { font-size: 22px; font-weight: 800; text-align: center; justify-content: center; }
+.drill-blank .blank.filled { color: var(--mint-ink); font-weight: 800; }
