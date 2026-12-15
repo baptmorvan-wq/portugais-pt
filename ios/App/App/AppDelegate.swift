@@ -142,6 +142,14 @@ private let patterns: [String: (taps: [Tap], swells: [Swell])] = [
     // Objectif du jour atteint : élan rapide, accord plein, puis scintillements.
     "goal": ([Tap(t: 0.1, i: 0.6, s: 0.4), Tap(t: 0.2, i: 1.0, s: 0.5), Tap(t: 0.38, i: 0.5, s: 0.95), Tap(t: 0.5, i: 0.35, s: 1.0)],
              [Swell(t: 0.0, d: 0.2, i: 0.55, s: 0.35, shape: .rise), Swell(t: 0.2, d: 0.7, i: 0.7, s: 0.2)]),
+    // Série prolongée (calée sur public/sfx/streak.mp3 et StreakCelebration.tsx) : la mèche couve
+    // (tapes qui accélèrent sur un souffle qui monte), la flamme prend à 0,7 s (coup plein + grondement
+    // chaud qui s'éteint), le chiffre roule (0,82 s), le jour se coche dans la semaine (1,05 s).
+    "streak": ([Tap(t: 0.06, i: 0.25, s: 0.3), Tap(t: 0.22, i: 0.32, s: 0.32), Tap(t: 0.35, i: 0.4, s: 0.34),
+                Tap(t: 0.45, i: 0.48, s: 0.36), Tap(t: 0.53, i: 0.56, s: 0.38), Tap(t: 0.59, i: 0.64, s: 0.4),
+                Tap(t: 0.645, i: 0.72, s: 0.42), Tap(t: 0.7, i: 1.0, s: 0.5),
+                Tap(t: 0.82, i: 0.6, s: 0.85), Tap(t: 1.05, i: 0.75, s: 0.7), Tap(t: 1.15, i: 0.35, s: 1.0)],
+               [Swell(t: 0.0, d: 0.7, i: 0.4, s: 0.25, shape: .rise), Swell(t: 0.7, d: 0.9, i: 0.7, s: 0.15)]),
 ]
 
 @objc(FalaHapticsPlugin)
@@ -223,7 +231,7 @@ public class FalaHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
         switch name {
         case "wrong": UINotificationFeedbackGenerator().notificationOccurred(.error)
         case "mismatch": UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-        case "complete", "goal", "combo": UINotificationFeedbackGenerator().notificationOccurred(.success)
+        case "complete", "goal", "combo", "streak": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "tap", "next": UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
         default: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { bigNumber, playStep, playUntilDone, skipTriage } from './helpers'
+import { backHome, bigNumber, playStep, playUntilDone, skipTriage } from './helpers'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -26,6 +26,12 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   expect(kinds.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(5)
   await expect(page.getByRole('heading', { name: 'Leçon terminée !' })).toBeVisible()
   await expect(page.getByText(/5 nouveaux mots · 1re leçon du jour/)).toBeVisible()
+  // Première leçon du jour : la série augmente, son écran passe après « Continuer ».
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
+  const up = page.locator('.streak-up')
+  await expect(up.locator('.su-new')).toHaveText('1')
+  await expect(up.getByText('jour de série')).toBeVisible()
+  await expect(up.locator('.su-day.today .su-dot svg')).toHaveCount(1)
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   expect(await bigNumber(page)).toBe(5)
   await expect(page.locator('.streak.hot')).toContainText('1')
@@ -48,6 +54,12 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   const seen = await playUntilDone(page)
   expect(seen.filter((k) => k === 'intro').length).toBe(0)
   await expect(page.getByText(/5 mots revus · 1re leçon du jour/)).toBeVisible()
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
+  await expect(page.locator('.streak-up .su-new')).toHaveText('2')
+  await expect(page.locator('.streak-up .su-old')).toHaveText('1')
+  await expect(page.getByText('À demain pour le jour 3 !')).toBeVisible()
+  // Les deux jours de la série sont cochés dans la semaine (mercredi 2 et jeudi 3).
+  await expect(page.locator('.streak-up .su-dot svg')).toHaveCount(2)
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
   await expect(page.locator('.streak.hot')).toContainText('2')
 
@@ -59,7 +71,7 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   await lesson.click()
   const seen2 = await playUntilDone(page)
   expect(seen2.filter((k) => k === 'intro').length).toBeGreaterThanOrEqual(2)
-  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await backHome(page)
   expect(await bigNumber(page)).toBeGreaterThanOrEqual(7)
 })
 
@@ -130,12 +142,13 @@ test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bo
   await playUntilDone(page)
 
   // Rien à réviser ce soir : la leçon suivante reprend les 5 mots (dont 3 à chaud) pour s'entraîner,
-  // plus 4 nouveaux (le soir, un de plus).
+  // plus 4 nouveaux (le soir, un de plus). Première leçon du jour : on passe par l'écran de la série.
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await page.getByRole('button', { name: 'Encore une leçon' }).click()
   await expect(page.locator(".tram-scene")).toBeVisible()
   await playUntilDone(page)
   await expect(page.getByText(/5 mots revus · 4 nouveaux mots · 2e leçon du jour/)).toBeVisible()
-  await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+  await backHome(page)
   expect(await bigNumber(page)).toBe(9)
 
   // Le planning n'a pas bougé : les 9 mots sont à revoir le lendemain (au plus 8 par leçon).

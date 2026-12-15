@@ -2255,6 +2255,154 @@ select {
 .session-count { flex: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tutor-slot { display: inline-flex; justify-content: center; min-width: 58px; }
 
+/* ---------- Série prolongée (StreakCelebration.tsx) : la flamme s'allume à 0,7 s ---------- */
+.streak-up {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 24px) 24px calc(var(--safe-bottom) + 20px);
+  background: var(--bg);
+  overflow: hidden;
+  animation: suIn 220ms var(--ease) both;
+}
+.streak-up::before {
+  /* lueur chaude qui envahit le fond quand la flamme prend */
+  content: '';
+  position: absolute;
+  left: 50%; top: 30%;
+  width: 760px; height: 760px;
+  margin: -380px 0 0 -380px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sun) 34%, transparent), color-mix(in srgb, var(--coral) 10%, transparent) 55%, transparent);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 900ms var(--ease), transform 1200ms var(--ease);
+  pointer-events: none;
+}
+.streak-up.lit::before { opacity: 1; transform: scale(1); }
+@keyframes suIn { from { opacity: 0; } }
+.su-stage {
+  position: relative;
+  width: 220px; height: 220px;
+  margin-top: auto;
+  display: grid;
+  place-items: center;
+}
+.su-flame { position: relative; width: 150px; height: 150px; animation: suGather 700ms cubic-bezier(0.5, 0, 0.75, 0) both; }
+.su-flame .drawn { position: absolute; inset: 0; }
+.su-flame .drawn.off { opacity: 0.5; transition: opacity 160ms; }
+.su-on { opacity: 0; transform: scale(0.85); }
+.lit .su-flame { animation: suIgnite 650ms var(--spring) both; }
+.lit .su-off { opacity: 0 !important; }
+.lit .su-on { opacity: 1; transform: none; transition: opacity 120ms, transform 500ms var(--spring); }
+/* La flamme se ramasse et s'étire vers le haut avant de prendre, comme une mèche qui couve. */
+@keyframes suGather {
+  0% { transform: scale(0.7); }
+  25% { transform: scale(1); }
+  100% { transform: scale(0.88, 0.95) translateY(4px); }
+}
+@keyframes suIgnite {
+  0% { transform: scale(0.88, 0.95) translateY(4px); }
+  35% { transform: scale(1.22, 1.28) translateY(-8px); }
+  100% { transform: none; }
+}
+.su-halo, .su-burst {
+  position: absolute;
+  left: 50%; top: 56%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.su-halo {
+  width: 210px; height: 210px; margin: -105px 0 0 -105px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sun) 55%, transparent), color-mix(in srgb, var(--coral) 22%, transparent) 60%, transparent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 400ms var(--ease), transform 700ms var(--spring);
+}
+.lit .su-halo { opacity: 1; transform: scale(1); animation: suBreath 2.4s 0.8s ease-in-out infinite; }
+@keyframes suBreath { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.09); opacity: 0.75; } }
+/* Anneau de chaleur, une seule fois, au moment de l'allumage */
+.su-burst {
+  width: 160px; height: 160px; margin: -80px 0 0 -80px;
+  border: 3px solid var(--sun);
+  opacity: 0;
+}
+.lit .su-burst { animation: suBurst 750ms var(--ease) both; }
+@keyframes suBurst { 0% { opacity: 0.9; transform: scale(0.5); } 100% { opacity: 0; transform: scale(1.9); border-width: 1px; } }
+/* Braises : quelques points chauds qui montent et s'éteignent, en continu */
+.su-embers { position: absolute; inset: 0; pointer-events: none; }
+.su-embers i {
+  position: absolute;
+  left: calc(34% + var(--i) * 5.5%);
+  bottom: 30%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 6px var(--sun);
+  opacity: 0;
+}
+.su-embers i:nth-child(even) { background: var(--coral); width: 4px; height: 4px; }
+.lit .su-embers i { animation: suEmber calc(1.9s + var(--i) * 0.23s) calc(0.15s + var(--i) * 0.31s) ease-out infinite; }
+@keyframes suEmber {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc((var(--i) - 3) * 6px), -120px) scale(0.3); }
+}
+/* Compteur : l'ancien jour monte et s'efface, le nouveau arrive par en dessous */
+.su-count {
+  position: relative;
+  height: 84px;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 76px;
+  line-height: 84px;
+  font-weight: 700;
+  color: var(--coral);
+  font-variant-numeric: tabular-nums;
+}
+.su-roll { display: grid; }
+.su-roll > span { grid-area: 1 / 1; text-align: center; transition: transform 520ms var(--spring) 120ms, opacity 260ms 120ms; }
+.su-old { color: var(--ink-2); opacity: 0.55; }
+.su-new { transform: translateY(100%); opacity: 0; }
+.lit .su-old { transform: translateY(-100%); opacity: 0; }
+.lit .su-new { transform: none; opacity: 1; }
+.su-label { font-size: 22px; font-weight: 650; color: var(--coral); margin-top: -2px; }
+/* Semaine : aujourd'hui se coche juste après l'allumage */
+.su-week {
+  display: flex;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 14px 14px 12px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--line);
+}
+.su-day { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 34px; }
+.su-dl { font-size: 14px; font-weight: 650; color: var(--ink-2); }
+.su-day.today .su-dl { color: var(--coral); }
+.su-dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-2);
+}
+.su-day.later .su-dot { background: none; border: 2px dashed var(--line); }
+.su-day.done .su-dot, .su-day.today .su-dot { background: var(--coral); box-shadow: 0 2px 0 var(--coral-deep); }
+.su-dot svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.su-day.today .su-dot { background: var(--surface-2); box-shadow: none; transition: background 200ms 350ms, box-shadow 200ms 350ms; }
+.su-day.today .su-dot svg path { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset 300ms var(--ease) 480ms; }
+.lit .su-day.today .su-dot { background: var(--coral); box-shadow: 0 2px 0 var(--coral-deep); animation: suTick 420ms var(--spring) 350ms both; }
+.lit .su-day.today .su-dot svg path { stroke-dashoffset: 0; }
+@keyframes suTick { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: none; } }
+.su-next { margin: 18px 0 0; font-weight: 600; color: var(--ink-2); text-align: center; opacity: 0; transition: opacity 400ms 700ms; }
+.su-actions { width: 100%; max-width: 420px; margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateY(10px); transition: opacity 400ms var(--ease) 800ms, transform 400ms var(--ease) 800ms; }
+.lit .su-next, .lit .su-actions { opacity: 1; transform: none; }
+.su-actions .btn { margin: 0; }
+/* Animations coupées : état final tout de suite */
+.streak-up.still, .streak-up.still * { animation: none !important; transition: none !important; }
 /* Astuce mnémotechnique de Sardi (mots difficiles) */
 .mnemo { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 4px; padding: 8px 12px 6px 6px; border-radius: 16px; background: var(--blue-soft); color: var(--ink); text-align: left; }
 .mnemo .sardi { flex: none; margin-top: -2px; }

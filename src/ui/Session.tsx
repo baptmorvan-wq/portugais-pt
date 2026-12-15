@@ -24,7 +24,7 @@ import { imageOf, trapOf } from '../core/images'
 import type { ExerciseType, Item } from '../core/types'
 import type { FlashQ } from '../core/lessonVerbs'
 import type { CardRecord, Mastery } from '../core/srs'
-import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, undoAnswer, type AnswerUndo } from '../data/repo'
+import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, streakWeek, undoAnswer, type AnswerUndo } from '../data/repo'
 import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
 import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
 import { recordVerbAnswer } from './slips'
@@ -41,6 +41,7 @@ import { Lottie, preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
 import { Drawn } from './Drawn'
+import { StreakCelebration } from './StreakCelebration'
 import { hintLevel, hintPoints } from '../core/hint'
 
 interface Props {
@@ -478,6 +479,11 @@ function DoneScreen({
   const [lessonsToday, setLessonsToday] = useState(0)
   const [goalDone, setGoalDone] = useState(false)
   const [newLeft, setNewLeft] = useState(0)
+  // Première leçon du jour : la série vient d'augmenter, son écran passe après celui-ci (« Continuer »).
+  const [streakUp, setStreakUp] = useState<{ streak: number; week: boolean[] } | null>(null)
+  const [showStreak, setShowStreak] = useState(false)
+  // Le bouton du bas attend de savoir si la série a augmenté (pas de « Retour » qui se change en « Continuer »).
+  const [ready, setReady] = useState(!(state.practice || state.lesson))
   useEffect(() => {
     newWordsLeft(catalog).then(setNewLeft).catch(() => undefined)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -514,8 +520,11 @@ function DoneScreen({
           setGoalDone(st.goal.done)
           clearTimeout(late)
           end(st.goal.done)
+          if (st.lessonsToday === 1 && st.streak > 0)
+            return streakWeek().then((week) => setStreakUp({ streak: st.streak, week }))
         })
         .catch(() => end(false))
+        .finally(() => setReady(true))
     } else {
       if (settings.sound) sfx.complete()
       if (settings.haptics) haptic('complete')
@@ -629,7 +638,7 @@ function DoneScreen({
             <b>Objectif du jour atteint.</b> Les prochaines leçons sont de l’entraînement, sans nouveaux mots.
           </div>
         )}
-        {(state.practice || state.lesson) && (
+        {(state.practice || state.lesson) && ready && !streakUp && (
           <button className="btn block cta" style={{ marginTop: 16 }} onClick={onStartLesson}>
             Encore une leçon
           </button>
@@ -646,12 +655,19 @@ function DoneScreen({
           </div>
         </div>
         )}
-        <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-          <button className="btn ghost block" onClick={onExit}>
-            Retour à l’accueil
-          </button>
+        <div style={{ marginTop: 'auto', paddingTop: 16, minHeight: 64 }}>
+          {!ready ? null : streakUp ? (
+            <button className="btn block cta" onClick={() => setShowStreak(true)}>
+              Continuer
+            </button>
+          ) : (
+            <button className="btn ghost block" onClick={onExit}>
+              Retour à l’accueil
+            </button>
+          )}
         </div>
       </div>
+      {showStreak && streakUp && <StreakCelebration streak={streakUp.streak} week={streakUp.week} onMore={onStartLesson} onExit={onExit} />}
     </div>
   )
 }

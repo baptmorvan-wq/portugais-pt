@@ -142,7 +142,7 @@ export function preloadAllSounds() {
   PAIR_SOUNDS.forEach((s) => void loadSample('pair-' + s.id))
 }
 
-const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'almost', 'combo', 'complete', 'tap', 'next', 'new-word', 'goal']
+const files = () => ['success-' + choice.success, 'pair-' + choice.pair, 'wrong', 'almost', 'combo', 'complete', 'tap', 'next', 'new-word', 'goal', 'streak']
 function preload() {
   files().forEach((f) => void loadSample(f))
 }
@@ -303,6 +303,10 @@ export const sfx = {
   goal() {
     sample('goal', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.14)), 0.85)
   },
+  /** Série prolongée : souffle qui monte puis étincelle quand la flamme s'allume (0,7 s). */
+  streak() {
+    sample('streak', () => [392, 523, 659, 1047].forEach((f, i) => tone(f, 0.45 + i * 0.08, 0.3, 'triangle', 0.13)), 0.85)
+  },
   tap() {
     sample('tap', () => tone(660, 0, 0.05, 'sine', 0.06), 0.5)
   },
@@ -336,7 +340,7 @@ export function vibrationSupported(): boolean {
 }
 
 /** Motifs de vibration de Fala, dessinés sur mesure dans l'app iPhone (ios/App/App/AppDelegate.swift). */
-export type HapticName = 'correct' | 'almost' | 'wrong' | 'mismatch' | 'next' | 'tap' | 'pair' | 'combo' | 'complete' | 'goal' | 'newword'
+export type HapticName = 'correct' | 'almost' | 'wrong' | 'mismatch' | 'next' | 'tap' | 'pair' | 'combo' | 'complete' | 'goal' | 'newword' | 'streak'
 
 const FalaHaptics = registerPlugin<{ play(o: { name: HapticName }): Promise<void> }>('FalaHaptics')
 
@@ -351,7 +355,7 @@ export function haptic(name: HapticName) {
     void FalaHaptics.play({ name }).catch(() => {
       // App plus ancienne sans motifs sur mesure : vibrations standard d'iOS.
       const p = name === 'wrong' ? Haptics.notification({ type: NotificationType.Error })
-        : name === 'complete' || name === 'goal' || name === 'combo' ? Haptics.notification({ type: NotificationType.Success })
+        : name === 'complete' || name === 'goal' || name === 'combo' || name === 'streak' ? Haptics.notification({ type: NotificationType.Success })
         : Haptics.impact({ style: ImpactStyle.Light })
       void p.catch(() => undefined)
     })
@@ -360,6 +364,7 @@ export function haptic(name: HapticName) {
   if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
   const web: Record<HapticName, number | number[]> = {
     correct: 30, almost: [25, 200, 15], wrong: [60, 40, 60], mismatch: 50, next: 10, tap: 8, pair: 20, combo: [20, 150, 25, 150, 30, 150, 40], complete: [20, 230, 20, 230, 20, 230, 120], goal: [30, 90, 150], newword: [15, 110, 35],
+    streak: [8, 120, 10, 90, 12, 70, 14, 50, 16, 40, 18, 30, 160, 80, 25, 190, 30],
   }
   navigator.vibrate(web[name])
 }
