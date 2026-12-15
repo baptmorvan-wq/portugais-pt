@@ -569,6 +569,8 @@ export interface Settings {
   soundPick?: string
   /** Nombre maximum de nouveaux mots par jour (comme Anki : la charge de révisions suit ce rythme). */
   newPerDay: number
+  /** Mode jour (clair), nuit (sombre) ou automatique comme l'iPhone. Absent : on garde celui du téléphone. */
+  theme?: 'auto' | 'light' | 'dark'
 }
 
 export const DEFAULT_SETTINGS: Settings = {
