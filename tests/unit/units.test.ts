@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { setVerbs, type VerbData } from '../../src/core/verbs'
 import { allUnits, cardAllowed, cellCardIds, gridGroups, groupState, nextUnit, openUnits, unitCardIds, unitOfCard } from '../../src/core/units'
-import { cardIdFor, pickDrill } from '../../src/core/verbDrill'
+import { cardIdFor, pickDrill, retestOf } from '../../src/core/verbDrill'
+import { phrasesFor } from '../../src/core/verbs'
 import { newCardRecord, type CardRecord } from '../../src/core/srs'
 import { mulberry32 } from '../../src/core/rng'
 
@@ -66,5 +67,33 @@ describe('branche Conjugaison : unités', () => {
     const placed = g.flatMap((x) => x.verbs)
     expect(new Set(placed).size).toBe(placed.length)
     for (const v of ['fazer', 'pôr', 'poder', 'sentir', 'ler', 'conduzir']) expect(placed).toContain(v)
+  })
+})
+
+describe('livraison 2 : reprise dans la séance, formes déjà sues, ratées d’abord', () => {
+  it('une forme ratée revient dans une autre phrase, une seule fois', () => {
+    const items = pickDrill(data, ['fazer'], [PS], new Map(), 50, mulberry32(4))
+    const it0 = items.find((i) => i.phrase && phrasesFor(V.fazer, i.tense, i.person).length > 1)!
+    for (let k = 0; k < 10; k++) {
+      const r = retestOf(it0, data, mulberry32(k))!
+      expect(r.again).toBe(true)
+      expect(r.cardId).toBe(it0.cardId)
+      expect(r.phrase!.pt).not.toBe(it0.phrase!.pt)
+      expect(retestOf(r, data, mulberry32(k))).toBeNull()
+    }
+  })
+  it('« seen » = déjà réussie ; les cartes ratées passent avant les autres révisions', () => {
+    const past = new Date(Date.now() - 864e5)
+    const due = (id: string, lastCorrect: boolean): CardRecord => {
+      const r = rec(id, 1)
+      return { ...r, lastCorrect, learnedAt: past, fsrs: { ...r.fsrs, due: past } }
+    }
+    const ids = [0, 1, 2, 3, 4].map((p) => cardIdFor(V.fazer, PS, p, data).id)
+    const cards = map(due(ids[0], true), due(ids[1], true), due(ids[2], false))
+    const first = pickDrill(data, ['fazer'], [PS], cards, 1, mulberry32(2))
+    expect(first[0].cardId).toBe(ids[2])
+    expect(first[0].seen).toBe(true)
+    const fresh = pickDrill(data, ['fazer'], [PS], new Map(), 5, mulberry32(2))
+    expect(fresh.every((i) => !i.seen)).toBe(true)
   })
 })

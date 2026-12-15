@@ -24,6 +24,30 @@ import { Drawn } from './Drawn'
 import { TutorButton } from './Tutor'
 import { Rich } from './Rich'
 import { Sardi } from './Sardi'
+import { unitOfCard } from '../core/units'
+import type { SlipKind } from '../core/verbSlips'
+
+/** Nombre de fois où l'élève a dit « Je l'ai bien dit » (la dictée ou Sardi s'étaient trompés). */
+export const BIEN_DIT_KEY = 'fala.bienDit'
+
+const SLIP_LABEL: Record<SlipKind, string> = {
+  temps: 'Bon verbe, mais pas le bon moment.',
+  personne: 'Bon moment, mais pas la bonne personne.',
+  forme: 'Cette forme n’existe pas : verbe irrégulier.',
+}
+
+/** Ma phrase, avec la forme fautive surlignée. */
+function Marked({ text, wrong }: { text: string; wrong: string }) {
+  const i = wrong ? text.toLowerCase().indexOf(wrong.toLowerCase()) : -1
+  if (i < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="vq-wrong">{text.slice(i, i + wrong.length)}</mark>
+      {text.slice(i + wrong.length)}
+    </>
+  )
+}
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 
@@ -84,9 +108,16 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const [revealed, setRevealed] = useState(false)
   const [result, setResult] = useState<VerbAnswer | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
+  /** Forme déjà sue mais ratée : ma phrase, la forme fautive, le type d'erreur, puis un 2e essai. */
+  const [retry, setRetry] = useState<{ said: string; wrong: string; label: string } | null>(null)
+  const retried = useRef(false)
   const t0 = useRef(Date.now())
   /** Écoute abandonnée (« Recommencer », « Je ne peux pas parler ») : on ignore son résultat. */
   const dropped = useRef(false)
+  const rule = useMemo(() => {
+    const u = unitOfCard(item.cardId, data)
+    return u && !u.reg ? u : null
+  }, [item.cardId, data])
   const choices = useMemo(() => formChoices(item, v, mulberry32(item.cardId.length * 977 + item.person)), [item, v])
   const [before, after] = useMemo(() => {
     const i = ph.a!.indexOf(ph.ans)
@@ -111,7 +142,9 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   /** Aide reçue : la réponse ne peut plus valoir « Bien » (conjugaison vue : à revoir bientôt). */
   const capGrade = (g: Grade): Grade => {
     const h = helpRef.current
-    return h >= 3 ? Rating.Again : h >= 2 && g === Rating.Good ? Rating.Hard : g
+    if (h >= 3) return Rating.Again
+    // Aide ou 2e essai : juste, mais pas « Bien ».
+    return (h >= 2 || retried.current) && g === Rating.Good ? Rating.Hard : g
   }
 
   // Une minute au plus : la réponse s'affiche, sans jamais couper le micro ni Sardi qui juge.
@@ -206,8 +239,20 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       // Où est la faute ? Un verbe mal conjugué compte contre ce verbe et ce temps ; une faute
       // de vocabulaire ou d'article ne pénalise pas la forme travaillée.
       const slips = resolveSlips(verdict.verbs, data)
-      const otherForm = !usedForm && !!heardOtherForm(transcripts, v, ph.ans)
-      const onTarget = otherForm || slips.some((s) => s.inf === item.inf)
+      const other = usedForm ? null : heardOtherForm(transcripts, v, ph.ans)
+      const otherForm = !!other
+      const mine = slips.find((s) => s.inf === item.inf)
+      const onTarget = otherForm || !!mine
+      // Forme déjà réussie avant : on montre où est la faute et son type, et on laisse un 2e essai.
+      if (onTarget && item.seen && !retried.current) {
+        retried.current = true
+        const d = other ? diagnose(other, item, v, data) : null
+        const label = mine ? SLIP_LABEL[mine.kind] : d && !d.ok ? d.hint : 'Regarde bien le verbe.'
+        setOwn(null)
+        setHint(null)
+        setRetry({ said, wrong: mine?.said ?? other ?? '', label })
+        return
+      }
       const card: CardResult | null = onTarget
         ? { grade: Rating.Again, ok: false }
         : usedForm
@@ -250,6 +295,13 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     setDraft(null)
     setHint(null)
     setMode('choice')
+  }
+
+  /** La dictée (ou Sardi) s'est trompée : la réponse compte juste, et aucun verbe n'est compté faux. */
+  const bienDit = () => {
+    localStorage.setItem(BIEN_DIT_KEY, String((Number(localStorage.getItem(BIEN_DIT_KEY)) || 0) + 1))
+    const given = retry?.said ?? result?.given
+    onDone({ grade: Rating.Hard, ok: true, ms: result?.ms ?? Date.now() - t0.current, given, mode: 'micro', card: { grade: Rating.Hard, ok: true }, slips: [] })
   }
 
   const question = (
@@ -325,6 +377,19 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
       {!revealed && mode === 'mic' && (
         <>
+          {retry && !listening && !draft && !judging && (
+            <div className="notice info vq-retry" role="status">
+              <div lang="pt-PT" className="vq-retry-said">
+                <Marked text={capitalize(retry.said)} wrong={retry.wrong} />
+              </div>
+              <div className="small">
+                {retry.label} <b>Réessaie.</b>
+              </div>
+              <button className="btn ghost small" onClick={bienDit}>
+                Je l’ai bien dit
+              </button>
+            </div>
+          )}
           {!listening && !judging && !draft && (
             <button className="mic" onClick={listen} aria-label="Répondre au micro">
               <IconMic />
@@ -386,6 +451,19 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           {TEST && (
             <button className="btn ghost small" data-correct="true" onClick={() => finish({ grade: Rating.Good, ok: true, ms: 1000, given: ph.ans, mode: 'micro' })}>
               (test) juste
+            </button>
+          )}
+          {TEST && !retry && (
+            <button
+              className="btn ghost small"
+              onClick={() => {
+                if (item.seen && !retried.current) {
+                  retried.current = true
+                  setRetry({ said: `Eu ${item.inf}.`, wrong: item.inf, label: SLIP_LABEL.forme })
+                } else finish({ grade: Rating.Again, ok: false, ms: 1000, given: `Eu ${item.inf}.`, mode: 'micro', slips: [] })
+              }}
+            >
+              (test) verbe faux
             </button>
           )}
         </>
@@ -468,6 +546,11 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
             {item.inf} · {shortTense(item.tense)}
           </div>
           <MiniRow v={v} tense={item.tense} person={item.person} />
+          {result && !result.ok && rule && (
+            <div className="small muted why-rule" style={{ textAlign: 'center', marginTop: 6 }}>
+              <b>{rule.name}</b> : {rule.rule}
+            </div>
+          )}
           {result?.slips
             ?.filter((s) => !(s.inf === item.inf && s.tense === item.tense && s.person === item.person) && data.verbs[s.inf])
             .slice(0, 2)
@@ -498,6 +581,11 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       {result && (
         <button className="btn block" style={{ marginTop: 12 }} data-correct={TEST ? 'true' : undefined} onClick={() => onDone(result)}>
           Continuer
+        </button>
+      )}
+      {result && !result.ok && result.mode === 'micro' && result.given && (
+        <button className="btn ghost block" style={{ marginTop: 8 }} onClick={bienDit}>
+          Je l’ai bien dit
         </button>
       )}
 

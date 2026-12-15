@@ -105,12 +105,18 @@ test('branche Conjugaison : carte, entraînement en phrases, découverte d’une
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
   const input = page.locator('input[data-answer]')
   const answer = (await input.getAttribute('data-answer'))!
+  const wasSeen = (await input.getAttribute('data-seen')) === 'true'
   await input.fill('zzz')
   await page.getByRole('button', { name: 'Vérifier' }).click()
-  await expect(page.locator('.drill-hint')).toContainText('Réessaie')
-  await input.fill(answer)
-  await page.getByRole('button', { name: 'Vérifier' }).click()
-  await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
+  if (wasSeen) {
+    await expect(page.locator('.drill-hint')).toContainText('Réessaie')
+    await input.fill(answer)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
+  } else {
+    // Forme jamais réussie : le modèle tout de suite, pas d'indice.
+    await expect(page.getByText('Voici la forme. Elle reviendra un peu plus loin.')).toBeVisible()
+  }
   await page.getByRole('button', { name: 'Continuer' }).click()
   await page.getByRole('button', { name: 'Arrêter' }).click()
 
@@ -237,4 +243,75 @@ test('fin de séance : plus de phrases de verbes', async ({ page }) => {
   await playUntilDone(page)
   await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
   await expect(page.getByText('Verbes du jour')).toHaveCount(0)
+})
+
+test('entraînement : forme ratée reprise plus loin, 2e essai si déjà sue, « Je l’ai bien dit »', async ({ page }) => {
+  await page.goto('/')
+  // fazer appris ; son passé déjà réussi une fois (cartes existantes), le présent régulier jamais vu.
+  await learn(page, ['v.fazer', ...[0, 1, 2, 3, 4].map((p) => `vb:fazer:1:${p}`)])
+  await page.reload()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
+  await page.getByRole('button', { name: 'Répondre en écrivant' }).click()
+  await page.getByRole('button', { name: /^S’entraîner/ }).click()
+
+  const counter = page.getByText(/^\d+ \/ \d+$/)
+  const total = async () => Number((await counter.textContent())!.split('/')[1])
+  const before = await total()
+  const input = page.locator('input[data-answer]')
+  const first = (await input.getAttribute('data-answer'))!
+  const seen = (await input.getAttribute('data-seen')) === 'true'
+  await input.fill('zzz')
+  await page.getByRole('button', { name: 'Vérifier' }).click()
+  if (seen) {
+    // Déjà sue : un indice, on réessaie.
+    await expect(page.locator('.drill-hint')).toContainText('Réessaie')
+    await input.fill('zzz')
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+  } else {
+    // Jamais sue : le modèle tout de suite.
+    await expect(page.getByText('Voici la forme. Elle reviendra un peu plus loin.')).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  // La forme ratée revient plus loin dans la manche.
+  await expect.poll(total).toBe(before + 1)
+  const later: string[] = []
+  const back = page.getByRole('button', { name: 'Retour aux verbes' })
+  while (!(await back.isVisible().catch(() => false))) {
+    const ans = (await input.getAttribute('data-answer'))!
+    later.push(ans)
+    await input.fill(ans)
+    await page.getByRole('button', { name: 'Vérifier' }).click()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+    await expect(input.or(back)).toBeVisible()
+  }
+  expect(later.some((a) => a.split(' ').some((w) => first.split(' ').includes(w) && w !== 'eu'))).toBe(true)
+  await expect(page.getByRole('heading', { name: 'Manche finie' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Encore une' })).toBeVisible()
+  await back.click()
+
+  // Oral : une question « Réponds » ratée ; « Je l'ai bien dit » la compte juste.
+  await page.getByRole('button', { name: 'Répondre à voix haute' }).click()
+  await page.getByRole('button', { name: /^S’entraîner/ }).click()
+  const again = page.getByRole('button', { name: 'Encore une', exact: true })
+  for (let k = 0; k < 40 && !(await page.locator('.vq').isVisible().catch(() => false)); k++) {
+    await expect(page.locator('.vq').or(page.getByRole('button', { name: 'Voir la réponse' })).or(again)).toBeVisible()
+    if (await page.locator('.vq').isVisible()) break
+    if (await again.isVisible()) {
+      await again.click()
+      continue
+    }
+    await page.getByRole('button', { name: 'Voir la réponse' }).click()
+    await page.locator('[data-correct="true"]').first().click()
+  }
+  await page.getByRole('button', { name: '(test) verbe faux' }).click()
+  const retry = page.locator('.vq-retry')
+  if (await retry.isVisible()) {
+    await expect(retry.locator('mark.vq-wrong')).toHaveText(/^(fazer|dizer|querer)$/)
+    await expect(retry).toContainText('Réessaie')
+  } else {
+    await expect(page.locator('.vq .notice.err')).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'Je l’ai bien dit' }).click()
+  await expect(page.locator('.vq-retry')).toHaveCount(0)
+  expect(await page.evaluate(() => localStorage.getItem('fala.bienDit'))).toBe('1')
 })

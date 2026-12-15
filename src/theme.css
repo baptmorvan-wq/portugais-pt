@@ -2466,3 +2466,8 @@ select {
 .unit-vs { color: var(--ink-2); font-weight: 800; }
 .unit-rule-text { font-size: 19px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; }
 .unit-fr { margin: 0 0 10px; }
+/* Livraison 2 : 2e essai sur une forme déjà sue, forme fautive surlignée. */
+.vq-retry { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-top: 10px; }
+.vq-retry-said { font-size: 18px; font-weight: 600; }
+.vq-wrong { background: var(--coral-soft); color: var(--coral-deep); border-radius: 6px; padding: 0 3px; text-decoration: underline wavy; text-underline-offset: 3px; }
+.why-rule b { color: var(--ink); }
