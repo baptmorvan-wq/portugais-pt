@@ -1,4 +1,5 @@
 import { TramTrack } from './TramTrack'
+import { prefetchMnemos } from '../platform/mnemo'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   addPending,
@@ -70,6 +71,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   // Mots difficiles au début de la séance, pour annoncer à la fin ceux qui en sont sortis.
   const hardBefore = useRef<Set<string> | null>(null)
+  const [hardSet, setHardSet] = useState<Set<string>>(new Set())
   // Niveau de mémoire au début, pour annoncer les mots passés en long terme.
   const levelBefore = useRef<Map<string, Mastery> | null>(null)
 
@@ -77,6 +79,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     getCards().then(setCards)
     getProgress().then((p) => {
       hardBefore.current = new Set([...p.diff].filter(([, x]) => x.hard).map(([id]) => id))
+      setHardSet(hardBefore.current)
       levelBefore.current = new Map([...p.memory].map(([id, m]) => [id, m.level]))
     })
     preloadAnim('star', 'fire')
@@ -414,7 +417,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
           </div>
         )}
       </div>
-      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} onUndo={!result.correct && !result.selfAssessed && !result.gaveUp ? undoWrong : undefined} chosen={chosenItem(exercise, result.given, catalog.items)} />}
+      {result && exercise && <FeedbackSheet ex={exercise} result={result} onNext={next} onEasy={onEasy} onUndo={!result.correct && !result.selfAssessed && !result.gaveUp ? undoWrong : undefined} chosen={chosenItem(exercise, result.given, catalog.items)} hard={hardSet.has(exercise.item.id)} />}
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">
@@ -536,10 +539,13 @@ function DoneScreen({
     if (hardBefore) {
       getDifficulties().then((d) => {
         const now = (id: string) => !!d.get(id)?.hard
+        const added = [...ids].filter((id) => !hardBefore.has(id) && now(id))
         setHardChange({
           cleared: [...ids].filter((id) => hardBefore.has(id) && !now(id)),
-          added: [...ids].filter((id) => !hardBefore.has(id) && now(id)),
+          added,
         })
+        // Astuces de Sardi préparées dès maintenant : prêtes à la prochaine erreur, même hors ligne.
+        void prefetchMnemos(added.map((id) => catalog.byId.get(id)).filter((x): x is Item => !!x))
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

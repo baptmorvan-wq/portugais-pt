@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { MnemoTip } from './Mnemo'
 import type { Exercise } from '../core/exercises'
 import type { Item } from '../core/types'
 import { compareSpeech, matchAnswer, normalize, type MatchQuality, type SpeechResult } from '../core/text'
@@ -924,7 +925,7 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
     if (l && r && l === r) {
       if (settings.sound) sfx.pair(gone.size)
       if (settings.haptics) haptic('pair')
-    }
+    } else if (settings.haptics) haptic(l && r ? 'mismatch' : 'tap')
   }
   const tapL = (id: string) => {
     if (wrong) return
@@ -1012,9 +1013,12 @@ export function FeedbackSheet({
   onEasy,
   onUndo,
   chosen,
+  hard,
 }: {
   ex: Exercise
   result: Result
+  /** Mot difficile : en cas d'erreur, Sardi propose une astuce pour le retenir. */
+  hard?: boolean
   onNext: () => void
   onEasy?: (id: string, easy: boolean) => void
   /** Efface la réponse fausse (erreur de manip, micro qui a mal compris). */
@@ -1102,6 +1106,7 @@ export function FeedbackSheet({
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
           </div>
         )}
+        {!ok && hard && <MnemoTip key={ex.item.id} item={ex.item} />}
         {(ex.type === 'pt2fr' || ex.type === 'listen') && <OtherSense item={ex.item} />}
         {!ok && ex.type === 'trap' && ex.item.note && (
           <div className={`note faux-ami${result.confident ? ' strong' : ''}`}><Drawn name="warning" className="ic" />{ex.item.note}</div>

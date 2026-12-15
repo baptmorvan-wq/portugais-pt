@@ -2403,3 +2403,10 @@ select {
 .su-actions .btn { margin: 0; }
 /* Animations coupées : état final tout de suite */
 .streak-up.still, .streak-up.still * { animation: none !important; transition: none !important; }
+/* Astuce mnémotechnique de Sardi (mots difficiles) */
+.mnemo { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 4px; padding: 8px 12px 6px 6px; border-radius: 16px; background: var(--blue-soft); color: var(--ink); text-align: left; }
+.mnemo .sardi { flex: none; margin-top: -2px; }
+.mnemo-body { flex: 1; min-width: 0; }
+.mnemo-text { font-size: 15px; line-height: 1.35; }
+.mnemo-text p:last-child { margin-bottom: 2px !important; }
+.mnemo .linkish { display: block; padding: 0; margin: 2px 0 0; text-align: left; min-height: 0; }

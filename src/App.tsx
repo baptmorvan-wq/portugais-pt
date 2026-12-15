@@ -12,7 +12,7 @@ import { setAudioFiles, setPiperFiles, setSlowFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
 import { hideSplash } from './platform/splash'
 import { markDataReady } from './platform/startup'
-import { setSoundChoices, sfx } from './platform/feedback'
+import { haptic, setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
 import { SessionScreen } from './ui/Session'
@@ -35,9 +35,11 @@ export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const soundOn = useRef(settings.sound)
+  const hapticsOn = useRef(settings.haptics)
   useEffect(() => {
     soundOn.current = settings.sound
-  }, [settings.sound])
+    hapticsOn.current = settings.haptics
+  }, [settings.sound, settings.haptics])
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('home')
   const [session, setSessionRaw] = useState<SessionState | null>(null)
@@ -71,7 +73,9 @@ export default function App() {
     // Petit clic sur les boutons principaux (sauf « Continuer », qui a son propre son de passage).
     const tap = (e: Event) => {
       const b = (e.target as Element | null)?.closest?.('button.btn')
-      if (b && !b.hasAttribute('data-nosfx') && !(b as HTMLButtonElement).disabled && soundOn.current) sfx.tap()
+      if (!b || b.hasAttribute('data-nosfx') || (b as HTMLButtonElement).disabled) return
+      if (soundOn.current) sfx.tap()
+      if (hapticsOn.current) haptic('tap')
     }
     window.addEventListener('click', tap, { passive: true })
     const evts = ['pointerdown', 'touchend', 'click'] as const
