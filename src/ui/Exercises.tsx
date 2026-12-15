@@ -924,7 +924,7 @@ export function MatchExercise({ items, onDone }: { items: Item[]; onDone: (error
     if (l && r && l === r) {
       if (settings.sound) sfx.pair(gone.size)
       if (settings.haptics) haptic('pair')
-    }
+    } else if (settings.haptics) haptic(l && r ? 'mismatch' : 'tap')
   }
   const tapL = (id: string) => {
     if (wrong) return

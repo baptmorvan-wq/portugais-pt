@@ -336,12 +336,17 @@ export function vibrationSupported(): boolean {
 }
 
 /** Motifs de vibration de Fala, dessinés sur mesure dans l'app iPhone (ios/App/App/AppDelegate.swift). */
-export type HapticName = 'correct' | 'almost' | 'wrong' | 'next' | 'pair' | 'combo' | 'complete' | 'goal' | 'newword'
+export type HapticName = 'correct' | 'almost' | 'wrong' | 'mismatch' | 'next' | 'tap' | 'pair' | 'combo' | 'complete' | 'goal' | 'newword'
 
 const FalaHaptics = registerPlugin<{ play(o: { name: HapticName }): Promise<void> }>('FalaHaptics')
 
 /** Joue un motif de vibration, en même temps que le son du même moment. */
+let lastHaptic = 0
 export function haptic(name: HapticName) {
+  const now = Date.now()
+  // Le tic d'un bouton ne vient pas brouiller la vibration de la réponse jouée au même toucher.
+  if (name === 'tap' && now - lastHaptic < 80) return
+  if (name !== 'tap') lastHaptic = now
   if (isNativeApp()) {
     void FalaHaptics.play({ name }).catch(() => {
       // App plus ancienne sans motifs sur mesure : vibrations standard d'iOS.
@@ -354,7 +359,7 @@ export function haptic(name: HapticName) {
   }
   if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
   const web: Record<HapticName, number | number[]> = {
-    correct: 30, almost: [25, 200, 15], wrong: [60, 40, 60], next: 10, pair: 20, combo: [20, 150, 25, 150, 30, 150, 40], complete: [20, 230, 20, 230, 20, 230, 120], goal: [30, 90, 150], newword: [15, 110, 35],
+    correct: 30, almost: [25, 200, 15], wrong: [60, 40, 60], mismatch: 50, next: 10, tap: 8, pair: 20, combo: [20, 150, 25, 150, 30, 150, 40], complete: [20, 230, 20, 230, 20, 230, 120], goal: [30, 90, 150], newword: [15, 110, 35],
   }
   navigator.vibrate(web[name])
 }
