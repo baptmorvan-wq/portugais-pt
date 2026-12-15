@@ -12,6 +12,7 @@ import type { Dialogue } from './core/types'
 import { setAudioFiles, setPiperFiles, setSlowFiles } from './platform/tts'
 import { startOfflineKeeper } from './platform/offline'
 import { hideSplash } from './platform/splash'
+import { onWidgetOpen } from './platform/widget'
 import { markDataReady } from './platform/startup'
 import { haptic, setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
@@ -100,6 +101,21 @@ export default function App() {
   useEffect(() => {
     if (settings.theme) applyTheme(settings.theme)
   }, [settings.theme])
+
+  // Widget « Mots difficiles » touché : mini-révision des mots difficiles qui commence par ce mot.
+  useEffect(() => {
+    if (!catalog) return
+    return onWidgetOpen(async (id) => {
+      const cards = await getCards()
+      const hard = hardIds(await getDifficulties(), cards, catalog)
+      const ids = id && catalog.byId.has(id) ? [id, ...hard.filter((h) => h !== id)] : hard
+      if (!ids.length) return
+      setDialogue(null)
+      setShowProgress(false)
+      setSessionKey((k) => k + 1)
+      setSessionRaw(createReviewSession(ids, [], Date.now(), new Set(hard)))
+    })
+  }, [catalog])
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => {

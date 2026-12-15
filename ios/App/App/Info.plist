@@ -33,6 +33,17 @@
 	<array>
 		<string>arm64</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.baptmorvanwq.fala</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fala</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Fala écoute ta prononciation dans les exercices oraux et ta voix quand tu parles à Sardi.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

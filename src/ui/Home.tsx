@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getStats, loadSession, type Stats } from '../data/repo'
+import { syncWidget } from '../platform/widget'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { Lottie } from './Lottie'
@@ -30,7 +31,10 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const [backupHidden, setBackupHidden] = useState(false)
 
   useEffect(() => {
-    getStats(catalog).then(setStats)
+    getStats(catalog).then((s) => {
+      setStats(s)
+      void syncWidget(catalog, s.hard)
+    })
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
   }, [catalog])
 

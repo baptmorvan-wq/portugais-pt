@@ -9,9 +9,10 @@ public struct CapacitorView: UIViewControllerRepresentable {
     public func updateUIViewController(_ vc: CAPBridgeViewController, context: Context) {}
 }
 
-/// Ajoute les plugins propres à Fala (vibrations sur mesure).
+/// Ajoute les plugins propres à Fala (vibrations sur mesure, widget des mots difficiles).
 class FalaBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(FalaHapticsPlugin())
+        bridge?.registerPluginInstance(FalaWidgetPlugin())
     }
 }

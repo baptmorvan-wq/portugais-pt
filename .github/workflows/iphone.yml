@@ -16,6 +16,7 @@ on:
       - 'ios/**'
       - 'capacitor.config.json'
       - 'src/platform/native.ts'
+      - 'src/platform/widget.ts'
       - '.github/workflows/iphone.yml'
 
 permissions:
@@ -89,6 +90,21 @@ jobs:
             build | tail -n 40
           test -d build/Build/Products/Release-iphoneos/App.app
 
+      # Signature « ad hoc » avec les droits (entitlements) : sans elle, AltStore ne verrait pas le
+      # groupe d'apps que Fala partage avec son widget, et le widget resterait vide. AltStore re-signe
+      # ensuite avec l'identifiant Apple de Baptiste en gardant ces droits.
+      - name: Signer avec les droits du widget
+        run: |
+          APP=build/Build/Products/Release-iphoneos/App.app
+          test -d $APP/PlugIns/FalaWidget.appex
+          if [ -d $APP/Frameworks ]; then
+            for f in $APP/Frameworks/*; do codesign --force --sign - --timestamp=none "$f"; done
+          fi
+          codesign --force --sign - --timestamp=none --entitlements ios/App/FalaWidget/FalaWidget.entitlements $APP/PlugIns/FalaWidget.appex
+          codesign --force --sign - --timestamp=none --entitlements ios/App/App/App.entitlements $APP
+          codesign -d --entitlements - $APP/PlugIns/FalaWidget.appex 2>&1 | grep -q group.io.github.baptmorvanwq.fala
+          codesign -d --entitlements - $APP 2>&1 | grep -q group.io.github.baptmorvanwq.fala
+
       - name: Emballer Fala.ipa
         run: |
           mkdir -p Payload
@@ -109,6 +125,11 @@ jobs:
           plutil -extract CFBundleIdentifier raw $APP/Info.plist
           plutil -extract CFBundleShortVersionString raw $APP/Info.plist
           test -f $APP/Assets.car
+          W=$APP/PlugIns/FalaWidget.appex
+          test -f $W/Assets.car
+          plutil -extract NSExtension.NSExtensionPointIdentifier raw $W/Info.plist | grep -q widgetkit
+          plutil -extract CFBundleIdentifier raw $W/Info.plist
+          plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw $APP/Info.plist | grep -q fala
 
       - uses: actions/upload-artifact@v4
         with:
