@@ -20,6 +20,8 @@ export async function exportJSON(): Promise<string> {
     settings: await db.settings.toArray(),
     custom: await db.custom.toArray(),
     dialogues: await db.dialogues.toArray(),
+    // Astuces de Sardi : chacune a coûté un appel à l'IA, on les garde.
+    mnemos: (await db.meta.toArray()).filter((r) => r.key.startsWith('mnemo:')),
   }
   return JSON.stringify(data)
 }
@@ -56,6 +58,7 @@ export async function importJSON(text: string): Promise<ImportSummary> {
     settings: never[]
     custom: Item[]
     dialogues: never[]
+    mnemos?: { key: string; value: unknown }[]
   }
   await db.transaction('rw', [db.cards, db.logs, db.reviews, db.days, db.settings, db.custom, db.dialogues, db.meta], async () => {
     await Promise.all([db.cards.clear(), db.logs.clear(), db.reviews.clear(), db.days.clear(), db.custom.clear(), db.dialogues.clear(), db.meta.clear()])
@@ -66,6 +69,7 @@ export async function importJSON(text: string): Promise<ImportSummary> {
     if (d.settings?.length) await db.settings.bulkPut(d.settings)
     await db.custom.bulkPut(d.custom ?? [])
     await db.dialogues.bulkPut(d.dialogues ?? [])
+    await db.meta.bulkPut((d.mnemos ?? []).filter((r) => typeof r?.key === 'string' && r.key.startsWith('mnemo:')))
   })
   return { cards: d.cards.length, custom: (d.custom ?? []).length }
 }

@@ -660,3 +660,23 @@ export async function getAnalytics(catalog: Catalog, now = new Date()): Promise<
   const hard = new Set(hardIds(diff, cards, catalog))
   return computeAnalytics(logs, cards, catalog.byId, catalog.items.length, hard, now)
 }
+
+// ---------- Astuces mnémotechniques de Sardi (mots difficiles) ----------
+export interface Mnemo {
+  /** Astuce affichée (la dernière). */
+  text: string
+  /** Astuces déjà proposées pour ce mot, pour ne pas les reproposer. */
+  seen: string[]
+}
+
+export async function getMnemo(id: string): Promise<Mnemo | null> {
+  const row = await db.meta.get(`mnemo:${id}`)
+  return (row?.value as Mnemo | undefined) ?? null
+}
+
+export async function saveMnemo(id: string, text: string): Promise<Mnemo> {
+  const prev = await getMnemo(id)
+  const m: Mnemo = { text, seen: [...(prev?.seen ?? []), text].slice(-6) }
+  await db.meta.put({ key: `mnemo:${id}`, value: m })
+  return m
+}
