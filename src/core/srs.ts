@@ -36,6 +36,10 @@ export interface CardRecord {
    * Pour les niveaux de mémoire, il compte comme appris la veille : ce rappel est déjà le premier.
    */
   known?: boolean
+  /** Cartes de verbes : jours (AAAA-MM-JJ) où la forme a été réussie, les plus récents. */
+  okDays?: string[]
+  /** Cartes de verbes : la dernière bonne réponse était rapide (≤ 3 s à l'oral). */
+  fast?: boolean
 }
 
 export function newCardRecord(id: string, now: Date): CardRecord {

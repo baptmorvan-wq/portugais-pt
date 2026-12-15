@@ -206,6 +206,20 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await expect(page.locator('.flash').getByRole('button', { name: /^Écouter lentement : / })).toBeVisible()
   await page.getByRole('button', { name: /Afficher la phrase/ }).click()
   await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
+  // Avant de répondre, un mot inconnu se touche : son sens, jamais le temps (« fez » → fazer, faire).
+  await expect(page.locator('.flash-tap')).toBeVisible()
+  const before = page.locator('.flash .vq-text .gw')
+  for (let i = 0; i < (await before.count()); i++) {
+    await before.nth(i).click()
+    const pop = page.locator('.flash .gloss-pop')
+    await expect(pop).toBeVisible()
+    await expect(pop).not.toContainText(' : —')
+    await expect(pop).not.toContainText(/présent|passé|imparfait|en cours|futur|quand je/i)
+    await expect(pop.getByRole('button', { name: /Toute la conjugaison/ })).toHaveCount(0)
+    if (i === 1) await page.screenshot({ path: 'test-results/eclair-avant-reponse.png' })
+    await before.nth(i).click()
+  }
+  await expect(page.locator('.flash-tap')).toHaveCount(0)
   await page.locator('.flash [data-correct="true"]').click()
   // On reste sur la question : les mots se touchent pour leur traduction, puis « Continuer ».
   await page.waitForTimeout(1600)
@@ -314,4 +328,25 @@ test('entraînement : forme ratée reprise plus loin, 2e essai si déjà sue, «
   await page.getByRole('button', { name: 'Je l’ai bien dit' }).click()
   await expect(page.locator('.vq-retry')).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('fala.bienDit'))).toBe('1')
+})
+
+test('paires pièges : pus / pude, choisir la forme qui va avec le sens', async ({ page }) => {
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'vb:pôr:1:0', 'vb:poder:1:0'])
+  await page.reload()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
+  await page.getByRole('button', { name: /^Paires pièges/ }).click()
+  await expect(page.locator('.trap-choices .choice')).toHaveCount(2)
+  await expect(page.locator('.trap-choices')).toContainText('pus')
+  await expect(page.locator('.trap-choices')).toContainText('pude')
+  // Une erreur : la bonne forme s'affiche, et la forme compte comme ratée.
+  await page.locator('.trap-choices .choice:not([data-correct])').click()
+  await expect(page.locator('.trap-choices .choice.right')).toBeVisible()
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  for (let k = 0; k < 7; k++) {
+    await page.locator('[data-correct="true"]').click()
+    await page.getByRole('button', { name: 'Continuer' }).click()
+  }
+  await expect(page.getByText('bien distinguées')).toBeVisible()
+  await expect(page.getByText('7 / 8')).toBeVisible()
 })

@@ -1293,6 +1293,116 @@
    "build": []
   }
  ],
+ "traps": [
+  [
+   [
+    "pôr",
+    "Passé (pretérito perfeito)",
+    0
+   ],
+   [
+    "poder",
+    "Passé (pretérito perfeito)",
+    0
+   ]
+  ],
+  [
+   [
+    "pôr",
+    "Passé (pretérito perfeito)",
+    2
+   ],
+   [
+    "poder",
+    "Passé (pretérito perfeito)",
+    2
+   ]
+  ],
+  [
+   [
+    "ver",
+    "Passé (pretérito perfeito)",
+    0
+   ],
+   [
+    "vir",
+    "Passé (pretérito perfeito)",
+    0
+   ]
+  ],
+  [
+   [
+    "ver",
+    "Passé (pretérito perfeito)",
+    2
+   ],
+   [
+    "vir",
+    "Passé (pretérito perfeito)",
+    2
+   ]
+  ],
+  [
+   [
+    "ver",
+    "Passé (pretérito perfeito)",
+    3
+   ],
+   [
+    "vir",
+    "Passé (pretérito perfeito)",
+    3
+   ]
+  ],
+  [
+   [
+    "fazer",
+    "Passé (pretérito perfeito)",
+    0
+   ],
+   [
+    "fazer",
+    "Passé (pretérito perfeito)",
+    2
+   ]
+  ],
+  [
+   [
+    "ter",
+    "Passé (pretérito perfeito)",
+    0
+   ],
+   [
+    "ter",
+    "Passé (pretérito perfeito)",
+    2
+   ]
+  ],
+  [
+   [
+    "estar",
+    "Passé (pretérito perfeito)",
+    0
+   ],
+   [
+    "estar",
+    "Passé (pretérito perfeito)",
+    2
+   ]
+  ],
+  [
+   [
+    "falar",
+    "Présent",
+    3
+   ],
+   [
+    "falar",
+    "Passé (pretérito perfeito)",
+    3
+   ]
+  ]
+ ],
  "tenses": [
   "Présent",
   "Passé (pretérito perfeito)",
