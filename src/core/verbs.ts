@@ -35,6 +35,11 @@ export interface VerbPhrase {
   /** « Réponds » (eu, nós) : question posée à « tu » / « vocês », et la réponse attendue. */
   q?: string
   a?: string
+  /** La question et la réponse balisées ([[repère]], **verbe**), en portugais puis en français. */
+  qc?: string
+  ac?: string
+  qf?: string
+  af?: string
   /** Écoute éclair : la même phrase sans repère de temps (« Ele fez o jantar. »). */
   bare?: string
 }

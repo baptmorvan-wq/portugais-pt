@@ -1,0 +1,4650 @@
+{
+"Agora conheces toda a gente?": {
+"a": "Oui, [[maintenant]], **je connais** tout le monde.",
+"q": "[[Maintenant]], **tu connais** tout le monde ?"
+},
+"Agora gostas de peixe?": {
+"a": "Oui, [[maintenant]], **j’aime** le poisson.",
+"q": "[[Maintenant]], **tu aimes** le poisson ?"
+},
+"Agora mesmo estás a ajudar a vizinha?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’aider** la voisine.",
+"q": "[[Là, maintenant]], **tu es en train d’aider** la voisine ?"
+},
+"Agora mesmo estás a alugar um carro?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de louer** une voiture.",
+"q": "[[Là, maintenant]], **tu es en train de louer** une voiture ?"
+},
+"Agora mesmo estás a aprender palavras novas?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’apprendre** des mots nouveaux.",
+"q": "[[Là, maintenant]], **tu es en train d’apprendre** des mots nouveaux ?"
+},
+"Agora mesmo estás a aproveitar o sol?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de profiter** du soleil.",
+"q": "[[Là, maintenant]], **tu es en train de profiter** du soleil ?"
+},
+"Agora mesmo estás a arranjar a bicicleta?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de réparer** le vélo.",
+"q": "[[Là, maintenant]], **tu es en train de réparer** le vélo ?"
+},
+"Agora mesmo estás a cantar no duche?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de chanter** sous la douche.",
+"q": "[[Là, maintenant]], **tu es en train de chanter** sous la douche ?"
+},
+"Agora mesmo estás a combinar um jantar com amigos?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de prévoir** un dîner entre amis.",
+"q": "[[Là, maintenant]], **tu es en train de prévoir** un dîner entre amis ?"
+},
+"Agora mesmo estás a conduzir até ao trabalho?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de conduire** jusqu’au travail.",
+"q": "[[Là, maintenant]], **tu es en train de conduire** jusqu’au travail ?"
+},
+"Agora mesmo estás a cozinhar para os amigos?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de cuisiner** pour les amis.",
+"q": "[[Là, maintenant]], **tu es en train de cuisiner** pour les amis ?"
+},
+"Agora mesmo estás a dançar a noite toda?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de danser** toute la nuit.",
+"q": "[[Là, maintenant]], **tu es en train de danser** toute la nuit ?"
+},
+"Agora mesmo estás a deixar o carro na garagem?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de laisser** la voiture au garage.",
+"q": "[[Là, maintenant]], **tu es en train de laisser** la voiture au garage ?"
+},
+"Agora mesmo estás a divertir-te imenso?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de m’amuser** énormément.",
+"q": "[[Là, maintenant]], **tu es en train de t’amuser** énormément ?"
+},
+"Agora mesmo estás a dormir bem?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de bien dormir**.",
+"q": "[[Là, maintenant]], **tu es en train de bien dormir** ?"
+},
+"Agora mesmo estás a empurrar a porta?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de pousser** la porte.",
+"q": "[[Là, maintenant]], **tu es en train de pousser** la porte ?"
+},
+"Agora mesmo estás a escrever à avó?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’écrire** à mamie.",
+"q": "[[Là, maintenant]], **tu es en train d’écrire** à mamie ?"
+},
+"Agora mesmo estás a explicar a regra?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’expliquer** la règle.",
+"q": "[[Là, maintenant]], **tu es en train d’expliquer** la règle ?"
+},
+"Agora mesmo estás a jantar fora?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de dîner** dehors.",
+"q": "[[Là, maintenant]], **tu es en train de dîner** dehors ?"
+},
+"Agora mesmo estás a limpar a casa?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de nettoyer** la maison.",
+"q": "[[Là, maintenant]], **tu es en train de nettoyer** la maison ?"
+},
+"Agora mesmo estás a mandar uma mensagem?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’envoyer** un message.",
+"q": "[[Là, maintenant]], **tu es en train d’envoyer** un message ?"
+},
+"Agora mesmo estás a marcar uma mesa?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de réserver** une table.",
+"q": "[[Là, maintenant]], **tu es en train de réserver** une table ?"
+},
+"Agora mesmo estás a passar o fim de semana em Sintra?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de passer** le week-end à Sintra.",
+"q": "[[Là, maintenant]], **tu es en train de passer** le week-end à Sintra ?"
+},
+"Agora mesmo estás a pensar nas férias?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de penser** aux vacances.",
+"q": "[[Là, maintenant]], **tu es en train de penser** aux vacances ?"
+},
+"Agora mesmo estás a procurar casa?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de chercher** un logement.",
+"q": "[[Là, maintenant]], **tu es en train de chercher** un logement ?"
+},
+"Agora mesmo estás a tentar ligar à Ana?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’essayer** d’appeler Ana.",
+"q": "[[Là, maintenant]], **tu es en train d’essayer** d’appeler Ana ?"
+},
+"Agora mesmo estás a trazer o vinho?": {
+"a": "Oui, [[là, maintenant]], **je suis en train d’apporter** le vin.",
+"q": "[[Là, maintenant]], **tu es en train d’apporter** le vin ?"
+},
+"Agora mesmo estás a vender fruta no mercado?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de vendre** des fruits au marché.",
+"q": "[[Là, maintenant]], **tu es en train de vendre** des fruits au marché ?"
+},
+"Agora mesmo estás a vestir um casaco?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de mettre** un manteau.",
+"q": "[[Là, maintenant]], **tu es en train de mettre** un manteau ?"
+},
+"Agora mesmo estás a viajar de comboio?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de voyager** en train.",
+"q": "[[Là, maintenant]], **tu es en train de voyager** en train ?"
+},
+"Agora mesmo estás a voltar tarde para casa?": {
+"a": "Oui, [[là, maintenant]], **je suis en train de rentrer** tard à la maison.",
+"q": "[[Là, maintenant]], **tu es en train de rentrer** tard à la maison ?"
+},
+"Agora mesmo vocês estão a almoçar no escritório?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de déjeuner** au bureau.",
+"q": "[[Là, maintenant]], **vous êtes en train de déjeuner** au bureau ?"
+},
+"Agora mesmo vocês estão a andar a pé?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de marcher**.",
+"q": "[[Là, maintenant]], **vous êtes en train de marcher** ?"
+},
+"Agora mesmo vocês estão a atender o telefone?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de répondre** au téléphone.",
+"q": "[[Là, maintenant]], **vous êtes en train de répondre** au téléphone ?"
+},
+"Agora mesmo vocês estão a beber um café?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de boire** un café.",
+"q": "[[Là, maintenant]], **vous êtes en train de boire** un café ?"
+},
+"Agora mesmo vocês estão a comer sopa?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de manger** de la soupe.",
+"q": "[[Là, maintenant]], **vous êtes en train de manger** de la soupe ?"
+},
+"Agora mesmo vocês estão a comprar pão?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’acheter** du pain.",
+"q": "[[Là, maintenant]], **vous êtes en train d’acheter** du pain ?"
+},
+"Agora mesmo vocês estão a dar uma festa?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de faire** une fête.",
+"q": "[[Là, maintenant]], **vous êtes en train de faire** une fête ?"
+},
+"Agora mesmo vocês estão a dizer a verdade?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de dire** la vérité.",
+"q": "[[Là, maintenant]], **vous êtes en train de dire** la vérité ?"
+},
+"Agora mesmo vocês estão a ensinar francês?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’enseigner** le français.",
+"q": "[[Là, maintenant]], **vous êtes en train d’enseigner** le français ?"
+},
+"Agora mesmo vocês estão a esperar pelo autocarro?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’attendre** le bus.",
+"q": "[[Là, maintenant]], **vous êtes en train d’attendre** le bus ?"
+},
+"Agora mesmo vocês estão a estudar português?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’étudier** le portugais.",
+"q": "[[Là, maintenant]], **vous êtes en train d’étudier** le portugais ?"
+},
+"Agora mesmo vocês estão a falar com a vizinha?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de parler** avec la voisine.",
+"q": "[[Là, maintenant]], **vous êtes en train de parler** avec la voisine ?"
+},
+"Agora mesmo vocês estão a fazer o jantar?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de faire** le dîner.",
+"q": "[[Là, maintenant]], **vous êtes en train de faire** le dîner ?"
+},
+"Agora mesmo vocês estão a ficar em casa?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de rester** à la maison.",
+"q": "[[Là, maintenant]], **vous êtes en train de rester** à la maison ?"
+},
+"Agora mesmo vocês estão a jogar futebol?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de jouer** au foot.",
+"q": "[[Là, maintenant]], **vous êtes en train de jouer** au foot ?"
+},
+"Agora mesmo vocês estão a lavar a loiça?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de faire** la vaisselle.",
+"q": "[[Là, maintenant]], **vous êtes en train de faire** la vaisselle ?"
+},
+"Agora mesmo vocês estão a ler o jornal?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de lire** le journal.",
+"q": "[[Là, maintenant]], **vous êtes en train de lire** le journal ?"
+},
+"Agora mesmo vocês estão a levar o guarda-chuva?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’emporter** le parapluie.",
+"q": "[[Là, maintenant]], **vous êtes en train d’emporter** le parapluie ?"
+},
+"Agora mesmo vocês estão a mostrar a cidade aos amigos?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de montrer** la ville aux amis.",
+"q": "[[Là, maintenant]], **vous êtes en train de montrer** la ville aux amis ?"
+},
+"Agora mesmo vocês estão a nadar no mar?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de nager** dans la mer.",
+"q": "[[Là, maintenant]], **vous êtes en train de nager** dans la mer ?"
+},
+"Agora mesmo vocês estão a ouvir música?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train d’écouter** de la musique.",
+"q": "[[Là, maintenant]], **vous êtes en train d’écouter** de la musique ?"
+},
+"Agora mesmo vocês estão a pedir a conta?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de demander** l’addition.",
+"q": "[[Là, maintenant]], **vous êtes en train de demander** l’addition ?"
+},
+"Agora mesmo vocês estão a perguntar o caminho?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de demander** le chemin.",
+"q": "[[Là, maintenant]], **vous êtes en train de demander** le chemin ?"
+},
+"Agora mesmo vocês estão a puxar a porta?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de tirer** la porte.",
+"q": "[[Là, maintenant]], **vous êtes en train de tirer** la porte ?"
+},
+"Agora mesmo vocês estão a pôr a mesa?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de mettre** la table.",
+"q": "[[Là, maintenant]], **vous êtes en train de mettre** la table ?"
+},
+"Agora mesmo vocês estão a responder à mensagem?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de répondre** au message.",
+"q": "[[Là, maintenant]], **vous êtes en train de répondre** au message ?"
+},
+"Agora mesmo vocês estão a tirar fotografias?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de prendre** des photos.",
+"q": "[[Là, maintenant]], **vous êtes en train de prendre** des photos ?"
+},
+"Agora mesmo vocês estão a tomar um duche?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de prendre** une douche.",
+"q": "[[Là, maintenant]], **vous êtes en train de prendre** une douche ?"
+},
+"Agora mesmo vocês estão a trabalhar em casa?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de travailler** à la maison.",
+"q": "[[Là, maintenant]], **vous êtes en train de travailler** à la maison ?"
+},
+"Agora mesmo vocês estão a ver o jogo?": {
+"a": "Oui, [[là, maintenant]], **nous sommes en train de regarder** le match.",
+"q": "[[Là, maintenant]], **vous êtes en train de regarder** le match ?"
+},
+"Agora precisas de ajuda?": {
+"a": "Oui, [[maintenant]], **j’ai** besoin d’aide.",
+"q": "[[Maintenant]], **tu as** besoin d’aide ?"
+},
+"Agora preferes ficar em casa?": {
+"a": "Oui, [[maintenant]], **je préfère** rester à la maison.",
+"q": "[[Maintenant]], **tu préfères** rester à la maison ?"
+},
+"Agora queres ir à praia?": {
+"a": "Oui, [[maintenant]], **je veux** aller à la plage.",
+"q": "[[Maintenant]], **tu veux** aller à la plage ?"
+},
+"Agora sentes-te cansado?": {
+"a": "Oui, [[maintenant]], **je me sens** fatigué.",
+"q": "[[Maintenant]], **tu te sens** fatigué ?"
+},
+"Agora usas óculos?": {
+"a": "Oui, [[maintenant]], **je porte** des lunettes.",
+"q": "[[Maintenant]], **tu portes** des lunettes ?"
+},
+"Agora vocês estão em casa?": {
+"a": "Oui, [[maintenant]], **nous sommes** à la maison.",
+"q": "[[Maintenant]], **vous êtes** à la maison ?"
+},
+"Agora vocês moram em Lisboa?": {
+"a": "Oui, [[maintenant]], **nous habitons** à Lisbonne.",
+"q": "[[Maintenant]], **vous habitez** à Lisbonne ?"
+},
+"Agora vocês parecem cansados?": {
+"a": "Oui, [[maintenant]], **nous avons** l’air fatigués.",
+"q": "[[Maintenant]], **vous avez** l’air fatigués ?"
+},
+"Agora vocês podem sair mais cedo?": {
+"a": "Oui, [[maintenant]], **nous pouvons** partir plus tôt.",
+"q": "[[Maintenant]], **vous pouvez** partir plus tôt ?"
+},
+"Agora vocês preocupam-se com o trabalho?": {
+"a": "Oui, [[maintenant]], **nous nous inquiétons** pour le travail.",
+"q": "[[Maintenant]], **vous vous inquiétez** pour le travail ?"
+},
+"Agora vocês sabem nadar?": {
+"a": "Oui, [[maintenant]], **nous savons** nager.",
+"q": "[[Maintenant]], **vous savez** nager ?"
+},
+"Agora vocês são muito pontuais?": {
+"a": "Oui, [[maintenant]], **nous sommes** très ponctuels.",
+"q": "[[Maintenant]], **vous êtes** très ponctuels ?"
+},
+"Amanhã vais abrir a janela?": {
+"a": "Oui, [[demain]], **je vais ouvrir** la fenêtre.",
+"q": "[[Demain]], **tu vas ouvrir** la fenêtre ?"
+},
+"Amanhã vais achar o filme ótimo?": {
+"a": "Oui, [[demain]], **je vais trouver** le film génial.",
+"q": "[[Demain]], **tu vas trouver** le film génial ?"
+},
+"Amanhã vais andar a pé?": {
+"a": "Oui, [[demain]], **je vais aller** à pied.",
+"q": "[[Demain]], **tu vas aller** à pied ?"
+},
+"Amanhã vais aprender palavras novas?": {
+"a": "Oui, [[demain]], **je vais apprendre** des mots nouveaux.",
+"q": "[[Demain]], **tu vas apprendre** des mots nouveaux ?"
+},
+"Amanhã vais arranjar a bicicleta?": {
+"a": "Oui, [[demain]], **je vais réparer** le vélo.",
+"q": "[[Demain]], **tu vas réparer** le vélo ?"
+},
+"Amanhã vais beber um café?": {
+"a": "Oui, [[demain]], **je vais boire** un café.",
+"q": "[[Demain]], **tu vas boire** un café ?"
+},
+"Amanhã vais combinar um jantar com amigos?": {
+"a": "Oui, [[demain]], **je vais prévoir** un dîner entre amis.",
+"q": "[[Demain]], **tu vas prévoir** un dîner entre amis ?"
+},
+"Amanhã vais comer sopa?": {
+"a": "Oui, [[demain]], **je vais manger** de la soupe.",
+"q": "[[Demain]], **tu vas manger** de la soupe ?"
+},
+"Amanhã vais conduzir até ao trabalho?": {
+"a": "Oui, [[demain]], **je vais conduire** jusqu’au travail.",
+"q": "[[Demain]], **tu vas conduire** jusqu’au travail ?"
+},
+"Amanhã vais cozinhar para os amigos?": {
+"a": "Oui, [[demain]], **je vais cuisiner** pour les amis.",
+"q": "[[Demain]], **tu vas cuisiner** pour les amis ?"
+},
+"Amanhã vais divertir-te imenso?": {
+"a": "Oui, [[demain]], **je vais m’amuser** énormément.",
+"q": "[[Demain]], **tu vas t’amuser** énormément ?"
+},
+"Amanhã vais dizer a verdade?": {
+"a": "Oui, [[demain]], **je vais dire** la vérité.",
+"q": "[[Demain]], **tu vas dire** la vérité ?"
+},
+"Amanhã vais empurrar a porta?": {
+"a": "Oui, [[demain]], **je vais pousser** la porte.",
+"q": "[[Demain]], **tu vas pousser** la porte ?"
+},
+"Amanhã vais escrever à avó?": {
+"a": "Oui, [[demain]], **je vais écrire** à mamie.",
+"q": "[[Demain]], **tu vas écrire** à mamie ?"
+},
+"Amanhã vais esquecer as chaves?": {
+"a": "Oui, [[demain]], **je vais oublier** les clés.",
+"q": "[[Demain]], **tu vas oublier** les clés ?"
+},
+"Amanhã vais estar em casa?": {
+"a": "Oui, [[demain]], **je vais être** à la maison.",
+"q": "[[Demain]], **tu vas être** à la maison ?"
+},
+"Amanhã vais explicar a regra?": {
+"a": "Oui, [[demain]], **je vais expliquer** la règle.",
+"q": "[[Demain]], **tu vas expliquer** la règle ?"
+},
+"Amanhã vais falar com a vizinha?": {
+"a": "Oui, [[demain]], **je vais parler** avec la voisine.",
+"q": "[[Demain]], **tu vas parler** avec la voisine ?"
+},
+"Amanhã vais fazer o jantar?": {
+"a": "Oui, [[demain]], **je vais faire** le dîner.",
+"q": "[[Demain]], **tu vas faire** le dîner ?"
+},
+"Amanhã vais ficar em casa?": {
+"a": "Oui, [[demain]], **je vais rester** à la maison.",
+"q": "[[Demain]], **tu vas rester** à la maison ?"
+},
+"Amanhã vais jogar futebol?": {
+"a": "Oui, [[demain]], **je vais jouer** au foot.",
+"q": "[[Demain]], **tu vas jouer** au foot ?"
+},
+"Amanhã vais lavar a loiça?": {
+"a": "Oui, [[demain]], **je vais faire** la vaisselle.",
+"q": "[[Demain]], **tu vas faire** la vaisselle ?"
+},
+"Amanhã vais levantar-te às sete?": {
+"a": "Oui, [[demain]], **je vais me lever** à sept heures.",
+"q": "[[Demain]], **tu vas te lever** à sept heures ?"
+},
+"Amanhã vais levar o guarda-chuva?": {
+"a": "Oui, [[demain]], **je vais emporter** le parapluie.",
+"q": "[[Demain]], **tu vas emporter** le parapluie ?"
+},
+"Amanhã vais ligar à mãe?": {
+"a": "Oui, [[demain]], **je vais appeler** maman.",
+"q": "[[Demain]], **tu vas appeler** maman ?"
+},
+"Amanhã vais mudar de casa?": {
+"a": "Oui, [[demain]], **je vais déménager**.",
+"q": "[[Demain]], **tu vas déménager** ?"
+},
+"Amanhã vais nadar no mar?": {
+"a": "Oui, [[demain]], **je vais nager** dans la mer.",
+"q": "[[Demain]], **tu vas nager** dans la mer ?"
+},
+"Amanhã vais ouvir música?": {
+"a": "Oui, [[demain]], **je vais écouter** de la musique.",
+"q": "[[Demain]], **tu vas écouter** de la musique ?"
+},
+"Amanhã vais pagar a conta?": {
+"a": "Oui, [[demain]], **je vais payer** l’addition.",
+"q": "[[Demain]], **tu vas payer** l’addition ?"
+},
+"Amanhã vais pedir a conta?": {
+"a": "Oui, [[demain]], **je vais demander** l’addition.",
+"q": "[[Demain]], **tu vas demander** l’addition ?"
+},
+"Amanhã vais perceber a pergunta?": {
+"a": "Oui, [[demain]], **je vais comprendre** la question.",
+"q": "[[Demain]], **tu vas comprendre** la question ?"
+},
+"Amanhã vais poder sair mais cedo?": {
+"a": "Oui, [[demain]], **je vais pouvoir** partir plus tôt.",
+"q": "[[Demain]], **tu vas pouvoir** partir plus tôt ?"
+},
+"Amanhã vais precisar de ajuda?": {
+"a": "Oui, [[demain]], **je vais avoir** besoin d’aide.",
+"q": "[[Demain]], **tu vas avoir** besoin d’aide ?"
+},
+"Amanhã vais procurar casa?": {
+"a": "Oui, [[demain]], **je vais chercher** un logement.",
+"q": "[[Demain]], **tu vas chercher** un logement ?"
+},
+"Amanhã vais puxar a porta?": {
+"a": "Oui, [[demain]], **je vais tirer** la porte.",
+"q": "[[Demain]], **tu vas tirer** la porte ?"
+},
+"Amanhã vais subir as escadas?": {
+"a": "Oui, [[demain]], **je vais monter** les escaliers.",
+"q": "[[Demain]], **tu vas monter** les escaliers ?"
+},
+"Amanhã vais tirar fotografias?": {
+"a": "Oui, [[demain]], **je vais prendre** des photos.",
+"q": "[[Demain]], **tu vas prendre** des photos ?"
+},
+"Amanhã vais tomar um duche?": {
+"a": "Oui, [[demain]], **je vais prendre** une douche.",
+"q": "[[Demain]], **tu vas prendre** une douche ?"
+},
+"Amanhã vocês vão abrir a janela?": {
+"a": "Oui, [[demain]], **nous allons ouvrir** la fenêtre.",
+"q": "[[Demain]], **vous allez ouvrir** la fenêtre ?"
+},
+"Amanhã vocês vão achar o filme ótimo?": {
+"a": "Oui, [[demain]], **nous allons trouver** le film génial.",
+"q": "[[Demain]], **vous allez trouver** le film génial ?"
+},
+"Amanhã vocês vão andar a pé?": {
+"a": "Oui, [[demain]], **nous allons aller** à pied.",
+"q": "[[Demain]], **vous allez aller** à pied ?"
+},
+"Amanhã vocês vão aprender palavras novas?": {
+"a": "Oui, [[demain]], **nous allons apprendre** des mots nouveaux.",
+"q": "[[Demain]], **vous allez apprendre** des mots nouveaux ?"
+},
+"Amanhã vocês vão arranjar a bicicleta?": {
+"a": "Oui, [[demain]], **nous allons réparer** le vélo.",
+"q": "[[Demain]], **vous allez réparer** le vélo ?"
+},
+"Amanhã vocês vão beber um café?": {
+"a": "Oui, [[demain]], **nous allons boire** un café.",
+"q": "[[Demain]], **vous allez boire** un café ?"
+},
+"Amanhã vocês vão combinar um jantar com amigos?": {
+"a": "Oui, [[demain]], **nous allons prévoir** un dîner entre amis.",
+"q": "[[Demain]], **vous allez prévoir** un dîner entre amis ?"
+},
+"Amanhã vocês vão comer sopa?": {
+"a": "Oui, [[demain]], **nous allons manger** de la soupe.",
+"q": "[[Demain]], **vous allez manger** de la soupe ?"
+},
+"Amanhã vocês vão conduzir até ao trabalho?": {
+"a": "Oui, [[demain]], **nous allons conduire** jusqu’au travail.",
+"q": "[[Demain]], **vous allez conduire** jusqu’au travail ?"
+},
+"Amanhã vocês vão cozinhar para os amigos?": {
+"a": "Oui, [[demain]], **nous allons cuisiner** pour les amis.",
+"q": "[[Demain]], **vous allez cuisiner** pour les amis ?"
+},
+"Amanhã vocês vão divertir-se imenso?": {
+"a": "Oui, [[demain]], **nous allons nous amuser** énormément.",
+"q": "[[Demain]], **vous allez vous amuser** énormément ?"
+},
+"Amanhã vocês vão dizer a verdade?": {
+"a": "Oui, [[demain]], **nous allons dire** la vérité.",
+"q": "[[Demain]], **vous allez dire** la vérité ?"
+},
+"Amanhã vocês vão empurrar a porta?": {
+"a": "Oui, [[demain]], **nous allons pousser** la porte.",
+"q": "[[Demain]], **vous allez pousser** la porte ?"
+},
+"Amanhã vocês vão escrever à avó?": {
+"a": "Oui, [[demain]], **nous allons écrire** à mamie.",
+"q": "[[Demain]], **vous allez écrire** à mamie ?"
+},
+"Amanhã vocês vão esquecer as chaves?": {
+"a": "Oui, [[demain]], **nous allons oublier** les clés.",
+"q": "[[Demain]], **vous allez oublier** les clés ?"
+},
+"Amanhã vocês vão estar em casa?": {
+"a": "Oui, [[demain]], **nous allons être** à la maison.",
+"q": "[[Demain]], **vous allez être** à la maison ?"
+},
+"Amanhã vocês vão explicar a regra?": {
+"a": "Oui, [[demain]], **nous allons expliquer** la règle.",
+"q": "[[Demain]], **vous allez expliquer** la règle ?"
+},
+"Amanhã vocês vão falar com a vizinha?": {
+"a": "Oui, [[demain]], **nous allons parler** avec la voisine.",
+"q": "[[Demain]], **vous allez parler** avec la voisine ?"
+},
+"Amanhã vocês vão fazer o jantar?": {
+"a": "Oui, [[demain]], **nous allons faire** le dîner.",
+"q": "[[Demain]], **vous allez faire** le dîner ?"
+},
+"Amanhã vocês vão ficar em casa?": {
+"a": "Oui, [[demain]], **nous allons rester** à la maison.",
+"q": "[[Demain]], **vous allez rester** à la maison ?"
+},
+"Amanhã vocês vão jogar futebol?": {
+"a": "Oui, [[demain]], **nous allons jouer** au foot.",
+"q": "[[Demain]], **vous allez jouer** au foot ?"
+},
+"Amanhã vocês vão lavar a loiça?": {
+"a": "Oui, [[demain]], **nous allons faire** la vaisselle.",
+"q": "[[Demain]], **vous allez faire** la vaisselle ?"
+},
+"Amanhã vocês vão levantar-se às sete?": {
+"a": "Oui, [[demain]], **nous allons nous lever** à sept heures.",
+"q": "[[Demain]], **vous allez vous lever** à sept heures ?"
+},
+"Amanhã vocês vão levar o guarda-chuva?": {
+"a": "Oui, [[demain]], **nous allons emporter** le parapluie.",
+"q": "[[Demain]], **vous allez emporter** le parapluie ?"
+},
+"Amanhã vocês vão ligar à mãe?": {
+"a": "Oui, [[demain]], **nous allons appeler** maman.",
+"q": "[[Demain]], **vous allez appeler** maman ?"
+},
+"Amanhã vocês vão mudar de casa?": {
+"a": "Oui, [[demain]], **nous allons déménager**.",
+"q": "[[Demain]], **vous allez déménager** ?"
+},
+"Amanhã vocês vão nadar no mar?": {
+"a": "Oui, [[demain]], **nous allons nager** dans la mer.",
+"q": "[[Demain]], **vous allez nager** dans la mer ?"
+},
+"Amanhã vocês vão ouvir música?": {
+"a": "Oui, [[demain]], **nous allons écouter** de la musique.",
+"q": "[[Demain]], **vous allez écouter** de la musique ?"
+},
+"Amanhã vocês vão pagar a conta?": {
+"a": "Oui, [[demain]], **nous allons payer** l’addition.",
+"q": "[[Demain]], **vous allez payer** l’addition ?"
+},
+"Amanhã vocês vão pedir a conta?": {
+"a": "Oui, [[demain]], **nous allons demander** l’addition.",
+"q": "[[Demain]], **vous allez demander** l’addition ?"
+},
+"Amanhã vocês vão perceber a pergunta?": {
+"a": "Oui, [[demain]], **nous allons comprendre** la question.",
+"q": "[[Demain]], **vous allez comprendre** la question ?"
+},
+"Amanhã vocês vão poder sair mais cedo?": {
+"a": "Oui, [[demain]], **nous allons pouvoir** partir plus tôt.",
+"q": "[[Demain]], **vous allez pouvoir** partir plus tôt ?"
+},
+"Amanhã vocês vão precisar de ajuda?": {
+"a": "Oui, [[demain]], **nous allons avoir** besoin d’aide.",
+"q": "[[Demain]], **vous allez avoir** besoin d’aide ?"
+},
+"Amanhã vocês vão procurar casa?": {
+"a": "Oui, [[demain]], **nous allons chercher** un logement.",
+"q": "[[Demain]], **vous allez chercher** un logement ?"
+},
+"Amanhã vocês vão puxar a porta?": {
+"a": "Oui, [[demain]], **nous allons tirer** la porte.",
+"q": "[[Demain]], **vous allez tirer** la porte ?"
+},
+"Amanhã vocês vão subir as escadas?": {
+"a": "Oui, [[demain]], **nous allons monter** les escaliers.",
+"q": "[[Demain]], **vous allez monter** les escaliers ?"
+},
+"Amanhã vocês vão tirar fotografias?": {
+"a": "Oui, [[demain]], **nous allons prendre** des photos.",
+"q": "[[Demain]], **vous allez prendre** des photos ?"
+},
+"Amanhã vocês vão tomar um duche?": {
+"a": "Oui, [[demain]], **nous allons prendre** une douche.",
+"q": "[[Demain]], **vous allez prendre** une douche ?"
+},
+"Antigamente acabavas o trabalho cedo?": {
+"a": "Oui, [[autrefois]], **je finissais** le travail tôt.",
+"q": "[[Autrefois]], **tu finissais** le travail tôt ?"
+},
+"Antigamente ajudavas a vizinha?": {
+"a": "Oui, [[autrefois]], **j’aidais** la voisine.",
+"q": "[[Autrefois]], **tu aidais** la voisine ?"
+},
+"Antigamente alugavas um carro?": {
+"a": "Oui, [[autrefois]], **je louais** une voiture.",
+"q": "[[Autrefois]], **tu louais** une voiture ?"
+},
+"Antigamente andavas de bicicleta?": {
+"a": "Oui, [[autrefois]], **je faisais** du vélo.",
+"q": "[[Autrefois]], **tu faisais** du vélo ?"
+},
+"Antigamente bebias vinho ao jantar?": {
+"a": "Oui, [[autrefois]], **je buvais** du vin au dîner.",
+"q": "[[Autrefois]], **tu buvais** du vin au dîner ?"
+},
+"Antigamente cantavas no duche?": {
+"a": "Oui, [[autrefois]], **je chantais** sous la douche.",
+"q": "[[Autrefois]], **tu chantais** sous la douche ?"
+},
+"Antigamente chegavas atrasado?": {
+"a": "Oui, [[autrefois]], **j’arrivais** en retard.",
+"q": "[[Autrefois]], **tu arrivais** en retard ?"
+},
+"Antigamente comias peixe grelhado?": {
+"a": "Oui, [[autrefois]], **je mangeais** du poisson grillé.",
+"q": "[[Autrefois]], **tu mangeais** du poisson grillé ?"
+},
+"Antigamente compravas o jornal?": {
+"a": "Oui, [[autrefois]], **j’achetais** le journal.",
+"q": "[[Autrefois]], **tu achetais** le journal ?"
+},
+"Antigamente conseguias dormir bem?": {
+"a": "Oui, [[autrefois]], **je réussissais** à bien dormir.",
+"q": "[[Autrefois]], **tu réussissais** à bien dormir ?"
+},
+"Antigamente cozinhavas o almoço?": {
+"a": "Oui, [[autrefois]], **je cuisinais** le déjeuner.",
+"q": "[[Autrefois]], **tu cuisinais** le déjeuner ?"
+},
+"Antigamente dançavas a noite toda?": {
+"a": "Oui, [[autrefois]], **je dansais** toute la nuit.",
+"q": "[[Autrefois]], **tu dansais** toute la nuit ?"
+},
+"Antigamente davas uma festa?": {
+"a": "Oui, [[autrefois]], **je faisais** une fête.",
+"q": "[[Autrefois]], **tu faisais** une fête ?"
+},
+"Antigamente deixavas o carro na garagem?": {
+"a": "Oui, [[autrefois]], **je laissais** la voiture au garage.",
+"q": "[[Autrefois]], **tu laissais** la voiture au garage ?"
+},
+"Antigamente descias as escadas?": {
+"a": "Oui, [[autrefois]], **je descendais** les escaliers.",
+"q": "[[Autrefois]], **tu descendais** les escaliers ?"
+},
+"Antigamente dizias olá aos vizinhos?": {
+"a": "Oui, [[autrefois]], **je disais** bonjour aux voisins.",
+"q": "[[Autrefois]], **tu disais** bonjour aux voisins ?"
+},
+"Antigamente dormias bem?": {
+"a": "Oui, [[autrefois]], **je dormais bien**.",
+"q": "[[Autrefois]], **tu dormais bien** ?"
+},
+"Antigamente encontravas a Rita no café?": {
+"a": "Oui, [[autrefois]], **je retrouvais** Rita au café.",
+"q": "[[Autrefois]], **tu retrouvais** Rita au café ?"
+},
+"Antigamente entravas pela porta de trás?": {
+"a": "Oui, [[autrefois]], **j’entrais** par la porte de derrière.",
+"q": "[[Autrefois]], **tu entrais** par la porte de derrière ?"
+},
+"Antigamente eras muito pontual?": {
+"a": "Oui, [[autrefois]], **j’étais** très ponctuel.",
+"q": "[[Autrefois]], **tu étais** très ponctuel ?"
+},
+"Antigamente escrevias mensagens?": {
+"a": "Oui, [[autrefois]], **j’écrivais** des messages.",
+"q": "[[Autrefois]], **tu écrivais** des messages ?"
+},
+"Antigamente falavas português com os colegas?": {
+"a": "Oui, [[autrefois]], **je parlais** portugais avec les collègues.",
+"q": "[[Autrefois]], **tu parlais** portugais avec les collègues ?"
+},
+"Antigamente fazias compras no mercado?": {
+"a": "Oui, [[autrefois]], **je faisais** les courses au marché.",
+"q": "[[Autrefois]], **tu faisais** les courses au marché ?"
+},
+"Antigamente fechavas a porta à chave?": {
+"a": "Oui, [[autrefois]], **je fermais** la porte à clé.",
+"q": "[[Autrefois]], **tu fermais** la porte à clé ?"
+},
+"Antigamente ganhavas o jogo?": {
+"a": "Oui, [[autrefois]], **je gagnais** le match.",
+"q": "[[Autrefois]], **tu gagnais** le match ?"
+},
+"Antigamente ias ao cinema?": {
+"a": "Oui, [[autrefois]], **j’allais** au cinéma.",
+"q": "[[Autrefois]], **tu allais** au cinéma ?"
+},
+"Antigamente jantavas fora?": {
+"a": "Oui, [[autrefois]], **je dînais** dehors.",
+"q": "[[Autrefois]], **tu dînais** dehors ?"
+},
+"Antigamente jogavas às cartas?": {
+"a": "Oui, [[autrefois]], **je jouais** aux cartes.",
+"q": "[[Autrefois]], **tu jouais** aux cartes ?"
+},
+"Antigamente lavavas o carro?": {
+"a": "Oui, [[autrefois]], **je lavais** la voiture.",
+"q": "[[Autrefois]], **tu lavais** la voiture ?"
+},
+"Antigamente levavas os miúdos à escola?": {
+"a": "Oui, [[autrefois]], **j’emmenais** les enfants à l’école.",
+"q": "[[Autrefois]], **tu emmenais** les enfants à l’école ?"
+},
+"Antigamente lias o jornal?": {
+"a": "Oui, [[autrefois]], **je lisais** le journal.",
+"q": "[[Autrefois]], **tu lisais** le journal ?"
+},
+"Antigamente ligavas ao meu irmão?": {
+"a": "Oui, [[autrefois]], **j’appelais** mon frère.",
+"q": "[[Autrefois]], **tu appelais** mon frère ?"
+},
+"Antigamente limpavas a casa?": {
+"a": "Oui, [[autrefois]], **je nettoyais** la maison.",
+"q": "[[Autrefois]], **tu nettoyais** la maison ?"
+},
+"Antigamente mandavas uma mensagem?": {
+"a": "Oui, [[autrefois]], **j’envoyais** un message.",
+"q": "[[Autrefois]], **tu envoyais** un message ?"
+},
+"Antigamente marcavas uma mesa?": {
+"a": "Oui, [[autrefois]], **je réservais** une table.",
+"q": "[[Autrefois]], **tu réservais** une table ?"
+},
+"Antigamente ouvias rádio no carro?": {
+"a": "Oui, [[autrefois]], **j’écoutais** la radio dans la voiture.",
+"q": "[[Autrefois]], **tu écoutais** la radio dans la voiture ?"
+},
+"Antigamente pagavas com cartão?": {
+"a": "Oui, [[autrefois]], **je payais** par carte.",
+"q": "[[Autrefois]], **tu payais** par carte ?"
+},
+"Antigamente partias um copo?": {
+"a": "Oui, [[autrefois]], **je cassais** un verre.",
+"q": "[[Autrefois]], **tu cassais** un verre ?"
+},
+"Antigamente passavas o fim de semana em Sintra?": {
+"a": "Oui, [[autrefois]], **je passais** le week-end à Sintra.",
+"q": "[[Autrefois]], **tu passais** le week-end à Sintra ?"
+},
+"Antigamente pedias um café?": {
+"a": "Oui, [[autrefois]], **je commandais** un café.",
+"q": "[[Autrefois]], **tu commandais** un café ?"
+},
+"Antigamente pensavas nas férias?": {
+"a": "Oui, [[autrefois]], **je pensais** aux vacances.",
+"q": "[[Autrefois]], **tu pensais** aux vacances ?"
+},
+"Antigamente perdias o comboio?": {
+"a": "Oui, [[autrefois]], **je ratais** le train.",
+"q": "[[Autrefois]], **tu ratais** le train ?"
+},
+"Antigamente perguntavas o caminho?": {
+"a": "Oui, [[autrefois]], **je demandais** le chemin.",
+"q": "[[Autrefois]], **tu demandais** le chemin ?"
+},
+"Antigamente preocupavas-te com o trabalho?": {
+"a": "Oui, [[autrefois]], **je m’inquiétais** pour le travail.",
+"q": "[[Autrefois]], **tu t’inquiétais** pour le travail ?"
+},
+"Antigamente punhas a mesa?": {
+"a": "Oui, [[autrefois]], **je mettais** la table.",
+"q": "[[Autrefois]], **tu mettais** la table ?"
+},
+"Antigamente respondias à mensagem?": {
+"a": "Oui, [[autrefois]], **je répondais** au message.",
+"q": "[[Autrefois]], **tu répondais** au message ?"
+},
+"Antigamente sentias-te cansado?": {
+"a": "Oui, [[autrefois]], **je me sentais** fatigué.",
+"q": "[[Autrefois]], **tu te sentais** fatigué ?"
+},
+"Antigamente tentavas ligar à Ana?": {
+"a": "Oui, [[autrefois]], **j’essayais** d’appeler Ana.",
+"q": "[[Autrefois]], **tu essayais** d’appeler Ana ?"
+},
+"Antigamente tinhas de trabalhar até tarde?": {
+"a": "Oui, [[autrefois]], **je devais** travailler tard.",
+"q": "[[Autrefois]], **tu devais** travailler tard ?"
+},
+"Antigamente tomavas o pequeno-almoço?": {
+"a": "Oui, [[autrefois]], **je prenais** le petit-déjeuner.",
+"q": "[[Autrefois]], **tu prenais** le petit-déjeuner ?"
+},
+"Antigamente trabalhavas em casa?": {
+"a": "Oui, [[autrefois]], **je travaillais** à la maison.",
+"q": "[[Autrefois]], **tu travaillais** à la maison ?"
+},
+"Antigamente trazias o vinho?": {
+"a": "Oui, [[autrefois]], **j’apportais** le vin.",
+"q": "[[Autrefois]], **tu apportais** le vin ?"
+},
+"Antigamente vendias fruta no mercado?": {
+"a": "Oui, [[autrefois]], **je vendais** des fruits au marché.",
+"q": "[[Autrefois]], **tu vendais** des fruits au marché ?"
+},
+"Antigamente vestias um casaco?": {
+"a": "Oui, [[autrefois]], **je mettais** un manteau.",
+"q": "[[Autrefois]], **tu mettais** un manteau ?"
+},
+"Antigamente viajavas de comboio?": {
+"a": "Oui, [[autrefois]], **je voyageais** en train.",
+"q": "[[Autrefois]], **tu voyageais** en train ?"
+},
+"Antigamente vias o jogo?": {
+"a": "Oui, [[autrefois]], **je regardais** le match.",
+"q": "[[Autrefois]], **tu regardais** le match ?"
+},
+"Antigamente vinhas de comboio?": {
+"a": "Oui, [[autrefois]], **je venais** en train.",
+"q": "[[Autrefois]], **tu venais** en train ?"
+},
+"Antigamente vocês acabavam o trabalho cedo?": {
+"a": "Oui, [[autrefois]], **nous finissions** le travail tôt.",
+"q": "[[Autrefois]], **vous finissiez** le travail tôt ?"
+},
+"Antigamente vocês ajudavam a vizinha?": {
+"a": "Oui, [[autrefois]], **nous aidions** la voisine.",
+"q": "[[Autrefois]], **vous aidiez** la voisine ?"
+},
+"Antigamente vocês alugavam um carro?": {
+"a": "Oui, [[autrefois]], **nous louions** une voiture.",
+"q": "[[Autrefois]], **vous louiez** une voiture ?"
+},
+"Antigamente vocês andavam de bicicleta?": {
+"a": "Oui, [[autrefois]], **nous faisions** du vélo.",
+"q": "[[Autrefois]], **vous faisiez** du vélo ?"
+},
+"Antigamente vocês bebiam vinho ao jantar?": {
+"a": "Oui, [[autrefois]], **nous buvions** du vin au dîner.",
+"q": "[[Autrefois]], **vous buviez** du vin au dîner ?"
+},
+"Antigamente vocês cantavam no duche?": {
+"a": "Oui, [[autrefois]], **nous chantions** sous la douche.",
+"q": "[[Autrefois]], **vous chantiez** sous la douche ?"
+},
+"Antigamente vocês chegavam atrasados?": {
+"a": "Oui, [[autrefois]], **nous arrivions** en retard.",
+"q": "[[Autrefois]], **vous arriviez** en retard ?"
+},
+"Antigamente vocês comiam peixe grelhado?": {
+"a": "Oui, [[autrefois]], **nous mangions** du poisson grillé.",
+"q": "[[Autrefois]], **vous mangiez** du poisson grillé ?"
+},
+"Antigamente vocês compravam o jornal?": {
+"a": "Oui, [[autrefois]], **nous achetions** le journal.",
+"q": "[[Autrefois]], **vous achetiez** le journal ?"
+},
+"Antigamente vocês conseguiam dormir bem?": {
+"a": "Oui, [[autrefois]], **nous réussissions** à bien dormir.",
+"q": "[[Autrefois]], **vous réussissiez** à bien dormir ?"
+},
+"Antigamente vocês cozinhavam o almoço?": {
+"a": "Oui, [[autrefois]], **nous cuisinions** le déjeuner.",
+"q": "[[Autrefois]], **vous cuisiniez** le déjeuner ?"
+},
+"Antigamente vocês dançavam a noite toda?": {
+"a": "Oui, [[autrefois]], **nous dansions** toute la nuit.",
+"q": "[[Autrefois]], **vous dansiez** toute la nuit ?"
+},
+"Antigamente vocês davam uma festa?": {
+"a": "Oui, [[autrefois]], **nous faisions** une fête.",
+"q": "[[Autrefois]], **vous faisiez** une fête ?"
+},
+"Antigamente vocês deixavam o carro na garagem?": {
+"a": "Oui, [[autrefois]], **nous laissions** la voiture au garage.",
+"q": "[[Autrefois]], **vous laissiez** la voiture au garage ?"
+},
+"Antigamente vocês desciam as escadas?": {
+"a": "Oui, [[autrefois]], **nous descendions** les escaliers.",
+"q": "[[Autrefois]], **vous descendiez** les escaliers ?"
+},
+"Antigamente vocês diziam olá aos vizinhos?": {
+"a": "Oui, [[autrefois]], **nous disions** bonjour aux voisins.",
+"q": "[[Autrefois]], **vous disiez** bonjour aux voisins ?"
+},
+"Antigamente vocês dormiam bem?": {
+"a": "Oui, [[autrefois]], **nous dormions bien**.",
+"q": "[[Autrefois]], **vous dormiez bien** ?"
+},
+"Antigamente vocês encontravam a Rita no café?": {
+"a": "Oui, [[autrefois]], **nous retrouvions** Rita au café.",
+"q": "[[Autrefois]], **vous retrouviez** Rita au café ?"
+},
+"Antigamente vocês entravam pela porta de trás?": {
+"a": "Oui, [[autrefois]], **nous entrions** par la porte de derrière.",
+"q": "[[Autrefois]], **vous entriez** par la porte de derrière ?"
+},
+"Antigamente vocês eram muito pontuais?": {
+"a": "Oui, [[autrefois]], **nous étions** très ponctuels.",
+"q": "[[Autrefois]], **vous étiez** très ponctuels ?"
+},
+"Antigamente vocês escreviam mensagens?": {
+"a": "Oui, [[autrefois]], **nous écrivions** des messages.",
+"q": "[[Autrefois]], **vous écriviez** des messages ?"
+},
+"Antigamente vocês falavam português com os colegas?": {
+"a": "Oui, [[autrefois]], **nous parlions** portugais avec les collègues.",
+"q": "[[Autrefois]], **vous parliez** portugais avec les collègues ?"
+},
+"Antigamente vocês faziam compras no mercado?": {
+"a": "Oui, [[autrefois]], **nous faisions** les courses au marché.",
+"q": "[[Autrefois]], **vous faisiez** les courses au marché ?"
+},
+"Antigamente vocês fechavam a porta à chave?": {
+"a": "Oui, [[autrefois]], **nous fermions** la porte à clé.",
+"q": "[[Autrefois]], **vous fermiez** la porte à clé ?"
+},
+"Antigamente vocês ganhavam o jogo?": {
+"a": "Oui, [[autrefois]], **nous gagnions** le match.",
+"q": "[[Autrefois]], **vous gagniez** le match ?"
+},
+"Antigamente vocês iam ao cinema?": {
+"a": "Oui, [[autrefois]], **nous allions** au cinéma.",
+"q": "[[Autrefois]], **vous alliez** au cinéma ?"
+},
+"Antigamente vocês jantavam fora?": {
+"a": "Oui, [[autrefois]], **nous dînions** dehors.",
+"q": "[[Autrefois]], **vous dîniez** dehors ?"
+},
+"Antigamente vocês jogavam às cartas?": {
+"a": "Oui, [[autrefois]], **nous jouions** aux cartes.",
+"q": "[[Autrefois]], **vous jouiez** aux cartes ?"
+},
+"Antigamente vocês lavavam o carro?": {
+"a": "Oui, [[autrefois]], **nous lavions** la voiture.",
+"q": "[[Autrefois]], **vous laviez** la voiture ?"
+},
+"Antigamente vocês levavam os miúdos à escola?": {
+"a": "Oui, [[autrefois]], **nous emmenions** les enfants à l’école.",
+"q": "[[Autrefois]], **vous emmeniez** les enfants à l’école ?"
+},
+"Antigamente vocês liam o jornal?": {
+"a": "Oui, [[autrefois]], **nous lisions** le journal.",
+"q": "[[Autrefois]], **vous lisiez** le journal ?"
+},
+"Antigamente vocês ligavam ao meu irmão?": {
+"a": "Oui, [[autrefois]], **nous appelions** mon frère.",
+"q": "[[Autrefois]], **vous appeliez** mon frère ?"
+},
+"Antigamente vocês limpavam a casa?": {
+"a": "Oui, [[autrefois]], **nous nettoyions** la maison.",
+"q": "[[Autrefois]], **vous nettoyiez** la maison ?"
+},
+"Antigamente vocês mandavam uma mensagem?": {
+"a": "Oui, [[autrefois]], **nous envoyions** un message.",
+"q": "[[Autrefois]], **vous envoyiez** un message ?"
+},
+"Antigamente vocês marcavam uma mesa?": {
+"a": "Oui, [[autrefois]], **nous réservions** une table.",
+"q": "[[Autrefois]], **vous réserviez** une table ?"
+},
+"Antigamente vocês ouviam rádio no carro?": {
+"a": "Oui, [[autrefois]], **nous écoutions** la radio dans la voiture.",
+"q": "[[Autrefois]], **vous écoutiez** la radio dans la voiture ?"
+},
+"Antigamente vocês pagavam com cartão?": {
+"a": "Oui, [[autrefois]], **nous payions** par carte.",
+"q": "[[Autrefois]], **vous payiez** par carte ?"
+},
+"Antigamente vocês partiam um copo?": {
+"a": "Oui, [[autrefois]], **nous cassions** un verre.",
+"q": "[[Autrefois]], **vous cassiez** un verre ?"
+},
+"Antigamente vocês passavam o fim de semana em Sintra?": {
+"a": "Oui, [[autrefois]], **nous passions** le week-end à Sintra.",
+"q": "[[Autrefois]], **vous passiez** le week-end à Sintra ?"
+},
+"Antigamente vocês pediam um café?": {
+"a": "Oui, [[autrefois]], **nous commandions** un café.",
+"q": "[[Autrefois]], **vous commandiez** un café ?"
+},
+"Antigamente vocês pensavam nas férias?": {
+"a": "Oui, [[autrefois]], **nous pensions** aux vacances.",
+"q": "[[Autrefois]], **vous pensiez** aux vacances ?"
+},
+"Antigamente vocês perdiam o comboio?": {
+"a": "Oui, [[autrefois]], **nous rations** le train.",
+"q": "[[Autrefois]], **vous ratiez** le train ?"
+},
+"Antigamente vocês perguntavam o caminho?": {
+"a": "Oui, [[autrefois]], **nous demandions** le chemin.",
+"q": "[[Autrefois]], **vous demandiez** le chemin ?"
+},
+"Antigamente vocês preocupavam-se com o trabalho?": {
+"a": "Oui, [[autrefois]], **nous nous inquiétions** pour le travail.",
+"q": "[[Autrefois]], **vous vous inquiétiez** pour le travail ?"
+},
+"Antigamente vocês punham a mesa?": {
+"a": "Oui, [[autrefois]], **nous mettions** la table.",
+"q": "[[Autrefois]], **vous mettiez** la table ?"
+},
+"Antigamente vocês respondiam à mensagem?": {
+"a": "Oui, [[autrefois]], **nous répondions** au message.",
+"q": "[[Autrefois]], **vous répondiez** au message ?"
+},
+"Antigamente vocês sentiam-se cansados?": {
+"a": "Oui, [[autrefois]], **nous nous sentions** fatigués.",
+"q": "[[Autrefois]], **vous vous sentiez** fatigués ?"
+},
+"Antigamente vocês tentavam ligar à Ana?": {
+"a": "Oui, [[autrefois]], **nous essayions** d’appeler Ana.",
+"q": "[[Autrefois]], **vous essayiez** d’appeler Ana ?"
+},
+"Antigamente vocês tinham de trabalhar até tarde?": {
+"a": "Oui, [[autrefois]], **nous devions** travailler tard.",
+"q": "[[Autrefois]], **vous deviez** travailler tard ?"
+},
+"Antigamente vocês tomavam o pequeno-almoço?": {
+"a": "Oui, [[autrefois]], **nous prenions** le petit-déjeuner.",
+"q": "[[Autrefois]], **vous preniez** le petit-déjeuner ?"
+},
+"Antigamente vocês trabalhavam em casa?": {
+"a": "Oui, [[autrefois]], **nous travaillions** à la maison.",
+"q": "[[Autrefois]], **vous travailliez** à la maison ?"
+},
+"Antigamente vocês traziam o vinho?": {
+"a": "Oui, [[autrefois]], **nous apportions** le vin.",
+"q": "[[Autrefois]], **vous apportiez** le vin ?"
+},
+"Antigamente vocês vendiam fruta no mercado?": {
+"a": "Oui, [[autrefois]], **nous vendions** des fruits au marché.",
+"q": "[[Autrefois]], **vous vendiez** des fruits au marché ?"
+},
+"Antigamente vocês vestiam um casaco?": {
+"a": "Oui, [[autrefois]], **nous mettions** un manteau.",
+"q": "[[Autrefois]], **vous mettiez** un manteau ?"
+},
+"Antigamente vocês viajavam de comboio?": {
+"a": "Oui, [[autrefois]], **nous voyagions** en train.",
+"q": "[[Autrefois]], **vous voyagiez** en train ?"
+},
+"Antigamente vocês viam o jogo?": {
+"a": "Oui, [[autrefois]], **nous regardions** le match.",
+"q": "[[Autrefois]], **vous regardiez** le match ?"
+},
+"Antigamente vocês vinham de comboio?": {
+"a": "Oui, [[autrefois]], **nous venions** en train.",
+"q": "[[Autrefois]], **vous veniez** en train ?"
+},
+"Antigamente vocês voltavam tarde para casa?": {
+"a": "Oui, [[autrefois]], **nous rentrions** tard à la maison.",
+"q": "[[Autrefois]], **vous rentriez** tard à la maison ?"
+},
+"Antigamente voltavas tarde para casa?": {
+"a": "Oui, [[autrefois]], **je rentrais** tard à la maison.",
+"q": "[[Autrefois]], **tu rentrais** tard à la maison ?"
+},
+"Ao balcão querias um café, se faz favor?": {
+"a": "Oui, [[au comptoir]], **je voudrais** un café, s’il vous plaît.",
+"q": "[[Au comptoir]], **tu voudrais** un café, s’il vous plaît ?"
+},
+"Ao balcão vocês queriam um café, se faz favor?": {
+"a": "Oui, [[au comptoir]], **nous voudrions** un café, s’il vous plaît.",
+"q": "[[Au comptoir]], **vous voudriez** un café, s’il vous plaît ?"
+},
+"Ao fim de semana acordas cedo?": {
+"a": "Oui, [[le week-end]], **je me réveille** tôt.",
+"q": "[[Le week-end]], **tu te réveilles** tôt ?"
+},
+"Ao fim de semana almoças no escritório?": {
+"a": "Oui, [[le week-end]], **je déjeune** au bureau.",
+"q": "[[Le week-end]], **tu déjeunes** au bureau ?"
+},
+"Ao fim de semana apanhas o autocarro?": {
+"a": "Oui, [[le week-end]], **je prends** le bus.",
+"q": "[[Le week-end]], **tu prends** le bus ?"
+},
+"Ao fim de semana aproveitas o sol?": {
+"a": "Oui, [[le week-end]], **je profite** du soleil.",
+"q": "[[Le week-end]], **tu profites** du soleil ?"
+},
+"Ao fim de semana atendes o telefone?": {
+"a": "Oui, [[le week-end]], **je réponds** au téléphone.",
+"q": "[[Le week-end]], **tu réponds** au téléphone ?"
+},
+"Ao fim de semana chegas cedo ao trabalho?": {
+"a": "Oui, [[le week-end]], **j’arrive** tôt au travail.",
+"q": "[[Le week-end]], **tu arrives** tôt au travail ?"
+},
+"Ao fim de semana comes fora?": {
+"a": "Oui, [[le week-end]], **je mange** dehors.",
+"q": "[[Le week-end]], **tu manges** dehors ?"
+},
+"Ao fim de semana começas a trabalhar às nove?": {
+"a": "Oui, [[le week-end]], **je commence** à travailler à neuf heures.",
+"q": "[[Le week-end]], **tu commences** à travailler à neuf heures ?"
+},
+"Ao fim de semana compras pão?": {
+"a": "Oui, [[le week-end]], **j’achète** du pain.",
+"q": "[[Le week-end]], **tu achètes** du pain ?"
+},
+"Ao fim de semana dormes a sesta?": {
+"a": "Oui, [[le week-end]], **je fais** la sieste.",
+"q": "[[Le week-end]], **tu fais** la sieste ?"
+},
+"Ao fim de semana dás um passeio?": {
+"a": "Oui, [[le week-end]], **je fais** une promenade.",
+"q": "[[Le week-end]], **tu fais** une promenade ?"
+},
+"Ao fim de semana encontras os amigos na esplanada?": {
+"a": "Oui, [[le week-end]], **je retrouve** les amis en terrasse.",
+"q": "[[Le week-end]], **tu retrouves** les amis en terrasse ?"
+},
+"Ao fim de semana ensinas francês?": {
+"a": "Oui, [[le week-end]], **j’enseigne** le français.",
+"q": "[[Le week-end]], **tu enseignes** le français ?"
+},
+"Ao fim de semana esperas pelo autocarro?": {
+"a": "Oui, [[le week-end]], **j’attends** le bus.",
+"q": "[[Le week-end]], **tu attends** le bus ?"
+},
+"Ao fim de semana estudas português?": {
+"a": "Oui, [[le week-end]], **j’étudie** le portugais.",
+"q": "[[Le week-end]], **tu étudies** le portugais ?"
+},
+"Ao fim de semana falas ao telefone?": {
+"a": "Oui, [[le week-end]], **je parle** au téléphone.",
+"q": "[[Le week-end]], **tu parles** au téléphone ?"
+},
+"Ao fim de semana fazes desporto?": {
+"a": "Oui, [[le week-end]], **je fais** du sport.",
+"q": "[[Le week-end]], **tu fais** du sport ?"
+},
+"Ao fim de semana jantas em casa?": {
+"a": "Oui, [[le week-end]], **je dîne** à la maison.",
+"q": "[[Le week-end]], **tu dînes** à la maison ?"
+},
+"Ao fim de semana lês um livro?": {
+"a": "Oui, [[le week-end]], **je lis** un livre.",
+"q": "[[Le week-end]], **tu lis** un livre ?"
+},
+"Ao fim de semana mostras a cidade aos amigos?": {
+"a": "Oui, [[le week-end]], **je montre** la ville aux amis.",
+"q": "[[Le week-end]], **tu montres** la ville aux amis ?"
+},
+"Ao fim de semana perdes as chaves?": {
+"a": "Oui, [[le week-end]], **je perds** les clés.",
+"q": "[[Le week-end]], **tu perds** les clés ?"
+},
+"Ao fim de semana pões a loiça na máquina?": {
+"a": "Oui, [[le week-end]], **je mets** la vaisselle dans la machine.",
+"q": "[[Le week-end]], **tu mets** la vaisselle dans la machine ?"
+},
+"Ao fim de semana recebes uma encomenda?": {
+"a": "Oui, [[le week-end]], **je reçois** un colis.",
+"q": "[[Le week-end]], **tu reçois** un colis ?"
+},
+"Ao fim de semana sais com os amigos?": {
+"a": "Oui, [[le week-end]], **je sors** avec les amis.",
+"q": "[[Le week-end]], **tu sors** avec les amis ?"
+},
+"Ao fim de semana tens aulas de português?": {
+"a": "Oui, [[le week-end]], **j’ai** des cours de portugais.",
+"q": "[[Le week-end]], **tu as** des cours de portugais ?"
+},
+"Ao fim de semana trabalhas até tarde?": {
+"a": "Oui, [[le week-end]], **je travaille** tard.",
+"q": "[[Le week-end]], **tu travailles** tard ?"
+},
+"Ao fim de semana trazes o almoço de casa?": {
+"a": "Oui, [[le week-end]], **j’apporte** mon déjeuner de la maison.",
+"q": "[[Le week-end]], **tu apportes** ton déjeuner de la maison ?"
+},
+"Ao fim de semana vais ao supermercado?": {
+"a": "Oui, [[le week-end]], **je vais** au supermarché.",
+"q": "[[Le week-end]], **tu vas** au supermarché ?"
+},
+"Ao fim de semana vens a pé?": {
+"a": "Oui, [[le week-end]], **je viens** à pied.",
+"q": "[[Le week-end]], **tu viens** à pied ?"
+},
+"Ao fim de semana vocês acordam cedo?": {
+"a": "Oui, [[le week-end]], **nous nous réveillons** tôt.",
+"q": "[[Le week-end]], **vous vous réveillez** tôt ?"
+},
+"Ao fim de semana vocês almoçam no escritório?": {
+"a": "Oui, [[le week-end]], **nous déjeunons** au bureau.",
+"q": "[[Le week-end]], **vous déjeunez** au bureau ?"
+},
+"Ao fim de semana vocês apanham o autocarro?": {
+"a": "Oui, [[le week-end]], **nous prenons** le bus.",
+"q": "[[Le week-end]], **vous prenez** le bus ?"
+},
+"Ao fim de semana vocês aproveitam o sol?": {
+"a": "Oui, [[le week-end]], **nous profitons** du soleil.",
+"q": "[[Le week-end]], **vous profitez** du soleil ?"
+},
+"Ao fim de semana vocês atendem o telefone?": {
+"a": "Oui, [[le week-end]], **nous répondons** au téléphone.",
+"q": "[[Le week-end]], **vous répondez** au téléphone ?"
+},
+"Ao fim de semana vocês chegam cedo ao trabalho?": {
+"a": "Oui, [[le week-end]], **nous arrivons** tôt au travail.",
+"q": "[[Le week-end]], **vous arrivez** tôt au travail ?"
+},
+"Ao fim de semana vocês comem fora?": {
+"a": "Oui, [[le week-end]], **nous mangeons** dehors.",
+"q": "[[Le week-end]], **vous mangez** dehors ?"
+},
+"Ao fim de semana vocês começam a trabalhar às nove?": {
+"a": "Oui, [[le week-end]], **nous commençons** à travailler à neuf heures.",
+"q": "[[Le week-end]], **vous commencez** à travailler à neuf heures ?"
+},
+"Ao fim de semana vocês compram pão?": {
+"a": "Oui, [[le week-end]], **nous achetons** du pain.",
+"q": "[[Le week-end]], **vous achetez** du pain ?"
+},
+"Ao fim de semana vocês dormem a sesta?": {
+"a": "Oui, [[le week-end]], **nous faisons** la sieste.",
+"q": "[[Le week-end]], **vous faites** la sieste ?"
+},
+"Ao fim de semana vocês dão um passeio?": {
+"a": "Oui, [[le week-end]], **nous faisons** une promenade.",
+"q": "[[Le week-end]], **vous faites** une promenade ?"
+},
+"Ao fim de semana vocês encontram os amigos na esplanada?": {
+"a": "Oui, [[le week-end]], **nous retrouvons** les amis en terrasse.",
+"q": "[[Le week-end]], **vous retrouvez** les amis en terrasse ?"
+},
+"Ao fim de semana vocês ensinam francês?": {
+"a": "Oui, [[le week-end]], **nous enseignons** le français.",
+"q": "[[Le week-end]], **vous enseignez** le français ?"
+},
+"Ao fim de semana vocês esperam pelo autocarro?": {
+"a": "Oui, [[le week-end]], **nous attendons** le bus.",
+"q": "[[Le week-end]], **vous attendez** le bus ?"
+},
+"Ao fim de semana vocês estudam português?": {
+"a": "Oui, [[le week-end]], **nous étudions** le portugais.",
+"q": "[[Le week-end]], **vous étudiez** le portugais ?"
+},
+"Ao fim de semana vocês falam ao telefone?": {
+"a": "Oui, [[le week-end]], **nous parlons** au téléphone.",
+"q": "[[Le week-end]], **vous parlez** au téléphone ?"
+},
+"Ao fim de semana vocês fazem desporto?": {
+"a": "Oui, [[le week-end]], **nous faisons** du sport.",
+"q": "[[Le week-end]], **vous faites** du sport ?"
+},
+"Ao fim de semana vocês jantam em casa?": {
+"a": "Oui, [[le week-end]], **nous dînons** à la maison.",
+"q": "[[Le week-end]], **vous dînez** à la maison ?"
+},
+"Ao fim de semana vocês leem um livro?": {
+"a": "Oui, [[le week-end]], **nous lisons** un livre.",
+"q": "[[Le week-end]], **vous lisez** un livre ?"
+},
+"Ao fim de semana vocês mostram a cidade aos amigos?": {
+"a": "Oui, [[le week-end]], **nous montrons** la ville aux amis.",
+"q": "[[Le week-end]], **vous montrez** la ville aux amis ?"
+},
+"Ao fim de semana vocês perdem as chaves?": {
+"a": "Oui, [[le week-end]], **nous perdons** les clés.",
+"q": "[[Le week-end]], **vous perdez** les clés ?"
+},
+"Ao fim de semana vocês põem a loiça na máquina?": {
+"a": "Oui, [[le week-end]], **nous mettons** la vaisselle dans la machine.",
+"q": "[[Le week-end]], **vous mettez** la vaisselle dans la machine ?"
+},
+"Ao fim de semana vocês recebem uma encomenda?": {
+"a": "Oui, [[le week-end]], **nous recevons** un colis.",
+"q": "[[Le week-end]], **vous recevez** un colis ?"
+},
+"Ao fim de semana vocês saem com os amigos?": {
+"a": "Oui, [[le week-end]], **nous sortons** avec les amis.",
+"q": "[[Le week-end]], **vous sortez** avec les amis ?"
+},
+"Ao fim de semana vocês trabalham até tarde?": {
+"a": "Oui, [[le week-end]], **nous travaillons** tard.",
+"q": "[[Le week-end]], **vous travaillez** tard ?"
+},
+"Ao fim de semana vocês trazem o almoço de casa?": {
+"a": "Oui, [[le week-end]], **nous apportons** notre déjeuner de la maison.",
+"q": "[[Le week-end]], **vous apportez** votre déjeuner de la maison ?"
+},
+"Ao fim de semana vocês têm aulas de português?": {
+"a": "Oui, [[le week-end]], **nous avons** des cours de portugais.",
+"q": "[[Le week-end]], **vous avez** des cours de portugais ?"
+},
+"Ao fim de semana vocês veem um filme?": {
+"a": "Oui, [[le week-end]], **nous regardons** un film.",
+"q": "[[Le week-end]], **vous regardez** un film ?"
+},
+"Ao fim de semana vocês voltam de autocarro?": {
+"a": "Oui, [[le week-end]], **nous rentrons** en bus.",
+"q": "[[Le week-end]], **vous rentrez** en bus ?"
+},
+"Ao fim de semana vocês vão ao supermercado?": {
+"a": "Oui, [[le week-end]], **nous allons** au supermarché.",
+"q": "[[Le week-end]], **vous allez** au supermarché ?"
+},
+"Ao fim de semana vocês vêm a pé?": {
+"a": "Oui, [[le week-end]], **nous venons** à pied.",
+"q": "[[Le week-end]], **vous venez** à pied ?"
+},
+"Ao fim de semana voltas de autocarro?": {
+"a": "Oui, [[le week-end]], **je rentre** en bus.",
+"q": "[[Le week-end]], **tu rentres** en bus ?"
+},
+"Ao fim de semana vês um filme?": {
+"a": "Oui, [[le week-end]], **je regarde** un film.",
+"q": "[[Le week-end]], **tu regardes** un film ?"
+},
+"Ao telefone gostavas de marcar uma mesa?": {
+"a": "Oui, [[au téléphone]], **j’aimerais** réserver une table.",
+"q": "[[Au téléphone]], **tu aimerais** réserver une table ?"
+},
+"Ao telefone vocês gostavam de marcar uma mesa?": {
+"a": "Oui, [[au téléphone]], **nous aimerions** réserver une table.",
+"q": "[[Au téléphone]], **vous aimeriez** réserver une table ?"
+},
+"Dantes abrias a janela?": {
+"a": "Oui, [[avant]], **j’ouvrais** la fenêtre.",
+"q": "[[Avant]], **tu ouvrais** la fenêtre ?"
+},
+"Dantes almoçavas com os colegas?": {
+"a": "Oui, [[avant]], **je déjeunais** avec les collègues.",
+"q": "[[Avant]], **tu déjeunais** avec les collègues ?"
+},
+"Dantes andavas a pé?": {
+"a": "Oui, [[avant]], **j’allais** à pied.",
+"q": "[[Avant]], **tu allais** à pied ?"
+},
+"Dantes apanhavas o metro?": {
+"a": "Oui, [[avant]], **je prenais** le métro.",
+"q": "[[Avant]], **tu prenais** le métro ?"
+},
+"Dantes aprendias palavras novas?": {
+"a": "Oui, [[avant]], **j’apprenais** des mots nouveaux.",
+"q": "[[Avant]], **tu apprenais** des mots nouveaux ?"
+},
+"Dantes arranjavas a bicicleta?": {
+"a": "Oui, [[avant]], **je réparais** le vélo.",
+"q": "[[Avant]], **tu réparais** le vélo ?"
+},
+"Dantes bebias um café?": {
+"a": "Oui, [[avant]], **je buvais** un café.",
+"q": "[[Avant]], **tu buvais** un café ?"
+},
+"Dantes combinavas um jantar com amigos?": {
+"a": "Oui, [[avant]], **je prévoyais** un dîner entre amis.",
+"q": "[[Avant]], **tu prévoyais** un dîner entre amis ?"
+},
+"Dantes comias sopa?": {
+"a": "Oui, [[avant]], **je mangeais** de la soupe.",
+"q": "[[Avant]], **tu mangeais** de la soupe ?"
+},
+"Dantes compravas fruta no mercado?": {
+"a": "Oui, [[avant]], **j’achetais** des fruits au marché.",
+"q": "[[Avant]], **tu achetais** des fruits au marché ?"
+},
+"Dantes conduzias até ao trabalho?": {
+"a": "Oui, [[avant]], **je conduisais** jusqu’au travail.",
+"q": "[[Avant]], **tu conduisais** jusqu’au travail ?"
+},
+"Dantes conhecias toda a gente?": {
+"a": "Oui, [[avant]], **je connaissais** tout le monde.",
+"q": "[[Avant]], **tu connaissais** tout le monde ?"
+},
+"Dantes cozinhavas para os amigos?": {
+"a": "Oui, [[avant]], **je cuisinais** pour les amis.",
+"q": "[[Avant]], **tu cuisinais** pour les amis ?"
+},
+"Dantes divertias-te imenso?": {
+"a": "Oui, [[avant]], **je m’amusais** énormément.",
+"q": "[[Avant]], **tu t’amusais** énormément ?"
+},
+"Dantes dizias a verdade?": {
+"a": "Oui, [[avant]], **je disais** la vérité.",
+"q": "[[Avant]], **tu disais** la vérité ?"
+},
+"Dantes empurravas a porta?": {
+"a": "Oui, [[avant]], **je poussais** la porte.",
+"q": "[[Avant]], **tu poussais** la porte ?"
+},
+"Dantes escrevias à avó?": {
+"a": "Oui, [[avant]], **j’écrivais** à mamie.",
+"q": "[[Avant]], **tu écrivais** à mamie ?"
+},
+"Dantes esperavas pelos amigos?": {
+"a": "Oui, [[avant]], **j’attendais** les amis.",
+"q": "[[Avant]], **tu attendais** les amis ?"
+},
+"Dantes esquecias as chaves?": {
+"a": "Oui, [[avant]], **j’oubliais** les clés.",
+"q": "[[Avant]], **tu oubliais** les clés ?"
+},
+"Dantes estavas em casa?": {
+"a": "Oui, [[avant]], **j’étais** à la maison.",
+"q": "[[Avant]], **tu étais** à la maison ?"
+},
+"Dantes estudavas à noite?": {
+"a": "Oui, [[avant]], **j’étudiais** le soir.",
+"q": "[[Avant]], **tu étudiais** le soir ?"
+},
+"Dantes explicavas a regra?": {
+"a": "Oui, [[avant]], **j’expliquais** la règle.",
+"q": "[[Avant]], **tu expliquais** la règle ?"
+},
+"Dantes falavas com a vizinha?": {
+"a": "Oui, [[avant]], **je parlais** avec la voisine.",
+"q": "[[Avant]], **tu parlais** avec la voisine ?"
+},
+"Dantes fazias o jantar?": {
+"a": "Oui, [[avant]], **je faisais** le dîner.",
+"q": "[[Avant]], **tu faisais** le dîner ?"
+},
+"Dantes ficavas em casa?": {
+"a": "Oui, [[avant]], **je restais** à la maison.",
+"q": "[[Avant]], **tu restais** à la maison ?"
+},
+"Dantes ias à praia?": {
+"a": "Oui, [[avant]], **j’allais** à la plage.",
+"q": "[[Avant]], **tu allais** à la plage ?"
+},
+"Dantes jogavas futebol?": {
+"a": "Oui, [[avant]], **je jouais** au foot.",
+"q": "[[Avant]], **tu jouais** au foot ?"
+},
+"Dantes lavavas a loiça?": {
+"a": "Oui, [[avant]], **je faisais** la vaisselle.",
+"q": "[[Avant]], **tu faisais** la vaisselle ?"
+},
+"Dantes levantavas-te às sete?": {
+"a": "Oui, [[avant]], **je me levais** à sept heures.",
+"q": "[[Avant]], **tu te levais** à sept heures ?"
+},
+"Dantes levavas o guarda-chuva?": {
+"a": "Oui, [[avant]], **j’emportais** le parapluie.",
+"q": "[[Avant]], **tu emportais** le parapluie ?"
+},
+"Dantes ligavas à mãe?": {
+"a": "Oui, [[avant]], **j’appelais** maman.",
+"q": "[[Avant]], **tu appelais** maman ?"
+},
+"Dantes moravas em Lisboa?": {
+"a": "Oui, [[avant]], **j’habitais** à Lisbonne.",
+"q": "[[Avant]], **tu habitais** à Lisbonne ?"
+},
+"Dantes nadavas no mar?": {
+"a": "Oui, [[avant]], **je nageais** dans la mer.",
+"q": "[[Avant]], **tu nageais** dans la mer ?"
+},
+"Dantes ouvias música?": {
+"a": "Oui, [[avant]], **j’écoutais** de la musique.",
+"q": "[[Avant]], **tu écoutais** de la musique ?"
+},
+"Dantes pagavas a conta?": {
+"a": "Oui, [[avant]], **je payais** l’addition.",
+"q": "[[Avant]], **tu payais** l’addition ?"
+},
+"Dantes pedias a conta?": {
+"a": "Oui, [[avant]], **je demandais** l’addition.",
+"q": "[[Avant]], **tu demandais** l’addition ?"
+},
+"Dantes percebias a pergunta?": {
+"a": "Oui, [[avant]], **je comprenais** la question.",
+"q": "[[Avant]], **tu comprenais** la question ?"
+},
+"Dantes podias sair mais cedo?": {
+"a": "Oui, [[avant]], **je pouvais** partir plus tôt.",
+"q": "[[Avant]], **tu pouvais** partir plus tôt ?"
+},
+"Dantes precisavas de ajuda?": {
+"a": "Oui, [[avant]], **j’avais** besoin d’aide.",
+"q": "[[Avant]], **tu avais** besoin d’aide ?"
+},
+"Dantes preferias ficar em casa?": {
+"a": "Oui, [[avant]], **je préférais** rester à la maison.",
+"q": "[[Avant]], **tu préférais** rester à la maison ?"
+},
+"Dantes procuravas casa?": {
+"a": "Oui, [[avant]], **je cherchais** un logement.",
+"q": "[[Avant]], **tu cherchais** un logement ?"
+},
+"Dantes puxavas a porta?": {
+"a": "Oui, [[avant]], **je tirais** la porte.",
+"q": "[[Avant]], **tu tirais** la porte ?"
+},
+"Dantes sabias nadar?": {
+"a": "Oui, [[avant]], **je savais** nager.",
+"q": "[[Avant]], **tu savais** nager ?"
+},
+"Dantes saías cedo de casa?": {
+"a": "Oui, [[avant]], **je partais** tôt de la maison.",
+"q": "[[Avant]], **tu partais** tôt de la maison ?"
+},
+"Dantes subias as escadas?": {
+"a": "Oui, [[avant]], **je montais** les escaliers.",
+"q": "[[Avant]], **tu montais** les escaliers ?"
+},
+"Dantes tiravas fotografias?": {
+"a": "Oui, [[avant]], **je prenais** des photos.",
+"q": "[[Avant]], **tu prenais** des photos ?"
+},
+"Dantes tomavas um duche?": {
+"a": "Oui, [[avant]], **je prenais** une douche.",
+"q": "[[Avant]], **tu prenais** une douche ?"
+},
+"Dantes vias os amigos?": {
+"a": "Oui, [[avant]], **je voyais** les amis.",
+"q": "[[Avant]], **tu voyais** les amis ?"
+},
+"Dantes vocês abriam a janela?": {
+"a": "Oui, [[avant]], **nous ouvrions** la fenêtre.",
+"q": "[[Avant]], **vous ouvriez** la fenêtre ?"
+},
+"Dantes vocês almoçavam com os colegas?": {
+"a": "Oui, [[avant]], **nous déjeunions** avec les collègues.",
+"q": "[[Avant]], **vous déjeuniez** avec les collègues ?"
+},
+"Dantes vocês andavam a pé?": {
+"a": "Oui, [[avant]], **nous allions** à pied.",
+"q": "[[Avant]], **vous alliez** à pied ?"
+},
+"Dantes vocês apanhavam o metro?": {
+"a": "Oui, [[avant]], **nous prenions** le métro.",
+"q": "[[Avant]], **vous preniez** le métro ?"
+},
+"Dantes vocês aprendiam palavras novas?": {
+"a": "Oui, [[avant]], **nous apprenions** des mots nouveaux.",
+"q": "[[Avant]], **vous appreniez** des mots nouveaux ?"
+},
+"Dantes vocês arranjavam a bicicleta?": {
+"a": "Oui, [[avant]], **nous réparions** le vélo.",
+"q": "[[Avant]], **vous répariez** le vélo ?"
+},
+"Dantes vocês bebiam um café?": {
+"a": "Oui, [[avant]], **nous buvions** un café.",
+"q": "[[Avant]], **vous buviez** un café ?"
+},
+"Dantes vocês combinavam um jantar com amigos?": {
+"a": "Oui, [[avant]], **nous prévoyions** un dîner entre amis.",
+"q": "[[Avant]], **vous prévoyiez** un dîner entre amis ?"
+},
+"Dantes vocês comiam sopa?": {
+"a": "Oui, [[avant]], **nous mangions** de la soupe.",
+"q": "[[Avant]], **vous mangiez** de la soupe ?"
+},
+"Dantes vocês compravam fruta no mercado?": {
+"a": "Oui, [[avant]], **nous achetions** des fruits au marché.",
+"q": "[[Avant]], **vous achetiez** des fruits au marché ?"
+},
+"Dantes vocês conduziam até ao trabalho?": {
+"a": "Oui, [[avant]], **nous conduisions** jusqu’au travail.",
+"q": "[[Avant]], **vous conduisiez** jusqu’au travail ?"
+},
+"Dantes vocês conheciam toda a gente?": {
+"a": "Oui, [[avant]], **nous connaissions** tout le monde.",
+"q": "[[Avant]], **vous connaissiez** tout le monde ?"
+},
+"Dantes vocês cozinhavam para os amigos?": {
+"a": "Oui, [[avant]], **nous cuisinions** pour les amis.",
+"q": "[[Avant]], **vous cuisiniez** pour les amis ?"
+},
+"Dantes vocês divertiam-se imenso?": {
+"a": "Oui, [[avant]], **nous nous amusions** énormément.",
+"q": "[[Avant]], **vous vous amusiez** énormément ?"
+},
+"Dantes vocês diziam a verdade?": {
+"a": "Oui, [[avant]], **nous disions** la vérité.",
+"q": "[[Avant]], **vous disiez** la vérité ?"
+},
+"Dantes vocês empurravam a porta?": {
+"a": "Oui, [[avant]], **nous poussions** la porte.",
+"q": "[[Avant]], **vous poussiez** la porte ?"
+},
+"Dantes vocês escreviam à avó?": {
+"a": "Oui, [[avant]], **nous écrivions** à mamie.",
+"q": "[[Avant]], **vous écriviez** à mamie ?"
+},
+"Dantes vocês esperavam pelos amigos?": {
+"a": "Oui, [[avant]], **nous attendions** les amis.",
+"q": "[[Avant]], **vous attendiez** les amis ?"
+},
+"Dantes vocês esqueciam as chaves?": {
+"a": "Oui, [[avant]], **nous oubliions** les clés.",
+"q": "[[Avant]], **vous oubliiez** les clés ?"
+},
+"Dantes vocês estavam em casa?": {
+"a": "Oui, [[avant]], **nous étions** à la maison.",
+"q": "[[Avant]], **vous étiez** à la maison ?"
+},
+"Dantes vocês estudavam à noite?": {
+"a": "Oui, [[avant]], **nous étudiions** le soir.",
+"q": "[[Avant]], **vous étudiiez** le soir ?"
+},
+"Dantes vocês explicavam a regra?": {
+"a": "Oui, [[avant]], **nous expliquions** la règle.",
+"q": "[[Avant]], **vous expliquiez** la règle ?"
+},
+"Dantes vocês falavam com a vizinha?": {
+"a": "Oui, [[avant]], **nous parlions** avec la voisine.",
+"q": "[[Avant]], **vous parliez** avec la voisine ?"
+},
+"Dantes vocês faziam o jantar?": {
+"a": "Oui, [[avant]], **nous faisions** le dîner.",
+"q": "[[Avant]], **vous faisiez** le dîner ?"
+},
+"Dantes vocês ficavam em casa?": {
+"a": "Oui, [[avant]], **nous restions** à la maison.",
+"q": "[[Avant]], **vous restiez** à la maison ?"
+},
+"Dantes vocês iam à praia?": {
+"a": "Oui, [[avant]], **nous allions** à la plage.",
+"q": "[[Avant]], **vous alliez** à la plage ?"
+},
+"Dantes vocês jogavam futebol?": {
+"a": "Oui, [[avant]], **nous jouions** au foot.",
+"q": "[[Avant]], **vous jouiez** au foot ?"
+},
+"Dantes vocês lavavam a loiça?": {
+"a": "Oui, [[avant]], **nous faisions** la vaisselle.",
+"q": "[[Avant]], **vous faisiez** la vaisselle ?"
+},
+"Dantes vocês levantavam-se às sete?": {
+"a": "Oui, [[avant]], **nous nous levions** à sept heures.",
+"q": "[[Avant]], **vous vous leviez** à sept heures ?"
+},
+"Dantes vocês levavam o guarda-chuva?": {
+"a": "Oui, [[avant]], **nous emportions** le parapluie.",
+"q": "[[Avant]], **vous emportiez** le parapluie ?"
+},
+"Dantes vocês ligavam à mãe?": {
+"a": "Oui, [[avant]], **nous appelions** maman.",
+"q": "[[Avant]], **vous appeliez** maman ?"
+},
+"Dantes vocês moravam em Lisboa?": {
+"a": "Oui, [[avant]], **nous habitions** à Lisbonne.",
+"q": "[[Avant]], **vous habitiez** à Lisbonne ?"
+},
+"Dantes vocês nadavam no mar?": {
+"a": "Oui, [[avant]], **nous nagions** dans la mer.",
+"q": "[[Avant]], **vous nagiez** dans la mer ?"
+},
+"Dantes vocês ouviam música?": {
+"a": "Oui, [[avant]], **nous écoutions** de la musique.",
+"q": "[[Avant]], **vous écoutiez** de la musique ?"
+},
+"Dantes vocês pagavam a conta?": {
+"a": "Oui, [[avant]], **nous payions** l’addition.",
+"q": "[[Avant]], **vous payiez** l’addition ?"
+},
+"Dantes vocês pediam a conta?": {
+"a": "Oui, [[avant]], **nous demandions** l’addition.",
+"q": "[[Avant]], **vous demandiez** l’addition ?"
+},
+"Dantes vocês percebiam a pergunta?": {
+"a": "Oui, [[avant]], **nous comprenions** la question.",
+"q": "[[Avant]], **vous compreniez** la question ?"
+},
+"Dantes vocês podiam sair mais cedo?": {
+"a": "Oui, [[avant]], **nous pouvions** partir plus tôt.",
+"q": "[[Avant]], **vous pouviez** partir plus tôt ?"
+},
+"Dantes vocês precisavam de ajuda?": {
+"a": "Oui, [[avant]], **nous avions** besoin d’aide.",
+"q": "[[Avant]], **vous aviez** besoin d’aide ?"
+},
+"Dantes vocês preferiam ficar em casa?": {
+"a": "Oui, [[avant]], **nous préférions** rester à la maison.",
+"q": "[[Avant]], **vous préfériez** rester à la maison ?"
+},
+"Dantes vocês procuravam casa?": {
+"a": "Oui, [[avant]], **nous cherchions** un logement.",
+"q": "[[Avant]], **vous cherchiez** un logement ?"
+},
+"Dantes vocês puxavam a porta?": {
+"a": "Oui, [[avant]], **nous tirions** la porte.",
+"q": "[[Avant]], **vous tiriez** la porte ?"
+},
+"Dantes vocês sabiam nadar?": {
+"a": "Oui, [[avant]], **nous savions** nager.",
+"q": "[[Avant]], **vous saviez** nager ?"
+},
+"Dantes vocês saíam cedo de casa?": {
+"a": "Oui, [[avant]], **nous partions** tôt de la maison.",
+"q": "[[Avant]], **vous partiez** tôt de la maison ?"
+},
+"Dantes vocês subiam as escadas?": {
+"a": "Oui, [[avant]], **nous montions** les escaliers.",
+"q": "[[Avant]], **vous montiez** les escaliers ?"
+},
+"Dantes vocês tiravam fotografias?": {
+"a": "Oui, [[avant]], **nous prenions** des photos.",
+"q": "[[Avant]], **vous preniez** des photos ?"
+},
+"Dantes vocês tomavam um duche?": {
+"a": "Oui, [[avant]], **nous prenions** une douche.",
+"q": "[[Avant]], **vous preniez** une douche ?"
+},
+"Dantes vocês viam os amigos?": {
+"a": "Oui, [[avant]], **nous voyions** les amis.",
+"q": "[[Avant]], **vous voyiez** les amis ?"
+},
+"Hoje em dia estás em casa?": {
+"a": "Oui, [[de nos jours]], **je suis** à la maison.",
+"q": "[[De nos jours]], **tu es** à la maison ?"
+},
+"Hoje em dia moras em Lisboa?": {
+"a": "Oui, [[de nos jours]], **j’habite** à Lisbonne.",
+"q": "[[De nos jours]], **tu habites** à Lisbonne ?"
+},
+"Hoje em dia pareces cansado?": {
+"a": "Oui, [[de nos jours]], **j’ai** l’air fatigué.",
+"q": "[[De nos jours]], **tu as** l’air fatigué ?"
+},
+"Hoje em dia podes sair mais cedo?": {
+"a": "Oui, [[de nos jours]], **je peux** partir plus tôt.",
+"q": "[[De nos jours]], **tu peux** partir plus tôt ?"
+},
+"Hoje em dia preocupas-te com o trabalho?": {
+"a": "Oui, [[de nos jours]], **je m’inquiète** pour le travail.",
+"q": "[[De nos jours]], **tu t’inquiètes** pour le travail ?"
+},
+"Hoje em dia sabes nadar?": {
+"a": "Oui, [[de nos jours]], **je sais** nager.",
+"q": "[[De nos jours]], **tu sais** nager ?"
+},
+"Hoje em dia vocês conhecem toda a gente?": {
+"a": "Oui, [[de nos jours]], **nous connaissons** tout le monde.",
+"q": "[[De nos jours]], **vous connaissez** tout le monde ?"
+},
+"Hoje em dia vocês gostam de peixe?": {
+"a": "Oui, [[de nos jours]], **nous aimons** le poisson.",
+"q": "[[De nos jours]], **vous aimez** le poisson ?"
+},
+"Hoje em dia vocês precisam de ajuda?": {
+"a": "Oui, [[de nos jours]], **nous avons** besoin d’aide.",
+"q": "[[De nos jours]], **vous avez** besoin d’aide ?"
+},
+"Hoje em dia vocês preferem ficar em casa?": {
+"a": "Oui, [[de nos jours]], **nous préférons** rester à la maison.",
+"q": "[[De nos jours]], **vous préférez** rester à la maison ?"
+},
+"Hoje em dia vocês querem ir à praia?": {
+"a": "Oui, [[de nos jours]], **nous voulons** aller à la plage.",
+"q": "[[De nos jours]], **vous voulez** aller à la plage ?"
+},
+"Hoje em dia vocês sentem-se cansados?": {
+"a": "Oui, [[de nos jours]], **nous nous sentons** fatigués.",
+"q": "[[De nos jours]], **vous vous sentez** fatigués ?"
+},
+"Hoje em dia vocês usam óculos?": {
+"a": "Oui, [[de nos jours]], **nous portons** des lunettes.",
+"q": "[[De nos jours]], **vous portez** des lunettes ?"
+},
+"Hoje em dia és muito pontual?": {
+"a": "Oui, [[de nos jours]], **je suis** très ponctuel.",
+"q": "[[De nos jours]], **tu es** très ponctuel ?"
+},
+"Logo à noite vais acabar o trabalho cedo?": {
+"a": "Oui, [[ce soir]], **je vais finir** le travail tôt.",
+"q": "[[Ce soir]], **tu vas finir** le travail tôt ?"
+},
+"Logo à noite vais ajudar a vizinha?": {
+"a": "Oui, [[ce soir]], **je vais aider** la voisine.",
+"q": "[[Ce soir]], **tu vas aider** la voisine ?"
+},
+"Logo à noite vais alugar um carro?": {
+"a": "Oui, [[ce soir]], **je vais louer** une voiture.",
+"q": "[[Ce soir]], **tu vas louer** une voiture ?"
+},
+"Logo à noite vais cantar no duche?": {
+"a": "Oui, [[ce soir]], **je vais chanter** sous la douche.",
+"q": "[[Ce soir]], **tu vas chanter** sous la douche ?"
+},
+"Logo à noite vais chegar atrasado?": {
+"a": "Oui, [[ce soir]], **je vais arriver** en retard.",
+"q": "[[Ce soir]], **tu vas arriver** en retard ?"
+},
+"Logo à noite vais conseguir dormir bem?": {
+"a": "Oui, [[ce soir]], **je vais réussir** à bien dormir.",
+"q": "[[Ce soir]], **tu vas réussir** à bien dormir ?"
+},
+"Logo à noite vais dançar a noite toda?": {
+"a": "Oui, [[ce soir]], **je vais danser** toute la nuit.",
+"q": "[[Ce soir]], **tu vas danser** toute la nuit ?"
+},
+"Logo à noite vais dar uma festa?": {
+"a": "Oui, [[ce soir]], **je vais faire** une fête.",
+"q": "[[Ce soir]], **tu vas faire** une fête ?"
+},
+"Logo à noite vais deixar o carro na garagem?": {
+"a": "Oui, [[ce soir]], **je vais laisser** la voiture au garage.",
+"q": "[[Ce soir]], **tu vas laisser** la voiture au garage ?"
+},
+"Logo à noite vais descer as escadas?": {
+"a": "Oui, [[ce soir]], **je vais descendre** les escaliers.",
+"q": "[[Ce soir]], **tu vas descendre** les escaliers ?"
+},
+"Logo à noite vais dormir bem?": {
+"a": "Oui, [[ce soir]], **je vais bien dormir**.",
+"q": "[[Ce soir]], **tu vas bien dormir** ?"
+},
+"Logo à noite vais encontrar a Rita no café?": {
+"a": "Oui, [[ce soir]], **je vais retrouver** Rita au café.",
+"q": "[[Ce soir]], **tu vas retrouver** Rita au café ?"
+},
+"Logo à noite vais entrar pela porta de trás?": {
+"a": "Oui, [[ce soir]], **je vais entrer** par la porte de derrière.",
+"q": "[[Ce soir]], **tu vas entrer** par la porte de derrière ?"
+},
+"Logo à noite vais fechar a porta à chave?": {
+"a": "Oui, [[ce soir]], **je vais fermer** la porte à clé.",
+"q": "[[Ce soir]], **tu vas fermer** la porte à clé ?"
+},
+"Logo à noite vais ganhar o jogo?": {
+"a": "Oui, [[ce soir]], **je vais gagner** le match.",
+"q": "[[Ce soir]], **tu vas gagner** le match ?"
+},
+"Logo à noite vais jantar fora?": {
+"a": "Oui, [[ce soir]], **je vais dîner** dehors.",
+"q": "[[Ce soir]], **tu vas dîner** dehors ?"
+},
+"Logo à noite vais ler o jornal?": {
+"a": "Oui, [[ce soir]], **je vais lire** le journal.",
+"q": "[[Ce soir]], **tu vas lire** le journal ?"
+},
+"Logo à noite vais limpar a casa?": {
+"a": "Oui, [[ce soir]], **je vais nettoyer** la maison.",
+"q": "[[Ce soir]], **tu vas nettoyer** la maison ?"
+},
+"Logo à noite vais mandar uma mensagem?": {
+"a": "Oui, [[ce soir]], **je vais envoyer** un message.",
+"q": "[[Ce soir]], **tu vas envoyer** un message ?"
+},
+"Logo à noite vais marcar uma mesa?": {
+"a": "Oui, [[ce soir]], **je vais réserver** une table.",
+"q": "[[Ce soir]], **tu vas réserver** une table ?"
+},
+"Logo à noite vais partir um copo?": {
+"a": "Oui, [[ce soir]], **je vais casser** un verre.",
+"q": "[[Ce soir]], **tu vas casser** un verre ?"
+},
+"Logo à noite vais passar o fim de semana em Sintra?": {
+"a": "Oui, [[ce soir]], **je vais passer** le week-end à Sintra.",
+"q": "[[Ce soir]], **tu vas passer** le week-end à Sintra ?"
+},
+"Logo à noite vais pensar nas férias?": {
+"a": "Oui, [[ce soir]], **je vais penser** aux vacances.",
+"q": "[[Ce soir]], **tu vas penser** aux vacances ?"
+},
+"Logo à noite vais perder o comboio?": {
+"a": "Oui, [[ce soir]], **je vais rater** le train.",
+"q": "[[Ce soir]], **tu vas rater** le train ?"
+},
+"Logo à noite vais perguntar o caminho?": {
+"a": "Oui, [[ce soir]], **je vais demander** le chemin.",
+"q": "[[Ce soir]], **tu vas demander** le chemin ?"
+},
+"Logo à noite vais pôr a mesa?": {
+"a": "Oui, [[ce soir]], **je vais mettre** la table.",
+"q": "[[Ce soir]], **tu vas mettre** la table ?"
+},
+"Logo à noite vais responder à mensagem?": {
+"a": "Oui, [[ce soir]], **je vais répondre** au message.",
+"q": "[[Ce soir]], **tu vas répondre** au message ?"
+},
+"Logo à noite vais ser muito pontual?": {
+"a": "Oui, [[ce soir]], **je vais être** très ponctuel.",
+"q": "[[Ce soir]], **tu vas être** très ponctuel ?"
+},
+"Logo à noite vais tentar ligar à Ana?": {
+"a": "Oui, [[ce soir]], **je vais essayer** d’appeler Ana.",
+"q": "[[Ce soir]], **tu vas essayer** d’appeler Ana ?"
+},
+"Logo à noite vais ter de trabalhar até tarde?": {
+"a": "Oui, [[ce soir]], **je vais devoir** travailler tard.",
+"q": "[[Ce soir]], **tu vas devoir** travailler tard ?"
+},
+"Logo à noite vais trabalhar em casa?": {
+"a": "Oui, [[ce soir]], **je vais travailler** à la maison.",
+"q": "[[Ce soir]], **tu vas travailler** à la maison ?"
+},
+"Logo à noite vais trazer o vinho?": {
+"a": "Oui, [[ce soir]], **je vais apporter** le vin.",
+"q": "[[Ce soir]], **tu vas apporter** le vin ?"
+},
+"Logo à noite vais vender fruta no mercado?": {
+"a": "Oui, [[ce soir]], **je vais vendre** des fruits au marché.",
+"q": "[[Ce soir]], **tu vas vendre** des fruits au marché ?"
+},
+"Logo à noite vais ver o jogo?": {
+"a": "Oui, [[ce soir]], **je vais regarder** le match.",
+"q": "[[Ce soir]], **tu vas regarder** le match ?"
+},
+"Logo à noite vais vestir um casaco?": {
+"a": "Oui, [[ce soir]], **je vais mettre** un manteau.",
+"q": "[[Ce soir]], **tu vas mettre** un manteau ?"
+},
+"Logo à noite vais viajar de comboio?": {
+"a": "Oui, [[ce soir]], **je vais voyager** en train.",
+"q": "[[Ce soir]], **tu vas voyager** en train ?"
+},
+"Logo à noite vais vir de comboio?": {
+"a": "Oui, [[ce soir]], **je vais venir** en train.",
+"q": "[[Ce soir]], **tu vas venir** en train ?"
+},
+"Logo à noite vais voltar tarde para casa?": {
+"a": "Oui, [[ce soir]], **je vais rentrer** tard à la maison.",
+"q": "[[Ce soir]], **tu vas rentrer** tard à la maison ?"
+},
+"Logo à noite vocês vão acabar o trabalho cedo?": {
+"a": "Oui, [[ce soir]], **nous allons finir** le travail tôt.",
+"q": "[[Ce soir]], **vous allez finir** le travail tôt ?"
+},
+"Logo à noite vocês vão ajudar a vizinha?": {
+"a": "Oui, [[ce soir]], **nous allons aider** la voisine.",
+"q": "[[Ce soir]], **vous allez aider** la voisine ?"
+},
+"Logo à noite vocês vão alugar um carro?": {
+"a": "Oui, [[ce soir]], **nous allons louer** une voiture.",
+"q": "[[Ce soir]], **vous allez louer** une voiture ?"
+},
+"Logo à noite vocês vão cantar no duche?": {
+"a": "Oui, [[ce soir]], **nous allons chanter** sous la douche.",
+"q": "[[Ce soir]], **vous allez chanter** sous la douche ?"
+},
+"Logo à noite vocês vão chegar atrasados?": {
+"a": "Oui, [[ce soir]], **nous allons arriver** en retard.",
+"q": "[[Ce soir]], **vous allez arriver** en retard ?"
+},
+"Logo à noite vocês vão conseguir dormir bem?": {
+"a": "Oui, [[ce soir]], **nous allons réussir** à bien dormir.",
+"q": "[[Ce soir]], **vous allez réussir** à bien dormir ?"
+},
+"Logo à noite vocês vão dançar a noite toda?": {
+"a": "Oui, [[ce soir]], **nous allons danser** toute la nuit.",
+"q": "[[Ce soir]], **vous allez danser** toute la nuit ?"
+},
+"Logo à noite vocês vão dar uma festa?": {
+"a": "Oui, [[ce soir]], **nous allons faire** une fête.",
+"q": "[[Ce soir]], **vous allez faire** une fête ?"
+},
+"Logo à noite vocês vão deixar o carro na garagem?": {
+"a": "Oui, [[ce soir]], **nous allons laisser** la voiture au garage.",
+"q": "[[Ce soir]], **vous allez laisser** la voiture au garage ?"
+},
+"Logo à noite vocês vão descer as escadas?": {
+"a": "Oui, [[ce soir]], **nous allons descendre** les escaliers.",
+"q": "[[Ce soir]], **vous allez descendre** les escaliers ?"
+},
+"Logo à noite vocês vão dormir bem?": {
+"a": "Oui, [[ce soir]], **nous allons bien dormir**.",
+"q": "[[Ce soir]], **vous allez bien dormir** ?"
+},
+"Logo à noite vocês vão encontrar a Rita no café?": {
+"a": "Oui, [[ce soir]], **nous allons retrouver** Rita au café.",
+"q": "[[Ce soir]], **vous allez retrouver** Rita au café ?"
+},
+"Logo à noite vocês vão entrar pela porta de trás?": {
+"a": "Oui, [[ce soir]], **nous allons entrer** par la porte de derrière.",
+"q": "[[Ce soir]], **vous allez entrer** par la porte de derrière ?"
+},
+"Logo à noite vocês vão fechar a porta à chave?": {
+"a": "Oui, [[ce soir]], **nous allons fermer** la porte à clé.",
+"q": "[[Ce soir]], **vous allez fermer** la porte à clé ?"
+},
+"Logo à noite vocês vão ganhar o jogo?": {
+"a": "Oui, [[ce soir]], **nous allons gagner** le match.",
+"q": "[[Ce soir]], **vous allez gagner** le match ?"
+},
+"Logo à noite vocês vão jantar fora?": {
+"a": "Oui, [[ce soir]], **nous allons dîner** dehors.",
+"q": "[[Ce soir]], **vous allez dîner** dehors ?"
+},
+"Logo à noite vocês vão ler o jornal?": {
+"a": "Oui, [[ce soir]], **nous allons lire** le journal.",
+"q": "[[Ce soir]], **vous allez lire** le journal ?"
+},
+"Logo à noite vocês vão limpar a casa?": {
+"a": "Oui, [[ce soir]], **nous allons nettoyer** la maison.",
+"q": "[[Ce soir]], **vous allez nettoyer** la maison ?"
+},
+"Logo à noite vocês vão mandar uma mensagem?": {
+"a": "Oui, [[ce soir]], **nous allons envoyer** un message.",
+"q": "[[Ce soir]], **vous allez envoyer** un message ?"
+},
+"Logo à noite vocês vão marcar uma mesa?": {
+"a": "Oui, [[ce soir]], **nous allons réserver** une table.",
+"q": "[[Ce soir]], **vous allez réserver** une table ?"
+},
+"Logo à noite vocês vão partir um copo?": {
+"a": "Oui, [[ce soir]], **nous allons casser** un verre.",
+"q": "[[Ce soir]], **vous allez casser** un verre ?"
+},
+"Logo à noite vocês vão passar o fim de semana em Sintra?": {
+"a": "Oui, [[ce soir]], **nous allons passer** le week-end à Sintra.",
+"q": "[[Ce soir]], **vous allez passer** le week-end à Sintra ?"
+},
+"Logo à noite vocês vão pensar nas férias?": {
+"a": "Oui, [[ce soir]], **nous allons penser** aux vacances.",
+"q": "[[Ce soir]], **vous allez penser** aux vacances ?"
+},
+"Logo à noite vocês vão perder o comboio?": {
+"a": "Oui, [[ce soir]], **nous allons rater** le train.",
+"q": "[[Ce soir]], **vous allez rater** le train ?"
+},
+"Logo à noite vocês vão perguntar o caminho?": {
+"a": "Oui, [[ce soir]], **nous allons demander** le chemin.",
+"q": "[[Ce soir]], **vous allez demander** le chemin ?"
+},
+"Logo à noite vocês vão pôr a mesa?": {
+"a": "Oui, [[ce soir]], **nous allons mettre** la table.",
+"q": "[[Ce soir]], **vous allez mettre** la table ?"
+},
+"Logo à noite vocês vão responder à mensagem?": {
+"a": "Oui, [[ce soir]], **nous allons répondre** au message.",
+"q": "[[Ce soir]], **vous allez répondre** au message ?"
+},
+"Logo à noite vocês vão ser muito pontuais?": {
+"a": "Oui, [[ce soir]], **nous allons être** très ponctuels.",
+"q": "[[Ce soir]], **vous allez être** très ponctuels ?"
+},
+"Logo à noite vocês vão tentar ligar à Ana?": {
+"a": "Oui, [[ce soir]], **nous allons essayer** d’appeler Ana.",
+"q": "[[Ce soir]], **vous allez essayer** d’appeler Ana ?"
+},
+"Logo à noite vocês vão ter de trabalhar até tarde?": {
+"a": "Oui, [[ce soir]], **nous allons devoir** travailler tard.",
+"q": "[[Ce soir]], **vous allez devoir** travailler tard ?"
+},
+"Logo à noite vocês vão trabalhar em casa?": {
+"a": "Oui, [[ce soir]], **nous allons travailler** à la maison.",
+"q": "[[Ce soir]], **vous allez travailler** à la maison ?"
+},
+"Logo à noite vocês vão trazer o vinho?": {
+"a": "Oui, [[ce soir]], **nous allons apporter** le vin.",
+"q": "[[Ce soir]], **vous allez apporter** le vin ?"
+},
+"Logo à noite vocês vão vender fruta no mercado?": {
+"a": "Oui, [[ce soir]], **nous allons vendre** des fruits au marché.",
+"q": "[[Ce soir]], **vous allez vendre** des fruits au marché ?"
+},
+"Logo à noite vocês vão ver o jogo?": {
+"a": "Oui, [[ce soir]], **nous allons regarder** le match.",
+"q": "[[Ce soir]], **vous allez regarder** le match ?"
+},
+"Logo à noite vocês vão vestir um casaco?": {
+"a": "Oui, [[ce soir]], **nous allons mettre** un manteau.",
+"q": "[[Ce soir]], **vous allez mettre** un manteau ?"
+},
+"Logo à noite vocês vão viajar de comboio?": {
+"a": "Oui, [[ce soir]], **nous allons voyager** en train.",
+"q": "[[Ce soir]], **vous allez voyager** en train ?"
+},
+"Logo à noite vocês vão vir de comboio?": {
+"a": "Oui, [[ce soir]], **nous allons venir** en train.",
+"q": "[[Ce soir]], **vous allez venir** en train ?"
+},
+"Logo à noite vocês vão voltar tarde para casa?": {
+"a": "Oui, [[ce soir]], **nous allons rentrer** tard à la maison.",
+"q": "[[Ce soir]], **vous allez rentrer** tard à la maison ?"
+},
+"Na semana passada abriste a janela?": {
+"a": "Oui, [[la semaine dernière]], **j’ai ouvert** la fenêtre.",
+"q": "[[La semaine dernière]], **tu as ouvert** la fenêtre ?"
+},
+"Na semana passada achaste o filme ótimo?": {
+"a": "Oui, [[la semaine dernière]], **j’ai trouvé** le film génial.",
+"q": "[[La semaine dernière]], **tu as trouvé** le film génial ?"
+},
+"Na semana passada andaste a pé?": {
+"a": "Oui, [[la semaine dernière]], **je suis allé** à pied.",
+"q": "[[La semaine dernière]], **tu es allé** à pied ?"
+},
+"Na semana passada bebeste um café?": {
+"a": "Oui, [[la semaine dernière]], **j’ai bu** un café.",
+"q": "[[La semaine dernière]], **tu as bu** un café ?"
+},
+"Na semana passada comeste sopa?": {
+"a": "Oui, [[la semaine dernière]], **j’ai mangé** de la soupe.",
+"q": "[[La semaine dernière]], **tu as mangé** de la soupe ?"
+},
+"Na semana passada compraste o jornal?": {
+"a": "Oui, [[la semaine dernière]], **j’ai acheté** le journal.",
+"q": "[[La semaine dernière]], **tu as acheté** le journal ?"
+},
+"Na semana passada conseguiste dormir bem?": {
+"a": "Oui, [[la semaine dernière]], **j’ai réussi** à bien dormir.",
+"q": "[[La semaine dernière]], **tu as réussi** à bien dormir ?"
+},
+"Na semana passada cozinhaste o almoço?": {
+"a": "Oui, [[la semaine dernière]], **j’ai cuisiné** le déjeuner.",
+"q": "[[La semaine dernière]], **tu as cuisiné** le déjeuner ?"
+},
+"Na semana passada disseste a verdade?": {
+"a": "Oui, [[la semaine dernière]], **j’ai dit** la vérité.",
+"q": "[[La semaine dernière]], **tu as dit** la vérité ?"
+},
+"Na semana passada encontraste a Rita no café?": {
+"a": "Oui, [[la semaine dernière]], **j’ai retrouvé** Rita au café.",
+"q": "[[La semaine dernière]], **tu as retrouvé** Rita au café ?"
+},
+"Na semana passada escreveste mensagens?": {
+"a": "Oui, [[la semaine dernière]], **j’ai écrit** des messages.",
+"q": "[[La semaine dernière]], **tu as écrit** des messages ?"
+},
+"Na semana passada estiveste em casa?": {
+"a": "Oui, [[la semaine dernière]], **j’étais** à la maison.",
+"q": "[[La semaine dernière]], **tu étais** à la maison ?"
+},
+"Na semana passada falaste com a vizinha?": {
+"a": "Oui, [[la semaine dernière]], **j’ai parlé** avec la voisine.",
+"q": "[[La semaine dernière]], **tu as parlé** avec la voisine ?"
+},
+"Na semana passada ficaste em casa?": {
+"a": "Oui, [[la semaine dernière]], **je suis resté** à la maison.",
+"q": "[[La semaine dernière]], **tu es resté** à la maison ?"
+},
+"Na semana passada fizeste o jantar?": {
+"a": "Oui, [[la semaine dernière]], **j’ai fait** le dîner.",
+"q": "[[La semaine dernière]], **tu as fait** le dîner ?"
+},
+"Na semana passada jogaste futebol?": {
+"a": "Oui, [[la semaine dernière]], **j’ai joué** au foot.",
+"q": "[[La semaine dernière]], **tu as joué** au foot ?"
+},
+"Na semana passada lavaste a loiça?": {
+"a": "Oui, [[la semaine dernière]], **j’ai fait** la vaisselle.",
+"q": "[[La semaine dernière]], **tu as fait** la vaisselle ?"
+},
+"Na semana passada levaste o guarda-chuva?": {
+"a": "Oui, [[la semaine dernière]], **j’ai emporté** le parapluie.",
+"q": "[[La semaine dernière]], **tu as emporté** le parapluie ?"
+},
+"Na semana passada ligaste à mãe?": {
+"a": "Oui, [[la semaine dernière]], **j’ai appelé** maman.",
+"q": "[[La semaine dernière]], **tu as appelé** maman ?"
+},
+"Na semana passada mudaste de casa?": {
+"a": "Oui, [[la semaine dernière]], **j’ai déménagé**.",
+"q": "[[La semaine dernière]], **tu as déménagé** ?"
+},
+"Na semana passada nadaste no mar?": {
+"a": "Oui, [[la semaine dernière]], **j’ai nagé** dans la mer.",
+"q": "[[La semaine dernière]], **tu as nagé** dans la mer ?"
+},
+"Na semana passada ouviste música?": {
+"a": "Oui, [[la semaine dernière]], **j’ai écouté** de la musique.",
+"q": "[[La semaine dernière]], **tu as écouté** de la musique ?"
+},
+"Na semana passada pagaste a conta?": {
+"a": "Oui, [[la semaine dernière]], **j’ai payé** l’addition.",
+"q": "[[La semaine dernière]], **tu as payé** l’addition ?"
+},
+"Na semana passada pediste a conta?": {
+"a": "Oui, [[la semaine dernière]], **j’ai demandé** l’addition.",
+"q": "[[La semaine dernière]], **tu as demandé** l’addition ?"
+},
+"Na semana passada perguntaste o caminho?": {
+"a": "Oui, [[la semaine dernière]], **j’ai demandé** le chemin.",
+"q": "[[La semaine dernière]], **tu as demandé** le chemin ?"
+},
+"Na semana passada preocupaste-te com o trabalho?": {
+"a": "Oui, [[la semaine dernière]], **je me suis inquiété** pour le travail.",
+"q": "[[La semaine dernière]], **tu t’es inquiété** pour le travail ?"
+},
+"Na semana passada pudeste sair mais cedo?": {
+"a": "Oui, [[la semaine dernière]], **j’ai pu** partir plus tôt.",
+"q": "[[La semaine dernière]], **tu as pu** partir plus tôt ?"
+},
+"Na semana passada puxaste a porta?": {
+"a": "Oui, [[la semaine dernière]], **j’ai tiré** la porte.",
+"q": "[[La semaine dernière]], **tu as tiré** la porte ?"
+},
+"Na semana passada respondeste à mensagem?": {
+"a": "Oui, [[la semaine dernière]], **j’ai répondu** au message.",
+"q": "[[La semaine dernière]], **tu as répondu** au message ?"
+},
+"Na semana passada saíste cedo de casa?": {
+"a": "Oui, [[la semaine dernière]], **je suis parti** tôt de la maison.",
+"q": "[[La semaine dernière]], **tu es parti** tôt de la maison ?"
+},
+"Na semana passada soubeste a notícia?": {
+"a": "Oui, [[la semaine dernière]], **j’ai appris** la nouvelle.",
+"q": "[[La semaine dernière]], **tu as appris** la nouvelle ?"
+},
+"Na semana passada subiste as escadas?": {
+"a": "Oui, [[la semaine dernière]], **j’ai monté** les escaliers.",
+"q": "[[La semaine dernière]], **tu as monté** les escaliers ?"
+},
+"Na semana passada tiraste fotografias?": {
+"a": "Oui, [[la semaine dernière]], **j’ai pris** des photos.",
+"q": "[[La semaine dernière]], **tu as pris** des photos ?"
+},
+"Na semana passada tomaste um duche?": {
+"a": "Oui, [[la semaine dernière]], **j’ai pris** une douche.",
+"q": "[[La semaine dernière]], **tu as pris** une douche ?"
+},
+"Na semana passada trabalhaste em casa?": {
+"a": "Oui, [[la semaine dernière]], **j’ai travaillé** à la maison.",
+"q": "[[La semaine dernière]], **tu as travaillé** à la maison ?"
+},
+"Na semana passada viste os amigos?": {
+"a": "Oui, [[la semaine dernière]], **j’ai vu** les amis.",
+"q": "[[La semaine dernière]], **tu as vu** les amis ?"
+},
+"Na semana passada vocês acabaram o trabalho cedo?": {
+"a": "Oui, [[la semaine dernière]], **nous avons fini** le travail tôt.",
+"q": "[[La semaine dernière]], **vous avez fini** le travail tôt ?"
+},
+"Na semana passada vocês ajudaram a vizinha?": {
+"a": "Oui, [[la semaine dernière]], **nous avons aidé** la voisine.",
+"q": "[[La semaine dernière]], **vous avez aidé** la voisine ?"
+},
+"Na semana passada vocês alugaram um carro?": {
+"a": "Oui, [[la semaine dernière]], **nous avons loué** une voiture.",
+"q": "[[La semaine dernière]], **vous avez loué** une voiture ?"
+},
+"Na semana passada vocês andaram de bicicleta?": {
+"a": "Oui, [[la semaine dernière]], **nous avons fait** du vélo.",
+"q": "[[La semaine dernière]], **vous avez fait** du vélo ?"
+},
+"Na semana passada vocês aproveitaram o sol?": {
+"a": "Oui, [[la semaine dernière]], **nous avons profité** du soleil.",
+"q": "[[La semaine dernière]], **vous avez profité** du soleil ?"
+},
+"Na semana passada vocês beberam vinho ao jantar?": {
+"a": "Oui, [[la semaine dernière]], **nous avons bu** du vin au dîner.",
+"q": "[[La semaine dernière]], **vous avez bu** du vin au dîner ?"
+},
+"Na semana passada vocês cantaram no duche?": {
+"a": "Oui, [[la semaine dernière]], **nous avons chanté** sous la douche.",
+"q": "[[La semaine dernière]], **vous avez chanté** sous la douche ?"
+},
+"Na semana passada vocês chegaram atrasados?": {
+"a": "Oui, [[la semaine dernière]], **nous sommes arrivés** en retard.",
+"q": "[[La semaine dernière]], **vous êtes arrivés** en retard ?"
+},
+"Na semana passada vocês comeram peixe grelhado?": {
+"a": "Oui, [[la semaine dernière]], **nous avons mangé** du poisson grillé.",
+"q": "[[La semaine dernière]], **vous avez mangé** du poisson grillé ?"
+},
+"Na semana passada vocês dançaram a noite toda?": {
+"a": "Oui, [[la semaine dernière]], **nous avons dansé** toute la nuit.",
+"q": "[[La semaine dernière]], **vous avez dansé** toute la nuit ?"
+},
+"Na semana passada vocês deixaram o carro na garagem?": {
+"a": "Oui, [[la semaine dernière]], **nous avons laissé** la voiture au garage.",
+"q": "[[La semaine dernière]], **vous avez laissé** la voiture au garage ?"
+},
+"Na semana passada vocês desceram as escadas?": {
+"a": "Oui, [[la semaine dernière]], **nous avons descendu** les escaliers.",
+"q": "[[La semaine dernière]], **vous avez descendu** les escaliers ?"
+},
+"Na semana passada vocês disseram olá aos vizinhos?": {
+"a": "Oui, [[la semaine dernière]], **nous avons dit** bonjour aux voisins.",
+"q": "[[La semaine dernière]], **vous avez dit** bonjour aux voisins ?"
+},
+"Na semana passada vocês dormiram bem?": {
+"a": "Oui, [[la semaine dernière]], **nous avons bien dormi**.",
+"q": "[[La semaine dernière]], **vous avez bien dormi** ?"
+},
+"Na semana passada vocês encontraram os amigos na esplanada?": {
+"a": "Oui, [[la semaine dernière]], **nous avons retrouvé** les amis en terrasse.",
+"q": "[[La semaine dernière]], **vous avez retrouvé** les amis en terrasse ?"
+},
+"Na semana passada vocês entraram pela porta de trás?": {
+"a": "Oui, [[la semaine dernière]], **nous sommes entrés** par la porte de derrière.",
+"q": "[[La semaine dernière]], **vous êtes entrés** par la porte de derrière ?"
+},
+"Na semana passada vocês falaram português com os colegas?": {
+"a": "Oui, [[la semaine dernière]], **nous avons parlé** portugais avec les collègues.",
+"q": "[[La semaine dernière]], **vous avez parlé** portugais avec les collègues ?"
+},
+"Na semana passada vocês fecharam a porta à chave?": {
+"a": "Oui, [[la semaine dernière]], **nous avons fermé** la porte à clé.",
+"q": "[[La semaine dernière]], **vous avez fermé** la porte à clé ?"
+},
+"Na semana passada vocês fizeram compras no mercado?": {
+"a": "Oui, [[la semaine dernière]], **nous avons fait** les courses au marché.",
+"q": "[[La semaine dernière]], **vous avez fait** les courses au marché ?"
+},
+"Na semana passada vocês foram à praia?": {
+"a": "Oui, [[la semaine dernière]], **nous sommes allés** à la plage.",
+"q": "[[La semaine dernière]], **vous êtes allés** à la plage ?"
+},
+"Na semana passada vocês ganharam o jogo?": {
+"a": "Oui, [[la semaine dernière]], **nous avons gagné** le match.",
+"q": "[[La semaine dernière]], **vous avez gagné** le match ?"
+},
+"Na semana passada vocês gostaram do jantar?": {
+"a": "Oui, [[la semaine dernière]], **nous avons aimé** le dîner.",
+"q": "[[La semaine dernière]], **vous avez aimé** le dîner ?"
+},
+"Na semana passada vocês jantaram fora?": {
+"a": "Oui, [[la semaine dernière]], **nous avons dîné** dehors.",
+"q": "[[La semaine dernière]], **vous avez dîné** dehors ?"
+},
+"Na semana passada vocês jogaram às cartas?": {
+"a": "Oui, [[la semaine dernière]], **nous avons joué** aux cartes.",
+"q": "[[La semaine dernière]], **vous avez joué** aux cartes ?"
+},
+"Na semana passada vocês lavaram o carro?": {
+"a": "Oui, [[la semaine dernière]], **nous avons lavé** la voiture.",
+"q": "[[La semaine dernière]], **vous avez lavé** la voiture ?"
+},
+"Na semana passada vocês levaram os miúdos à escola?": {
+"a": "Oui, [[la semaine dernière]], **nous avons emmené** les enfants à l’école.",
+"q": "[[La semaine dernière]], **vous avez emmené** les enfants à l’école ?"
+},
+"Na semana passada vocês ligaram ao meu irmão?": {
+"a": "Oui, [[la semaine dernière]], **nous avons appelé** mon frère.",
+"q": "[[La semaine dernière]], **vous avez appelé** mon frère ?"
+},
+"Na semana passada vocês limparam a casa?": {
+"a": "Oui, [[la semaine dernière]], **nous avons nettoyé** la maison.",
+"q": "[[La semaine dernière]], **vous avez nettoyé** la maison ?"
+},
+"Na semana passada vocês mandaram uma mensagem?": {
+"a": "Oui, [[la semaine dernière]], **nous avons envoyé** un message.",
+"q": "[[La semaine dernière]], **vous avez envoyé** un message ?"
+},
+"Na semana passada vocês marcaram uma mesa?": {
+"a": "Oui, [[la semaine dernière]], **nous avons réservé** une table.",
+"q": "[[La semaine dernière]], **vous avez réservé** une table ?"
+},
+"Na semana passada vocês ouviram rádio no carro?": {
+"a": "Oui, [[la semaine dernière]], **nous avons écouté** la radio dans la voiture.",
+"q": "[[La semaine dernière]], **vous avez écouté** la radio dans la voiture ?"
+},
+"Na semana passada vocês pagaram com cartão?": {
+"a": "Oui, [[la semaine dernière]], **nous avons payé** par carte.",
+"q": "[[La semaine dernière]], **vous avez payé** par carte ?"
+},
+"Na semana passada vocês partiram um copo?": {
+"a": "Oui, [[la semaine dernière]], **nous avons cassé** un verre.",
+"q": "[[La semaine dernière]], **vous avez cassé** un verre ?"
+},
+"Na semana passada vocês pediram um café?": {
+"a": "Oui, [[la semaine dernière]], **nous avons commandé** un café.",
+"q": "[[La semaine dernière]], **vous avez commandé** un café ?"
+},
+"Na semana passada vocês pensaram nas férias?": {
+"a": "Oui, [[la semaine dernière]], **nous avons pensé** aux vacances.",
+"q": "[[La semaine dernière]], **vous avez pensé** aux vacances ?"
+},
+"Na semana passada vocês perderam o comboio?": {
+"a": "Oui, [[la semaine dernière]], **nous avons raté** le train.",
+"q": "[[La semaine dernière]], **vous avez raté** le train ?"
+},
+"Na semana passada vocês quiseram ir à praia?": {
+"a": "Oui, [[la semaine dernière]], **nous avons voulu** aller à la plage.",
+"q": "[[La semaine dernière]], **vous avez voulu** aller à la plage ?"
+},
+"Na semana passada vocês sentiram-se cansados?": {
+"a": "Oui, [[la semaine dernière]], **nous nous sommes sentis** fatigués.",
+"q": "[[La semaine dernière]], **vous vous êtes sentis** fatigués ?"
+},
+"Na semana passada vocês tentaram ligar à Ana?": {
+"a": "Oui, [[la semaine dernière]], **nous avons essayé** d’appeler Ana.",
+"q": "[[La semaine dernière]], **vous avez essayé** d’appeler Ana ?"
+},
+"Na semana passada vocês tomaram o pequeno-almoço?": {
+"a": "Oui, [[la semaine dernière]], **nous avons pris** le petit-déjeuner.",
+"q": "[[La semaine dernière]], **vous avez pris** le petit-déjeuner ?"
+},
+"Na semana passada vocês trabalharam até tarde?": {
+"a": "Oui, [[la semaine dernière]], **nous avons travaillé** tard.",
+"q": "[[La semaine dernière]], **vous avez travaillé** tard ?"
+},
+"Na semana passada vocês trouxeram o vinho?": {
+"a": "Oui, [[la semaine dernière]], **nous avons apporté** le vin.",
+"q": "[[La semaine dernière]], **vous avez apporté** le vin ?"
+},
+"Na semana passada vocês venderam fruta no mercado?": {
+"a": "Oui, [[la semaine dernière]], **nous avons vendu** des fruits au marché.",
+"q": "[[La semaine dernière]], **vous avez vendu** des fruits au marché ?"
+},
+"Na semana passada vocês vestiram um casaco?": {
+"a": "Oui, [[la semaine dernière]], **nous avons mis** un manteau.",
+"q": "[[La semaine dernière]], **vous avez mis** un manteau ?"
+},
+"Na semana passada vocês viajaram de comboio?": {
+"a": "Oui, [[la semaine dernière]], **nous avons voyagé** en train.",
+"q": "[[La semaine dernière]], **vous avez voyagé** en train ?"
+},
+"Na semana passada vocês voltaram tarde para casa?": {
+"a": "Oui, [[la semaine dernière]], **nous sommes rentrés** tard à la maison.",
+"q": "[[La semaine dernière]], **vous êtes rentrés** tard à la maison ?"
+},
+"Naquela altura acordavas cedo?": {
+"a": "Oui, [[à cette époque-là]], **je me réveillais** tôt.",
+"q": "[[À cette époque-là]], **tu te réveillais** tôt ?"
+},
+"Naquela altura almoçavas no escritório?": {
+"a": "Oui, [[à cette époque-là]], **je déjeunais** au bureau.",
+"q": "[[À cette époque-là]], **tu déjeunais** au bureau ?"
+},
+"Naquela altura apanhavas o autocarro?": {
+"a": "Oui, [[à cette époque-là]], **je prenais** le bus.",
+"q": "[[À cette époque-là]], **tu prenais** le bus ?"
+},
+"Naquela altura aproveitavas o sol?": {
+"a": "Oui, [[à cette époque-là]], **je profitais** du soleil.",
+"q": "[[À cette époque-là]], **tu profitais** du soleil ?"
+},
+"Naquela altura atendias o telefone?": {
+"a": "Oui, [[à cette époque-là]], **je répondais** au téléphone.",
+"q": "[[À cette époque-là]], **tu répondais** au téléphone ?"
+},
+"Naquela altura caías na rua?": {
+"a": "Oui, [[à cette époque-là]], **je tombais** dans la rue.",
+"q": "[[À cette époque-là]], **tu tombais** dans la rue ?"
+},
+"Naquela altura chegavas cedo ao trabalho?": {
+"a": "Oui, [[à cette époque-là]], **j’arrivais** tôt au travail.",
+"q": "[[À cette époque-là]], **tu arrivais** tôt au travail ?"
+},
+"Naquela altura começavas a trabalhar às nove?": {
+"a": "Oui, [[à cette époque-là]], **je commençais** à travailler à neuf heures.",
+"q": "[[À cette époque-là]], **tu commençais** à travailler à neuf heures ?"
+},
+"Naquela altura comias fora?": {
+"a": "Oui, [[à cette époque-là]], **je mangeais** dehors.",
+"q": "[[À cette époque-là]], **tu mangeais** dehors ?"
+},
+"Naquela altura compravas pão?": {
+"a": "Oui, [[à cette époque-là]], **j’achetais** du pain.",
+"q": "[[À cette époque-là]], **tu achetais** du pain ?"
+},
+"Naquela altura davas um passeio?": {
+"a": "Oui, [[à cette époque-là]], **je faisais** une promenade.",
+"q": "[[À cette époque-là]], **tu faisais** une promenade ?"
+},
+"Naquela altura dormias a sesta?": {
+"a": "Oui, [[à cette époque-là]], **je faisais** la sieste.",
+"q": "[[À cette époque-là]], **tu faisais** la sieste ?"
+},
+"Naquela altura encontravas os amigos na esplanada?": {
+"a": "Oui, [[à cette époque-là]], **je retrouvais** les amis en terrasse.",
+"q": "[[À cette époque-là]], **tu retrouvais** les amis en terrasse ?"
+},
+"Naquela altura ensinavas francês?": {
+"a": "Oui, [[à cette époque-là]], **j’enseignais** le français.",
+"q": "[[À cette époque-là]], **tu enseignais** le français ?"
+},
+"Naquela altura esperavas pelo autocarro?": {
+"a": "Oui, [[à cette époque-là]], **j’attendais** le bus.",
+"q": "[[À cette époque-là]], **tu attendais** le bus ?"
+},
+"Naquela altura estudavas português?": {
+"a": "Oui, [[à cette époque-là]], **j’étudiais** le portugais.",
+"q": "[[À cette époque-là]], **tu étudiais** le portugais ?"
+},
+"Naquela altura falavas ao telefone?": {
+"a": "Oui, [[à cette époque-là]], **je parlais** au téléphone.",
+"q": "[[À cette époque-là]], **tu parlais** au téléphone ?"
+},
+"Naquela altura fazias desporto?": {
+"a": "Oui, [[à cette époque-là]], **je faisais** du sport.",
+"q": "[[À cette époque-là]], **tu faisais** du sport ?"
+},
+"Naquela altura ias ao supermercado?": {
+"a": "Oui, [[à cette époque-là]], **j’allais** au supermarché.",
+"q": "[[À cette époque-là]], **tu allais** au supermarché ?"
+},
+"Naquela altura jantavas em casa?": {
+"a": "Oui, [[à cette époque-là]], **je dînais** à la maison.",
+"q": "[[À cette époque-là]], **tu dînais** à la maison ?"
+},
+"Naquela altura lembravas-te do nome dela?": {
+"a": "Oui, [[à cette époque-là]], **je me souvenais** de son nom.",
+"q": "[[À cette époque-là]], **tu te souvenais** de son nom ?"
+},
+"Naquela altura lias um livro?": {
+"a": "Oui, [[à cette époque-là]], **je lisais** un livre.",
+"q": "[[À cette époque-là]], **tu lisais** un livre ?"
+},
+"Naquela altura mostravas a cidade aos amigos?": {
+"a": "Oui, [[à cette époque-là]], **je montrais** la ville aux amis.",
+"q": "[[À cette époque-là]], **tu montrais** la ville aux amis ?"
+},
+"Naquela altura parecias cansado?": {
+"a": "Oui, [[à cette époque-là]], **j’avais** l’air fatigué.",
+"q": "[[À cette époque-là]], **tu avais** l’air fatigué ?"
+},
+"Naquela altura perdias as chaves?": {
+"a": "Oui, [[à cette époque-là]], **je perdais** les clés.",
+"q": "[[À cette époque-là]], **tu perdais** les clés ?"
+},
+"Naquela altura punhas a loiça na máquina?": {
+"a": "Oui, [[à cette époque-là]], **je mettais** la vaisselle dans la machine.",
+"q": "[[À cette époque-là]], **tu mettais** la vaisselle dans la machine ?"
+},
+"Naquela altura recebias uma encomenda?": {
+"a": "Oui, [[à cette époque-là]], **je recevais** un colis.",
+"q": "[[À cette époque-là]], **tu recevais** un colis ?"
+},
+"Naquela altura saías com os amigos?": {
+"a": "Oui, [[à cette époque-là]], **je sortais** avec les amis.",
+"q": "[[À cette époque-là]], **tu sortais** avec les amis ?"
+},
+"Naquela altura tinhas aulas de português?": {
+"a": "Oui, [[à cette époque-là]], **j’avais** des cours de portugais.",
+"q": "[[À cette époque-là]], **tu avais** des cours de portugais ?"
+},
+"Naquela altura trabalhavas até tarde?": {
+"a": "Oui, [[à cette époque-là]], **je travaillais** tard.",
+"q": "[[À cette époque-là]], **tu travaillais** tard ?"
+},
+"Naquela altura trazias o almoço de casa?": {
+"a": "Oui, [[à cette époque-là]], **j’apportais** mon déjeuner de la maison.",
+"q": "[[À cette époque-là]], **tu apportais** ton déjeuner de la maison ?"
+},
+"Naquela altura usavas óculos?": {
+"a": "Oui, [[à cette époque-là]], **je portais** des lunettes.",
+"q": "[[À cette époque-là]], **tu portais** des lunettes ?"
+},
+"Naquela altura vias um filme?": {
+"a": "Oui, [[à cette époque-là]], **je regardais** un film.",
+"q": "[[À cette époque-là]], **tu regardais** un film ?"
+},
+"Naquela altura vinhas a pé?": {
+"a": "Oui, [[à cette époque-là]], **je venais** à pied.",
+"q": "[[À cette époque-là]], **tu venais** à pied ?"
+},
+"Naquela altura vocês acordavam cedo?": {
+"a": "Oui, [[à cette époque-là]], **nous nous réveillions** tôt.",
+"q": "[[À cette époque-là]], **vous vous réveilliez** tôt ?"
+},
+"Naquela altura vocês almoçavam no escritório?": {
+"a": "Oui, [[à cette époque-là]], **nous déjeunions** au bureau.",
+"q": "[[À cette époque-là]], **vous déjeuniez** au bureau ?"
+},
+"Naquela altura vocês apanhavam o autocarro?": {
+"a": "Oui, [[à cette époque-là]], **nous prenions** le bus.",
+"q": "[[À cette époque-là]], **vous preniez** le bus ?"
+},
+"Naquela altura vocês aproveitavam o sol?": {
+"a": "Oui, [[à cette époque-là]], **nous profitions** du soleil.",
+"q": "[[À cette époque-là]], **vous profitiez** du soleil ?"
+},
+"Naquela altura vocês atendiam o telefone?": {
+"a": "Oui, [[à cette époque-là]], **nous répondions** au téléphone.",
+"q": "[[À cette époque-là]], **vous répondiez** au téléphone ?"
+},
+"Naquela altura vocês caíam na rua?": {
+"a": "Oui, [[à cette époque-là]], **nous tombions** dans la rue.",
+"q": "[[À cette époque-là]], **vous tombiez** dans la rue ?"
+},
+"Naquela altura vocês chegavam cedo ao trabalho?": {
+"a": "Oui, [[à cette époque-là]], **nous arrivions** tôt au travail.",
+"q": "[[À cette époque-là]], **vous arriviez** tôt au travail ?"
+},
+"Naquela altura vocês começavam a trabalhar às nove?": {
+"a": "Oui, [[à cette époque-là]], **nous commencions** à travailler à neuf heures.",
+"q": "[[À cette époque-là]], **vous commenciez** à travailler à neuf heures ?"
+},
+"Naquela altura vocês comiam fora?": {
+"a": "Oui, [[à cette époque-là]], **nous mangions** dehors.",
+"q": "[[À cette époque-là]], **vous mangiez** dehors ?"
+},
+"Naquela altura vocês compravam pão?": {
+"a": "Oui, [[à cette époque-là]], **nous achetions** du pain.",
+"q": "[[À cette époque-là]], **vous achetiez** du pain ?"
+},
+"Naquela altura vocês davam um passeio?": {
+"a": "Oui, [[à cette époque-là]], **nous faisions** une promenade.",
+"q": "[[À cette époque-là]], **vous faisiez** une promenade ?"
+},
+"Naquela altura vocês dormiam a sesta?": {
+"a": "Oui, [[à cette époque-là]], **nous faisions** la sieste.",
+"q": "[[À cette époque-là]], **vous faisiez** la sieste ?"
+},
+"Naquela altura vocês encontravam os amigos na esplanada?": {
+"a": "Oui, [[à cette époque-là]], **nous retrouvions** les amis en terrasse.",
+"q": "[[À cette époque-là]], **vous retrouviez** les amis en terrasse ?"
+},
+"Naquela altura vocês ensinavam francês?": {
+"a": "Oui, [[à cette époque-là]], **nous enseignions** le français.",
+"q": "[[À cette époque-là]], **vous enseigniez** le français ?"
+},
+"Naquela altura vocês esperavam pelo autocarro?": {
+"a": "Oui, [[à cette époque-là]], **nous attendions** le bus.",
+"q": "[[À cette époque-là]], **vous attendiez** le bus ?"
+},
+"Naquela altura vocês estudavam português?": {
+"a": "Oui, [[à cette époque-là]], **nous étudiions** le portugais.",
+"q": "[[À cette époque-là]], **vous étudiiez** le portugais ?"
+},
+"Naquela altura vocês falavam ao telefone?": {
+"a": "Oui, [[à cette époque-là]], **nous parlions** au téléphone.",
+"q": "[[À cette époque-là]], **vous parliez** au téléphone ?"
+},
+"Naquela altura vocês faziam desporto?": {
+"a": "Oui, [[à cette époque-là]], **nous faisions** du sport.",
+"q": "[[À cette époque-là]], **vous faisiez** du sport ?"
+},
+"Naquela altura vocês iam ao supermercado?": {
+"a": "Oui, [[à cette époque-là]], **nous allions** au supermarché.",
+"q": "[[À cette époque-là]], **vous alliez** au supermarché ?"
+},
+"Naquela altura vocês jantavam em casa?": {
+"a": "Oui, [[à cette époque-là]], **nous dînions** à la maison.",
+"q": "[[À cette époque-là]], **vous dîniez** à la maison ?"
+},
+"Naquela altura vocês lembravam-se do nome dela?": {
+"a": "Oui, [[à cette époque-là]], **nous nous souvenions** de son nom.",
+"q": "[[À cette époque-là]], **vous vous souveniez** de son nom ?"
+},
+"Naquela altura vocês liam um livro?": {
+"a": "Oui, [[à cette époque-là]], **nous lisions** un livre.",
+"q": "[[À cette époque-là]], **vous lisiez** un livre ?"
+},
+"Naquela altura vocês mostravam a cidade aos amigos?": {
+"a": "Oui, [[à cette époque-là]], **nous montrions** la ville aux amis.",
+"q": "[[À cette époque-là]], **vous montriez** la ville aux amis ?"
+},
+"Naquela altura vocês pareciam cansados?": {
+"a": "Oui, [[à cette époque-là]], **nous avions** l’air fatigués.",
+"q": "[[À cette époque-là]], **vous aviez** l’air fatigués ?"
+},
+"Naquela altura vocês perdiam as chaves?": {
+"a": "Oui, [[à cette époque-là]], **nous perdions** les clés.",
+"q": "[[À cette époque-là]], **vous perdiez** les clés ?"
+},
+"Naquela altura vocês punham a loiça na máquina?": {
+"a": "Oui, [[à cette époque-là]], **nous mettions** la vaisselle dans la machine.",
+"q": "[[À cette époque-là]], **vous mettiez** la vaisselle dans la machine ?"
+},
+"Naquela altura vocês recebiam uma encomenda?": {
+"a": "Oui, [[à cette époque-là]], **nous recevions** un colis.",
+"q": "[[À cette époque-là]], **vous receviez** un colis ?"
+},
+"Naquela altura vocês saíam com os amigos?": {
+"a": "Oui, [[à cette époque-là]], **nous sortions** avec les amis.",
+"q": "[[À cette époque-là]], **vous sortiez** avec les amis ?"
+},
+"Naquela altura vocês tinham aulas de português?": {
+"a": "Oui, [[à cette époque-là]], **nous avions** des cours de portugais.",
+"q": "[[À cette époque-là]], **vous aviez** des cours de portugais ?"
+},
+"Naquela altura vocês trabalhavam até tarde?": {
+"a": "Oui, [[à cette époque-là]], **nous travaillions** tard.",
+"q": "[[À cette époque-là]], **vous travailliez** tard ?"
+},
+"Naquela altura vocês traziam o almoço de casa?": {
+"a": "Oui, [[à cette époque-là]], **nous apportions** notre déjeuner de la maison.",
+"q": "[[À cette époque-là]], **vous apportiez** votre déjeuner de la maison ?"
+},
+"Naquela altura vocês usavam óculos?": {
+"a": "Oui, [[à cette époque-là]], **nous portions** des lunettes.",
+"q": "[[À cette époque-là]], **vous portiez** des lunettes ?"
+},
+"Naquela altura vocês viam um filme?": {
+"a": "Oui, [[à cette époque-là]], **nous regardions** un film.",
+"q": "[[À cette époque-là]], **vous regardiez** un film ?"
+},
+"Naquela altura vocês vinham a pé?": {
+"a": "Oui, [[à cette époque-là]], **nous venions** à pied.",
+"q": "[[À cette époque-là]], **vous veniez** à pied ?"
+},
+"Naquela altura vocês voltavam de autocarro?": {
+"a": "Oui, [[à cette époque-là]], **nous rentrions** en bus.",
+"q": "[[À cette époque-là]], **vous rentriez** en bus ?"
+},
+"Naquela altura voltavas de autocarro?": {
+"a": "Oui, [[à cette époque-là]], **je rentrais** en bus.",
+"q": "[[À cette époque-là]], **tu rentrais** en bus ?"
+},
+"Neste momento estás a almoçar no escritório?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de déjeuner** au bureau.",
+"q": "[[En ce moment même]], **tu es en train de déjeuner** au bureau ?"
+},
+"Neste momento estás a andar a pé?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de marcher**.",
+"q": "[[En ce moment même]], **tu es en train de marcher** ?"
+},
+"Neste momento estás a atender o telefone?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de répondre** au téléphone.",
+"q": "[[En ce moment même]], **tu es en train de répondre** au téléphone ?"
+},
+"Neste momento estás a beber um café?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de boire** un café.",
+"q": "[[En ce moment même]], **tu es en train de boire** un café ?"
+},
+"Neste momento estás a comer sopa?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de manger** de la soupe.",
+"q": "[[En ce moment même]], **tu es en train de manger** de la soupe ?"
+},
+"Neste momento estás a comprar pão?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’acheter** du pain.",
+"q": "[[En ce moment même]], **tu es en train d’acheter** du pain ?"
+},
+"Neste momento estás a dar uma festa?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de faire** une fête.",
+"q": "[[En ce moment même]], **tu es en train de faire** une fête ?"
+},
+"Neste momento estás a dizer a verdade?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de dire** la vérité.",
+"q": "[[En ce moment même]], **tu es en train de dire** la vérité ?"
+},
+"Neste momento estás a ensinar francês?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’enseigner** le français.",
+"q": "[[En ce moment même]], **tu es en train d’enseigner** le français ?"
+},
+"Neste momento estás a esperar pelo autocarro?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’attendre** le bus.",
+"q": "[[En ce moment même]], **tu es en train d’attendre** le bus ?"
+},
+"Neste momento estás a estudar português?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’étudier** le portugais.",
+"q": "[[En ce moment même]], **tu es en train d’étudier** le portugais ?"
+},
+"Neste momento estás a falar com a vizinha?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de parler** avec la voisine.",
+"q": "[[En ce moment même]], **tu es en train de parler** avec la voisine ?"
+},
+"Neste momento estás a fazer o jantar?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de faire** le dîner.",
+"q": "[[En ce moment même]], **tu es en train de faire** le dîner ?"
+},
+"Neste momento estás a ficar em casa?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de rester** à la maison.",
+"q": "[[En ce moment même]], **tu es en train de rester** à la maison ?"
+},
+"Neste momento estás a jogar futebol?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de jouer** au foot.",
+"q": "[[En ce moment même]], **tu es en train de jouer** au foot ?"
+},
+"Neste momento estás a lavar a loiça?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de faire** la vaisselle.",
+"q": "[[En ce moment même]], **tu es en train de faire** la vaisselle ?"
+},
+"Neste momento estás a ler o jornal?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de lire** le journal.",
+"q": "[[En ce moment même]], **tu es en train de lire** le journal ?"
+},
+"Neste momento estás a levar o guarda-chuva?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’emporter** le parapluie.",
+"q": "[[En ce moment même]], **tu es en train d’emporter** le parapluie ?"
+},
+"Neste momento estás a mostrar a cidade aos amigos?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de montrer** la ville aux amis.",
+"q": "[[En ce moment même]], **tu es en train de montrer** la ville aux amis ?"
+},
+"Neste momento estás a nadar no mar?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de nager** dans la mer.",
+"q": "[[En ce moment même]], **tu es en train de nager** dans la mer ?"
+},
+"Neste momento estás a ouvir música?": {
+"a": "Oui, [[en ce moment même]], **je suis en train d’écouter** de la musique.",
+"q": "[[En ce moment même]], **tu es en train d’écouter** de la musique ?"
+},
+"Neste momento estás a pedir a conta?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de demander** l’addition.",
+"q": "[[En ce moment même]], **tu es en train de demander** l’addition ?"
+},
+"Neste momento estás a perguntar o caminho?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de demander** le chemin.",
+"q": "[[En ce moment même]], **tu es en train de demander** le chemin ?"
+},
+"Neste momento estás a puxar a porta?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de tirer** la porte.",
+"q": "[[En ce moment même]], **tu es en train de tirer** la porte ?"
+},
+"Neste momento estás a pôr a mesa?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de mettre** la table.",
+"q": "[[En ce moment même]], **tu es en train de mettre** la table ?"
+},
+"Neste momento estás a responder à mensagem?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de répondre** au message.",
+"q": "[[En ce moment même]], **tu es en train de répondre** au message ?"
+},
+"Neste momento estás a tirar fotografias?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de prendre** des photos.",
+"q": "[[En ce moment même]], **tu es en train de prendre** des photos ?"
+},
+"Neste momento estás a tomar um duche?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de prendre** une douche.",
+"q": "[[En ce moment même]], **tu es en train de prendre** une douche ?"
+},
+"Neste momento estás a trabalhar em casa?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de travailler** à la maison.",
+"q": "[[En ce moment même]], **tu es en train de travailler** à la maison ?"
+},
+"Neste momento estás a ver o jogo?": {
+"a": "Oui, [[en ce moment même]], **je suis en train de regarder** le match.",
+"q": "[[En ce moment même]], **tu es en train de regarder** le match ?"
+},
+"Neste momento vocês estão a ajudar a vizinha?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’aider** la voisine.",
+"q": "[[En ce moment même]], **vous êtes en train d’aider** la voisine ?"
+},
+"Neste momento vocês estão a alugar um carro?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de louer** une voiture.",
+"q": "[[En ce moment même]], **vous êtes en train de louer** une voiture ?"
+},
+"Neste momento vocês estão a aprender palavras novas?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’apprendre** des mots nouveaux.",
+"q": "[[En ce moment même]], **vous êtes en train d’apprendre** des mots nouveaux ?"
+},
+"Neste momento vocês estão a aproveitar o sol?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de profiter** du soleil.",
+"q": "[[En ce moment même]], **vous êtes en train de profiter** du soleil ?"
+},
+"Neste momento vocês estão a arranjar a bicicleta?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de réparer** le vélo.",
+"q": "[[En ce moment même]], **vous êtes en train de réparer** le vélo ?"
+},
+"Neste momento vocês estão a cantar no duche?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de chanter** sous la douche.",
+"q": "[[En ce moment même]], **vous êtes en train de chanter** sous la douche ?"
+},
+"Neste momento vocês estão a combinar um jantar com amigos?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de prévoir** un dîner entre amis.",
+"q": "[[En ce moment même]], **vous êtes en train de prévoir** un dîner entre amis ?"
+},
+"Neste momento vocês estão a conduzir até ao trabalho?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de conduire** jusqu’au travail.",
+"q": "[[En ce moment même]], **vous êtes en train de conduire** jusqu’au travail ?"
+},
+"Neste momento vocês estão a cozinhar para os amigos?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de cuisiner** pour les amis.",
+"q": "[[En ce moment même]], **vous êtes en train de cuisiner** pour les amis ?"
+},
+"Neste momento vocês estão a dançar a noite toda?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de danser** toute la nuit.",
+"q": "[[En ce moment même]], **vous êtes en train de danser** toute la nuit ?"
+},
+"Neste momento vocês estão a deixar o carro na garagem?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de laisser** la voiture au garage.",
+"q": "[[En ce moment même]], **vous êtes en train de laisser** la voiture au garage ?"
+},
+"Neste momento vocês estão a divertir-se imenso?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de nous amuser** énormément.",
+"q": "[[En ce moment même]], **vous êtes en train de vous amuser** énormément ?"
+},
+"Neste momento vocês estão a dormir bem?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de bien dormir**.",
+"q": "[[En ce moment même]], **vous êtes en train de bien dormir** ?"
+},
+"Neste momento vocês estão a empurrar a porta?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de pousser** la porte.",
+"q": "[[En ce moment même]], **vous êtes en train de pousser** la porte ?"
+},
+"Neste momento vocês estão a escrever à avó?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’écrire** à mamie.",
+"q": "[[En ce moment même]], **vous êtes en train d’écrire** à mamie ?"
+},
+"Neste momento vocês estão a explicar a regra?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’expliquer** la règle.",
+"q": "[[En ce moment même]], **vous êtes en train d’expliquer** la règle ?"
+},
+"Neste momento vocês estão a jantar fora?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de dîner** dehors.",
+"q": "[[En ce moment même]], **vous êtes en train de dîner** dehors ?"
+},
+"Neste momento vocês estão a limpar a casa?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de nettoyer** la maison.",
+"q": "[[En ce moment même]], **vous êtes en train de nettoyer** la maison ?"
+},
+"Neste momento vocês estão a mandar uma mensagem?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’envoyer** un message.",
+"q": "[[En ce moment même]], **vous êtes en train d’envoyer** un message ?"
+},
+"Neste momento vocês estão a marcar uma mesa?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de réserver** une table.",
+"q": "[[En ce moment même]], **vous êtes en train de réserver** une table ?"
+},
+"Neste momento vocês estão a passar o fim de semana em Sintra?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de passer** le week-end à Sintra.",
+"q": "[[En ce moment même]], **vous êtes en train de passer** le week-end à Sintra ?"
+},
+"Neste momento vocês estão a pensar nas férias?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de penser** aux vacances.",
+"q": "[[En ce moment même]], **vous êtes en train de penser** aux vacances ?"
+},
+"Neste momento vocês estão a procurar casa?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de chercher** un logement.",
+"q": "[[En ce moment même]], **vous êtes en train de chercher** un logement ?"
+},
+"Neste momento vocês estão a tentar ligar à Ana?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’essayer** d’appeler Ana.",
+"q": "[[En ce moment même]], **vous êtes en train d’essayer** d’appeler Ana ?"
+},
+"Neste momento vocês estão a trazer o vinho?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train d’apporter** le vin.",
+"q": "[[En ce moment même]], **vous êtes en train d’apporter** le vin ?"
+},
+"Neste momento vocês estão a vender fruta no mercado?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de vendre** des fruits au marché.",
+"q": "[[En ce moment même]], **vous êtes en train de vendre** des fruits au marché ?"
+},
+"Neste momento vocês estão a vestir um casaco?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de mettre** un manteau.",
+"q": "[[En ce moment même]], **vous êtes en train de mettre** un manteau ?"
+},
+"Neste momento vocês estão a viajar de comboio?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de voyager** en train.",
+"q": "[[En ce moment même]], **vous êtes en train de voyager** en train ?"
+},
+"Neste momento vocês estão a voltar tarde para casa?": {
+"a": "Oui, [[en ce moment même]], **nous sommes en train de rentrer** tard à la maison.",
+"q": "[[En ce moment même]], **vous êtes en train de rentrer** tard à la maison ?"
+},
+"No mês passado passaste o fim de semana em Sintra?": {
+"a": "Oui, [[le mois dernier]], **j’ai passé** le week-end à Sintra.",
+"q": "[[Le mois dernier]], **tu as passé** le week-end à Sintra ?"
+},
+"No mês passado vocês passaram o fim de semana em Sintra?": {
+"a": "Oui, [[le mois dernier]], **nous avons passé** le week-end à Sintra.",
+"q": "[[Le mois dernier]], **vous avez passé** le week-end à Sintra ?"
+},
+"No próximo fim de semana vais acordar cedo?": {
+"a": "Oui, [[le week-end prochain]], **je vais me réveiller** tôt.",
+"q": "[[Le week-end prochain]], **tu vas te réveiller** tôt ?"
+},
+"No próximo fim de semana vais almoçar no escritório?": {
+"a": "Oui, [[le week-end prochain]], **je vais déjeuner** au bureau.",
+"q": "[[Le week-end prochain]], **tu vas déjeuner** au bureau ?"
+},
+"No próximo fim de semana vais apanhar o autocarro?": {
+"a": "Oui, [[le week-end prochain]], **je vais prendre** le bus.",
+"q": "[[Le week-end prochain]], **tu vas prendre** le bus ?"
+},
+"No próximo fim de semana vais aproveitar o sol?": {
+"a": "Oui, [[le week-end prochain]], **je vais profiter** du soleil.",
+"q": "[[Le week-end prochain]], **tu vas profiter** du soleil ?"
+},
+"No próximo fim de semana vais atender o telefone?": {
+"a": "Oui, [[le week-end prochain]], **je vais répondre** au téléphone.",
+"q": "[[Le week-end prochain]], **tu vas répondre** au téléphone ?"
+},
+"No próximo fim de semana vais cair na rua?": {
+"a": "Oui, [[le week-end prochain]], **je vais tomber** dans la rue.",
+"q": "[[Le week-end prochain]], **tu vas tomber** dans la rue ?"
+},
+"No próximo fim de semana vais começar a trabalhar às nove?": {
+"a": "Oui, [[le week-end prochain]], **je vais commencer** à travailler à neuf heures.",
+"q": "[[Le week-end prochain]], **tu vas commencer** à travailler à neuf heures ?"
+},
+"No próximo fim de semana vais comprar pão?": {
+"a": "Oui, [[le week-end prochain]], **je vais acheter** du pain.",
+"q": "[[Le week-end prochain]], **tu vas acheter** du pain ?"
+},
+"No próximo fim de semana vais ensinar francês?": {
+"a": "Oui, [[le week-end prochain]], **je vais enseigner** le français.",
+"q": "[[Le week-end prochain]], **tu vas enseigner** le français ?"
+},
+"No próximo fim de semana vais esperar pelo autocarro?": {
+"a": "Oui, [[le week-end prochain]], **je vais attendre** le bus.",
+"q": "[[Le week-end prochain]], **tu vas attendre** le bus ?"
+},
+"No próximo fim de semana vais estudar português?": {
+"a": "Oui, [[le week-end prochain]], **je vais étudier** le portugais.",
+"q": "[[Le week-end prochain]], **tu vas étudier** le portugais ?"
+},
+"No próximo fim de semana vais lembrar-te do nome dela?": {
+"a": "Oui, [[le week-end prochain]], **je vais me souvenir** de son nom.",
+"q": "[[Le week-end prochain]], **tu vas te souvenir** de son nom ?"
+},
+"No próximo fim de semana vais mostrar a cidade aos amigos?": {
+"a": "Oui, [[le week-end prochain]], **je vais montrer** la ville aux amis.",
+"q": "[[Le week-end prochain]], **tu vas montrer** la ville aux amis ?"
+},
+"No próximo fim de semana vais receber uma encomenda?": {
+"a": "Oui, [[le week-end prochain]], **je vais recevoir** un colis.",
+"q": "[[Le week-end prochain]], **tu vas recevoir** un colis ?"
+},
+"No próximo fim de semana vais reparar num pormenor?": {
+"a": "Oui, [[le week-end prochain]], **je vais remarquer** un détail.",
+"q": "[[Le week-end prochain]], **tu vas remarquer** un détail ?"
+},
+"No próximo fim de semana vais sair com os amigos?": {
+"a": "Oui, [[le week-end prochain]], **je vais sortir** avec les amis.",
+"q": "[[Le week-end prochain]], **tu vas sortir** avec les amis ?"
+},
+"No próximo fim de semana vocês vão acordar cedo?": {
+"a": "Oui, [[le week-end prochain]], **nous allons nous réveiller** tôt.",
+"q": "[[Le week-end prochain]], **vous allez vous réveiller** tôt ?"
+},
+"No próximo fim de semana vocês vão almoçar no escritório?": {
+"a": "Oui, [[le week-end prochain]], **nous allons déjeuner** au bureau.",
+"q": "[[Le week-end prochain]], **vous allez déjeuner** au bureau ?"
+},
+"No próximo fim de semana vocês vão apanhar o autocarro?": {
+"a": "Oui, [[le week-end prochain]], **nous allons prendre** le bus.",
+"q": "[[Le week-end prochain]], **vous allez prendre** le bus ?"
+},
+"No próximo fim de semana vocês vão aproveitar o sol?": {
+"a": "Oui, [[le week-end prochain]], **nous allons profiter** du soleil.",
+"q": "[[Le week-end prochain]], **vous allez profiter** du soleil ?"
+},
+"No próximo fim de semana vocês vão atender o telefone?": {
+"a": "Oui, [[le week-end prochain]], **nous allons répondre** au téléphone.",
+"q": "[[Le week-end prochain]], **vous allez répondre** au téléphone ?"
+},
+"No próximo fim de semana vocês vão cair na rua?": {
+"a": "Oui, [[le week-end prochain]], **nous allons tomber** dans la rue.",
+"q": "[[Le week-end prochain]], **vous allez tomber** dans la rue ?"
+},
+"No próximo fim de semana vocês vão começar a trabalhar às nove?": {
+"a": "Oui, [[le week-end prochain]], **nous allons commencer** à travailler à neuf heures.",
+"q": "[[Le week-end prochain]], **vous allez commencer** à travailler à neuf heures ?"
+},
+"No próximo fim de semana vocês vão comprar pão?": {
+"a": "Oui, [[le week-end prochain]], **nous allons acheter** du pain.",
+"q": "[[Le week-end prochain]], **vous allez acheter** du pain ?"
+},
+"No próximo fim de semana vocês vão ensinar francês?": {
+"a": "Oui, [[le week-end prochain]], **nous allons enseigner** le français.",
+"q": "[[Le week-end prochain]], **vous allez enseigner** le français ?"
+},
+"No próximo fim de semana vocês vão esperar pelo autocarro?": {
+"a": "Oui, [[le week-end prochain]], **nous allons attendre** le bus.",
+"q": "[[Le week-end prochain]], **vous allez attendre** le bus ?"
+},
+"No próximo fim de semana vocês vão estudar português?": {
+"a": "Oui, [[le week-end prochain]], **nous allons étudier** le portugais.",
+"q": "[[Le week-end prochain]], **vous allez étudier** le portugais ?"
+},
+"No próximo fim de semana vocês vão lembrar-se do nome dela?": {
+"a": "Oui, [[le week-end prochain]], **nous allons nous souvenir** de son nom.",
+"q": "[[Le week-end prochain]], **vous allez vous souvenir** de son nom ?"
+},
+"No próximo fim de semana vocês vão mostrar a cidade aos amigos?": {
+"a": "Oui, [[le week-end prochain]], **nous allons montrer** la ville aux amis.",
+"q": "[[Le week-end prochain]], **vous allez montrer** la ville aux amis ?"
+},
+"No próximo fim de semana vocês vão receber uma encomenda?": {
+"a": "Oui, [[le week-end prochain]], **nous allons recevoir** un colis.",
+"q": "[[Le week-end prochain]], **vous allez recevoir** un colis ?"
+},
+"No próximo fim de semana vocês vão reparar num pormenor?": {
+"a": "Oui, [[le week-end prochain]], **nous allons remarquer** un détail.",
+"q": "[[Le week-end prochain]], **vous allez remarquer** un détail ?"
+},
+"No próximo fim de semana vocês vão sair com os amigos?": {
+"a": "Oui, [[le week-end prochain]], **nous allons sortir** avec les amis.",
+"q": "[[Le week-end prochain]], **vous allez sortir** avec les amis ?"
+},
+"No sábado passado acordaste cedo?": {
+"a": "Oui, [[samedi dernier]], **je me suis réveillé** tôt.",
+"q": "[[Samedi dernier]], **tu t’es réveillé** tôt ?"
+},
+"No sábado passado almoçaste no escritório?": {
+"a": "Oui, [[samedi dernier]], **j’ai déjeuné** au bureau.",
+"q": "[[Samedi dernier]], **tu as déjeuné** au bureau ?"
+},
+"No sábado passado apanhaste o autocarro?": {
+"a": "Oui, [[samedi dernier]], **j’ai pris** le bus.",
+"q": "[[Samedi dernier]], **tu as pris** le bus ?"
+},
+"No sábado passado atendeste o telefone?": {
+"a": "Oui, [[samedi dernier]], **j’ai répondu** au téléphone.",
+"q": "[[Samedi dernier]], **tu as répondu** au téléphone ?"
+},
+"No sábado passado chegaste cedo ao trabalho?": {
+"a": "Oui, [[samedi dernier]], **je suis arrivé** tôt au travail.",
+"q": "[[Samedi dernier]], **tu es arrivé** tôt au travail ?"
+},
+"No sábado passado comeste fora?": {
+"a": "Oui, [[samedi dernier]], **j’ai mangé** dehors.",
+"q": "[[Samedi dernier]], **tu as mangé** dehors ?"
+},
+"No sábado passado começaste a trabalhar às nove?": {
+"a": "Oui, [[samedi dernier]], **j’ai commencé** à travailler à neuf heures.",
+"q": "[[Samedi dernier]], **tu as commencé** à travailler à neuf heures ?"
+},
+"No sábado passado compraste pão?": {
+"a": "Oui, [[samedi dernier]], **j’ai acheté** du pain.",
+"q": "[[Samedi dernier]], **tu as acheté** du pain ?"
+},
+"No sábado passado deste uma festa?": {
+"a": "Oui, [[samedi dernier]], **j’ai fait** une fête.",
+"q": "[[Samedi dernier]], **tu as fait** une fête ?"
+},
+"No sábado passado dormiste a sesta?": {
+"a": "Oui, [[samedi dernier]], **j’ai fait** la sieste.",
+"q": "[[Samedi dernier]], **tu as fait** la sieste ?"
+},
+"No sábado passado ensinaste francês?": {
+"a": "Oui, [[samedi dernier]], **j’ai enseigné** le français.",
+"q": "[[Samedi dernier]], **tu as enseigné** le français ?"
+},
+"No sábado passado esperaste pelo autocarro?": {
+"a": "Oui, [[samedi dernier]], **j’ai attendu** le bus.",
+"q": "[[Samedi dernier]], **tu as attendu** le bus ?"
+},
+"No sábado passado estudaste português?": {
+"a": "Oui, [[samedi dernier]], **j’ai étudié** le portugais.",
+"q": "[[Samedi dernier]], **tu as étudié** le portugais ?"
+},
+"No sábado passado falaste ao telefone?": {
+"a": "Oui, [[samedi dernier]], **j’ai parlé** au téléphone.",
+"q": "[[Samedi dernier]], **tu as parlé** au téléphone ?"
+},
+"No sábado passado fizeste desporto?": {
+"a": "Oui, [[samedi dernier]], **j’ai fait** du sport.",
+"q": "[[Samedi dernier]], **tu as fait** du sport ?"
+},
+"No sábado passado foste ao cinema?": {
+"a": "Oui, [[samedi dernier]], **je suis allé** au cinéma.",
+"q": "[[Samedi dernier]], **tu es allé** au cinéma ?"
+},
+"No sábado passado foste muito pontual?": {
+"a": "Oui, [[samedi dernier]], **j’ai été** très ponctuel.",
+"q": "[[Samedi dernier]], **tu as été** très ponctuel ?"
+},
+"No sábado passado jantaste em casa?": {
+"a": "Oui, [[samedi dernier]], **j’ai dîné** à la maison.",
+"q": "[[Samedi dernier]], **tu as dîné** à la maison ?"
+},
+"No sábado passado lembraste-te do nome dela?": {
+"a": "Oui, [[samedi dernier]], **je me suis souvenu** de son nom.",
+"q": "[[Samedi dernier]], **tu t’es souvenu** de son nom ?"
+},
+"No sábado passado leste o jornal?": {
+"a": "Oui, [[samedi dernier]], **j’ai lu** le journal.",
+"q": "[[Samedi dernier]], **tu as lu** le journal ?"
+},
+"No sábado passado mostraste a cidade aos amigos?": {
+"a": "Oui, [[samedi dernier]], **j’ai montré** la ville aux amis.",
+"q": "[[Samedi dernier]], **tu as montré** la ville aux amis ?"
+},
+"No sábado passado pareceste cansado?": {
+"a": "Oui, [[samedi dernier]], **j’ai eu** l’air fatigué.",
+"q": "[[Samedi dernier]], **tu as eu** l’air fatigué ?"
+},
+"No sábado passado perdeste as chaves?": {
+"a": "Oui, [[samedi dernier]], **j’ai perdu** les clés.",
+"q": "[[Samedi dernier]], **tu as perdu** les clés ?"
+},
+"No sábado passado puseste a mesa?": {
+"a": "Oui, [[samedi dernier]], **j’ai mis** la table.",
+"q": "[[Samedi dernier]], **tu as mis** la table ?"
+},
+"No sábado passado recebeste uma encomenda?": {
+"a": "Oui, [[samedi dernier]], **j’ai reçu** un colis.",
+"q": "[[Samedi dernier]], **tu as reçu** un colis ?"
+},
+"No sábado passado reparaste num pormenor?": {
+"a": "Oui, [[samedi dernier]], **j’ai remarqué** un détail.",
+"q": "[[Samedi dernier]], **tu as remarqué** un détail ?"
+},
+"No sábado passado tiveste de trabalhar até tarde?": {
+"a": "Oui, [[samedi dernier]], **j’ai dû** travailler tard.",
+"q": "[[Samedi dernier]], **tu as dû** travailler tard ?"
+},
+"No sábado passado trouxeste o almoço de casa?": {
+"a": "Oui, [[samedi dernier]], **j’ai apporté** mon déjeuner de la maison.",
+"q": "[[Samedi dernier]], **tu as apporté** ton déjeuner de la maison ?"
+},
+"No sábado passado vieste de comboio?": {
+"a": "Oui, [[samedi dernier]], **je suis venu** en train.",
+"q": "[[Samedi dernier]], **tu es venu** en train ?"
+},
+"No sábado passado viste o jogo?": {
+"a": "Oui, [[samedi dernier]], **j’ai regardé** le match.",
+"q": "[[Samedi dernier]], **tu as regardé** le match ?"
+},
+"No sábado passado vocês almoçaram com os colegas?": {
+"a": "Oui, [[samedi dernier]], **nous avons déjeuné** avec les collègues.",
+"q": "[[Samedi dernier]], **vous avez déjeuné** avec les collègues ?"
+},
+"No sábado passado vocês apanharam o metro?": {
+"a": "Oui, [[samedi dernier]], **nous avons pris** le métro.",
+"q": "[[Samedi dernier]], **vous avez pris** le métro ?"
+},
+"No sábado passado vocês aprenderam palavras novas?": {
+"a": "Oui, [[samedi dernier]], **nous avons appris** des mots nouveaux.",
+"q": "[[Samedi dernier]], **vous avez appris** des mots nouveaux ?"
+},
+"No sábado passado vocês arranjaram a bicicleta?": {
+"a": "Oui, [[samedi dernier]], **nous avons réparé** le vélo.",
+"q": "[[Samedi dernier]], **vous avez réparé** le vélo ?"
+},
+"No sábado passado vocês caíram na rua?": {
+"a": "Oui, [[samedi dernier]], **nous sommes tombés** dans la rue.",
+"q": "[[Samedi dernier]], **vous êtes tombés** dans la rue ?"
+},
+"No sábado passado vocês combinaram um jantar com amigos?": {
+"a": "Oui, [[samedi dernier]], **nous avons prévu** un dîner entre amis.",
+"q": "[[Samedi dernier]], **vous avez prévu** un dîner entre amis ?"
+},
+"No sábado passado vocês compraram fruta no mercado?": {
+"a": "Oui, [[samedi dernier]], **nous avons acheté** des fruits au marché.",
+"q": "[[Samedi dernier]], **vous avez acheté** des fruits au marché ?"
+},
+"No sábado passado vocês conduziram até ao trabalho?": {
+"a": "Oui, [[samedi dernier]], **nous avons conduit** jusqu’au travail.",
+"q": "[[Samedi dernier]], **vous avez conduit** jusqu’au travail ?"
+},
+"No sábado passado vocês conheceram a Marta?": {
+"a": "Oui, [[samedi dernier]], **nous avons fait** la connaissance de Marta.",
+"q": "[[Samedi dernier]], **vous avez fait** la connaissance de Marta ?"
+},
+"No sábado passado vocês cozinharam para os amigos?": {
+"a": "Oui, [[samedi dernier]], **nous avons cuisiné** pour les amis.",
+"q": "[[Samedi dernier]], **vous avez cuisiné** pour les amis ?"
+},
+"No sábado passado vocês deram um passeio?": {
+"a": "Oui, [[samedi dernier]], **nous avons fait** une promenade.",
+"q": "[[Samedi dernier]], **vous avez fait** une promenade ?"
+},
+"No sábado passado vocês divertiram-se imenso?": {
+"a": "Oui, [[samedi dernier]], **nous nous sommes amusés** énormément.",
+"q": "[[Samedi dernier]], **vous vous êtes amusés** énormément ?"
+},
+"No sábado passado vocês empurraram a porta?": {
+"a": "Oui, [[samedi dernier]], **nous avons poussé** la porte.",
+"q": "[[Samedi dernier]], **vous avez poussé** la porte ?"
+},
+"No sábado passado vocês escreveram à avó?": {
+"a": "Oui, [[samedi dernier]], **nous avons écrit** à mamie.",
+"q": "[[Samedi dernier]], **vous avez écrit** à mamie ?"
+},
+"No sábado passado vocês esperaram pelos amigos?": {
+"a": "Oui, [[samedi dernier]], **nous avons attendu** les amis.",
+"q": "[[Samedi dernier]], **vous avez attendu** les amis ?"
+},
+"No sábado passado vocês esqueceram as chaves?": {
+"a": "Oui, [[samedi dernier]], **nous avons oublié** les clés.",
+"q": "[[Samedi dernier]], **vous avez oublié** les clés ?"
+},
+"No sábado passado vocês estudaram à noite?": {
+"a": "Oui, [[samedi dernier]], **nous avons étudié** le soir.",
+"q": "[[Samedi dernier]], **vous avez étudié** le soir ?"
+},
+"No sábado passado vocês explicaram a regra?": {
+"a": "Oui, [[samedi dernier]], **nous avons expliqué** la règle.",
+"q": "[[Samedi dernier]], **vous avez expliqué** la règle ?"
+},
+"No sábado passado vocês foram ao supermercado?": {
+"a": "Oui, [[samedi dernier]], **nous sommes allés** au supermarché.",
+"q": "[[Samedi dernier]], **vous êtes allés** au supermarché ?"
+},
+"No sábado passado vocês leram um livro?": {
+"a": "Oui, [[samedi dernier]], **nous avons lu** un livre.",
+"q": "[[Samedi dernier]], **vous avez lu** un livre ?"
+},
+"No sábado passado vocês levantaram-se às sete?": {
+"a": "Oui, [[samedi dernier]], **nous nous sommes levés** à sept heures.",
+"q": "[[Samedi dernier]], **vous vous êtes levés** à sept heures ?"
+},
+"No sábado passado vocês perceberam a pergunta?": {
+"a": "Oui, [[samedi dernier]], **nous avons compris** la question.",
+"q": "[[Samedi dernier]], **vous avez compris** la question ?"
+},
+"No sábado passado vocês precisaram de ajuda?": {
+"a": "Oui, [[samedi dernier]], **nous avons eu** besoin d’aide.",
+"q": "[[Samedi dernier]], **vous avez eu** besoin d’aide ?"
+},
+"No sábado passado vocês preferiram ficar em casa?": {
+"a": "Oui, [[samedi dernier]], **nous avons préféré** rester à la maison.",
+"q": "[[Samedi dernier]], **vous avez préféré** rester à la maison ?"
+},
+"No sábado passado vocês procuraram casa?": {
+"a": "Oui, [[samedi dernier]], **nous avons cherché** un logement.",
+"q": "[[Samedi dernier]], **vous avez cherché** un logement ?"
+},
+"No sábado passado vocês puseram a loiça na máquina?": {
+"a": "Oui, [[samedi dernier]], **nous avons mis** la vaisselle dans la machine.",
+"q": "[[Samedi dernier]], **vous avez mis** la vaisselle dans la machine ?"
+},
+"No sábado passado vocês saíram com os amigos?": {
+"a": "Oui, [[samedi dernier]], **nous sommes sortis** avec les amis.",
+"q": "[[Samedi dernier]], **vous êtes sortis** avec les amis ?"
+},
+"No sábado passado vocês tiveram aulas de português?": {
+"a": "Oui, [[samedi dernier]], **nous avons eu** des cours de portugais.",
+"q": "[[Samedi dernier]], **vous avez eu** des cours de portugais ?"
+},
+"No sábado passado vocês usaram óculos?": {
+"a": "Oui, [[samedi dernier]], **nous avons porté** des lunettes.",
+"q": "[[Samedi dernier]], **vous avez porté** des lunettes ?"
+},
+"No sábado passado vocês vieram a pé?": {
+"a": "Oui, [[samedi dernier]], **nous sommes venus** à pied.",
+"q": "[[Samedi dernier]], **vous êtes venus** à pied ?"
+},
+"No sábado passado vocês viram um filme?": {
+"a": "Oui, [[samedi dernier]], **nous avons regardé** un film.",
+"q": "[[Samedi dernier]], **vous avez regardé** un film ?"
+},
+"No sábado passado voltaste de autocarro?": {
+"a": "Oui, [[samedi dernier]], **je suis rentré** en bus.",
+"q": "[[Samedi dernier]], **tu es rentré** en bus ?"
+},
+"Normalmente acabas o trabalho cedo?": {
+"a": "Oui, [[d’habitude]], **je finis** le travail tôt.",
+"q": "[[D’habitude]], **tu finis** le travail tôt ?"
+},
+"Normalmente ajudas a vizinha?": {
+"a": "Oui, [[d’habitude]], **j’aide** la voisine.",
+"q": "[[D’habitude]], **tu aides** la voisine ?"
+},
+"Normalmente alugas um carro?": {
+"a": "Oui, [[d’habitude]], **je loue** une voiture.",
+"q": "[[D’habitude]], **tu loues** une voiture ?"
+},
+"Normalmente andas de bicicleta?": {
+"a": "Oui, [[d’habitude]], **je fais** du vélo.",
+"q": "[[D’habitude]], **tu fais** du vélo ?"
+},
+"Normalmente bebes vinho ao jantar?": {
+"a": "Oui, [[d’habitude]], **je bois** du vin au dîner.",
+"q": "[[D’habitude]], **tu bois** du vin au dîner ?"
+},
+"Normalmente cantas no duche?": {
+"a": "Oui, [[d’habitude]], **je chante** sous la douche.",
+"q": "[[D’habitude]], **tu chantes** sous la douche ?"
+},
+"Normalmente chegas atrasado?": {
+"a": "Oui, [[d’habitude]], **j’arrive** en retard.",
+"q": "[[D’habitude]], **tu arrives** en retard ?"
+},
+"Normalmente comes peixe grelhado?": {
+"a": "Oui, [[d’habitude]], **je mange** du poisson grillé.",
+"q": "[[D’habitude]], **tu manges** du poisson grillé ?"
+},
+"Normalmente compras o jornal?": {
+"a": "Oui, [[d’habitude]], **j’achète** le journal.",
+"q": "[[D’habitude]], **tu achètes** le journal ?"
+},
+"Normalmente consegues dormir bem?": {
+"a": "Oui, [[d’habitude]], **je réussis** à bien dormir.",
+"q": "[[D’habitude]], **tu réussis** à bien dormir ?"
+},
+"Normalmente cozinhas o almoço?": {
+"a": "Oui, [[d’habitude]], **je cuisine** le déjeuner.",
+"q": "[[D’habitude]], **tu cuisines** le déjeuner ?"
+},
+"Normalmente danças a noite toda?": {
+"a": "Oui, [[d’habitude]], **je danse** toute la nuit.",
+"q": "[[D’habitude]], **tu danses** toute la nuit ?"
+},
+"Normalmente deixas o carro na garagem?": {
+"a": "Oui, [[d’habitude]], **je laisse** la voiture au garage.",
+"q": "[[D’habitude]], **tu laisses** la voiture au garage ?"
+},
+"Normalmente desces as escadas?": {
+"a": "Oui, [[d’habitude]], **je descends** les escaliers.",
+"q": "[[D’habitude]], **tu descends** les escaliers ?"
+},
+"Normalmente dizes olá aos vizinhos?": {
+"a": "Oui, [[d’habitude]], **je dis** bonjour aux voisins.",
+"q": "[[D’habitude]], **tu dis** bonjour aux voisins ?"
+},
+"Normalmente dormes bem?": {
+"a": "Oui, [[d’habitude]], **je dors bien**.",
+"q": "[[D’habitude]], **tu dors bien** ?"
+},
+"Normalmente dás uma festa?": {
+"a": "Oui, [[d’habitude]], **je fais** une fête.",
+"q": "[[D’habitude]], **tu fais** une fête ?"
+},
+"Normalmente encontras a Rita no café?": {
+"a": "Oui, [[d’habitude]], **je retrouve** Rita au café.",
+"q": "[[D’habitude]], **tu retrouves** Rita au café ?"
+},
+"Normalmente entras pela porta de trás?": {
+"a": "Oui, [[d’habitude]], **j’entre** par la porte de derrière.",
+"q": "[[D’habitude]], **tu entres** par la porte de derrière ?"
+},
+"Normalmente escreves mensagens?": {
+"a": "Oui, [[d’habitude]], **j’écris** des messages.",
+"q": "[[D’habitude]], **tu écris** des messages ?"
+},
+"Normalmente falas português com os colegas?": {
+"a": "Oui, [[d’habitude]], **je parle** portugais avec les collègues.",
+"q": "[[D’habitude]], **tu parles** portugais avec les collègues ?"
+},
+"Normalmente fazes compras no mercado?": {
+"a": "Oui, [[d’habitude]], **je fais** les courses au marché.",
+"q": "[[D’habitude]], **tu fais** les courses au marché ?"
+},
+"Normalmente fechas a porta à chave?": {
+"a": "Oui, [[d’habitude]], **je ferme** la porte à clé.",
+"q": "[[D’habitude]], **tu fermes** la porte à clé ?"
+},
+"Normalmente ganhas o jogo?": {
+"a": "Oui, [[d’habitude]], **je gagne** le match.",
+"q": "[[D’habitude]], **tu gagnes** le match ?"
+},
+"Normalmente jantas fora?": {
+"a": "Oui, [[d’habitude]], **je dîne** dehors.",
+"q": "[[D’habitude]], **tu dînes** dehors ?"
+},
+"Normalmente jogas às cartas?": {
+"a": "Oui, [[d’habitude]], **je joue** aux cartes.",
+"q": "[[D’habitude]], **tu joues** aux cartes ?"
+},
+"Normalmente lavas o carro?": {
+"a": "Oui, [[d’habitude]], **je lave** la voiture.",
+"q": "[[D’habitude]], **tu laves** la voiture ?"
+},
+"Normalmente levas os miúdos à escola?": {
+"a": "Oui, [[d’habitude]], **j’emmène** les enfants à l’école.",
+"q": "[[D’habitude]], **tu emmènes** les enfants à l’école ?"
+},
+"Normalmente ligas ao meu irmão?": {
+"a": "Oui, [[d’habitude]], **j’appelle** mon frère.",
+"q": "[[D’habitude]], **tu appelles** mon frère ?"
+},
+"Normalmente limpas a casa?": {
+"a": "Oui, [[d’habitude]], **je nettoie** la maison.",
+"q": "[[D’habitude]], **tu nettoies** la maison ?"
+},
+"Normalmente lês o jornal?": {
+"a": "Oui, [[d’habitude]], **je lis** le journal.",
+"q": "[[D’habitude]], **tu lis** le journal ?"
+},
+"Normalmente mandas uma mensagem?": {
+"a": "Oui, [[d’habitude]], **j’envoie** un message.",
+"q": "[[D’habitude]], **tu envoies** un message ?"
+},
+"Normalmente marcas uma mesa?": {
+"a": "Oui, [[d’habitude]], **je réserve** une table.",
+"q": "[[D’habitude]], **tu réserves** une table ?"
+},
+"Normalmente ouves rádio no carro?": {
+"a": "Oui, [[d’habitude]], **j’écoute** la radio dans la voiture.",
+"q": "[[D’habitude]], **tu écoutes** la radio dans la voiture ?"
+},
+"Normalmente pagas com cartão?": {
+"a": "Oui, [[d’habitude]], **je paie** par carte.",
+"q": "[[D’habitude]], **tu paies** par carte ?"
+},
+"Normalmente partes um copo?": {
+"a": "Oui, [[d’habitude]], **je casse** un verre.",
+"q": "[[D’habitude]], **tu casses** un verre ?"
+},
+"Normalmente passas o fim de semana em Sintra?": {
+"a": "Oui, [[d’habitude]], **je passe** le week-end à Sintra.",
+"q": "[[D’habitude]], **tu passes** le week-end à Sintra ?"
+},
+"Normalmente pedes um café?": {
+"a": "Oui, [[d’habitude]], **je commande** un café.",
+"q": "[[D’habitude]], **tu commandes** un café ?"
+},
+"Normalmente pensas nas férias?": {
+"a": "Oui, [[d’habitude]], **je pense** aux vacances.",
+"q": "[[D’habitude]], **tu penses** aux vacances ?"
+},
+"Normalmente perdes o comboio?": {
+"a": "Oui, [[d’habitude]], **je rate** le train.",
+"q": "[[D’habitude]], **tu rates** le train ?"
+},
+"Normalmente perguntas o caminho?": {
+"a": "Oui, [[d’habitude]], **je demande** le chemin.",
+"q": "[[D’habitude]], **tu demandes** le chemin ?"
+},
+"Normalmente pões a mesa?": {
+"a": "Oui, [[d’habitude]], **je mets** la table.",
+"q": "[[D’habitude]], **tu mets** la table ?"
+},
+"Normalmente respondes à mensagem?": {
+"a": "Oui, [[d’habitude]], **je réponds** au message.",
+"q": "[[D’habitude]], **tu réponds** au message ?"
+},
+"Normalmente tens de trabalhar até tarde?": {
+"a": "Oui, [[d’habitude]], **je dois** travailler tard.",
+"q": "[[D’habitude]], **tu dois** travailler tard ?"
+},
+"Normalmente tentas ligar à Ana?": {
+"a": "Oui, [[d’habitude]], **j’essaie** d’appeler Ana.",
+"q": "[[D’habitude]], **tu essaies** d’appeler Ana ?"
+},
+"Normalmente tomas o pequeno-almoço?": {
+"a": "Oui, [[d’habitude]], **je prends** le petit-déjeuner.",
+"q": "[[D’habitude]], **tu prends** le petit-déjeuner ?"
+},
+"Normalmente trabalhas em casa?": {
+"a": "Oui, [[d’habitude]], **je travaille** à la maison.",
+"q": "[[D’habitude]], **tu travailles** à la maison ?"
+},
+"Normalmente trazes o vinho?": {
+"a": "Oui, [[d’habitude]], **j’apporte** le vin.",
+"q": "[[D’habitude]], **tu apportes** le vin ?"
+},
+"Normalmente vais ao cinema?": {
+"a": "Oui, [[d’habitude]], **je vais** au cinéma.",
+"q": "[[D’habitude]], **tu vas** au cinéma ?"
+},
+"Normalmente vendes fruta no mercado?": {
+"a": "Oui, [[d’habitude]], **je vends** des fruits au marché.",
+"q": "[[D’habitude]], **tu vends** des fruits au marché ?"
+},
+"Normalmente vens de comboio?": {
+"a": "Oui, [[d’habitude]], **je viens** en train.",
+"q": "[[D’habitude]], **tu viens** en train ?"
+},
+"Normalmente vestes um casaco?": {
+"a": "Oui, [[d’habitude]], **je mets** un manteau.",
+"q": "[[D’habitude]], **tu mets** un manteau ?"
+},
+"Normalmente viajas de comboio?": {
+"a": "Oui, [[d’habitude]], **je voyage** en train.",
+"q": "[[D’habitude]], **tu voyages** en train ?"
+},
+"Normalmente vocês acabam o trabalho cedo?": {
+"a": "Oui, [[d’habitude]], **nous finissons** le travail tôt.",
+"q": "[[D’habitude]], **vous finissez** le travail tôt ?"
+},
+"Normalmente vocês ajudam a vizinha?": {
+"a": "Oui, [[d’habitude]], **nous aidons** la voisine.",
+"q": "[[D’habitude]], **vous aidez** la voisine ?"
+},
+"Normalmente vocês alugam um carro?": {
+"a": "Oui, [[d’habitude]], **nous louons** une voiture.",
+"q": "[[D’habitude]], **vous louez** une voiture ?"
+},
+"Normalmente vocês andam de bicicleta?": {
+"a": "Oui, [[d’habitude]], **nous faisons** du vélo.",
+"q": "[[D’habitude]], **vous faites** du vélo ?"
+},
+"Normalmente vocês bebem vinho ao jantar?": {
+"a": "Oui, [[d’habitude]], **nous buvons** du vin au dîner.",
+"q": "[[D’habitude]], **vous buvez** du vin au dîner ?"
+},
+"Normalmente vocês cantam no duche?": {
+"a": "Oui, [[d’habitude]], **nous chantons** sous la douche.",
+"q": "[[D’habitude]], **vous chantez** sous la douche ?"
+},
+"Normalmente vocês chegam atrasados?": {
+"a": "Oui, [[d’habitude]], **nous arrivons** en retard.",
+"q": "[[D’habitude]], **vous arrivez** en retard ?"
+},
+"Normalmente vocês comem peixe grelhado?": {
+"a": "Oui, [[d’habitude]], **nous mangeons** du poisson grillé.",
+"q": "[[D’habitude]], **vous mangez** du poisson grillé ?"
+},
+"Normalmente vocês compram o jornal?": {
+"a": "Oui, [[d’habitude]], **nous achetons** le journal.",
+"q": "[[D’habitude]], **vous achetez** le journal ?"
+},
+"Normalmente vocês conseguem dormir bem?": {
+"a": "Oui, [[d’habitude]], **nous réussissons** à bien dormir.",
+"q": "[[D’habitude]], **vous réussissez** à bien dormir ?"
+},
+"Normalmente vocês cozinham o almoço?": {
+"a": "Oui, [[d’habitude]], **nous cuisinons** le déjeuner.",
+"q": "[[D’habitude]], **vous cuisinez** le déjeuner ?"
+},
+"Normalmente vocês dançam a noite toda?": {
+"a": "Oui, [[d’habitude]], **nous dansons** toute la nuit.",
+"q": "[[D’habitude]], **vous dansez** toute la nuit ?"
+},
+"Normalmente vocês deixam o carro na garagem?": {
+"a": "Oui, [[d’habitude]], **nous laissons** la voiture au garage.",
+"q": "[[D’habitude]], **vous laissez** la voiture au garage ?"
+},
+"Normalmente vocês descem as escadas?": {
+"a": "Oui, [[d’habitude]], **nous descendons** les escaliers.",
+"q": "[[D’habitude]], **vous descendez** les escaliers ?"
+},
+"Normalmente vocês dizem olá aos vizinhos?": {
+"a": "Oui, [[d’habitude]], **nous disons** bonjour aux voisins.",
+"q": "[[D’habitude]], **vous dites** bonjour aux voisins ?"
+},
+"Normalmente vocês dormem bem?": {
+"a": "Oui, [[d’habitude]], **nous dormons bien**.",
+"q": "[[D’habitude]], **vous dormez bien** ?"
+},
+"Normalmente vocês dão uma festa?": {
+"a": "Oui, [[d’habitude]], **nous faisons** une fête.",
+"q": "[[D’habitude]], **vous faites** une fête ?"
+},
+"Normalmente vocês encontram a Rita no café?": {
+"a": "Oui, [[d’habitude]], **nous retrouvons** Rita au café.",
+"q": "[[D’habitude]], **vous retrouvez** Rita au café ?"
+},
+"Normalmente vocês entram pela porta de trás?": {
+"a": "Oui, [[d’habitude]], **nous entrons** par la porte de derrière.",
+"q": "[[D’habitude]], **vous entrez** par la porte de derrière ?"
+},
+"Normalmente vocês escrevem mensagens?": {
+"a": "Oui, [[d’habitude]], **nous écrivons** des messages.",
+"q": "[[D’habitude]], **vous écrivez** des messages ?"
+},
+"Normalmente vocês falam português com os colegas?": {
+"a": "Oui, [[d’habitude]], **nous parlons** portugais avec les collègues.",
+"q": "[[D’habitude]], **vous parlez** portugais avec les collègues ?"
+},
+"Normalmente vocês fazem compras no mercado?": {
+"a": "Oui, [[d’habitude]], **nous faisons** les courses au marché.",
+"q": "[[D’habitude]], **vous faites** les courses au marché ?"
+},
+"Normalmente vocês fecham a porta à chave?": {
+"a": "Oui, [[d’habitude]], **nous fermons** la porte à clé.",
+"q": "[[D’habitude]], **vous fermez** la porte à clé ?"
+},
+"Normalmente vocês ganham o jogo?": {
+"a": "Oui, [[d’habitude]], **nous gagnons** le match.",
+"q": "[[D’habitude]], **vous gagnez** le match ?"
+},
+"Normalmente vocês jantam fora?": {
+"a": "Oui, [[d’habitude]], **nous dînons** dehors.",
+"q": "[[D’habitude]], **vous dînez** dehors ?"
+},
+"Normalmente vocês jogam às cartas?": {
+"a": "Oui, [[d’habitude]], **nous jouons** aux cartes.",
+"q": "[[D’habitude]], **vous jouez** aux cartes ?"
+},
+"Normalmente vocês lavam o carro?": {
+"a": "Oui, [[d’habitude]], **nous lavons** la voiture.",
+"q": "[[D’habitude]], **vous lavez** la voiture ?"
+},
+"Normalmente vocês leem o jornal?": {
+"a": "Oui, [[d’habitude]], **nous lisons** le journal.",
+"q": "[[D’habitude]], **vous lisez** le journal ?"
+},
+"Normalmente vocês levam os miúdos à escola?": {
+"a": "Oui, [[d’habitude]], **nous emmenons** les enfants à l’école.",
+"q": "[[D’habitude]], **vous emmenez** les enfants à l’école ?"
+},
+"Normalmente vocês ligam ao meu irmão?": {
+"a": "Oui, [[d’habitude]], **nous appelons** mon frère.",
+"q": "[[D’habitude]], **vous appelez** mon frère ?"
+},
+"Normalmente vocês limpam a casa?": {
+"a": "Oui, [[d’habitude]], **nous nettoyons** la maison.",
+"q": "[[D’habitude]], **vous nettoyez** la maison ?"
+},
+"Normalmente vocês mandam uma mensagem?": {
+"a": "Oui, [[d’habitude]], **nous envoyons** un message.",
+"q": "[[D’habitude]], **vous envoyez** un message ?"
+},
+"Normalmente vocês marcam uma mesa?": {
+"a": "Oui, [[d’habitude]], **nous réservons** une table.",
+"q": "[[D’habitude]], **vous réservez** une table ?"
+},
+"Normalmente vocês ouvem rádio no carro?": {
+"a": "Oui, [[d’habitude]], **nous écoutons** la radio dans la voiture.",
+"q": "[[D’habitude]], **vous écoutez** la radio dans la voiture ?"
+},
+"Normalmente vocês pagam com cartão?": {
+"a": "Oui, [[d’habitude]], **nous payons** par carte.",
+"q": "[[D’habitude]], **vous payez** par carte ?"
+},
+"Normalmente vocês partem um copo?": {
+"a": "Oui, [[d’habitude]], **nous cassons** un verre.",
+"q": "[[D’habitude]], **vous cassez** un verre ?"
+},
+"Normalmente vocês passam o fim de semana em Sintra?": {
+"a": "Oui, [[d’habitude]], **nous passons** le week-end à Sintra.",
+"q": "[[D’habitude]], **vous passez** le week-end à Sintra ?"
+},
+"Normalmente vocês pedem um café?": {
+"a": "Oui, [[d’habitude]], **nous commandons** un café.",
+"q": "[[D’habitude]], **vous commandez** un café ?"
+},
+"Normalmente vocês pensam nas férias?": {
+"a": "Oui, [[d’habitude]], **nous pensons** aux vacances.",
+"q": "[[D’habitude]], **vous pensez** aux vacances ?"
+},
+"Normalmente vocês perdem o comboio?": {
+"a": "Oui, [[d’habitude]], **nous ratons** le train.",
+"q": "[[D’habitude]], **vous ratez** le train ?"
+},
+"Normalmente vocês perguntam o caminho?": {
+"a": "Oui, [[d’habitude]], **nous demandons** le chemin.",
+"q": "[[D’habitude]], **vous demandez** le chemin ?"
+},
+"Normalmente vocês põem a mesa?": {
+"a": "Oui, [[d’habitude]], **nous mettons** la table.",
+"q": "[[D’habitude]], **vous mettez** la table ?"
+},
+"Normalmente vocês respondem à mensagem?": {
+"a": "Oui, [[d’habitude]], **nous répondons** au message.",
+"q": "[[D’habitude]], **vous répondez** au message ?"
+},
+"Normalmente vocês tentam ligar à Ana?": {
+"a": "Oui, [[d’habitude]], **nous essayons** d’appeler Ana.",
+"q": "[[D’habitude]], **vous essayez** d’appeler Ana ?"
+},
+"Normalmente vocês tomam o pequeno-almoço?": {
+"a": "Oui, [[d’habitude]], **nous prenons** le petit-déjeuner.",
+"q": "[[D’habitude]], **vous prenez** le petit-déjeuner ?"
+},
+"Normalmente vocês trabalham em casa?": {
+"a": "Oui, [[d’habitude]], **nous travaillons** à la maison.",
+"q": "[[D’habitude]], **vous travaillez** à la maison ?"
+},
+"Normalmente vocês trazem o vinho?": {
+"a": "Oui, [[d’habitude]], **nous apportons** le vin.",
+"q": "[[D’habitude]], **vous apportez** le vin ?"
+},
+"Normalmente vocês têm de trabalhar até tarde?": {
+"a": "Oui, [[d’habitude]], **nous devons** travailler tard.",
+"q": "[[D’habitude]], **vous devez** travailler tard ?"
+},
+"Normalmente vocês veem o jogo?": {
+"a": "Oui, [[d’habitude]], **nous regardons** le match.",
+"q": "[[D’habitude]], **vous regardez** le match ?"
+},
+"Normalmente vocês vendem fruta no mercado?": {
+"a": "Oui, [[d’habitude]], **nous vendons** des fruits au marché.",
+"q": "[[D’habitude]], **vous vendez** des fruits au marché ?"
+},
+"Normalmente vocês vestem um casaco?": {
+"a": "Oui, [[d’habitude]], **nous mettons** un manteau.",
+"q": "[[D’habitude]], **vous mettez** un manteau ?"
+},
+"Normalmente vocês viajam de comboio?": {
+"a": "Oui, [[d’habitude]], **nous voyageons** en train.",
+"q": "[[D’habitude]], **vous voyagez** en train ?"
+},
+"Normalmente vocês voltam tarde para casa?": {
+"a": "Oui, [[d’habitude]], **nous rentrons** tard à la maison.",
+"q": "[[D’habitude]], **vous rentrez** tard à la maison ?"
+},
+"Normalmente vocês vão ao cinema?": {
+"a": "Oui, [[d’habitude]], **nous allons** au cinéma.",
+"q": "[[D’habitude]], **vous allez** au cinéma ?"
+},
+"Normalmente vocês vêm de comboio?": {
+"a": "Oui, [[d’habitude]], **nous venons** en train.",
+"q": "[[D’habitude]], **vous venez** en train ?"
+},
+"Normalmente voltas tarde para casa?": {
+"a": "Oui, [[d’habitude]], **je rentre** tard à la maison.",
+"q": "[[D’habitude]], **tu rentres** tard à la maison ?"
+},
+"Normalmente vês o jogo?": {
+"a": "Oui, [[d’habitude]], **je regarde** le match.",
+"q": "[[D’habitude]], **tu regardes** le match ?"
+},
+"Ontem acabaste o trabalho cedo?": {
+"a": "Oui, [[hier]], **j’ai fini** le travail tôt.",
+"q": "[[Hier]], **tu as fini** le travail tôt ?"
+},
+"Ontem ajudaste a vizinha?": {
+"a": "Oui, [[hier]], **j’ai aidé** la voisine.",
+"q": "[[Hier]], **tu as aidé** la voisine ?"
+},
+"Ontem alugaste um carro?": {
+"a": "Oui, [[hier]], **j’ai loué** une voiture.",
+"q": "[[Hier]], **tu as loué** une voiture ?"
+},
+"Ontem andaste de bicicleta?": {
+"a": "Oui, [[hier]], **j’ai fait** du vélo.",
+"q": "[[Hier]], **tu as fait** du vélo ?"
+},
+"Ontem aproveitaste o sol?": {
+"a": "Oui, [[hier]], **j’ai profité** du soleil.",
+"q": "[[Hier]], **tu as profité** du soleil ?"
+},
+"Ontem bebeste vinho ao jantar?": {
+"a": "Oui, [[hier]], **j’ai bu** du vin au dîner.",
+"q": "[[Hier]], **tu as bu** du vin au dîner ?"
+},
+"Ontem cantaste no duche?": {
+"a": "Oui, [[hier]], **j’ai chanté** sous la douche.",
+"q": "[[Hier]], **tu as chanté** sous la douche ?"
+},
+"Ontem chegaste atrasado?": {
+"a": "Oui, [[hier]], **je suis arrivé** en retard.",
+"q": "[[Hier]], **tu es arrivé** en retard ?"
+},
+"Ontem comeste peixe grelhado?": {
+"a": "Oui, [[hier]], **j’ai mangé** du poisson grillé.",
+"q": "[[Hier]], **tu as mangé** du poisson grillé ?"
+},
+"Ontem dançaste a noite toda?": {
+"a": "Oui, [[hier]], **j’ai dansé** toute la nuit.",
+"q": "[[Hier]], **tu as dansé** toute la nuit ?"
+},
+"Ontem deixaste o carro na garagem?": {
+"a": "Oui, [[hier]], **j’ai laissé** la voiture au garage.",
+"q": "[[Hier]], **tu as laissé** la voiture au garage ?"
+},
+"Ontem desceste as escadas?": {
+"a": "Oui, [[hier]], **j’ai descendu** les escaliers.",
+"q": "[[Hier]], **tu as descendu** les escaliers ?"
+},
+"Ontem disseste olá aos vizinhos?": {
+"a": "Oui, [[hier]], **j’ai dit** bonjour aux voisins.",
+"q": "[[Hier]], **tu as dit** bonjour aux voisins ?"
+},
+"Ontem dormiste bem?": {
+"a": "Oui, [[hier]], **j’ai dormi bien**.",
+"q": "[[Hier]], **tu as bien dormi** ?"
+},
+"Ontem encontraste os amigos na esplanada?": {
+"a": "Oui, [[hier]], **j’ai retrouvé** les amis en terrasse.",
+"q": "[[Hier]], **tu as retrouvé** les amis en terrasse ?"
+},
+"Ontem entraste pela porta de trás?": {
+"a": "Oui, [[hier]], **je suis entré** par la porte de derrière.",
+"q": "[[Hier]], **tu es entré** par la porte de derrière ?"
+},
+"Ontem falaste português com os colegas?": {
+"a": "Oui, [[hier]], **j’ai parlé** portugais avec les collègues.",
+"q": "[[Hier]], **tu as parlé** portugais avec les collègues ?"
+},
+"Ontem fechaste a porta à chave?": {
+"a": "Oui, [[hier]], **j’ai fermé** la porte à clé.",
+"q": "[[Hier]], **tu as fermé** la porte à clé ?"
+},
+"Ontem fizeste compras no mercado?": {
+"a": "Oui, [[hier]], **j’ai fait** les courses au marché.",
+"q": "[[Hier]], **tu as fait** les courses au marché ?"
+},
+"Ontem foste à praia?": {
+"a": "Oui, [[hier]], **je suis allé** à la plage.",
+"q": "[[Hier]], **tu es allé** à la plage ?"
+},
+"Ontem ganhaste o jogo?": {
+"a": "Oui, [[hier]], **j’ai gagné** le match.",
+"q": "[[Hier]], **tu as gagné** le match ?"
+},
+"Ontem gostaste do jantar?": {
+"a": "Oui, [[hier]], **j’ai aimé** le dîner.",
+"q": "[[Hier]], **tu as aimé** le dîner ?"
+},
+"Ontem jantaste fora?": {
+"a": "Oui, [[hier]], **j’ai dîné** dehors.",
+"q": "[[Hier]], **tu as dîné** dehors ?"
+},
+"Ontem jogaste às cartas?": {
+"a": "Oui, [[hier]], **j’ai joué** aux cartes.",
+"q": "[[Hier]], **tu as joué** aux cartes ?"
+},
+"Ontem lavaste o carro?": {
+"a": "Oui, [[hier]], **j’ai lavé** la voiture.",
+"q": "[[Hier]], **tu as lavé** la voiture ?"
+},
+"Ontem levaste os miúdos à escola?": {
+"a": "Oui, [[hier]], **j’ai emmené** les enfants à l’école.",
+"q": "[[Hier]], **tu as emmené** les enfants à l’école ?"
+},
+"Ontem ligaste ao meu irmão?": {
+"a": "Oui, [[hier]], **j’ai appelé** mon frère.",
+"q": "[[Hier]], **tu as appelé** mon frère ?"
+},
+"Ontem limpaste a casa?": {
+"a": "Oui, [[hier]], **j’ai nettoyé** la maison.",
+"q": "[[Hier]], **tu as nettoyé** la maison ?"
+},
+"Ontem mandaste uma mensagem?": {
+"a": "Oui, [[hier]], **j’ai envoyé** un message.",
+"q": "[[Hier]], **tu as envoyé** un message ?"
+},
+"Ontem marcaste uma mesa?": {
+"a": "Oui, [[hier]], **j’ai réservé** une table.",
+"q": "[[Hier]], **tu as réservé** une table ?"
+},
+"Ontem ouviste rádio no carro?": {
+"a": "Oui, [[hier]], **j’ai écouté** la radio dans la voiture.",
+"q": "[[Hier]], **tu as écouté** la radio dans la voiture ?"
+},
+"Ontem pagaste com cartão?": {
+"a": "Oui, [[hier]], **j’ai payé** par carte.",
+"q": "[[Hier]], **tu as payé** par carte ?"
+},
+"Ontem partiste um copo?": {
+"a": "Oui, [[hier]], **j’ai cassé** un verre.",
+"q": "[[Hier]], **tu as cassé** un verre ?"
+},
+"Ontem pediste um café?": {
+"a": "Oui, [[hier]], **j’ai commandé** un café.",
+"q": "[[Hier]], **tu as commandé** un café ?"
+},
+"Ontem pensaste nas férias?": {
+"a": "Oui, [[hier]], **j’ai pensé** aux vacances.",
+"q": "[[Hier]], **tu as pensé** aux vacances ?"
+},
+"Ontem perdeste o comboio?": {
+"a": "Oui, [[hier]], **j’ai raté** le train.",
+"q": "[[Hier]], **tu as raté** le train ?"
+},
+"Ontem quiseste ir à praia?": {
+"a": "Oui, [[hier]], **j’ai voulu** aller à la plage.",
+"q": "[[Hier]], **tu as voulu** aller à la plage ?"
+},
+"Ontem sentiste-te cansado?": {
+"a": "Oui, [[hier]], **je me suis senti** fatigué.",
+"q": "[[Hier]], **tu t’es senti** fatigué ?"
+},
+"Ontem tentaste ligar à Ana?": {
+"a": "Oui, [[hier]], **j’ai essayé** d’appeler Ana.",
+"q": "[[Hier]], **tu as essayé** d’appeler Ana ?"
+},
+"Ontem tomaste o pequeno-almoço?": {
+"a": "Oui, [[hier]], **j’ai pris** le petit-déjeuner.",
+"q": "[[Hier]], **tu as pris** le petit-déjeuner ?"
+},
+"Ontem trabalhaste até tarde?": {
+"a": "Oui, [[hier]], **j’ai travaillé** tard.",
+"q": "[[Hier]], **tu as travaillé** tard ?"
+},
+"Ontem trouxeste o vinho?": {
+"a": "Oui, [[hier]], **j’ai apporté** le vin.",
+"q": "[[Hier]], **tu as apporté** le vin ?"
+},
+"Ontem vendeste fruta no mercado?": {
+"a": "Oui, [[hier]], **j’ai vendu** des fruits au marché.",
+"q": "[[Hier]], **tu as vendu** des fruits au marché ?"
+},
+"Ontem vestiste um casaco?": {
+"a": "Oui, [[hier]], **j’ai mis** un manteau.",
+"q": "[[Hier]], **tu as mis** un manteau ?"
+},
+"Ontem viajaste de comboio?": {
+"a": "Oui, [[hier]], **j’ai voyagé** en train.",
+"q": "[[Hier]], **tu as voyagé** en train ?"
+},
+"Ontem vocês acordaram cedo?": {
+"a": "Oui, [[hier]], **nous nous sommes réveillés** tôt.",
+"q": "[[Hier]], **vous vous êtes réveillés** tôt ?"
+},
+"Ontem vocês almoçaram no escritório?": {
+"a": "Oui, [[hier]], **nous avons déjeuné** au bureau.",
+"q": "[[Hier]], **vous avez déjeuné** au bureau ?"
+},
+"Ontem vocês apanharam o autocarro?": {
+"a": "Oui, [[hier]], **nous avons pris** le bus.",
+"q": "[[Hier]], **vous avez pris** le bus ?"
+},
+"Ontem vocês atenderam o telefone?": {
+"a": "Oui, [[hier]], **nous avons répondu** au téléphone.",
+"q": "[[Hier]], **vous avez répondu** au téléphone ?"
+},
+"Ontem vocês chegaram cedo ao trabalho?": {
+"a": "Oui, [[hier]], **nous sommes arrivés** tôt au travail.",
+"q": "[[Hier]], **vous êtes arrivés** tôt au travail ?"
+},
+"Ontem vocês comeram fora?": {
+"a": "Oui, [[hier]], **nous avons mangé** dehors.",
+"q": "[[Hier]], **vous avez mangé** dehors ?"
+},
+"Ontem vocês começaram a trabalhar às nove?": {
+"a": "Oui, [[hier]], **nous avons commencé** à travailler à neuf heures.",
+"q": "[[Hier]], **vous avez commencé** à travailler à neuf heures ?"
+},
+"Ontem vocês compraram pão?": {
+"a": "Oui, [[hier]], **nous avons acheté** du pain.",
+"q": "[[Hier]], **vous avez acheté** du pain ?"
+},
+"Ontem vocês deram uma festa?": {
+"a": "Oui, [[hier]], **nous avons fait** une fête.",
+"q": "[[Hier]], **vous avez fait** une fête ?"
+},
+"Ontem vocês dormiram a sesta?": {
+"a": "Oui, [[hier]], **nous avons fait** la sieste.",
+"q": "[[Hier]], **vous avez fait** la sieste ?"
+},
+"Ontem vocês ensinaram francês?": {
+"a": "Oui, [[hier]], **nous avons enseigné** le français.",
+"q": "[[Hier]], **vous avez enseigné** le français ?"
+},
+"Ontem vocês esperaram pelo autocarro?": {
+"a": "Oui, [[hier]], **nous avons attendu** le bus.",
+"q": "[[Hier]], **vous avez attendu** le bus ?"
+},
+"Ontem vocês estudaram português?": {
+"a": "Oui, [[hier]], **nous avons étudié** le portugais.",
+"q": "[[Hier]], **vous avez étudié** le portugais ?"
+},
+"Ontem vocês falaram ao telefone?": {
+"a": "Oui, [[hier]], **nous avons parlé** au téléphone.",
+"q": "[[Hier]], **vous avez parlé** au téléphone ?"
+},
+"Ontem vocês fizeram desporto?": {
+"a": "Oui, [[hier]], **nous avons fait** du sport.",
+"q": "[[Hier]], **vous avez fait** du sport ?"
+},
+"Ontem vocês foram ao cinema?": {
+"a": "Oui, [[hier]], **nous sommes allés** au cinéma.",
+"q": "[[Hier]], **vous êtes allés** au cinéma ?"
+},
+"Ontem vocês foram muito pontuais?": {
+"a": "Oui, [[hier]], **nous avons été** très ponctuels.",
+"q": "[[Hier]], **vous avez été** très ponctuels ?"
+},
+"Ontem vocês jantaram em casa?": {
+"a": "Oui, [[hier]], **nous avons dîné** à la maison.",
+"q": "[[Hier]], **vous avez dîné** à la maison ?"
+},
+"Ontem vocês lembraram-se do nome dela?": {
+"a": "Oui, [[hier]], **nous nous sommes souvenus** de son nom.",
+"q": "[[Hier]], **vous vous êtes souvenus** de son nom ?"
+},
+"Ontem vocês leram o jornal?": {
+"a": "Oui, [[hier]], **nous avons lu** le journal.",
+"q": "[[Hier]], **vous avez lu** le journal ?"
+},
+"Ontem vocês mostraram a cidade aos amigos?": {
+"a": "Oui, [[hier]], **nous avons montré** la ville aux amis.",
+"q": "[[Hier]], **vous avez montré** la ville aux amis ?"
+},
+"Ontem vocês pareceram cansados?": {
+"a": "Oui, [[hier]], **nous avons eu** l’air fatigués.",
+"q": "[[Hier]], **vous avez eu** l’air fatigués ?"
+},
+"Ontem vocês perderam as chaves?": {
+"a": "Oui, [[hier]], **nous avons perdu** les clés.",
+"q": "[[Hier]], **vous avez perdu** les clés ?"
+},
+"Ontem vocês puseram a mesa?": {
+"a": "Oui, [[hier]], **nous avons mis** la table.",
+"q": "[[Hier]], **vous avez mis** la table ?"
+},
+"Ontem vocês receberam uma encomenda?": {
+"a": "Oui, [[hier]], **nous avons reçu** un colis.",
+"q": "[[Hier]], **vous avez reçu** un colis ?"
+},
+"Ontem vocês repararam num pormenor?": {
+"a": "Oui, [[hier]], **nous avons remarqué** un détail.",
+"q": "[[Hier]], **vous avez remarqué** un détail ?"
+},
+"Ontem vocês tiveram de trabalhar até tarde?": {
+"a": "Oui, [[hier]], **nous avons dû** travailler tard.",
+"q": "[[Hier]], **vous avez dû** travailler tard ?"
+},
+"Ontem vocês trouxeram o almoço de casa?": {
+"a": "Oui, [[hier]], **nous avons apporté** notre déjeuner de la maison.",
+"q": "[[Hier]], **vous avez apporté** votre déjeuner de la maison ?"
+},
+"Ontem vocês vieram de comboio?": {
+"a": "Oui, [[hier]], **nous sommes venus** en train.",
+"q": "[[Hier]], **vous êtes venus** en train ?"
+},
+"Ontem vocês viram o jogo?": {
+"a": "Oui, [[hier]], **nous avons regardé** le match.",
+"q": "[[Hier]], **vous avez regardé** le match ?"
+},
+"Ontem vocês voltaram de autocarro?": {
+"a": "Oui, [[hier]], **nous sommes rentrés** en bus.",
+"q": "[[Hier]], **vous êtes rentrés** en bus ?"
+},
+"Ontem voltaste tarde para casa?": {
+"a": "Oui, [[hier]], **je suis rentré** tard à la maison.",
+"q": "[[Hier]], **tu es rentré** tard à la maison ?"
+},
+"Ontem à noite almoçaste com os colegas?": {
+"a": "Oui, [[hier soir]], **j’ai déjeuné** avec les collègues.",
+"q": "[[Hier soir]], **tu as déjeuné** avec les collègues ?"
+},
+"Ontem à noite apanhaste o metro?": {
+"a": "Oui, [[hier soir]], **j’ai pris** le métro.",
+"q": "[[Hier soir]], **tu as pris** le métro ?"
+},
+"Ontem à noite aprendeste palavras novas?": {
+"a": "Oui, [[hier soir]], **j’ai appris** des mots nouveaux.",
+"q": "[[Hier soir]], **tu as appris** des mots nouveaux ?"
+},
+"Ontem à noite arranjaste a bicicleta?": {
+"a": "Oui, [[hier soir]], **j’ai réparé** le vélo.",
+"q": "[[Hier soir]], **tu as réparé** le vélo ?"
+},
+"Ontem à noite caíste na rua?": {
+"a": "Oui, [[hier soir]], **je suis tombé** dans la rue.",
+"q": "[[Hier soir]], **tu es tombé** dans la rue ?"
+},
+"Ontem à noite combinaste um jantar com amigos?": {
+"a": "Oui, [[hier soir]], **j’ai prévu** un dîner entre amis.",
+"q": "[[Hier soir]], **tu as prévu** un dîner entre amis ?"
+},
+"Ontem à noite compraste fruta no mercado?": {
+"a": "Oui, [[hier soir]], **j’ai acheté** des fruits au marché.",
+"q": "[[Hier soir]], **tu as acheté** des fruits au marché ?"
+},
+"Ontem à noite conduziste até ao trabalho?": {
+"a": "Oui, [[hier soir]], **j’ai conduit** jusqu’au travail.",
+"q": "[[Hier soir]], **tu as conduit** jusqu’au travail ?"
+},
+"Ontem à noite conheceste a Marta?": {
+"a": "Oui, [[hier soir]], **j’ai fait** la connaissance de Marta.",
+"q": "[[Hier soir]], **tu as fait** la connaissance de Marta ?"
+},
+"Ontem à noite cozinhaste para os amigos?": {
+"a": "Oui, [[hier soir]], **j’ai cuisiné** pour les amis.",
+"q": "[[Hier soir]], **tu as cuisiné** pour les amis ?"
+},
+"Ontem à noite deste um passeio?": {
+"a": "Oui, [[hier soir]], **j’ai fait** une promenade.",
+"q": "[[Hier soir]], **tu as fait** une promenade ?"
+},
+"Ontem à noite divertiste-te imenso?": {
+"a": "Oui, [[hier soir]], **je me suis amusé** énormément.",
+"q": "[[Hier soir]], **tu t’es amusé** énormément ?"
+},
+"Ontem à noite empurraste a porta?": {
+"a": "Oui, [[hier soir]], **j’ai poussé** la porte.",
+"q": "[[Hier soir]], **tu as poussé** la porte ?"
+},
+"Ontem à noite escreveste à avó?": {
+"a": "Oui, [[hier soir]], **j’ai écrit** à mamie.",
+"q": "[[Hier soir]], **tu as écrit** à mamie ?"
+},
+"Ontem à noite esperaste pelos amigos?": {
+"a": "Oui, [[hier soir]], **j’ai attendu** les amis.",
+"q": "[[Hier soir]], **tu as attendu** les amis ?"
+},
+"Ontem à noite esqueceste as chaves?": {
+"a": "Oui, [[hier soir]], **j’ai oublié** les clés.",
+"q": "[[Hier soir]], **tu as oublié** les clés ?"
+},
+"Ontem à noite estudaste à noite?": {
+"a": "Oui, [[hier soir]], **j’ai étudié** le soir.",
+"q": "[[Hier soir]], **tu as étudié** le soir ?"
+},
+"Ontem à noite explicaste a regra?": {
+"a": "Oui, [[hier soir]], **j’ai expliqué** la règle.",
+"q": "[[Hier soir]], **tu as expliqué** la règle ?"
+},
+"Ontem à noite foste ao supermercado?": {
+"a": "Oui, [[hier soir]], **je suis allé** au supermarché.",
+"q": "[[Hier soir]], **tu es allé** au supermarché ?"
+},
+"Ontem à noite leste um livro?": {
+"a": "Oui, [[hier soir]], **j’ai lu** un livre.",
+"q": "[[Hier soir]], **tu as lu** un livre ?"
+},
+"Ontem à noite levantaste-te às sete?": {
+"a": "Oui, [[hier soir]], **je me suis levé** à sept heures.",
+"q": "[[Hier soir]], **tu t’es levé** à sept heures ?"
+},
+"Ontem à noite percebeste a pergunta?": {
+"a": "Oui, [[hier soir]], **j’ai compris** la question.",
+"q": "[[Hier soir]], **tu as compris** la question ?"
+},
+"Ontem à noite precisaste de ajuda?": {
+"a": "Oui, [[hier soir]], **j’ai eu** besoin d’aide.",
+"q": "[[Hier soir]], **tu as eu** besoin d’aide ?"
+},
+"Ontem à noite preferiste ficar em casa?": {
+"a": "Oui, [[hier soir]], **j’ai préféré** rester à la maison.",
+"q": "[[Hier soir]], **tu as préféré** rester à la maison ?"
+},
+"Ontem à noite procuraste casa?": {
+"a": "Oui, [[hier soir]], **j’ai cherché** un logement.",
+"q": "[[Hier soir]], **tu as cherché** un logement ?"
+},
+"Ontem à noite puseste a loiça na máquina?": {
+"a": "Oui, [[hier soir]], **j’ai mis** la vaisselle dans la machine.",
+"q": "[[Hier soir]], **tu as mis** la vaisselle dans la machine ?"
+},
+"Ontem à noite saíste com os amigos?": {
+"a": "Oui, [[hier soir]], **je suis sorti** avec les amis.",
+"q": "[[Hier soir]], **tu es sorti** avec les amis ?"
+},
+"Ontem à noite tiveste aulas de português?": {
+"a": "Oui, [[hier soir]], **j’ai eu** des cours de portugais.",
+"q": "[[Hier soir]], **tu as eu** des cours de portugais ?"
+},
+"Ontem à noite usaste óculos?": {
+"a": "Oui, [[hier soir]], **j’ai porté** des lunettes.",
+"q": "[[Hier soir]], **tu as porté** des lunettes ?"
+},
+"Ontem à noite vieste a pé?": {
+"a": "Oui, [[hier soir]], **je suis venu** à pied.",
+"q": "[[Hier soir]], **tu es venu** à pied ?"
+},
+"Ontem à noite viste um filme?": {
+"a": "Oui, [[hier soir]], **j’ai regardé** un film.",
+"q": "[[Hier soir]], **tu as regardé** un film ?"
+},
+"Ontem à noite vocês abriram a janela?": {
+"a": "Oui, [[hier soir]], **nous avons ouvert** la fenêtre.",
+"q": "[[Hier soir]], **vous avez ouvert** la fenêtre ?"
+},
+"Ontem à noite vocês acharam o filme ótimo?": {
+"a": "Oui, [[hier soir]], **nous avons trouvé** le film génial.",
+"q": "[[Hier soir]], **vous avez trouvé** le film génial ?"
+},
+"Ontem à noite vocês andaram a pé?": {
+"a": "Oui, [[hier soir]], **nous sommes allés** à pied.",
+"q": "[[Hier soir]], **vous êtes allés** à pied ?"
+},
+"Ontem à noite vocês beberam um café?": {
+"a": "Oui, [[hier soir]], **nous avons bu** un café.",
+"q": "[[Hier soir]], **vous avez bu** un café ?"
+},
+"Ontem à noite vocês comeram sopa?": {
+"a": "Oui, [[hier soir]], **nous avons mangé** de la soupe.",
+"q": "[[Hier soir]], **vous avez mangé** de la soupe ?"
+},
+"Ontem à noite vocês compraram o jornal?": {
+"a": "Oui, [[hier soir]], **nous avons acheté** le journal.",
+"q": "[[Hier soir]], **vous avez acheté** le journal ?"
+},
+"Ontem à noite vocês conseguiram dormir bem?": {
+"a": "Oui, [[hier soir]], **nous avons réussi** à bien dormir.",
+"q": "[[Hier soir]], **vous avez réussi** à bien dormir ?"
+},
+"Ontem à noite vocês cozinharam o almoço?": {
+"a": "Oui, [[hier soir]], **nous avons cuisiné** le déjeuner.",
+"q": "[[Hier soir]], **vous avez cuisiné** le déjeuner ?"
+},
+"Ontem à noite vocês disseram a verdade?": {
+"a": "Oui, [[hier soir]], **nous avons dit** la vérité.",
+"q": "[[Hier soir]], **vous avez dit** la vérité ?"
+},
+"Ontem à noite vocês encontraram a Rita no café?": {
+"a": "Oui, [[hier soir]], **nous avons retrouvé** Rita au café.",
+"q": "[[Hier soir]], **vous avez retrouvé** Rita au café ?"
+},
+"Ontem à noite vocês escreveram mensagens?": {
+"a": "Oui, [[hier soir]], **nous avons écrit** des messages.",
+"q": "[[Hier soir]], **vous avez écrit** des messages ?"
+},
+"Ontem à noite vocês estiveram em casa?": {
+"a": "Oui, [[hier soir]], **nous étions** à la maison.",
+"q": "[[Hier soir]], **vous étiez** à la maison ?"
+},
+"Ontem à noite vocês falaram com a vizinha?": {
+"a": "Oui, [[hier soir]], **nous avons parlé** avec la voisine.",
+"q": "[[Hier soir]], **vous avez parlé** avec la voisine ?"
+},
+"Ontem à noite vocês ficaram em casa?": {
+"a": "Oui, [[hier soir]], **nous sommes restés** à la maison.",
+"q": "[[Hier soir]], **vous êtes restés** à la maison ?"
+},
+"Ontem à noite vocês fizeram o jantar?": {
+"a": "Oui, [[hier soir]], **nous avons fait** le dîner.",
+"q": "[[Hier soir]], **vous avez fait** le dîner ?"
+},
+"Ontem à noite vocês jogaram futebol?": {
+"a": "Oui, [[hier soir]], **nous avons joué** au foot.",
+"q": "[[Hier soir]], **vous avez joué** au foot ?"
+},
+"Ontem à noite vocês lavaram a loiça?": {
+"a": "Oui, [[hier soir]], **nous avons fait** la vaisselle.",
+"q": "[[Hier soir]], **vous avez fait** la vaisselle ?"
+},
+"Ontem à noite vocês levaram o guarda-chuva?": {
+"a": "Oui, [[hier soir]], **nous avons emporté** le parapluie.",
+"q": "[[Hier soir]], **vous avez emporté** le parapluie ?"
+},
+"Ontem à noite vocês ligaram à mãe?": {
+"a": "Oui, [[hier soir]], **nous avons appelé** maman.",
+"q": "[[Hier soir]], **vous avez appelé** maman ?"
+},
+"Ontem à noite vocês mudaram de casa?": {
+"a": "Oui, [[hier soir]], **nous avons déménagé**.",
+"q": "[[Hier soir]], **vous avez déménagé** ?"
+},
+"Ontem à noite vocês nadaram no mar?": {
+"a": "Oui, [[hier soir]], **nous avons nagé** dans la mer.",
+"q": "[[Hier soir]], **vous avez nagé** dans la mer ?"
+},
+"Ontem à noite vocês ouviram música?": {
+"a": "Oui, [[hier soir]], **nous avons écouté** de la musique.",
+"q": "[[Hier soir]], **vous avez écouté** de la musique ?"
+},
+"Ontem à noite vocês pagaram a conta?": {
+"a": "Oui, [[hier soir]], **nous avons payé** l’addition.",
+"q": "[[Hier soir]], **vous avez payé** l’addition ?"
+},
+"Ontem à noite vocês pediram a conta?": {
+"a": "Oui, [[hier soir]], **nous avons demandé** l’addition.",
+"q": "[[Hier soir]], **vous avez demandé** l’addition ?"
+},
+"Ontem à noite vocês perguntaram o caminho?": {
+"a": "Oui, [[hier soir]], **nous avons demandé** le chemin.",
+"q": "[[Hier soir]], **vous avez demandé** le chemin ?"
+},
+"Ontem à noite vocês preocuparam-se com o trabalho?": {
+"a": "Oui, [[hier soir]], **nous nous sommes inquiétés** pour le travail.",
+"q": "[[Hier soir]], **vous vous êtes inquiétés** pour le travail ?"
+},
+"Ontem à noite vocês puderam sair mais cedo?": {
+"a": "Oui, [[hier soir]], **nous avons pu** partir plus tôt.",
+"q": "[[Hier soir]], **vous avez pu** partir plus tôt ?"
+},
+"Ontem à noite vocês puxaram a porta?": {
+"a": "Oui, [[hier soir]], **nous avons tiré** la porte.",
+"q": "[[Hier soir]], **vous avez tiré** la porte ?"
+},
+"Ontem à noite vocês responderam à mensagem?": {
+"a": "Oui, [[hier soir]], **nous avons répondu** au message.",
+"q": "[[Hier soir]], **vous avez répondu** au message ?"
+},
+"Ontem à noite vocês saíram cedo de casa?": {
+"a": "Oui, [[hier soir]], **nous sommes partis** tôt de la maison.",
+"q": "[[Hier soir]], **vous êtes partis** tôt de la maison ?"
+},
+"Ontem à noite vocês souberam a notícia?": {
+"a": "Oui, [[hier soir]], **nous avons appris** la nouvelle.",
+"q": "[[Hier soir]], **vous avez appris** la nouvelle ?"
+},
+"Ontem à noite vocês subiram as escadas?": {
+"a": "Oui, [[hier soir]], **nous avons monté** les escaliers.",
+"q": "[[Hier soir]], **vous avez monté** les escaliers ?"
+},
+"Ontem à noite vocês tiraram fotografias?": {
+"a": "Oui, [[hier soir]], **nous avons pris** des photos.",
+"q": "[[Hier soir]], **vous avez pris** des photos ?"
+},
+"Ontem à noite vocês tomaram um duche?": {
+"a": "Oui, [[hier soir]], **nous avons pris** une douche.",
+"q": "[[Hier soir]], **vous avez pris** une douche ?"
+},
+"Ontem à noite vocês trabalharam em casa?": {
+"a": "Oui, [[hier soir]], **nous avons travaillé** à la maison.",
+"q": "[[Hier soir]], **vous avez travaillé** à la maison ?"
+},
+"Ontem à noite vocês viram os amigos?": {
+"a": "Oui, [[hier soir]], **nous avons vu** les amis.",
+"q": "[[Hier soir]], **vous avez vu** les amis ?"
+},
+"Todos os dias abres a janela?": {
+"a": "Oui, [[tous les jours]], **j’ouvre** la fenêtre.",
+"q": "[[Tous les jours]], **tu ouvres** la fenêtre ?"
+},
+"Todos os dias almoças com os colegas?": {
+"a": "Oui, [[tous les jours]], **je déjeune** avec les collègues.",
+"q": "[[Tous les jours]], **tu déjeunes** avec les collègues ?"
+},
+"Todos os dias andas a pé?": {
+"a": "Oui, [[tous les jours]], **je vais** à pied.",
+"q": "[[Tous les jours]], **tu vas** à pied ?"
+},
+"Todos os dias apanhas o metro?": {
+"a": "Oui, [[tous les jours]], **je prends** le métro.",
+"q": "[[Tous les jours]], **tu prends** le métro ?"
+},
+"Todos os dias aprendes palavras novas?": {
+"a": "Oui, [[tous les jours]], **j’apprends** des mots nouveaux.",
+"q": "[[Tous les jours]], **tu apprends** des mots nouveaux ?"
+},
+"Todos os dias arranjas a bicicleta?": {
+"a": "Oui, [[tous les jours]], **je répare** le vélo.",
+"q": "[[Tous les jours]], **tu répares** le vélo ?"
+},
+"Todos os dias bebes um café?": {
+"a": "Oui, [[tous les jours]], **je bois** un café.",
+"q": "[[Tous les jours]], **tu bois** un café ?"
+},
+"Todos os dias combinas um jantar com amigos?": {
+"a": "Oui, [[tous les jours]], **je prévois** un dîner entre amis.",
+"q": "[[Tous les jours]], **tu prévois** un dîner entre amis ?"
+},
+"Todos os dias comes sopa?": {
+"a": "Oui, [[tous les jours]], **je mange** de la soupe.",
+"q": "[[Tous les jours]], **tu manges** de la soupe ?"
+},
+"Todos os dias compras fruta no mercado?": {
+"a": "Oui, [[tous les jours]], **j’achète** des fruits au marché.",
+"q": "[[Tous les jours]], **tu achètes** des fruits au marché ?"
+},
+"Todos os dias conduzes até ao trabalho?": {
+"a": "Oui, [[tous les jours]], **je conduis** jusqu’au travail.",
+"q": "[[Tous les jours]], **tu conduis** jusqu’au travail ?"
+},
+"Todos os dias cozinhas para os amigos?": {
+"a": "Oui, [[tous les jours]], **je cuisine** pour les amis.",
+"q": "[[Tous les jours]], **tu cuisines** pour les amis ?"
+},
+"Todos os dias divertes-te imenso?": {
+"a": "Oui, [[tous les jours]], **je m’amuse** énormément.",
+"q": "[[Tous les jours]], **tu t’amuses** énormément ?"
+},
+"Todos os dias dizes a verdade?": {
+"a": "Oui, [[tous les jours]], **je dis** la vérité.",
+"q": "[[Tous les jours]], **tu dis** la vérité ?"
+},
+"Todos os dias empurras a porta?": {
+"a": "Oui, [[tous les jours]], **je pousse** la porte.",
+"q": "[[Tous les jours]], **tu pousses** la porte ?"
+},
+"Todos os dias escreves à avó?": {
+"a": "Oui, [[tous les jours]], **j’écris** à mamie.",
+"q": "[[Tous les jours]], **tu écris** à mamie ?"
+},
+"Todos os dias esperas pelos amigos?": {
+"a": "Oui, [[tous les jours]], **j’attends** les amis.",
+"q": "[[Tous les jours]], **tu attends** les amis ?"
+},
+"Todos os dias esqueces as chaves?": {
+"a": "Oui, [[tous les jours]], **j’oublie** les clés.",
+"q": "[[Tous les jours]], **tu oublies** les clés ?"
+},
+"Todos os dias estudas à noite?": {
+"a": "Oui, [[tous les jours]], **j’étudie** le soir.",
+"q": "[[Tous les jours]], **tu étudies** le soir ?"
+},
+"Todos os dias explicas a regra?": {
+"a": "Oui, [[tous les jours]], **j’explique** la règle.",
+"q": "[[Tous les jours]], **tu expliques** la règle ?"
+},
+"Todos os dias falas com a vizinha?": {
+"a": "Oui, [[tous les jours]], **je parle** avec la voisine.",
+"q": "[[Tous les jours]], **tu parles** avec la voisine ?"
+},
+"Todos os dias fazes o jantar?": {
+"a": "Oui, [[tous les jours]], **je fais** le dîner.",
+"q": "[[Tous les jours]], **tu fais** le dîner ?"
+},
+"Todos os dias ficas em casa?": {
+"a": "Oui, [[tous les jours]], **je reste** à la maison.",
+"q": "[[Tous les jours]], **tu restes** à la maison ?"
+},
+"Todos os dias jogas futebol?": {
+"a": "Oui, [[tous les jours]], **je joue** au foot.",
+"q": "[[Tous les jours]], **tu joues** au foot ?"
+},
+"Todos os dias lavas a loiça?": {
+"a": "Oui, [[tous les jours]], **je fais** la vaisselle.",
+"q": "[[Tous les jours]], **tu fais** la vaisselle ?"
+},
+"Todos os dias levantas-te às sete?": {
+"a": "Oui, [[tous les jours]], **je me lève** à sept heures.",
+"q": "[[Tous les jours]], **tu te lèves** à sept heures ?"
+},
+"Todos os dias levas o guarda-chuva?": {
+"a": "Oui, [[tous les jours]], **j’emporte** le parapluie.",
+"q": "[[Tous les jours]], **tu emportes** le parapluie ?"
+},
+"Todos os dias ligas à mãe?": {
+"a": "Oui, [[tous les jours]], **j’appelle** maman.",
+"q": "[[Tous les jours]], **tu appelles** maman ?"
+},
+"Todos os dias nadas no mar?": {
+"a": "Oui, [[tous les jours]], **je nage** dans la mer.",
+"q": "[[Tous les jours]], **tu nages** dans la mer ?"
+},
+"Todos os dias ouves música?": {
+"a": "Oui, [[tous les jours]], **j’écoute** de la musique.",
+"q": "[[Tous les jours]], **tu écoutes** de la musique ?"
+},
+"Todos os dias pagas a conta?": {
+"a": "Oui, [[tous les jours]], **je paie** l’addition.",
+"q": "[[Tous les jours]], **tu paies** l’addition ?"
+},
+"Todos os dias pedes a conta?": {
+"a": "Oui, [[tous les jours]], **je demande** l’addition.",
+"q": "[[Tous les jours]], **tu demandes** l’addition ?"
+},
+"Todos os dias percebes a pergunta?": {
+"a": "Oui, [[tous les jours]], **je comprends** la question.",
+"q": "[[Tous les jours]], **tu comprends** la question ?"
+},
+"Todos os dias procuras casa?": {
+"a": "Oui, [[tous les jours]], **je cherche** un logement.",
+"q": "[[Tous les jours]], **tu cherches** un logement ?"
+},
+"Todos os dias puxas a porta?": {
+"a": "Oui, [[tous les jours]], **je tire** la porte.",
+"q": "[[Tous les jours]], **tu tires** la porte ?"
+},
+"Todos os dias sais cedo de casa?": {
+"a": "Oui, [[tous les jours]], **je pars** tôt de la maison.",
+"q": "[[Tous les jours]], **tu pars** tôt de la maison ?"
+},
+"Todos os dias sobes as escadas?": {
+"a": "Oui, [[tous les jours]], **je monte** les escaliers.",
+"q": "[[Tous les jours]], **tu montes** les escaliers ?"
+},
+"Todos os dias tiras fotografias?": {
+"a": "Oui, [[tous les jours]], **je prends** des photos.",
+"q": "[[Tous les jours]], **tu prends** des photos ?"
+},
+"Todos os dias tomas um duche?": {
+"a": "Oui, [[tous les jours]], **je prends** une douche.",
+"q": "[[Tous les jours]], **tu prends** une douche ?"
+},
+"Todos os dias vais à praia?": {
+"a": "Oui, [[tous les jours]], **je vais** à la plage.",
+"q": "[[Tous les jours]], **tu vas** à la plage ?"
+},
+"Todos os dias vocês abrem a janela?": {
+"a": "Oui, [[tous les jours]], **nous ouvrons** la fenêtre.",
+"q": "[[Tous les jours]], **vous ouvrez** la fenêtre ?"
+},
+"Todos os dias vocês almoçam com os colegas?": {
+"a": "Oui, [[tous les jours]], **nous déjeunons** avec les collègues.",
+"q": "[[Tous les jours]], **vous déjeunez** avec les collègues ?"
+},
+"Todos os dias vocês andam a pé?": {
+"a": "Oui, [[tous les jours]], **nous allons** à pied.",
+"q": "[[Tous les jours]], **vous allez** à pied ?"
+},
+"Todos os dias vocês apanham o metro?": {
+"a": "Oui, [[tous les jours]], **nous prenons** le métro.",
+"q": "[[Tous les jours]], **vous prenez** le métro ?"
+},
+"Todos os dias vocês aprendem palavras novas?": {
+"a": "Oui, [[tous les jours]], **nous apprenons** des mots nouveaux.",
+"q": "[[Tous les jours]], **vous apprenez** des mots nouveaux ?"
+},
+"Todos os dias vocês arranjam a bicicleta?": {
+"a": "Oui, [[tous les jours]], **nous réparons** le vélo.",
+"q": "[[Tous les jours]], **vous réparez** le vélo ?"
+},
+"Todos os dias vocês bebem um café?": {
+"a": "Oui, [[tous les jours]], **nous buvons** un café.",
+"q": "[[Tous les jours]], **vous buvez** un café ?"
+},
+"Todos os dias vocês combinam um jantar com amigos?": {
+"a": "Oui, [[tous les jours]], **nous prévoyons** un dîner entre amis.",
+"q": "[[Tous les jours]], **vous prévoyez** un dîner entre amis ?"
+},
+"Todos os dias vocês comem sopa?": {
+"a": "Oui, [[tous les jours]], **nous mangeons** de la soupe.",
+"q": "[[Tous les jours]], **vous mangez** de la soupe ?"
+},
+"Todos os dias vocês compram fruta no mercado?": {
+"a": "Oui, [[tous les jours]], **nous achetons** des fruits au marché.",
+"q": "[[Tous les jours]], **vous achetez** des fruits au marché ?"
+},
+"Todos os dias vocês conduzem até ao trabalho?": {
+"a": "Oui, [[tous les jours]], **nous conduisons** jusqu’au travail.",
+"q": "[[Tous les jours]], **vous conduisez** jusqu’au travail ?"
+},
+"Todos os dias vocês cozinham para os amigos?": {
+"a": "Oui, [[tous les jours]], **nous cuisinons** pour les amis.",
+"q": "[[Tous les jours]], **vous cuisinez** pour les amis ?"
+},
+"Todos os dias vocês divertem-se imenso?": {
+"a": "Oui, [[tous les jours]], **nous nous amusons** énormément.",
+"q": "[[Tous les jours]], **vous vous amusez** énormément ?"
+},
+"Todos os dias vocês dizem a verdade?": {
+"a": "Oui, [[tous les jours]], **nous disons** la vérité.",
+"q": "[[Tous les jours]], **vous dites** la vérité ?"
+},
+"Todos os dias vocês empurram a porta?": {
+"a": "Oui, [[tous les jours]], **nous poussons** la porte.",
+"q": "[[Tous les jours]], **vous poussez** la porte ?"
+},
+"Todos os dias vocês escrevem à avó?": {
+"a": "Oui, [[tous les jours]], **nous écrivons** à mamie.",
+"q": "[[Tous les jours]], **vous écrivez** à mamie ?"
+},
+"Todos os dias vocês esperam pelos amigos?": {
+"a": "Oui, [[tous les jours]], **nous attendons** les amis.",
+"q": "[[Tous les jours]], **vous attendez** les amis ?"
+},
+"Todos os dias vocês esquecem as chaves?": {
+"a": "Oui, [[tous les jours]], **nous oublions** les clés.",
+"q": "[[Tous les jours]], **vous oubliez** les clés ?"
+},
+"Todos os dias vocês estudam à noite?": {
+"a": "Oui, [[tous les jours]], **nous étudions** le soir.",
+"q": "[[Tous les jours]], **vous étudiez** le soir ?"
+},
+"Todos os dias vocês explicam a regra?": {
+"a": "Oui, [[tous les jours]], **nous expliquons** la règle.",
+"q": "[[Tous les jours]], **vous expliquez** la règle ?"
+},
+"Todos os dias vocês falam com a vizinha?": {
+"a": "Oui, [[tous les jours]], **nous parlons** avec la voisine.",
+"q": "[[Tous les jours]], **vous parlez** avec la voisine ?"
+},
+"Todos os dias vocês fazem o jantar?": {
+"a": "Oui, [[tous les jours]], **nous faisons** le dîner.",
+"q": "[[Tous les jours]], **vous faites** le dîner ?"
+},
+"Todos os dias vocês ficam em casa?": {
+"a": "Oui, [[tous les jours]], **nous restons** à la maison.",
+"q": "[[Tous les jours]], **vous restez** à la maison ?"
+},
+"Todos os dias vocês jogam futebol?": {
+"a": "Oui, [[tous les jours]], **nous jouons** au foot.",
+"q": "[[Tous les jours]], **vous jouez** au foot ?"
+},
+"Todos os dias vocês lavam a loiça?": {
+"a": "Oui, [[tous les jours]], **nous faisons** la vaisselle.",
+"q": "[[Tous les jours]], **vous faites** la vaisselle ?"
+},
+"Todos os dias vocês levam o guarda-chuva?": {
+"a": "Oui, [[tous les jours]], **nous emportons** le parapluie.",
+"q": "[[Tous les jours]], **vous emportez** le parapluie ?"
+},
+"Todos os dias vocês levantam-se às sete?": {
+"a": "Oui, [[tous les jours]], **nous nous levons** à sept heures.",
+"q": "[[Tous les jours]], **vous vous levez** à sept heures ?"
+},
+"Todos os dias vocês ligam à mãe?": {
+"a": "Oui, [[tous les jours]], **nous appelons** maman.",
+"q": "[[Tous les jours]], **vous appelez** maman ?"
+},
+"Todos os dias vocês nadam no mar?": {
+"a": "Oui, [[tous les jours]], **nous nageons** dans la mer.",
+"q": "[[Tous les jours]], **vous nagez** dans la mer ?"
+},
+"Todos os dias vocês ouvem música?": {
+"a": "Oui, [[tous les jours]], **nous écoutons** de la musique.",
+"q": "[[Tous les jours]], **vous écoutez** de la musique ?"
+},
+"Todos os dias vocês pagam a conta?": {
+"a": "Oui, [[tous les jours]], **nous payons** l’addition.",
+"q": "[[Tous les jours]], **vous payez** l’addition ?"
+},
+"Todos os dias vocês pedem a conta?": {
+"a": "Oui, [[tous les jours]], **nous demandons** l’addition.",
+"q": "[[Tous les jours]], **vous demandez** l’addition ?"
+},
+"Todos os dias vocês percebem a pergunta?": {
+"a": "Oui, [[tous les jours]], **nous comprenons** la question.",
+"q": "[[Tous les jours]], **vous comprenez** la question ?"
+},
+"Todos os dias vocês procuram casa?": {
+"a": "Oui, [[tous les jours]], **nous cherchons** un logement.",
+"q": "[[Tous les jours]], **vous cherchez** un logement ?"
+},
+"Todos os dias vocês puxam a porta?": {
+"a": "Oui, [[tous les jours]], **nous tirons** la porte.",
+"q": "[[Tous les jours]], **vous tirez** la porte ?"
+},
+"Todos os dias vocês saem cedo de casa?": {
+"a": "Oui, [[tous les jours]], **nous partons** tôt de la maison.",
+"q": "[[Tous les jours]], **vous partez** tôt de la maison ?"
+},
+"Todos os dias vocês sobem as escadas?": {
+"a": "Oui, [[tous les jours]], **nous montons** les escaliers.",
+"q": "[[Tous les jours]], **vous montez** les escaliers ?"
+},
+"Todos os dias vocês tiram fotografias?": {
+"a": "Oui, [[tous les jours]], **nous prenons** des photos.",
+"q": "[[Tous les jours]], **vous prenez** des photos ?"
+},
+"Todos os dias vocês tomam um duche?": {
+"a": "Oui, [[tous les jours]], **nous prenons** une douche.",
+"q": "[[Tous les jours]], **vous prenez** une douche ?"
+},
+"Todos os dias vocês veem os amigos?": {
+"a": "Oui, [[tous les jours]], **nous voyons** les amis.",
+"q": "[[Tous les jours]], **vous voyez** les amis ?"
+},
+"Todos os dias vocês vão à praia?": {
+"a": "Oui, [[tous les jours]], **nous allons** à la plage.",
+"q": "[[Tous les jours]], **vous allez** à la plage ?"
+},
+"Todos os dias vês os amigos?": {
+"a": "Oui, [[tous les jours]], **je vois** les amis.",
+"q": "[[Tous les jours]], **tu vois** les amis ?"
+},
+"Às vezes cais na rua?": {
+"a": "Oui, [[parfois]], **je tombe** dans la rue.",
+"q": "[[Parfois]], **tu tombes** dans la rue ?"
+},
+"Às vezes vocês caem na rua?": {
+"a": "Oui, [[parfois]], **nous tombons** dans la rue.",
+"q": "[[Parfois]], **vous tombez** dans la rue ?"
+}
+}

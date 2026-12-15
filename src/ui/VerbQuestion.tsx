@@ -24,6 +24,7 @@ import { Drawn } from './Drawn'
 import { TutorButton } from './Tutor'
 import { Rich } from './Rich'
 import { Sardi } from './Sardi'
+import { HoldFrButton, QaLine, useHold } from './HoldFr'
 import { unitOfCard } from '../core/units'
 import type { SlipKind } from '../core/verbSlips'
 
@@ -81,6 +82,9 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const ph = item.phrase!
   const sardiContext = `Exercice « Réponds » sur le verbe ${item.inf} (${shortTense(item.tense)}). Question : ${ph.q}`
   const say = useSpeak()
+  /** Bouton « FR » tenu : question (et réponse) en français, mêmes couleurs. */
+  const [fr, holdProps] = useHold()
+  const hasFr = !!(ph.qf && ph.af)
   const [mode, setMode] = useState<Mode>(() => (isPaused('mic') ? 'choice' : sttSupported() ? 'mic' : 'self'))
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const [showQ, setShowQ] = useState(noAudio)
@@ -306,15 +310,20 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
   const question = (
     <div className="vq-question">
-      {!noAudio && (
-        <div className="row" style={{ justifyContent: 'center', gap: 12 }}>
-          <AudioButton text={ph.q!} big />
-          <AudioButton text={ph.q!} slow />
+      {(!noAudio || hasFr) && (
+        <div className="row" style={{ justifyContent: 'center', gap: 12, alignItems: 'center' }}>
+          {!noAudio && <AudioButton text={ph.q!} big />}
+          {!noAudio && <AudioButton text={ph.q!} slow />}
+          {hasFr && <HoldFrButton held={fr} props={holdProps} />}
         </div>
       )}
-      {showQ ? (
+      {fr && hasFr ? (
+        <div className="vq-text vq-fr">
+          <QaLine text={ph.qf!} lang="fr" />
+        </div>
+      ) : showQ ? (
         <div className="vq-text" lang="pt-PT">
-          {ph.q}
+          {ph.qc ? <QaLine text={ph.qc} lang="pt-PT" /> : ph.q}
           <div className="small muted" lang="fr">
             {ph.gloss}
           </div>
@@ -331,7 +340,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
       )}
       {!revealed && help > 0 && (
         <div className="vq-help" role="status">
-          <div className="vq-help-fr">{questionFr(ph.cue, ph.gloss)}</div>
+          <div className="vq-help-fr">{ph.qf ? <QaLine text={ph.qf} lang="fr" /> : questionFr(ph.cue, ph.gloss)}</div>
           {sardi !== null && (
             <div className="vq-help-sardi">
               <Sardi size={34} mood={sardi ? 'idle' : 'think'} />
@@ -535,11 +544,17 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
             </div>
           )}
           <div className="drill-answer phrase row" style={{ justifyContent: 'center', gap: 10 }}>
-            <span lang="pt-PT">
-              {before}
-              <b className="vq-form">{ph.ans}</b>
-              {after}
-            </span>
+            {fr && hasFr ? (
+              <QaLine text={ph.af!} lang="fr" />
+            ) : ph.ac ? (
+              <QaLine text={ph.ac} lang="pt-PT" />
+            ) : (
+              <span lang="pt-PT">
+                {before}
+                <b className="vq-form">{ph.ans}</b>
+                {after}
+              </span>
+            )}
             <AudioButton text={ph.a!} />
           </div>
           <div className="small muted" style={{ textAlign: 'center', marginTop: 6 }}>
