@@ -1,4 +1,4 @@
-import { TutorKeySetting } from './Tutor'
+import { ShareQuestionsSetting, TutorKeySetting } from './Tutor'
 import { useEffect, useRef, useState } from 'react'
 import { exportCSV, importCustomCSV, importJSON } from '../data/backup'
 import { saveFile, saveFullBackup } from '../data/backupFile'
@@ -317,6 +317,7 @@ export function SettingsScreen() {
       <h2>Sardi, ta tutrice</h2>
       <div className="card stack">
         <TutorKeySetting />
+        <ShareQuestionsSetting />
       </div>
 
       <h2>Mes données</h2>
