@@ -206,6 +206,20 @@ test('écoute éclair : une minute, avant / maintenant / bientôt, et version sa
   await expect(page.locator('.flash').getByRole('button', { name: /^Écouter lentement : / })).toBeVisible()
   await page.getByRole('button', { name: /Afficher la phrase/ }).click()
   await expect(page.locator('.flash .vq-text')).toHaveText(/^(Eu|Ele|Nós) .+\.$/)
+  // Avant de répondre, un mot inconnu se touche : son sens, jamais le temps (« fez » → fazer, faire).
+  await expect(page.locator('.flash-tap')).toBeVisible()
+  const before = page.locator('.flash .vq-text .gw')
+  for (let i = 0; i < (await before.count()); i++) {
+    await before.nth(i).click()
+    const pop = page.locator('.flash .gloss-pop')
+    await expect(pop).toBeVisible()
+    await expect(pop).not.toContainText(' : —')
+    await expect(pop).not.toContainText(/présent|passé|imparfait|en cours|futur|quand je/i)
+    await expect(pop.getByRole('button', { name: /Toute la conjugaison/ })).toHaveCount(0)
+    if (i === 1) await page.screenshot({ path: 'test-results/eclair-avant-reponse.png' })
+    await before.nth(i).click()
+  }
+  await expect(page.locator('.flash-tap')).toHaveCount(0)
   await page.locator('.flash [data-correct="true"]').click()
   // On reste sur la question : les mots se touchent pour leur traduction, puis « Continuer ».
   await page.waitForTimeout(1600)

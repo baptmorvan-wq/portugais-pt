@@ -1,18 +1,29 @@
 import { useState } from 'react'
 import { glossOf, splitWords } from '../core/gloss'
-import { cliticHint, findVerbs, verbData, verbGloss } from '../core/verbs'
+import { cliticHint, findVerbs, isInfinitive, tenseFreeGloss, verbData, verbGloss } from '../core/verbs'
 import { VerbTable } from './Verbs'
 
-/** Texte portugais dont chaque mot est touchable pour voir sa traduction. */
-export function PtText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
+/**
+ * Texte portugais dont chaque mot est touchable pour voir sa traduction.
+ * `hideTenseOf` (Écoute éclair avant la réponse) : le verbe de la phrase et ses auxiliaires ne
+ * donnent que leur sens (« fez » → fazer, faire), sans temps ni conjugaison.
+ */
+export function PtText({ text, className, style, hideTenseOf, onWord }: { text: string; className?: string; style?: React.CSSProperties; hideTenseOf?: string; onWord?: () => void }) {
   const [sel, setSel] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const parts = splitWords(text)
   const chosen = sel !== null ? parts[sel] : null
-  const vh = chosen ? findVerbs(chosen.t)[0] : undefined
+  const neutral = chosen && hideTenseOf ? tenseFreeGloss(chosen.t, hideTenseOf) : null
+  const vh = chosen && !neutral ? findVerbs(chosen.t)[0] : undefined
   // Le glossaire (sens dans la phrase), sinon la forme conjuguée (« levei » → « j'ai emporté »).
-  const g = chosen ? glossOf(chosen.t) ?? (vh ? verbGloss(vh) : null) : null
-  const vinfo = vh && vh.cells.length ? ` (verbe ${vh.verb.inf}, ${vh.cells[0][0].split(' (')[0].toLowerCase()}, ${verbData().persons[vh.cells[0][1]]})` : vh ? ` (verbe ${vh.verb.inf}, infinitif)` : ''
+  const g = neutral ? neutral.fr : chosen ? glossOf(chosen.t) ?? (vh ? verbGloss(vh) : null) : null
+  const vinfo = neutral
+    ? ` (verbe ${neutral.inf})`
+    : vh && !isInfinitive(vh)
+      ? ` (verbe ${vh.verb.inf}, ${vh.cells[0][0].split(' (')[0].toLowerCase()}, ${verbData().persons[vh.cells[0][1]]})`
+      : vh
+        ? ` (verbe ${vh.verb.inf}, infinitif)`
+        : ''
   return (
     <span className={className} style={style}>
       <span lang="pt-PT">
@@ -27,6 +38,7 @@ export function PtText({ text, className, style }: { text: string; className?: s
                 e.stopPropagation()
                 setSel(sel === i ? null : i)
                 setTable(false)
+                onWord?.()
               }}
             >
               {p.t}
@@ -41,7 +53,7 @@ export function PtText({ text, className, style }: { text: string; className?: s
           <b lang="pt-PT">{chosen.t}</b> : {g ?? '—'}
           {vinfo && <span className="muted">{vinfo}</span>}
           {cliticHint(chosen.t) && <span className="small clitic-hint">{cliticHint(chosen.t)}</span>}
-          {vh && (
+          {vh && !hideTenseOf && (
             <button
               type="button"
               className="tr-btn"

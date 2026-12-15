@@ -12,6 +12,8 @@ import { useApp } from './context'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const ORDER: When[] = ['avant', 'maintenant', 'bientot']
+// « Touche un mot pour le comprendre » : montré tant qu'on n'a jamais touché un mot de l'Écoute éclair.
+const TAP_KEY = 'fala.flashTapped'
 
 export interface FlashScore {
   ok: number
@@ -39,6 +41,12 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
   const [shown, setShown] = useState(false)
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const [left, setLeft] = useState(seconds ?? 0)
+  const [tapped, setTapped] = useState(() => localStorage.getItem(TAP_KEY) === '1')
+  const onWord = () => {
+    if (tapped) return
+    localStorage.setItem(TAP_KEY, '1')
+    setTapped(true)
+  }
   const ended = useRef(false)
   const scoreRef = useRef(score)
   scoreRef.current = score
@@ -113,7 +121,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
       <div className="ex-title">C’est quand ?</div>
       <div className="flash-prompt">
         {noAudio ? (
-          <PtText text={q.text} className="vq-text" />
+          <PtText text={q.text} className="vq-text" hideTenseOf={picked ? undefined : q.inf} onWord={onWord} />
         ) : (
           <>
             <div className="row" style={{ gap: 12, justifyContent: 'center', alignItems: 'center' }}>
@@ -121,7 +129,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
               <AudioButton text={q.text} slow />
             </div>
             {picked || shown ? (
-              <PtText text={q.text} className="vq-text" />
+              <PtText text={q.text} className="vq-text" hideTenseOf={picked ? undefined : q.inf} onWord={onWord} />
             ) : (
               <button className="btn ghost small" onClick={() => setShown(true)}>
                 Afficher la phrase <span className="muted">(moitié des points)</span>
@@ -129,6 +137,7 @@ export function Flash({ next, seconds, onDone }: { next: () => FlashQ | null; se
             )}
           </>
         )}
+        {!picked && !tapped && (noAudio || shown) && <div className="small muted flash-tap">Touche un mot pour le comprendre.</div>}
       </div>
       <div className="flash-choices" role="group" aria-label="Moment">
         {ORDER.map((w) => {
