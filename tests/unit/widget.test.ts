@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { widgetWordIds, WIDGET_MAX } from '../../src/platform/widget'
+import { quizDistractors, widgetWordIds, WIDGET_MAX } from '../../src/platform/widget'
 import type { CardRecord } from '../../src/core/srs'
 import { realCatalog } from './helpers'
 
@@ -28,5 +28,20 @@ describe('widget des mots difficiles', () => {
 
   it('ignore les mots absents du catalogue', () => {
     expect(widgetWordIds(['inconnu', ids[0]], new Map([['autre', card('autre', 5)]]), catalog)).toEqual([ids[0]])
+  })
+})
+
+describe('widget Quiz', () => {
+  it('propose 2 autres mots du même genre, sans la bonne réponse ni ses synonymes', () => {
+    for (const it of catalog.items.filter((i) => !i.verb).slice(0, 200)) {
+      const wrong = quizDistractors(it, catalog)
+      expect(wrong).toHaveLength(2)
+      expect(new Set(wrong).size).toBe(2)
+      for (const w of wrong) {
+        expect(w.toLowerCase()).not.toBe(it.pt.toLowerCase())
+        expect((it.alt ?? []).map((a) => a.toLowerCase())).not.toContain(w.toLowerCase())
+        expect(catalog.items.find((i) => i.pt === w)?.kind).toBe(it.kind)
+      }
+    }
   })
 })
