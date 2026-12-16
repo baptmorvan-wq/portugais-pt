@@ -21,8 +21,8 @@ export async function exportJSON(): Promise<string> {
     custom: await db.custom.toArray(),
     dialogues: await db.dialogues.toArray(),
     // Astuces de Sardi : chacune a coûté un appel à l'IA, on les garde.
-    // Et les fiches de révision (« Mes fiches »).
-    mnemos: (await db.meta.toArray()).filter((r) => r.key.startsWith('mnemo:') || r.key.startsWith('fiche:')),
+    // Et les fiches de révision (« Mes fiches »), et les histoires du jour déjà lues.
+    mnemos: (await db.meta.toArray()).filter((r) => r.key.startsWith('mnemo:') || r.key.startsWith('fiche:') || r.key.startsWith('story:read:')),
   }
   return JSON.stringify(data)
 }
@@ -70,7 +70,7 @@ export async function importJSON(text: string): Promise<ImportSummary> {
     if (d.settings?.length) await db.settings.bulkPut(d.settings)
     await db.custom.bulkPut(d.custom ?? [])
     await db.dialogues.bulkPut(d.dialogues ?? [])
-    await db.meta.bulkPut((d.mnemos ?? []).filter((r) => typeof r?.key === 'string' && (r.key.startsWith('mnemo:') || r.key.startsWith('fiche:'))))
+    await db.meta.bulkPut((d.mnemos ?? []).filter((r) => typeof r?.key === 'string' && (r.key.startsWith('mnemo:') || r.key.startsWith('fiche:') || r.key.startsWith('story:read:'))))
   })
   return { cards: d.cards.length, custom: (d.custom ?? []).length }
 }

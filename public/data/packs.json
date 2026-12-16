@@ -8,5 +8,6 @@
  ],
  "paradigms": "paradigmes.json",
  "glossary": "glossaire.json",
- "verbs": "verbes.json"
+ "verbs": "verbes.json",
+ "stories": "histoires.json"
 }

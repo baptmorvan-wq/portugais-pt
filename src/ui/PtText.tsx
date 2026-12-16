@@ -8,10 +8,28 @@ import { VerbTable } from './Verbs'
  * `hideTenseOf` (Écoute éclair avant la réponse) : le verbe de la phrase et ses auxiliaires ne
  * donnent que leur sens (« fez » → fazer, faire), sans temps ni conjugaison.
  */
-export function PtText({ text, className, style, hideTenseOf, onWord }: { text: string; className?: string; style?: React.CSSProperties; hideTenseOf?: string; onWord?: () => void }) {
+export function PtText({
+  text,
+  className,
+  style,
+  hideTenseOf,
+  onWord,
+  wordClass,
+}: {
+  text: string
+  className?: string
+  style?: React.CSSProperties
+  hideTenseOf?: string
+  onWord?: (word: string) => void
+  /** Classe en plus pour le n-ième mot de la phrase (histoires : mots pas encore appris). */
+  wordClass?: (n: number) => string | undefined
+}) {
   const [sel, setSel] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const parts = splitWords(text)
+  const wordIndex: number[] = []
+  let nw = 0
+  for (const p of parts) wordIndex.push(p.word ? nw++ : -1)
   const chosen = sel !== null ? parts[sel] : null
   const neutral = chosen && hideTenseOf ? tenseFreeGloss(chosen.t, hideTenseOf) : null
   const vh = chosen && !neutral ? findVerbs(chosen.t)[0] : undefined
@@ -33,12 +51,12 @@ export function PtText({ text, className, style, hideTenseOf, onWord }: { text: 
               key={i}
               role="button"
               tabIndex={0}
-              className={`gw${sel === i ? ' on' : ''}`}
+              className={`gw${sel === i ? ' on' : ''}${wordClass?.(wordIndex[i]) ? ' ' + wordClass(wordIndex[i]) : ''}`}
               onClick={(e) => {
                 e.stopPropagation()
                 setSel(sel === i ? null : i)
                 setTable(false)
-                onWord?.()
+                onWord?.(p.t)
               }}
             >
               {p.t}
