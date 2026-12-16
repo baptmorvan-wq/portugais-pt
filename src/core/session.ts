@@ -4,13 +4,15 @@
 
 import type { DrillItem } from './verbDrill'
 import type { FlashQ } from './lessonVerbs'
+import type { EarQ } from './ear'
 
 export type SessionMode = 'review' | 'learn'
 
-/** Exercices de verbes glissés dans la leçon (hors catalogue de mots) : question entendue ou écoute éclair. */
+/** Exercices glissés dans la leçon (hors catalogue de mots) : question entendue, écoute éclair ou oreille portugaise. */
 export type LessonExtra =
   | { kind: 'verb'; item: DrillItem; isNew: boolean; at: number; done: boolean }
   | { kind: 'flash'; qs: FlashQ[]; at: number; done: boolean }
+  | { kind: 'ear'; qs: EarQ[]; at: number; done: boolean }
 
 export interface SItem {
   id: string
@@ -355,11 +357,12 @@ export function markExtraDone(s: SessionState, index: number): SessionState {
 }
 
 /** Ajoute les verbes à une leçon, répartis entre les mots (le premier après quelques mots). */
-export function withExtras(s: SessionState, verbs: { item: DrillItem; isNew: boolean }[], flash: FlashQ[] | null): SessionState {
+export function withExtras(s: SessionState, verbs: { item: DrillItem; isNew: boolean }[], flash: FlashQ[] | null, ear: EarQ[] | null = null): SessionState {
   const extras: LessonExtra[] = []
   const span = Math.max(6, s.items.length + s.pending.length * 3)
   verbs.forEach((v, k) => extras.push({ kind: 'verb', item: v.item, isNew: v.isNew, at: 2 + Math.round(((k + 0.5) * span) / (verbs.length + 1)), done: false }))
   if (flash?.length) extras.push({ kind: 'flash', qs: flash, at: Math.round(span * 0.6) + 1, done: false })
+  if (ear?.length) extras.push({ kind: 'ear', qs: ear, at: Math.round(span * 0.6) + 1, done: false })
   extras.sort((a, b) => a.at - b.at)
   for (let k = 1; k < extras.length; k++) if (extras[k].at - extras[k - 1].at < 3) extras[k] = { ...extras[k], at: extras[k - 1].at + 3 }
   return extras.length ? { ...s, extras } : s
