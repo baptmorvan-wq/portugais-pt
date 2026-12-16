@@ -44,6 +44,8 @@ import { TutorButton } from './Tutor'
 import { Drawn } from './Drawn'
 import { StreakCelebration } from './StreakCelebration'
 import { hintLevel, hintPoints } from '../core/hint'
+import { hasPhrase, phraseSlot } from '../core/phrase'
+import { PhraseExercise } from './Phrase'
 
 interface Props {
   initial: SessionState
@@ -131,7 +133,9 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     if (!item || !si) return null
     const rng = mulberry32(state.createdAt + state.step * 101)
     const stability = cards.get(item.id)?.fsrs.stability ?? 0
-    const type = forced ?? testForcedType(item) ?? chooseType(item, si, stability, caps, rng)
+    // Traduire une phrase : remplace le premier exercice d'un mot déjà bien appris (core/phrase.ts).
+    const phrase = !forced && phraseSlot(state, si, item, cards.get(item.id), caps.typing || (caps.voice && caps.speech))
+    const type = forced ?? testForcedType(item) ?? (phrase ? 'phrase' : chooseType(item, si, stability, caps, rng))
     const learned = new Set([...cards.values()].filter((c) => c.learnedAt).map((c) => c.id))
     return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned, distractorLevel(si.isNew, stability))
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -204,6 +208,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       // Prononciation au micro : un objectif à part, qui ne compte pas pour la mémoire du mot.
       const neutral = exercise.type === 'speak'
       const eff = neutral ? { state: skipStep(state, exercise.item.id, exercise.type) } : applyAnswer(state, exercise.item.id, r.correct, ms, exercise.type, hints)
+      if (exercise.type === 'phrase') eff.state = { ...eff.state, phrases: [...(state.phrases ?? []), state.step] }
       // La réponse est enregistrée tout de suite : on sauvegarde aussi l'état qui en tient compte,
       // sinon quitter avant « Continuer » ferait compter la même réponse deux fois à la reprise.
       saveSession(eff.state).catch((e) => setError(String(e)))
@@ -269,7 +274,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
 
   // Avance automatiquement après une bonne réponse (réglage).
   useEffect(() => {
-    if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed || result.hints) return
+    if (!result?.correct || !settings.autoAdvance || !pending || result.speech || result.selfAssessed || result.hints || result.phrase) return
     // Jamais quand il y a quelque chose à lire : remarque (accents, faute de frappe), phrase complète ou note.
     if (result.quality === 'accents' || result.quality === 'typo' || result.quality === 'near' || exercise?.item.note || ['cloze', 'conj', 'order'].includes(exercise?.type ?? '')) return
     const t = setTimeout(next, 1100)
@@ -448,6 +453,8 @@ function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => 
       return <OrderExercise ex={ex} locked={locked} onResult={onResult} />
     case 'type':
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
+    case 'phrase':
+      return <PhraseExercise ex={ex} locked={locked} onResult={onResult} />
     case 'say':
     case 'image':
       return <SayExercise ex={ex} locked={locked} onResult={onResult} onNoVoice={onNoVoice} />
@@ -690,6 +697,7 @@ function testForcedType(item: Item): ExerciseType | undefined {
   if (t === 'cloze' && !canCloze(item)) return undefined
   if (t === 'image' && !imageOf(item.id)) return undefined
   if (t === 'trap' && !trapOf(item.id)) return undefined
+  if (t === 'phrase' && !hasPhrase(item)) return undefined
   return t
 }
 

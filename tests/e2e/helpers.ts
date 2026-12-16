@@ -72,6 +72,21 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     await page.getByRole('button', { name: 'Vérifier' }).click()
     return 'order'
   }
+  // Phrase à traduire : on recopie la traduction de référence (sans Sardi, elle compte juste).
+  const phrase = page.locator('.phrase-ex[data-ref]')
+  if (await phrase.isVisible().catch(() => false)) {
+    const self = phrase.getByRole('button', { name: 'J’avais juste' })
+    if (await self.isVisible().catch(() => false)) {
+      await self.click({ timeout: 2000 }).catch(() => undefined)
+      return 'phrase'
+    }
+    const box = phrase.getByRole('textbox', { name: 'Ta traduction en portugais' })
+    if (await box.isEnabled().catch(() => false)) {
+      await box.fill((await phrase.getAttribute('data-ref'))!)
+      await phrase.getByRole('button', { name: 'Vérifier' }).click({ timeout: 2000 }).catch(() => undefined)
+      return 'phrase'
+    }
+  }
   const input = page.locator('input[data-answer]')
   if (await input.count()) {
     await input.fill((await input.getAttribute('data-answer'))!)

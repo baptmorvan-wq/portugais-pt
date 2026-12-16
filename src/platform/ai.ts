@@ -6,6 +6,7 @@ import { slipTenses } from '../core/verbSlips'
 import { cleanMnemo, MNEMO_PROMPT, mnemoRequest } from '../core/mnemonic'
 import type { Item } from '../core/types'
 import { FICHE_PROMPT, ficheRequest, parseFicheJSON, type Fiche } from '../core/fiche'
+import { parsePhraseSource, parsePhraseVerdict, PHRASE_JUDGE_PROMPT, PHRASE_MAKER_PROMPT, phraseJudgeRequest, phraseMakerRequest, type PhraseSource, type PhraseVerdict } from '../core/phrase'
 
 export interface ChatMsg {
   role: 'user' | 'model'
@@ -197,12 +198,20 @@ export function audioMimeVariants(recorded: string): string[] {
   return ['audio/mp4', 'audio/m4a', 'audio/aac']
 }
 
-export async function transcribeAudio(key: string, audioBase64: string, recordedType: string, context = ''): Promise<string> {
+/** Dictée d'une traduction en portugais : on garde les fautes, l'élève relit avant d'envoyer. */
+export const PHRASE_TRANSCRIBE_PROMPT = `Tu es un transcripteur. L'audio est un élève francophone qui dit une phrase en portugais du Portugal (pt-PT), en traduction d'une phrase française.
+Transcris EXACTEMENT ce qu'il dit, en orthographe du Portugal, avec accents et ponctuation.
+IMPORTANT : ne corrige PAS ses fautes de grammaire, de conjugaison, de préposition ni de vocabulaire, ne complète rien : l'élève relira sa phrase et c'est justement ce qu'on vérifie. Écris seulement correctement l'orthographe des mots qu'il a vraiment dits.
+S'il dit quelques mots en français, transcris-les en français.
+Ne traduis rien, n'ajoute ni commentaire ni guillemets.
+Si l'audio est vide ou inaudible, renvoie exactement : (rien)`
+
+export async function transcribeAudio(key: string, audioBase64: string, recordedType: string, context = '', prompt = TRANSCRIBE_PROMPT): Promise<string> {
   const hint = context ? `\n\nPour t'aider à reconnaître les mots portugais, voici ce que l'élève a à l'écran :\n${context.slice(0, 1500)}` : ''
   const variants = audioMimeVariants(recordedType).map((mimeType): GenMsg[] => [
     { role: 'user', parts: [{ inlineData: { mimeType, data: audioBase64 } }, { text: 'Transcris cet audio.' }] },
   ])
-  const text = (await generate(key, TRANSCRIBE_PROMPT + hint, variants[0], { temperature: 0, maxOutputTokens: 600 }, () => undefined, variants.slice(1))).trim()
+  const text = (await generate(key, prompt + hint, variants[0], { temperature: 0, maxOutputTokens: 600 }, () => undefined, variants.slice(1))).trim()
   return text === '(rien)' ? '' : text.replace(/^["«]\s*|\s*["»]$/g, '')
 }
 
@@ -276,6 +285,32 @@ export async function judgeSpokenAnswer(q: { question: string; model: string; sa
   } catch {
     return null
   }
+}
+
+/**
+ * Juge une traduction de phrase (core/phrase.ts). Null quand Sardi ne peut pas juger (pas de clé,
+ * pas de réseau, Google indisponible, réponse illisible) : l'écran propose alors de se juger soi-même.
+ */
+export async function judgePhrase(src: PhraseSource, item: Item, given: string, attempt: number): Promise<PhraseVerdict | null> {
+  const key = getAiKey()
+  if (!key || isOffline()) return null
+  try {
+    const raw = await generate(key, PHRASE_JUDGE_PROMPT, [{ role: 'user', parts: [{ text: phraseJudgeRequest(src, item, given, attempt) }] }], { temperature: 0, maxOutputTokens: 600, responseMimeType: 'application/json' }, () => undefined)
+    return parsePhraseVerdict(raw)
+  } catch {
+    return null
+  }
+}
+
+/** Nouvelle phrase à traduire pour un mot (null : on garde l'exemple du mot). Abandonne au bout de `ms`. */
+export async function makePhrase(item: Item, avoid: string[], ms = 7000): Promise<PhraseSource | null> {
+  const key = getAiKey()
+  if (!key || isOffline()) return null
+  const timeout = new Promise<null>((r) => setTimeout(() => r(null), ms))
+  const ask = generate(key, PHRASE_MAKER_PROMPT, [{ role: 'user', parts: [{ text: phraseMakerRequest(item, avoid) }] }], { temperature: 0.9, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
+    .then((raw) => parsePhraseSource(raw, item))
+    .catch(() => null)
+  return Promise.race([ask, timeout])
 }
 
 /** Astuce mnémotechnique pour un mot difficile. Lève une erreur sans clé ni réseau. */
