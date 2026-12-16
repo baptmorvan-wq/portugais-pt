@@ -150,7 +150,12 @@ check_traps(verbs)
 dump('verbes.json', {'units': UNITS, 'traps': TRAPS, 'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
                      'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS,
                      'levels': LEVELS, 'structures': STRUCTURES, 'verbs': verbs})
-dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
+# Histoires du jour de Sardi : chaque mot relié au mot du catalogue qu'il utilise.
+from histoires_build import build as build_stories
+stories, story_texts, story_missing, _ = build_stories(items + forms, verbs, gloss)
+assert not story_missing, 'Mots nouveaux des histoires sans traduction (ajouter dans glossaire.txt) : ' + ', '.join(sorted({t for _, t in story_missing}))
+dump('histoires.json', {'stories': stories})
+dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json', 'stories': 'histoires.json'})
 
 # Liste de tous les textes à vocaliser (pour la génération audio).
 texts = set()
@@ -169,6 +174,7 @@ for v in verbs.values():
             texts.add(f'{SAY_PRONOUNS[p]} {form}')
 texts.update(phrase_texts)
 texts.update(unit_texts)
+texts.update(story_texts)
 with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
     json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
-print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')
+print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(stories)} histoires, {len(texts)} textes audio')

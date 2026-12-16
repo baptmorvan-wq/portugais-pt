@@ -17,6 +17,8 @@ import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
 import { WeeklyHomeCard } from './Weekly'
+import { StoryCard } from './Story'
+import type { Story } from '../core/stories'
 
 interface Props {
   onLesson: () => void
@@ -27,9 +29,10 @@ interface Props {
   onProgress: () => void
   onFiches?: () => void
   onWeekly?: () => void
+  onStory?: (s: Story) => void
 }
 
-export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory }: Props) {
   const ficheCount = useFicheCount()
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
@@ -144,6 +147,8 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           <span>à réviser</span>
         </div>
       </div>
+
+      {onStory && <StoryCard onOpen={onStory} />}
 
       {!backupHidden && backupDue(stats.learned) && (
         <div className="card backup-card row spread" style={{ gap: 10, flexWrap: 'wrap' }}>

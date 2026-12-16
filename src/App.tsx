@@ -29,6 +29,8 @@ import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
+import { StoryReader } from './ui/Story'
+import type { Story } from './core/stories'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
@@ -54,6 +56,7 @@ export default function App() {
     setSessionRaw(s)
   }
   const [dialogue, setDialogue] = useState<Dialogue | null>(null)
+  const [story, setStory] = useState<Story | null>(null)
   const [homeKey, setHomeKey] = useState(0)
   const [wordsHard, setWordsHard] = useState(false)
   const [showProgress, setShowProgress] = useState(false)
@@ -118,6 +121,7 @@ export default function App() {
       const ids = id && catalog.byId.has(id) ? [id, ...hard.filter((h) => h !== id)] : hard
       if (!ids.length) return
       setDialogue(null)
+      setStory(null)
       setShowProgress(false)
       setSessionKey((k) => k + 1)
       setSessionRaw(createReviewSession(ids, [], Date.now(), new Set(hard)))
@@ -197,6 +201,16 @@ export default function App() {
           />
         ) : dialogue ? (
           <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
+        ) : story ? (
+          <StoryReader
+            key={story.id}
+            story={story}
+            onOpen={setStory}
+            onBack={() => {
+              setStory(null)
+              setHomeKey((k) => k + 1)
+            }}
+          />
         ) : (
           <div className="app">
             <main>
@@ -246,6 +260,7 @@ export default function App() {
                     setShowWeekly(true)
                     window.scrollTo(0, 0)
                   }}
+                  onStory={setStory}
                 />
               )}
               {!showFiches && tab === 'words' && (
