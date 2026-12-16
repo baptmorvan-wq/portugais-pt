@@ -261,6 +261,10 @@ const LATE = {
     F(ring(24, 15.5, 3.4, 3.4, 7), 'cream'), L([C(24, 15.5), C(24, 13.4)]),
     L([C(2, 44.5), C(46, 44.5)]),
   ],
+  // Enregistrer une image : flèche qui descend dans un plateau.
+  download: [L([C(24, 6), C(24, 29)]), L([C(15, 21), C(24, 30), C(33, 21)]), F([C(7, 31), C(7, 41), C(41, 41), C(41, 31), C(35, 31), C(35, 35), C(13, 35), C(13, 31)], 'sun')],
+  // Fiche de révision : carte crème, bande d'azulejos, deux lignes de texte.
+  fiche: [F(rrect(8, 5, 40, 43, 4), 'cream'), P([C(9, 6), C(39, 6), C(39, 12), C(9, 12)], 'blue'), L([[8, 12], [40, 12]]), L([C(14, 21), C(34, 21)]), L([C(14, 28), C(30, 28)]), L([C(14, 35), C(26, 35)])],
 }
 
 const FILL = { sun: 'var(--d-sun)', coral: 'var(--d-coral)', mint: 'var(--d-mint)', blue: 'var(--d-blue)', 'blue-soft': 'var(--d-sky)', sky: 'var(--d-sky)', cream: 'var(--d-cream)', burnt: '#5a2a08', pastry: '#e0973a', custard: '#ffd45a' }

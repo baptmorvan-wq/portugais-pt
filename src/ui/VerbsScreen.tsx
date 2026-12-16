@@ -30,6 +30,8 @@ import { isPaused, pause } from '../platform/pause'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
 import { useHideSardiFab } from './Tutor'
+import { makeFiche, useFicheCount } from './Fiches'
+import { FICHE_TENSES, listFiche, unitFiche, verbFiche } from '../core/fiche'
 import { readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -47,7 +49,7 @@ export function useKnownVerbs(cards: Map<string, CardRecord>): Set<string> {
   return useMemo(() => new Set(knownVerbs(catalog.items, cards, verbData(), verbOf)), [catalog, cards])
 }
 
-export function VerbsScreen() {
+export function VerbsScreen({ onFiches }: { onFiches?: () => void } = {}) {
   const [cards, setCards] = useState<Map<string, CardRecord>>(new Map())
   const [open, setOpen] = useState<string | null>(null)
   const [drill, setDrill] = useState<DrillItem[] | null>(null)
@@ -58,6 +60,7 @@ export function VerbsScreen() {
   const [q, setQ] = useState('')
   const [showOthers, setShowOthers] = useState(false)
   const known = useKnownVerbs(cards)
+  const ficheCount = useFicheCount()
 
   const [speed, setSpeed] = useState<{ now: number | null; before: number | null }>()
   const [traps, setTraps] = useState(false)
@@ -140,6 +143,13 @@ export function VerbsScreen() {
   const opened = openUnits(data, cards)
   const next = nextUnit(data, cards)
   const canTrain = known.size > 0 || unitVerbs(data, opened).length > 0
+  /** Fiche d'une liste de verbes à un temps : ceux qu'on connaît (et ceux des règles ouvertes), sinon les irréguliers de la carte. */
+  const listFor = (t: string) => {
+    let infs = [...new Set([...known, ...unitVerbs(data, opened)])]
+    if (infs.length < 4) infs = [...new Set([...infs, ...gridGroups(data).flatMap((g) => g.verbs)])]
+    const f = listFiche(t, infs, data)
+    if (f) void makeFiche(f)
+  }
   const all = Object.values(data.verbs).sort((a, b) => a.inf.localeCompare(b.inf, 'pt'))
   const match = (v: VerbEntry) => !q || stripAccents(`${v.inf} ${v.fr}`.toLowerCase()).includes(stripAccents(q.toLowerCase()))
   const mine = all.filter((v) => known.has(v.inf) && match(v))
@@ -188,6 +198,23 @@ export function VerbsScreen() {
       )}
 
       <ConjGrid cards={cards} onOpen={setOpen} onUnit={setIntro} speed={speed} />
+
+      <section className="card fiche-make" aria-label="Fiches à réciter">
+        <h2 style={{ margin: 0 }}>Fiches à réciter</h2>
+        <div className="fiche-tools">
+          {FICHE_TENSES.map((t) => (
+            <button key={t} className="btn ghost small" onClick={() => listFor(t)}>
+              <Drawn name="fiche" className="ic" />
+              {shortTense(t)}
+            </button>
+          ))}
+          {ficheCount > 0 && onFiches && (
+            <button className="btn ghost small" onClick={onFiches}>
+              Mes fiches · {ficheCount}
+            </button>
+          )}
+        </div>
+      </section>
 
       <details className="card verbs-all">
         <summary>Tous les verbes</summary>
@@ -445,6 +472,10 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
           </div>
         )}
       </div>
+      <button className="btn ghost block" style={{ marginBottom: 8 }} onClick={() => void makeFiche(verbFiche(v, verbData()))}>
+        <Drawn name="fiche" className="ic" />
+        Faire une fiche
+      </button>
       {known ? (
         <button className="btn block" onClick={onPractice}>
           Travailler {v.inf}
@@ -970,7 +1001,11 @@ function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known
           </div>
         )}
       </div>
-      <button className="btn block" style={{ marginTop: 12 }} onClick={() => setStep('build')}>
+      <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => void makeFiche(unitFiche(unit, data))}>
+        <Drawn name="fiche" className="ic" />
+        Faire une fiche
+      </button>
+      <button className="btn block" style={{ marginTop: 8 }} onClick={() => setStep('build')}>
         À toi de construire
       </button>
     </div>

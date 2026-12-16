@@ -5,6 +5,7 @@ import { verbData } from '../core/verbs'
 import { slipTenses } from '../core/verbSlips'
 import { cleanMnemo, MNEMO_PROMPT, mnemoRequest } from '../core/mnemonic'
 import type { Item } from '../core/types'
+import { FICHE_PROMPT, ficheRequest, parseFicheJSON, type Fiche } from '../core/fiche'
 
 export interface ChatMsg {
   role: 'user' | 'model'
@@ -285,6 +286,19 @@ export async function askMnemonic(item: Item, avoid: string[] = []): Promise<str
   const t = cleanMnemo(raw)
   if (!t) throw new Error('Réponse vide')
   return t
+}
+
+/** Fiche de révision d'une explication de Sardi. Lève une erreur sans clé, sans réseau ou si la réponse est illisible. */
+export async function askFiche(answer: string, question?: string, context?: string): Promise<Fiche> {
+  const key = getAiKey()
+  if (!key) throw new Error('Ajoute ta clé Gemini (Réglages) pour que Sardi fasse des fiches.')
+  const req = ficheRequest(answer, question, context)
+  for (let i = 0; i < 2; i++) {
+    const raw = await generate(key, FICHE_PROMPT, [{ role: 'user', parts: [{ text: req }] }], { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json' }, () => undefined)
+    const f = parseFicheJSON(raw)
+    if (f) return f
+  }
+  throw new Error('Sardi n’a pas réussi à faire la fiche. Réessaie.')
 }
 
 // ---------- Ouverture du robot et contexte de la page ----------
