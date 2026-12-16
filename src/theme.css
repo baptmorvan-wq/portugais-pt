@@ -2540,3 +2540,10 @@ code {
 
 .fiche-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .fiche-tools .ic { width: 20px; height: 20px; margin-right: 6px; }
+
+/* « Je ne sais pas le conjuguer » : la conjugaison, puis la phrase réponse à dire. */
+.vq-help-btns { display: grid; gap: 8px; justify-items: center; }
+.vq-conj { display: grid; gap: 6px; justify-items: center; width: 100%; }
+.vq-conj .mini-row { margin-top: 0; }
+.vq-conj-answer { justify-content: center; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; margin-top: 4px; }
+.vq-conj-new { font-weight: 700; color: var(--blue); }
