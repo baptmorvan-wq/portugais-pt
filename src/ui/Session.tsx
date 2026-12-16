@@ -27,6 +27,7 @@ import type { CardRecord, Mastery } from '../core/srs'
 import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, streakWeek, undoAnswer, type AnswerUndo } from '../data/repo'
 import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
 import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
+import { LessonConjRound, lessonConjDue } from './VerbsScreen'
 import { recordVerbAnswer } from './slips'
 import { Flash, flashPoints, type FlashScore } from './Flash'
 import { db } from '../data/db'
@@ -59,6 +60,8 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const [pending, setPending] = useState<SessionState | null>(null)
   const [forced, setForced] = useState<ExerciseType | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** Première leçon du jour : une manche de conjugaison d'une minute avant l'écran de fin. */
+  const [conjRound, setConjRound] = useState(() => lessonConjDue())
   const startedAt = useRef(Date.now())
   const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0, practiced: 0, xp: 0, bestCombo: 0 })
   // Habillage : points d'expérience et séries de bonnes réponses (affichage seulement).
@@ -323,6 +326,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     return qs[flashAt.current.k++] ?? null
   }
 
+  if (step.kind === 'done' && state.lesson && conjRound) return <LessonConjRound onDone={() => setConjRound(false)} />
   if (step.kind === 'done') {
     return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartLesson={onStartLesson} />
   }

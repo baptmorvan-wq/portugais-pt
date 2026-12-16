@@ -4,7 +4,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { isHot, memoryDay, memoryState, type LoggedAttempt } from '../../src/core/memory'
-import { createLesson, LESSON_NEW, LESSON_NEW_EVENING, peekStep } from '../../src/core/session'
+import { createLesson, LESSON_MIN_OLD, LESSON_NEW, LESSON_NEW_EVENING, peekStep } from '../../src/core/session'
 import { chooseType } from '../../src/core/exercises'
 import { useDatabase } from '../../src/data/db'
 import { dueIds, getProgress, hotIds, lessonParts, recordAnswer, recordFinished } from '../../src/data/repo'
@@ -51,7 +51,7 @@ describe('leçon : à chaud, réveil et soir', () => {
     const hot = s.items.filter((i) => i.hot)
     expect(hot.map((i) => i.id).sort()).toEqual(['h0', 'h1'])
     expect(hot.every((i) => i.practice)).toBe(true)
-    expect(s.items).toHaveLength(7)
+    expect(s.items).toHaveLength(LESSON_MIN_OLD)
   })
 
   it('le matin, les mots de la veille passent en premier, en « Dis-le de mémoire »', () => {

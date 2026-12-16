@@ -152,6 +152,7 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
   await page.reload()
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   let sawVerb = false
+  let sawConj = false
   for (let i = 0; i < 400; i++) {
     if (await page.getByRole('heading', { name: /terminée/ }).isVisible().catch(() => false)) break
     if (!sawVerb && (await page.locator('.vq').isVisible().catch(() => false))) {
@@ -168,9 +169,13 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
       await page.getByRole('button', { name: 'Continuer' }).click()
       continue
     }
-    await playStep(page)
+    if (!sawConj && (await page.locator('.ex-label', { hasText: 'Manche de conjugaison' }).isVisible().catch(() => false)))
+      await page.screenshot({ path: 'test-results/manche-conjugaison-lecon.png' })
+    if ((await playStep(page)) === 'conj') sawConj = true
   }
   expect(sawVerb).toBe(true)
+  // Première leçon du jour : une manche de conjugaison avant l'écran de fin.
+  expect(sawConj).toBe(true)
   await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
   // La forme est enregistrée dans les cartes de verbes : l'onglet Verbes la compte.
   const n = await page.evaluate(async () => {
