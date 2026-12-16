@@ -15,6 +15,7 @@ import { startCollecte } from './platform/collecte'
 import { hideSplash } from './platform/splash'
 import { onWidgetOpen } from './platform/widget'
 import { markDataReady } from './platform/startup'
+import { startAutoBackup } from './data/autoBackup'
 import { haptic, setSoundChoices, sfx } from './platform/feedback'
 import { AppContext } from './ui/context'
 import { Home } from './ui/Home'
@@ -76,6 +77,8 @@ export default function App() {
     startOfflineKeeper()
     // Questions posées à Sardi (si l'utilisateur a accepté) restées sur le téléphone sans réseau.
     startCollecte()
+    // Copie automatique des progrès (trousseau + Fichiers sur l'app iPhone, navigateur sur le site).
+    startAutoBackup()
     // iOS n'autorise l'audio qu'à la fin d'un toucher (touchend / click), pas au pointerdown :
     // on relance à chaque toucher tant que le son n'est pas actif (il peut être interrompu plus tard).
     const unlock = () => sfx.unlock()

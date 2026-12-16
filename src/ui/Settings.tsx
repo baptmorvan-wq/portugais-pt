@@ -13,6 +13,8 @@ import { isNativeApp } from '../platform/native'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 import { Drawn } from './Drawn'
+import { AutoBackupSetting } from './AutoBackupUI'
+import { dismissRestore } from '../data/autoBackup'
 import { lastStartups, swBuild } from '../platform/startup'
 import { savedTheme } from '../platform/theme'
 import { notifPermission, notifPrefs, notifSupported, resyncNotifications, sendSample, type NotifPermission } from '../platform/notify'
@@ -392,6 +394,7 @@ export function SettingsScreen() {
 
       <h2>Mes données</h2>
       <div className="card stack">
+        <AutoBackupSetting />
         <div className="small">
           Ta progression est enregistrée sur ce téléphone.{' '}
           {isNativeApp() ? '' : persisted ? 'Le stockage est protégé contre l’effacement automatique.' : 'Installe l’app sur l’écran d’accueil pour protéger le stockage.'}
@@ -449,6 +452,8 @@ export function SettingsScreen() {
           onClick={async () => {
             if (!confirm('Effacer toute ta progression ? Exporte une sauvegarde avant si tu veux la garder.')) return
             await db.delete()
+            // Effacé exprès : ne pas proposer de remettre les progrès au prochain démarrage.
+            dismissRestore()
             location.reload()
           }}
         >

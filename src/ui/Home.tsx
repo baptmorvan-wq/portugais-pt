@@ -10,6 +10,7 @@ import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
+import { RestoreCard } from './AutoBackupUI'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
@@ -90,6 +91,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           Hors ligne : tu peux réviser et apprendre normalement. Pose quand même tes questions à Sardi : elle y répondra quand tu auras du réseau.
         </div>
       )}
+      {stats.learned === 0 && <RestoreCard />}
       <QueueHomeCard />
       {lastChance !== null && <LastChanceBanner left={lastChance} streak={stats.streak} onLesson={saved ? () => onResume(saved) : onLesson} />}
 
