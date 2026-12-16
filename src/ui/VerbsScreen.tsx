@@ -1,6 +1,6 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { getCards, recordVerbCard, verbSpeed } from '../data/repo'
+import { dayKey, getCards, recordVerbCard, verbSpeed } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
 import { isIrregularCell, verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
 import {
@@ -498,6 +498,7 @@ function VerbDrill({
   onAgain,
   timed = false,
   allow = () => true,
+  onFinish,
 }: {
   items: DrillItem[]
   mode: Mode
@@ -508,6 +509,8 @@ function VerbDrill({
   timed?: boolean
   /** Cartes permises (unités ouvertes) : « change une chose » ne doit pas ouvrir une autre famille. */
   allow?: (cardId: string) => boolean
+  /** Manche de fin de leçon : pas d'écran de fin, on passe directement à la suite. */
+  onFinish?: () => void
 }) {
   // « Je ne peux pas parler » : la suite de l'entraînement passe à l'écrit (comme pendant 15 min partout).
   const [mode, setMode] = useState<Mode>(chosen === 'oral' && isPaused('mic') ? 'ecrit' : chosen)
@@ -520,6 +523,10 @@ function VerbDrill({
   const done = stopped || i >= items.length
 
   const { catalog } = useApp()
+  useEffect(() => {
+    if (done && onFinish) onFinish()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done])
   const next = async (grade: Grade, ok: boolean, ms: number, a?: VerbAnswer) => {
     if (a) await recordVerbAnswer(item, a, catalog.items, mode)
     else await recordVerbCard(item.cardId, grade, ok, new Date(), { mode, tense: item.tense, ms, fast: isFast(mode, ms) })
@@ -540,6 +547,7 @@ function VerbDrill({
     setI((n) => n + 1)
   }
 
+  if (done && onFinish) return null
   if (done) {
     const ok = results.filter(Boolean).length
     return (
@@ -577,9 +585,13 @@ function VerbDrill({
   return (
     <div className="page">
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <button className="btn ghost small" onClick={onExit}>
-          <Drawn name="close" className="ic" />Arrêter
-        </button>
+        {onFinish ? (
+          <div className="ex-label">Manche de conjugaison</div>
+        ) : (
+          <button className="btn ghost small" onClick={onExit}>
+            <Drawn name="close" className="ic" />Arrêter
+          </button>
+        )}
         <span className="small muted">
           {i + 1} / {items.length}
         </span>
@@ -1204,5 +1216,57 @@ function FlashGame({ known, onExit }: { known: string[]; onExit: () => void }) {
         <Flash key={round} next={queue} seconds={FLASH_SECONDS} onDone={done} />
       )}
     </div>
+  )
+}
+
+// ---------- Manche de conjugaison de la leçon du jour ----------
+
+/** Jour de la dernière manche faite en fin de leçon : une seule par jour. */
+export const LESSON_CONJ_KEY = 'fala.lessonConjDay'
+
+/** La manche de conjugaison est-elle encore à faire aujourd'hui ? */
+export function lessonConjDue(now = new Date()): boolean {
+  return localStorage.getItem(LESSON_CONJ_KEY) !== dayKey(now)
+}
+
+/**
+ * Fin de la première leçon du jour : une manche d'une minute de Conjugaison, comme « S’entraîner »
+ * (formes ratées d'abord, unités ouvertes mélangées), sans passer par l'onglet. Rien à travailler
+ * (aucun verbe appris) : on passe tout de suite à la suite.
+ */
+export function LessonConjRound({ onDone }: { onDone: () => void }) {
+  const data = verbData()
+  const { catalog } = useApp()
+  const [round, setRound] = useState<{ items: DrillItem[]; cards: Map<string, CardRecord> } | null>(null)
+  const [mode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
+  const finish = () => {
+    localStorage.setItem(LESSON_CONJ_KEY, dayKey(new Date()))
+    onDone()
+  }
+  useEffect(() => {
+    void getCards().then((c) => {
+      const rng = mulberry32(Date.now() & 0xffffffff)
+      const opened = openUnits(data, c)
+      const known = knownVerbs(catalog.items, c, data, verbOf)
+      const pool = [...new Set([...known, ...unitVerbs(data, opened)])]
+      const items = pool.length ? withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened)), rng) : []
+      if (!items.length) finish()
+      else setRound({ items, cards: c })
+    }, finish)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useHideSardiFab(true)
+  if (!round) return null
+  return (
+    <VerbDrill
+      timed
+      items={round.items}
+      mode={mode}
+      tenses={openTenses(data, round.cards)}
+      allow={(id) => cardAllowed(id, data, openUnits(data, round.cards))}
+      onExit={finish}
+      onAgain={finish}
+      onFinish={finish}
+    />
   )
 }

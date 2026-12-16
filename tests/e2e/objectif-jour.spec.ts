@@ -37,6 +37,8 @@ test('« Je connais déjà » puis objectif du jour en trois jauges', async ({ p
 })
 
 test('plafond atteint : la journée est finie, les leçons suivantes sont de l’entraînement', async ({ page }) => {
+  // Plusieurs leçons, dont la manche de conjugaison de la première leçon du jour : plus long.
+  test.slow()
   await page.clock.install({ time: new Date('2026-12-07T10:00:00') })
   await page.goto('/')
   for (let i = 0; i < 6; i++) {

@@ -8,6 +8,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('parcours complet : leçon du jour, recharger, leçon du lendemain avec révisions et nouveaux mots', async ({ page }) => {
+  // Plusieurs leçons, dont la manche de conjugaison de la première leçon du jour : plus long.
+  test.slow()
   await page.clock.install({ time: new Date('2026-12-02T19:00:00') })
   await page.goto('/')
   expect(await bigNumber(page)).toBe(0)
