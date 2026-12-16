@@ -1,9 +1,11 @@
 // Widget iPhone « Mots difficiles » (app native seulement, voir ios/App/FalaWidget).
 // Fala lui donne la liste des mots à afficher ; le widget montre 2 mots en français, cache le portugais
 // (on le cherche, puis on touche « Voir ») et change de mots toutes les 2 heures, de 7 h à 23 h.
-// Le widget ne note rien : il ne change ni le planning ni les mots difficiles.
+// Un 2e widget, « Quiz », montre un de ces mots avec des traductions à toucher.
+// Les widgets ne notent rien : ils ne changent ni le planning ni les mots difficiles.
 import { registerPlugin } from '@capacitor/core'
 import type { Catalog } from '../data/catalog'
+import type { Item } from '../core/types'
 import type { CardRecord } from '../core/srs'
 import { getCards, getMnemo } from '../data/repo'
 import { isNativeApp } from './native'
@@ -14,6 +16,8 @@ export interface WidgetWord {
   pt: string
   /** Astuce mnémotechnique de Sardi, si elle existe déjà. */
   tip?: string
+  /** Mauvaises réponses du widget Quiz. */
+  wrong?: string[]
 }
 
 interface FalaWidgetPlugin {
@@ -44,6 +48,21 @@ export function widgetWordIds(hard: string[], cards: Map<string, CardRecord>, ca
   return out
 }
 
+/**
+ * Mauvaises réponses du widget Quiz : d'autres mots portugais du même genre (nom, verbe…),
+ * jamais un synonyme accepté ni un mot proche du sens, pour qu'il n'y ait qu'une bonne réponse.
+ */
+export function quizDistractors(item: Item, catalog: Catalog, n = 2, rng: () => number = Math.random): string[] {
+  const no = new Set([item.pt, ...(item.alt ?? []), ...(item.near ?? [])].map((x) => x.toLowerCase()))
+  const pool = catalog.items.filter((i) => i.kind === item.kind && !i.verb && !i.custom && i.id !== item.id && !no.has(i.pt.toLowerCase()))
+  const out: string[] = []
+  for (let guard = 0; out.length < n && guard < 200 && pool.length; guard++) {
+    const pt = pool[Math.floor(rng() * pool.length)].pt
+    if (!out.includes(pt)) out.push(pt)
+  }
+  return out
+}
+
 /** Donne au widget la liste à jour (à chaque affichage de l'accueil, donc après chaque leçon). */
 export async function syncWidget(catalog: Catalog, hard: string[]): Promise<void> {
   if (!isNativeApp()) return
@@ -53,7 +72,8 @@ export async function syncWidget(catalog: Catalog, hard: string[]): Promise<void
       ids.map(async (id): Promise<WidgetWord> => {
         const it = catalog.byId.get(id)!
         const tip = (await getMnemo(id))?.text
-        return tip ? { id, fr: it.fr, pt: it.pt, tip } : { id, fr: it.fr, pt: it.pt }
+        const w: WidgetWord = { id, fr: it.fr, pt: it.pt, wrong: quizDistractors(it, catalog) }
+        return tip ? { ...w, tip } : w
       }),
     )
     await FalaWidget.setWords({ words })

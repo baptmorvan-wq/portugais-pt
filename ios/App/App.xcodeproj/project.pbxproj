@@ -26,6 +26,7 @@
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		9FEDF7EFD8CC157050B2FF9C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63A943512570C35239405E11 /* WidgetKit.framework */; };
 		A0C1B0DD8537B3CAD15028FD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38174A0BD58534B9710ECA06 /* SwiftUI.framework */; };
+		B366DEEE6B8667FB1C35E0BD /* FalaQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E36ADCBF024EBF40F9010DF /* FalaQuiz.swift */; };
 		BA1F68369F2BCC869283BFEF /* FalaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327A7CDB2403C58720DA854 /* FalaWidget.swift */; };
 /* End PBXBuildFile section */
 
@@ -55,6 +56,7 @@
 
 /* Begin PBXFileReference section */
 		11AF6BD8DC0F193912847F63 /* FalaShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FalaShared.swift; sourceTree = "<group>"; };
+		2E36ADCBF024EBF40F9010DF /* FalaQuiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FalaQuiz.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		38174A0BD58534B9710ECA06 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
@@ -176,6 +178,7 @@
 				D1E851887EA153970988B1F1 /* Info.plist */,
 				785EEB661D34D9FAEC7536AA /* FalaWidget.entitlements */,
 				6B2D7C20560FC98A8FE9E832 /* Assets.xcassets */,
+				2E36ADCBF024EBF40F9010DF /* FalaQuiz.swift */,
 			);
 			name = FalaWidget;
 			path = FalaWidget;
@@ -304,6 +307,7 @@
 			files = (
 				BA1F68369F2BCC869283BFEF /* FalaWidget.swift in Sources */,
 				59D71B3F5113F871EB8EC847 /* FalaShared.swift in Sources */,
+				B366DEEE6B8667FB1C35E0BD /* FalaQuiz.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

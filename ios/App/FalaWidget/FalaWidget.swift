@@ -306,5 +306,6 @@ struct HardWordsWidget: Widget {
 struct FalaWidgetBundle: WidgetBundle {
     var body: some Widget {
         HardWordsWidget()
+        QuizWidget()
     }
 }
