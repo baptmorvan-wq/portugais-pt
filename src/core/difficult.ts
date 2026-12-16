@@ -110,3 +110,24 @@ export function exitHint(d: Difficulty): string {
   if (d.days < EXIT_DAYS) parts.push(`réussi ${d.days}/${EXIT_DAYS} jours`)
   return parts.join(' · ')
 }
+
+/**
+ * Mots qui s'oublient encore et encore (comme « pronto ») : un mot sorti de la liste des difficiles
+ * depuis moins de 60 jours, ou oublié au moins 3 fois (FSRS « lapses »), ne fait pas de grand saut.
+ * Son écart avant la prochaine révision au plus double à chaque réussite : 2, 4, 8, 16 jours… (21 au plus),
+ * au lieu des longs intervalles que FSRS peut donner d'un coup.
+ */
+export const FRAGILE_LAPSES = 3
+export const FRAGILE_AFTER_CLEARED_DAYS = 60
+export const FRAGILE_MAX_GAP = 21
+
+export function isFragile(d: Difficulty | undefined, lapses: number, now: Date): boolean {
+  if (d?.hard) return false
+  if (lapses >= FRAGILE_LAPSES) return true
+  return !!d?.clearedAt && now.getTime() - new Date(d.clearedAt).getTime() < FRAGILE_AFTER_CLEARED_DAYS * 86400000
+}
+
+/** Écart maximal (jours) avant la prochaine révision d'un mot fragile, d'après l'écart qu'il vient de tenir. */
+export function fragileMaxGap(lastGapDays: number): number {
+  return Math.min(FRAGILE_MAX_GAP, Math.max(2, Math.round(lastGapDays * 2)))
+}

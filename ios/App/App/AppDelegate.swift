@@ -2,10 +2,13 @@ import AVFoundation
 import Capacitor
 import CoreHaptics
 import UIKit
+import UserNotifications
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         AudioSessionKeeper.shared.start()
+        // Notifications de Fala touchées (à régler avant la fin du lancement pour ne pas rater celle qui ouvre l'app).
+        UNUserNotificationCenter.current().delegate = FalaNotifDelegate.shared
         return true
     }
 
