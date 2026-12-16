@@ -178,10 +178,13 @@ test('question posée tout de suite ; « Je ne comprends pas la question » : tr
   await page.getByRole('button', { name: 'Je ne comprends pas la question' }).click()
   await expect(page.locator('.vq-help-fr')).toContainText(/\b(tu|vous) .+ \?$/)
   await expect(page.locator('.vq-help-sardi')).toContainText('On te demande')
-  await page.getByRole('button', { name: 'Aide-moi à répondre' }).click()
-  await expect(page.locator('.vq-help-gap .gap')).toBeVisible()
-  await page.screenshot({ path: 'test-results/je-ne-comprends-pas.png' })
-  await page.getByRole('button', { name: 'Voir la conjugaison' }).click()
+  // Forme nouvelle : la conjugaison est déjà là, pas d'étapes d'aide.
+  if (!(await page.locator('.vq-conj-new').isVisible())) {
+    await page.getByRole('button', { name: 'Aide-moi à répondre' }).click()
+    await expect(page.locator('.vq-help-gap .gap')).toBeVisible()
+    await page.screenshot({ path: 'test-results/je-ne-comprends-pas.png' })
+    await page.getByRole('button', { name: 'Voir la conjugaison' }).click()
+  }
   await expect(page.locator('.vq-help .mini-row')).toBeVisible()
   // Le micro reste là : on peut toujours répondre.
   await expect(page.getByRole('button', { name: 'Répondre au micro' })).toBeVisible()
@@ -189,12 +192,18 @@ test('question posée tout de suite ; « Je ne comprends pas la question » : tr
 
 test('« Je ne sais pas le conjuguer » : la conjugaison et la phrase réponse tout de suite, puis on la dit', async ({ page }) => {
   await openQuestion(page)
-  await page.getByRole('button', { name: 'Je ne sais pas le conjuguer' }).click()
+  const isNew = await page.locator('.vq-conj-new').isVisible()
+  if (isNew) {
+    // Forme jamais réussie : conjugaison et réponse montrées d'office, le bouton est inutile.
+    await expect(page.getByRole('button', { name: 'Je ne sais pas le conjuguer' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toBeVisible()
+    await page.screenshot({ path: 'test-results/forme-nouvelle.png' })
+  } else await page.getByRole('button', { name: 'Je ne sais pas le conjuguer' }).click()
   // Pas de traduction imposée : on a compris la question, c'est le verbe qui manque.
   await expect(page.locator('.vq-help-fr')).toHaveCount(0)
   await expect(page.locator('.vq-conj .mini-row .cell.target')).toBeVisible()
   await expect(page.locator('.vq-conj-answer')).toContainText(/\S/)
-  await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toHaveCount(0)
+  if (!isNew) await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Répondre au micro' })).toBeVisible()
   await page.screenshot({ path: 'test-results/je-ne-sais-pas-conjuguer.png' })
 })

@@ -3,6 +3,7 @@
 // La question est posée tout de suite (pas d'exemple avant), en une minute au plus.
 // « Je ne comprends pas la question » : traduction tout de suite, Sardi explique, puis aide si on bloque.
 // « Je ne sais pas le conjuguer » : la réponse et la conjugaison tout de suite, puis on la dit (compte raté).
+// Forme jamais réussie (nouvelle) : conjugaison et réponse montrées d'office, sans pénalité (au plus « Difficile »).
 // Sans micro (« Je ne peux pas parler ») : on choisit la forme dans la réponse écrite.
 // Sans son (« Je ne peux pas écouter ») : la question est écrite.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -90,7 +91,9 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const [showQ, setShowQ] = useState(noAudio)
   /** Aide demandée : 1 = question traduite, 2 = début de la réponse, 3 = conjugaison montrée. */
-  const [help, setHelp] = useState<0 | 1 | 2 | 3>(0)
+  /** Forme nouvelle ou jamais réussie : impossible à deviner, on la montre d'office. */
+  const pre = isNew || !item.seen
+  const [help, setHelp] = useState<0 | 1 | 2 | 3>(pre ? 3 : 0)
   /** La traduction de la question a été demandée (« Je ne comprends pas la question »). */
   const [asked, setAsked] = useState(false)
   /** Explication de Sardi (en direct), ou null si Sardi n'est pas joignable. */
@@ -149,6 +152,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   /** Aide reçue : la réponse ne peut plus valoir « Bien » (conjugaison vue : à revoir bientôt). */
   const capGrade = (g: Grade): Grade => {
     const h = helpRef.current
+    if (pre) return g === Rating.Good ? Rating.Hard : g
     if (h >= 3) return Rating.Again
     // Aide ou 2e essai : juste, mais pas « Bien ».
     return (h >= 2 || retried.current) && g === Rating.Good ? Rating.Hard : g
@@ -171,7 +175,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const notUnderstood = () => {
     setShowQ(true)
     setAsked(true)
-    moreHelp(1)
+    if (helpRef.current < 1) moreHelp(1)
     const key = getAiKey()
     if (!key || isOffline()) return
     setSardi('')
@@ -337,12 +341,12 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           Voir la question
         </button>
       )}
-      {!revealed && help === 0 && (
+      {!revealed && !asked && (help === 0 || pre) && (
         <div className="vq-help-btns">
           <button className="btn ghost small" onClick={notUnderstood}>
             Je ne comprends pas la question
           </button>
-          {mode !== 'choice' && (
+          {mode !== 'choice' && help === 0 && (
             <button className="btn ghost small" onClick={() => (setShowQ(true), moreHelp(3))}>
               Je ne sais pas le conjuguer
             </button>
@@ -372,6 +376,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           )}
           {help >= 3 && (
             <div className="vq-conj">
+              {pre && <div className="vq-conj-new">Forme nouvelle : la voici</div>}
               <div className="small muted">
                 {item.inf} · {shortTense(item.tense)}
               </div>
