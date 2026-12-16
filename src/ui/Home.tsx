@@ -16,6 +16,7 @@ import { Drawn } from './Drawn'
 import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
+import { WeeklyHomeCard } from './Weekly'
 
 interface Props {
   onLesson: () => void
@@ -25,9 +26,10 @@ interface Props {
   onShowHard: () => void
   onProgress: () => void
   onFiches?: () => void
+  onWeekly?: () => void
 }
 
-export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly }: Props) {
   const ficheCount = useFicheCount()
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
@@ -123,6 +125,8 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         )}
       </section>
 
+      {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
+
       <div className="stats">
         <div className="stat mint">
           <i aria-hidden />
@@ -208,6 +212,12 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         <button className="btn ghost block" style={{ marginTop: 12 }} onClick={onProgress}>
           Voir mes statistiques et mes erreurs
         </button>
+        {onWeekly && stats.learned > 0 && (
+          <button className="btn ghost block home-fiches" style={{ marginTop: 8 }} onClick={onWeekly}>
+            <Drawn name="chart" className="ic" />
+            Bilan de la semaine
+          </button>
+        )}
         {ficheCount > 0 && onFiches && (
           <button className="btn ghost block home-fiches" style={{ marginTop: 8 }} onClick={onFiches}>
             <Drawn name="fiche" className="ic" />

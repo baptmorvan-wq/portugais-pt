@@ -28,6 +28,7 @@ import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
 import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
+import { WeeklyScreen } from './ui/Weekly'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
@@ -57,6 +58,7 @@ export default function App() {
   const [wordsHard, setWordsHard] = useState(false)
   const [showProgress, setShowProgress] = useState(false)
   const [showFiches, setShowFiches] = useState(false)
+  const [showWeekly, setShowWeekly] = useState(false)
 
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(getCustomItems())
@@ -199,8 +201,29 @@ export default function App() {
           <div className="app">
             <main>
               {showFiches && <MyFiches onBack={() => setShowFiches(false)} />}
-              {!showFiches && tab === 'home' && showProgress && <ProgressScreen onBack={() => setShowProgress(false)} onHard={() => void startHard()} />}
-              {!showFiches && tab === 'home' && !showProgress && (
+              {!showFiches && tab === 'home' && showWeekly && (
+                <WeeklyScreen
+                  onBack={() => {
+                    setShowWeekly(false)
+                    setHomeKey((k) => k + 1)
+                  }}
+                  onPractice={(ids) => {
+                    setShowWeekly(false)
+                    if (ids.length) setSession(createReviewSession(ids, [], Date.now(), new Set(ids)))
+                  }}
+                  onLesson={() => {
+                    setShowWeekly(false)
+                    void startLesson()
+                  }}
+                  onSettings={() => {
+                    setShowWeekly(false)
+                    setTab('settings')
+                    window.scrollTo(0, 0)
+                  }}
+                />
+              )}
+              {!showFiches && tab === 'home' && !showWeekly && showProgress && <ProgressScreen onBack={() => setShowProgress(false)} onHard={() => void startHard()} />}
+              {!showFiches && tab === 'home' && !showWeekly && !showProgress && (
                 <Home
                   key={homeKey}
                   onLesson={() => void startLesson()}
@@ -217,6 +240,10 @@ export default function App() {
                   }}
                   onProgress={() => {
                     setShowProgress(true)
+                    window.scrollTo(0, 0)
+                  }}
+                  onWeekly={() => {
+                    setShowWeekly(true)
                     window.scrollTo(0, 0)
                   }}
                 />
@@ -241,7 +268,7 @@ export default function App() {
               {!showFiches && tab === 'talk' && <TalkList onOpen={setDialogue} />}
               {!showFiches && tab === 'settings' && <SettingsScreen />}
             </main>
-            <SardiFab context={`L’élève est sur l’écran « ${TAB_LABELS[tab]}${tab === 'home' && showProgress ? ' › Tes progrès' : ''} » de l’app et pose une question générale.`} />
+            <SardiFab context={`L’élève est sur l’écran « ${TAB_LABELS[tab]}${tab === 'home' && showWeekly ? ' › Bilan de la semaine' : tab === 'home' && showProgress ? ' › Tes progrès' : ''} » de l’app et pose une question générale.`} />
             <div className="tabbar">
               <nav aria-label="Navigation principale">
                 {(
@@ -257,6 +284,7 @@ export default function App() {
                     setWordsHard(false)
                     setShowProgress(false)
                     setShowFiches(false)
+                    setShowWeekly(false)
                     setTab(id)
                   }}>
                     <Icon />
