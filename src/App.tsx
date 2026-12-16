@@ -5,6 +5,7 @@ import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSe
 import { requestPersistence } from './data/db'
 import { createLearnSession, createLesson, createReviewSession, withExtras, type SessionState } from './core/session'
 import { flashQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
+import { EAR_IN_LESSON, earQuestions } from './core/ear'
 import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
 import { verbOf } from './ui/Verbs'
@@ -162,8 +163,10 @@ export default function App() {
     const data = verbData()
     const known = knownVerbs(catalog.items, cards, data, verbOf)
     const rng = mulberry32(s.createdAt & 0xffffffff)
+    // Une leçon sur deux : écoute éclair (verbes) ; sinon, l'oreille portugaise (sons du pt-PT).
     const flash = known.length >= 2 && rng() < 0.5 ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
-    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash)
+    const ear = flash ? null : earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
+    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash, ear)
     await saveSession(s)
     setSession(s)
   }
