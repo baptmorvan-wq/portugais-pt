@@ -1,6 +1,6 @@
 // Widget iPhone « Mots difficiles » (app native seulement, voir ios/App/FalaWidget).
-// Fala lui donne la liste des mots à afficher ; le widget montre le français, cache le portugais
-// (on le cherche, puis on touche « Voir ») et change de mot toutes les 2 heures, de 7 h à 23 h.
+// Fala lui donne la liste des mots à afficher ; le widget montre 2 mots en français, cache le portugais
+// (on le cherche, puis on touche « Voir ») et change de mots toutes les 2 heures, de 7 h à 23 h.
 // Le widget ne note rien : il ne change ni le planning ni les mots difficiles.
 import { registerPlugin } from '@capacitor/core'
 import type { Catalog } from '../data/catalog'
@@ -24,7 +24,7 @@ interface FalaWidgetPlugin {
 
 const FalaWidget = registerPlugin<FalaWidgetPlugin>('FalaWidget')
 
-/** Un mot par créneau de 2 h, de 7 h à 23 h : 8 mots = toute la liste chaque jour. */
+/** 2 mots par créneau de 2 h, de 7 h à 23 h : chacun des 8 mots revient 2 fois par jour. */
 export const WIDGET_MAX = 8
 /** Toucher le widget sans mot précis (aucun mot dans la liste). */
 const ALL = '__all__'
