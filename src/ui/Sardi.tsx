@@ -3,7 +3,8 @@
 // (technique du line boil des dessins animés) et Sardi nage en continu en faisant des bulles.
 import { useEffect, useId, useState } from 'react'
 
-export type SardiMood = 'idle' | 'think'
+/** `angry` : Sardi fâchée (sourcils froncés, œil rouge), pour la dernière chance du soir. */
+export type SardiMood = 'idle' | 'think' | 'angry'
 
 function useReducedMotion() {
   const [r, setR] = useState(() => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -30,6 +31,8 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
   const w = small ? 4.4 : size < 80 ? 3 : 2.4
   const boil = `sb${uid}`
   const clip = `sc${uid}`
+  const eyeClip = `se${uid}`
+  const angry = mood === 'angry'
   const ink = { stroke: INK, strokeWidth: w, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
   return (
@@ -43,6 +46,9 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
         </filter>
         <clipPath id={clip}>
           <path d="M9 61C10.5 49 27 39.5 48 39c15-.4 26 7.5 32.5 17C74 66 61 72.3 46 72.2 27.5 72 9.8 69.4 9 61Z" />
+        </clipPath>
+        <clipPath id={eyeClip}>
+          <path d="M19.8 46.3c3.8-.2 6.8 2.8 6.7 6.6-.1 3.7-3 6.5-6.8 6.4-3.7-.1-6.5-3-6.4-6.7.1-3.6 2.9-6.2 6.5-6.3Z" />
         </clipPath>
       </defs>
 
@@ -81,13 +87,29 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
           {/* nageoire de côté */}
           <path className="sardi-fin" d="M34 62.6c3.6 4.8 7.4 7.9 13.4 8.3-1.4-4.4-5.6-7.8-13.4-8.3Z" fill="#ffc21a" {...ink} strokeWidth={w * 0.85} />
           {/* joue, œil, bouche */}
-          <ellipse cx="22.4" cy="62.4" rx="3.6" ry="2.2" fill="#ff6a3d" opacity=".55" />
-          <g className="sardi-eye">
-            <path d="M19.8 46.3c3.8-.2 6.8 2.8 6.7 6.6-.1 3.7-3 6.5-6.8 6.4-3.7-.1-6.5-3-6.4-6.7.1-3.6 2.9-6.2 6.5-6.3Z" fill="#fff" {...ink} strokeWidth={w * 0.8} />
-            <circle cx="19" cy="53.6" r={small ? 3.3 : 3} fill={INK} />
-            <circle cx="20.2" cy="51.9" r="1.1" fill="#fff" />
-          </g>
-          <path d="M10.6 62.2c1.9 2.2 4.6 2.9 7.4 1.3" fill="none" {...ink} strokeWidth={w * 0.85} />
+          <ellipse cx="22.4" cy="62.4" rx="3.6" ry="2.2" fill="#ff6a3d" opacity={angry ? 0.9 : 0.55} />
+          {angry ? (
+            <g className="sardi-eye angry">
+              <path d="M19.8 46.3c3.8-.2 6.8 2.8 6.7 6.6-.1 3.7-3 6.5-6.8 6.4-3.7-.1-6.5-3-6.4-6.7.1-3.6 2.9-6.2 6.5-6.3Z" fill="#fff" {...ink} strokeWidth={w * 0.8} />
+              <circle cx="19.2" cy="54.4" r={small ? 3.4 : 3.1} fill="#e0322b" />
+              <circle cx="19.2" cy="54.4" r="1.5" fill={INK} />
+              {/* paupière tombante : le haut de l'œil est caché, en biais vers l'avant */}
+              <path d="M11.8 44.2h16.6v5.6L12.6 52.2Z" fill="#1436a8" clipPath={`url(#${eyeClip})`} />
+              {/* sourcil froncé, plus bas vers l'avant */}
+              <path d="M12.4 52.2 27.6 46.6" fill="none" {...ink} strokeWidth={w * 1.35} />
+            </g>
+          ) : (
+            <g className="sardi-eye">
+              <path d="M19.8 46.3c3.8-.2 6.8 2.8 6.7 6.6-.1 3.7-3 6.5-6.8 6.4-3.7-.1-6.5-3-6.4-6.7.1-3.6 2.9-6.2 6.5-6.3Z" fill="#fff" {...ink} strokeWidth={w * 0.8} />
+              <circle cx="19" cy="53.6" r={small ? 3.3 : 3} fill={INK} />
+              <circle cx="20.2" cy="51.9" r="1.1" fill="#fff" />
+            </g>
+          )}
+          {angry ? (
+            <path d="M10.4 65.2c2.2-2.4 5-2.8 7.8-1.2" fill="none" {...ink} strokeWidth={w * 0.85} />
+          ) : (
+            <path d="M10.6 62.2c1.9 2.2 4.6 2.9 7.4 1.3" fill="none" {...ink} strokeWidth={w * 0.85} />
+          )}
         </g>
       </g>
     </svg>

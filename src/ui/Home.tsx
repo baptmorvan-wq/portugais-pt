@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getStats, loadSession, type Stats } from '../data/repo'
 import { syncWidget } from '../platform/widget'
+import { syncNotifications } from '../platform/notify'
+import { LastChanceBanner, useLastChance } from './LastChance'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { Lottie } from './Lottie'
@@ -36,10 +38,12 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   useEffect(() => {
     getStats(catalog).then((s) => {
       setStats(s)
-      void syncWidget(catalog, s.hard)
+      void syncWidget(catalog, s.hard).then(() => syncNotifications(catalog, s))
     })
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
   }, [catalog])
+
+  const lastChance = useLastChance(!!stats && stats.lessonsToday > 0)
 
   useEffect(() => {
     if (stats)
@@ -85,6 +89,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         </div>
       )}
       <QueueHomeCard />
+      {lastChance !== null && <LastChanceBanner left={lastChance} streak={stats.streak} onLesson={saved ? () => onResume(saved) : onLesson} />}
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">

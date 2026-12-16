@@ -15,6 +15,8 @@ import { useOnline } from './useOnline'
 import { Drawn } from './Drawn'
 import { lastStartups, swBuild } from '../platform/startup'
 import { savedTheme } from '../platform/theme'
+import { notifPermission, notifPrefs, notifSupported, resyncNotifications, sendSample, type NotifPermission } from '../platform/notify'
+import { LESSON_TIMES, WORDS_PER_DAY_CHOICES, type NotifPrefs } from '../core/notifications'
 
 /** Durée des dernières ouvertures (pour vérifier sur le téléphone que l'app s'ouvre vite). */
 function StartupInfo() {
@@ -168,6 +170,72 @@ function Toggle({ label, desc, value, onChange }: { label: string; desc?: string
   )
 }
 
+/** Notifications de l'app iPhone : rappel de la leçon, mots difficiles, dernière chance du soir. */
+function NotifSettings() {
+  const { settings, updateSettings, catalog } = useApp()
+  const prefs = notifPrefs(settings.notif)
+  const [perm, setPerm] = useState<NotifPermission | null>(null)
+  const [sent, setSent] = useState<string | null>(null)
+  useEffect(() => void notifPermission().then(setPerm), [])
+  const set = (patch: Partial<NotifPrefs>) => {
+    updateSettings({ notif: { ...prefs, ...patch } })
+    // Le réglage est enregistré juste avant : on reprogramme ensuite.
+    setTimeout(() => void resyncNotifications(catalog), 300)
+  }
+  const hhmm = (m: number) => `${Math.floor(m / 60)} h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`
+  return (
+    <>
+      <h2>Notifications</h2>
+      <div className="list-card">
+        {perm === 'denied' && (
+          <div className="setting">
+            <div className="small">Les notifications de Fala sont coupées sur l’iPhone : Réglages › Notifications › Fala › Autoriser.</div>
+          </div>
+        )}
+        <div className="setting">
+          <div>
+            <div style={{ fontWeight: 700 }}>Mots difficiles par jour</div>
+            <div className="small muted">Le mot et sa traduction, pour le croiser plus souvent.</div>
+            <div className="chips" style={{ marginTop: 6 }}>
+              {WORDS_PER_DAY_CHOICES.map((n) => (
+                <button key={n} className="chip" aria-pressed={prefs.wordsPerDay === n} onClick={() => set({ wordsPerDay: n })}>
+                  {n === 0 ? 'Aucun' : n}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <Toggle label="Rappel de la leçon" desc="Seulement si la leçon du jour n’est pas faite." value={prefs.lesson} onChange={(v) => set({ lesson: v })} />
+        {prefs.lesson && (
+          <div className="setting">
+            <div className="chips">
+              {LESSON_TIMES.map((m) => (
+                <button key={m} className="chip" aria-pressed={prefs.lessonAt === m} onClick={() => set({ lessonAt: m })}>
+                  {hhmm(m)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <Toggle label="Dernière chance" desc="À 22 h, Sardi se fâche si ta série va s’arrêter." value={prefs.lastChance} onChange={(v) => set({ lastChance: v })} />
+        <div className="setting">
+          <button
+            className="btn ghost small"
+            onClick={async () => {
+              const ok = await sendSample(catalog)
+              setPerm(await notifPermission())
+              setSent(ok ? 'Arrive dans 5 secondes.' : 'Autorise d’abord les notifications de Fala.')
+            }}
+          >
+            Recevoir un exemple
+          </button>
+          {sent && <span className="small muted">{sent}</span>}
+        </div>
+      </div>
+    </>
+  )
+}
+
 export function SettingsScreen() {
   const { settings, updateSettings, catalog, reloadCatalog } = useApp()
   const [msg, setMsg] = useState<{ text: string; err?: boolean } | null>(null)
@@ -260,6 +328,8 @@ export function SettingsScreen() {
           </div>
         </div>
       </div>
+
+      {notifSupported() && <NotifSettings />}
 
       <h2>Audio</h2>
       <div className="card stack">
