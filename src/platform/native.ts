@@ -18,3 +18,21 @@ export async function shareFileNative(name: string, content: string): Promise<bo
     return false
   }
 }
+
+/** Partage une image depuis l'app native (« Enregistrer l'image » l'envoie dans Photos). */
+export async function shareImageNative(name: string, blob: Blob): Promise<boolean> {
+  const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
+  const data = await new Promise<string>((res, rej) => {
+    const r = new FileReader()
+    r.onload = () => res(String(r.result).split(',')[1] ?? '')
+    r.onerror = () => rej(r.error)
+    r.readAsDataURL(blob)
+  })
+  const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache })
+  try {
+    await Share.share({ title: name, files: [uri] })
+    return true
+  } catch {
+    return false
+  }
+}

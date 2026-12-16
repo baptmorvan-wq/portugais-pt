@@ -1,7 +1,7 @@
 // Sauvegarde dans un fichier (Fichiers de l'iPhone via le partage, sinon téléchargement)
 // et rappel hebdomadaire : tout est sur le téléphone, un stockage vidé effacerait l'historique.
 import { exportJSON } from './backup'
-import { isNativeApp, shareFileNative } from '../platform/native'
+import { isNativeApp, shareFileNative, shareImageNative } from '../platform/native'
 
 const KEY = 'fala.lastBackup'
 /** Rappel de sauvegarde au bout de 7 jours. */
@@ -36,6 +36,27 @@ export function backupDue(learned: number, now = Date.now()): boolean {
     return false
   }
   return now - last >= BACKUP_EVERY_DAYS * 86400000
+}
+
+/** Enregistre une image (feuille de partage : Photos, Fichiers… ; sinon téléchargement). */
+export async function saveImage(name: string, blob: Blob): Promise<boolean> {
+  if (isNativeApp()) return shareImageNative(name, blob)
+  const file = new File([blob], name, { type: blob.type || 'image/png' })
+  const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean }
+  if (nav.canShare?.({ files: [file] })) {
+    try {
+      await nav.share({ files: [file] })
+      return true
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return false
+    }
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(file)
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  return true
 }
 
 /** Enregistre un fichier. Renvoie false si la personne a annulé le partage et que rien n'a pu être proposé. */

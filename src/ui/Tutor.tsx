@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { isNativeApp } from '../platform/native'
-import { askTutor, closeTutor, getAiKey, getTutorState, isNetworkError, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
+import { askFiche, askTutor, closeTutor, getAiKey, getTutorState, isNetworkError, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
 import { enqueueQuestion } from '../platform/tutorQueue'
 import { IconMic } from './icons'
@@ -9,6 +9,7 @@ import { openQueuePanel, QueueStrip } from './TutorQueue'
 import { Rich } from './Rich'
 import { Sardi } from './Sardi'
 import { Drawn } from './Drawn'
+import { makeFiche } from './Fiches'
 import { collectQuestion, collecteActive, getConsent, setConsent, subscribeConsent } from '../platform/collecte'
 
 /** Message affiché dans la fenêtre de Sardi ; `queued` : gardé dans la file, réponse au retour du réseau. */
@@ -86,11 +87,15 @@ export function TutorSheet() {
   const [live, setLive] = useState('')
   const [liveDown, setLiveDown] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
+  // Appui long sur une explication de Sardi : menu « Faire une fiche » / « Copier ».
+  const [menu, setMenu] = useState<number | null>(null)
+  const press = useRef<{ t: ReturnType<typeof setTimeout>; x: number; y: number } | null>(null)
   const liveBox = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setMsgs(st.initial ?? [])
     setErr(null)
+    setMenu(null)
     conv.current = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
   }, [st.context, st.initial])
 
@@ -293,7 +298,12 @@ export function TutorSheet() {
           </div>
         ) : (
           <>
-            <div className="tutor-msgs">
+            <div
+              className="tutor-msgs"
+              onPointerDown={(e) => {
+                if (menu !== null && !(e.target as Element).closest?.('.msg-menu')) setMenu(null)
+              }}
+            >
               {!online && (
                 <div className="notice info small" role="status">
                   <Drawn name="offline" className="ic" />Pas de réseau : pose quand même tes questions, à l’écrit ou au micro. Elles sont gardées sur le téléphone ; dès que tu as du réseau,
@@ -309,13 +319,74 @@ export function TutorSheet() {
               {msgs.length === 0 && (
                 <div className="small muted">Pose ta question sur ce que tu as à l’écran : un mot, une phrase, une conjugaison, une différence…</div>
               )}
-              {msgs.map((m, i) => (
-                <div key={i} className={`tutor-msg ${m.role}${m.queued ? ' queued' : ''}`}>
-                  {m.role === 'model' ? <Rich text={m.text} /> : m.text}
-                  {m.voice !== undefined && <span className="small"> ({m.voice} s)</span>}
-                  {m.queued && <div className="tutor-queued-tag"><Drawn name="hourglass" className="ic" />En attente du réseau</div>}
-                </div>
-              ))}
+              {msgs.map((m, i) => {
+                // Seule une réponse finie de Sardi (pas en cours d'écriture) donne une fiche.
+                const canFiche = m.role === 'model' && !m.queued && !(busy && i === msgs.length - 1) && m.text.length > 40
+                const endPress = () => {
+                  if (press.current) clearTimeout(press.current.t)
+                  press.current = null
+                }
+                return (
+                  <Fragment key={i}>
+                    <div
+                      className={`tutor-msg ${m.role}${m.queued ? ' queued' : ''}${canFiche ? ' pressable' : ''}${menu === i ? ' pressed' : ''}`}
+                      data-testid={canFiche ? 'sardi-reponse' : undefined}
+                      onPointerDown={
+                        canFiche
+                          ? (e) => {
+                              endPress()
+                              press.current = { x: e.clientX, y: e.clientY, t: setTimeout(() => setMenu(i), 450) }
+                            }
+                          : undefined
+                      }
+                      onPointerMove={(e) => {
+                        const p = press.current
+                        if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) endPress()
+                      }}
+                      onPointerUp={endPress}
+                      onPointerCancel={endPress}
+                      onContextMenu={
+                        canFiche
+                          ? (e) => {
+                              e.preventDefault()
+                              setMenu(i)
+                            }
+                          : undefined
+                      }
+                    >
+                      {m.role === 'model' ? <Rich text={m.text} /> : m.text}
+                      {m.voice !== undefined && <span className="small"> ({m.voice} s)</span>}
+                      {m.queued && <div className="tutor-queued-tag"><Drawn name="hourglass" className="ic" />En attente du réseau</div>}
+                    </div>
+                    {menu === i && (
+                      <div className="msg-menu" role="menu">
+                        <button
+                          role="menuitem"
+                          className="btn small"
+                          onClick={() => {
+                            setMenu(null)
+                            const q = msgs[i - 1]?.role === 'user' ? msgs[i - 1].text : undefined
+                            void makeFiche(askFiche(m.text, q, st.context))
+                          }}
+                        >
+                          <Drawn name="fiche" className="ic" />
+                          Faire une fiche
+                        </button>
+                        <button
+                          role="menuitem"
+                          className="btn ghost small"
+                          onClick={() => {
+                            setMenu(null)
+                            void navigator.clipboard?.writeText(m.text.replace(/\*\*/g, '')).catch(() => undefined)
+                          }}
+                        >
+                          Copier
+                        </button>
+                      </div>
+                    )}
+                  </Fragment>
+                )
+              })}
               {queuedCount > 0 && (
                 <div className="small muted" role="status">
                   {queuedCount === 1 ? 'Question gardée.' : `${queuedCount} questions gardées.`} Sardi répondra quand tu auras du réseau.{' '}

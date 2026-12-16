@@ -27,6 +27,7 @@ import { SettingsScreen } from './ui/Settings'
 import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
 import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
+import { FicheViewer, MyFiches } from './ui/Fiches'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
@@ -55,6 +56,7 @@ export default function App() {
   const [homeKey, setHomeKey] = useState(0)
   const [wordsHard, setWordsHard] = useState(false)
   const [showProgress, setShowProgress] = useState(false)
+  const [showFiches, setShowFiches] = useState(false)
 
   const reloadCatalog = useCallback(async () => {
     const c = await loadCatalog(getCustomItems())
@@ -196,8 +198,9 @@ export default function App() {
         ) : (
           <div className="app">
             <main>
-              {tab === 'home' && showProgress && <ProgressScreen onBack={() => setShowProgress(false)} onHard={() => void startHard()} />}
-              {tab === 'home' && !showProgress && (
+              {showFiches && <MyFiches onBack={() => setShowFiches(false)} />}
+              {!showFiches && tab === 'home' && showProgress && <ProgressScreen onBack={() => setShowProgress(false)} onHard={() => void startHard()} />}
+              {!showFiches && tab === 'home' && !showProgress && (
                 <Home
                   key={homeKey}
                   onLesson={() => void startLesson()}
@@ -208,13 +211,17 @@ export default function App() {
                     setWordsHard(true)
                     setTab('words')
                   }}
+                  onFiches={() => {
+                    setShowFiches(true)
+                    window.scrollTo(0, 0)
+                  }}
                   onProgress={() => {
                     setShowProgress(true)
                     window.scrollTo(0, 0)
                   }}
                 />
               )}
-              {tab === 'words' && (
+              {!showFiches && tab === 'words' && (
                 <Words
                   initialFilter={wordsHard ? 'difficiles' : 'tous'}
                   onLearnTheme={(t) => {
@@ -223,9 +230,16 @@ export default function App() {
                   onPracticeHard={() => void startHard()}
                 />
               )}
-              {tab === 'verbs' && <VerbsScreen />}
-              {tab === 'talk' && <TalkList onOpen={setDialogue} />}
-              {tab === 'settings' && <SettingsScreen />}
+              {!showFiches && tab === 'verbs' && (
+                <VerbsScreen
+                  onFiches={() => {
+                    setShowFiches(true)
+                    window.scrollTo(0, 0)
+                  }}
+                />
+              )}
+              {!showFiches && tab === 'talk' && <TalkList onOpen={setDialogue} />}
+              {!showFiches && tab === 'settings' && <SettingsScreen />}
             </main>
             <SardiFab context={`L’élève est sur l’écran « ${TAB_LABELS[tab]}${tab === 'home' && showProgress ? ' › Tes progrès' : ''} » de l’app et pose une question générale.`} />
             <div className="tabbar">
@@ -242,6 +256,7 @@ export default function App() {
                   <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined} onClick={() => {
                     setWordsHard(false)
                     setShowProgress(false)
+                    setShowFiches(false)
                     setTab(id)
                   }}>
                     <Icon />
@@ -253,6 +268,7 @@ export default function App() {
           </div>
         )}
         <TutorSheet />
+        <FicheViewer />
         <QueuePanel />
       </div>
     </AppContext.Provider>

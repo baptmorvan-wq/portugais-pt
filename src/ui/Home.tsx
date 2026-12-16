@@ -11,6 +11,7 @@ import { backupDue, saveFullBackup } from '../data/backupFile'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
+import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
 
@@ -21,9 +22,11 @@ interface Props {
   onHard: () => void
   onShowHard: () => void
   onProgress: () => void
+  onFiches?: () => void
 }
 
-export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches }: Props) {
+  const ficheCount = useFicheCount()
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -200,6 +203,12 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         <button className="btn ghost block" style={{ marginTop: 12 }} onClick={onProgress}>
           Voir mes statistiques et mes erreurs
         </button>
+        {ficheCount > 0 && onFiches && (
+          <button className="btn ghost block home-fiches" style={{ marginTop: 8 }} onClick={onFiches}>
+            <Drawn name="fiche" className="ic" />
+            Mes fiches · {ficheCount}
+          </button>
+        )}
       </div>
 
       <h2>Parler</h2>
