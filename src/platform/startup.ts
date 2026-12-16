@@ -1,5 +1,7 @@
 // Mesure de l'ouverture de l'app, enregistrée sur le téléphone pour pouvoir la vérifier
 // (Réglages > À propos) : temps jusqu'aux données, jusqu'à l'accueil, version servie.
+import { startUpdates } from './update'
+
 const KEY = 'fala.startup'
 
 export interface StartupTiming {
@@ -21,6 +23,8 @@ export function markDataReady() {
 export function markHomeReady() {
   if (saved) return
   saved = true
+  // App iPhone : cette version démarre bien ; on peut chercher la suivante.
+  startUpdates()
   const t: StartupTiming = {
     at: Date.now(),
     data: dataAt,
