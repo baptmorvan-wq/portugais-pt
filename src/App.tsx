@@ -5,6 +5,7 @@ import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSe
 import { requestPersistence } from './data/db'
 import { createLearnSession, createLesson, createReviewSession, withExtras, type SessionState } from './core/session'
 import { flashQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
+import { EAR_IN_LESSON, earQuestions } from './core/ear'
 import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
 import { verbOf } from './ui/Verbs'
@@ -30,6 +31,8 @@ import { VerbsScreen } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
+import { StoryReader } from './ui/Story'
+import type { Story } from './core/stories'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
@@ -55,6 +58,7 @@ export default function App() {
     setSessionRaw(s)
   }
   const [dialogue, setDialogue] = useState<Dialogue | null>(null)
+  const [story, setStory] = useState<Story | null>(null)
   const [homeKey, setHomeKey] = useState(0)
   const [wordsHard, setWordsHard] = useState(false)
   const [showProgress, setShowProgress] = useState(false)
@@ -121,6 +125,7 @@ export default function App() {
       const ids = id && catalog.byId.has(id) ? [id, ...hard.filter((h) => h !== id)] : hard
       if (!ids.length) return
       setDialogue(null)
+      setStory(null)
       setShowProgress(false)
       setSessionKey((k) => k + 1)
       setSessionRaw(createReviewSession(ids, [], Date.now(), new Set(hard)))
@@ -161,8 +166,10 @@ export default function App() {
     const data = verbData()
     const known = knownVerbs(catalog.items, cards, data, verbOf)
     const rng = mulberry32(s.createdAt & 0xffffffff)
+    // Une leçon sur deux : écoute éclair (verbes) ; sinon, l'oreille portugaise (sons du pt-PT).
     const flash = known.length >= 2 && rng() < 0.5 ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
-    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash)
+    const ear = flash ? null : earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
+    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash, ear)
     await saveSession(s)
     setSession(s)
   }
@@ -200,6 +207,16 @@ export default function App() {
           />
         ) : dialogue ? (
           <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
+        ) : story ? (
+          <StoryReader
+            key={story.id}
+            story={story}
+            onOpen={setStory}
+            onBack={() => {
+              setStory(null)
+              setHomeKey((k) => k + 1)
+            }}
+          />
         ) : (
           <div className="app">
             <main>
@@ -249,6 +266,7 @@ export default function App() {
                     setShowWeekly(true)
                     window.scrollTo(0, 0)
                   }}
+                  onStory={setStory}
                 />
               )}
               {!showFiches && tab === 'words' && (

@@ -2811,3 +2811,130 @@ code {
 .wk-home small { font-size: 13px; color: var(--ink-2); font-weight: 600; }
 .wk-go { font-size: 26px; font-weight: 700; color: var(--blue); }
 .no-anim .wk-body > *, .no-anim .wk-chip, .no-anim .wk-day.on span, .no-anim .wk-home { animation: none; }
+/* ---------- Histoire du jour (Sardi) ---------- */
+.story-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--blue-deep);
+  transition: transform 110ms var(--ease), box-shadow 110ms var(--ease);
+}
+.story-card:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--blue-deep);
+}
+.story-card b {
+  display: block;
+  font-size: 19px;
+}
+.story-card .small {
+  opacity: 0.92;
+  font-weight: 600;
+}
+.story-card.read {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--line);
+}
+.story-card-sardi {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.story-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+.story-head h1 {
+  margin: 0;
+  line-height: 1.1;
+}
+.story-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.story-controls .btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.story-slow {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.story-slow.on {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+.story-text {
+  font-size: 20px;
+  line-height: 1.75;
+  padding: 18px 18px;
+}
+.story-s {
+  border-radius: 6px;
+  transition: background-color 200ms var(--ease);
+}
+.story-s.on {
+  background: var(--sun-soft);
+  box-shadow: 0 0 0 3px var(--sun-soft);
+}
+.story-text .gw.new-word {
+  border-bottom: 2px dotted var(--coral);
+}
+.story-legend {
+  margin: 10px 4px 0;
+}
+.story-words {
+  display: grid;
+  gap: 8px;
+}
+.story-words .row {
+  gap: 12px;
+  align-items: baseline;
+}
+.story-words .muted {
+  text-align: right;
+}
+.story-old {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+/* Oreille portugaise : ce qu'on entend vraiment (« semana » → « s'mana »). */
+.ear-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+.ear-choices .choice { min-height: 56px; font-size: 20px; font-weight: 700; justify-content: center; text-align: center; }
+.ear-heard { font-weight: 800; color: var(--blue); letter-spacing: 0.02em; }
+.ear-heard.big { font-size: 34px; padding: 18px 0 8px; text-align: center; }
+.ear-reveal { margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; animation: pop-in 0.25s ease-out both; }
+.ear-sentence { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 18px; line-height: 1.4; }
+.ear-mark { background: var(--sun); color: var(--sun-ink); border-radius: 6px; padding: 0 4px; font-weight: 700; }
+.ear-rule-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 20px; }
+.ear-rule-row .ear-heard { font-size: 20px; }
+.ear-arrow { color: var(--ink-2); }
+.ear-rule { font-size: 15px; }
+.ear-choices.done .choice { min-height: 46px; font-size: 18px; }
+.ear .ear-reveal { margin-top: 4px; }

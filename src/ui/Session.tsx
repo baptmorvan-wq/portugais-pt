@@ -30,6 +30,7 @@ import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
 import { LessonConjRound, lessonConjDue } from './VerbsScreen'
 import { recordVerbAnswer } from './slips'
 import { Flash, flashPoints, type FlashScore } from './Flash'
+import { Ear } from './Ear'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
 import { recorderSupported } from '../platform/recorder'
@@ -399,6 +400,8 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             const e = state.extras![step.index]
             return e.kind === 'verb' ? (
               <VerbQuestion item={e.item} isNew={e.isNew} onDone={(a) => void onVerbDone(step.index, e, a)} />
+            ) : e.kind === 'ear' ? (
+              <Ear qs={e.qs} onDone={(sc) => onFlashDone(step.index, sc)} />
             ) : (
               <Flash next={nextFlash(step.index, e.qs)} onDone={(sc) => onFlashDone(step.index, sc)} />
             )

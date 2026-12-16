@@ -1,0 +1,413 @@
+{
+ "rules": {
+  "E": "e sans accent : avalé",
+  "O": "o sans accent : « ou »",
+  "S": "s ou z en fin de syllabe : « ch »",
+  "SJ": "s devant b, d, g, l, m, n, v : « j »",
+  "EI": "ei se dit « aï »",
+  "EM": "em en fin de mot : « aïn »",
+  "Z": "s devant une voyelle : « z », les mots se collent"
+ },
+ "words": [
+  {
+   "pt": "semana",
+   "heard": "s'mana",
+   "rule": "E"
+  },
+  {
+   "pt": "telemóvel",
+   "heard": "tl'móvèl",
+   "rule": "E"
+  },
+  {
+   "pt": "depois",
+   "heard": "d'poïch",
+   "rule": "E"
+  },
+  {
+   "pt": "pequeno",
+   "heard": "p'kénou",
+   "rule": "E"
+  },
+  {
+   "pt": "desculpa",
+   "heard": "d'chkoulpa",
+   "rule": "E"
+  },
+  {
+   "pt": "desculpe",
+   "heard": "d'chkoulp'",
+   "rule": "E"
+  },
+  {
+   "pt": "hoje",
+   "heard": "ôj'",
+   "rule": "E"
+  },
+  {
+   "pt": "noite",
+   "heard": "noït'",
+   "rule": "E"
+  },
+  {
+   "pt": "tarde",
+   "heard": "tard'",
+   "rule": "E"
+  },
+  {
+   "pt": "sete",
+   "heard": "sèt'",
+   "rule": "E"
+  },
+  {
+   "pt": "doente",
+   "heard": "douènt'",
+   "rule": "E"
+  },
+  {
+   "pt": "preciso",
+   "heard": "pr'sizou",
+   "rule": "E"
+  },
+  {
+   "pt": "precisas",
+   "heard": "pr'sizach",
+   "rule": "E"
+  },
+  {
+   "pt": "percebi",
+   "heard": "p'rs'bi",
+   "rule": "E"
+  },
+  {
+   "pt": "bilhete",
+   "heard": "bilhét'",
+   "rule": "E"
+  },
+  {
+   "pt": "depende",
+   "heard": "d'pènd'",
+   "rule": "E"
+  },
+  {
+   "pt": "devagar",
+   "heard": "d'vagar",
+   "rule": "E"
+  },
+  {
+   "pt": "chegar",
+   "heard": "ch'gar",
+   "rule": "E"
+  },
+  {
+   "pt": "melhor",
+   "heard": "m'lhór",
+   "rule": "E"
+  },
+  {
+   "pt": "vinte",
+   "heard": "vint'",
+   "rule": "E"
+  },
+  {
+   "pt": "filme",
+   "heard": "film'",
+   "rule": "E"
+  },
+  {
+   "pt": "exame",
+   "heard": "izam'",
+   "rule": "E"
+  },
+  {
+   "pt": "telefone",
+   "heard": "tl'fón'",
+   "rule": "E"
+  },
+  {
+   "pt": "cidade",
+   "heard": "sidad'",
+   "rule": "E"
+  },
+  {
+   "pt": "reunião",
+   "heard": "riounyãou",
+   "rule": "E"
+  },
+  {
+   "pt": "repetir",
+   "heard": "r'p'tir",
+   "rule": "E"
+  },
+  {
+   "pt": "obrigado",
+   "heard": "obrigadou",
+   "rule": "O"
+  },
+  {
+   "pt": "português",
+   "heard": "pourtouguéch",
+   "rule": "O"
+  },
+  {
+   "pt": "Portugal",
+   "heard": "pourtougal",
+   "rule": "O"
+  },
+  {
+   "pt": "comer",
+   "heard": "coumér",
+   "rule": "O"
+  },
+  {
+   "pt": "dormir",
+   "heard": "dourmir",
+   "rule": "O"
+  },
+  {
+   "pt": "bocado",
+   "heard": "boucadou",
+   "rule": "O"
+  },
+  {
+   "pt": "domingo",
+   "heard": "doumingou",
+   "rule": "O"
+  },
+  {
+   "pt": "cedo",
+   "heard": "sédou",
+   "rule": "O"
+  },
+  {
+   "pt": "contigo",
+   "heard": "contigou",
+   "rule": "O"
+  },
+  {
+   "pt": "almoço",
+   "heard": "almôssou",
+   "rule": "O"
+  },
+  {
+   "pt": "comboio",
+   "heard": "combóiou",
+   "rule": "O"
+  },
+  {
+   "pt": "jogo",
+   "heard": "jôgou",
+   "rule": "O"
+  },
+  {
+   "pt": "novo",
+   "heard": "nôvou",
+   "rule": "O"
+  },
+  {
+   "pt": "trabalho",
+   "heard": "trabalhou",
+   "rule": "O"
+  },
+  {
+   "pt": "futebol",
+   "heard": "fout'ból",
+   "rule": "E"
+  },
+  {
+   "pt": "mais",
+   "heard": "maïch",
+   "rule": "S"
+  },
+  {
+   "pt": "três",
+   "heard": "trêch",
+   "rule": "S"
+  },
+  {
+   "pt": "dez",
+   "heard": "dèch",
+   "rule": "S"
+  },
+  {
+   "pt": "vez",
+   "heard": "vèch",
+   "rule": "S"
+  },
+  {
+   "pt": "estás",
+   "heard": "chtach",
+   "rule": "S"
+  },
+  {
+   "pt": "está",
+   "heard": "chtá",
+   "rule": "S"
+  },
+  {
+   "pt": "estou",
+   "heard": "chtô",
+   "rule": "S"
+  },
+  {
+   "pt": "isto",
+   "heard": "ichtou",
+   "rule": "S"
+  },
+  {
+   "pt": "estação",
+   "heard": "chtassãou",
+   "rule": "S"
+  },
+  {
+   "pt": "férias",
+   "heard": "fériach",
+   "rule": "S"
+  },
+  {
+   "pt": "horas",
+   "heard": "órach",
+   "rule": "S"
+  },
+  {
+   "pt": "anos",
+   "heard": "anouch",
+   "rule": "S"
+  },
+  {
+   "pt": "euros",
+   "heard": "éourouch",
+   "rule": "S"
+  },
+  {
+   "pt": "chaves",
+   "heard": "chav'ch",
+   "rule": "S"
+  },
+  {
+   "pt": "festa",
+   "heard": "fèchta",
+   "rule": "S"
+  },
+  {
+   "pt": "gosto",
+   "heard": "góchtou",
+   "rule": "S"
+  },
+  {
+   "pt": "mesmo",
+   "heard": "méjmou",
+   "rule": "SJ"
+  },
+  {
+   "pt": "Lisboa",
+   "heard": "lijbôa",
+   "rule": "SJ"
+  },
+  {
+   "pt": "peixe",
+   "heard": "païch'",
+   "rule": "EI"
+  },
+  {
+   "pt": "queijo",
+   "heard": "kaïjou",
+   "rule": "EI"
+  },
+  {
+   "pt": "cadeira",
+   "heard": "kadaïra",
+   "rule": "EI"
+  },
+  {
+   "pt": "primeira",
+   "heard": "primaïra",
+   "rule": "EI"
+  },
+  {
+   "pt": "deixei",
+   "heard": "daïchaï",
+   "rule": "EI"
+  },
+  {
+   "pt": "fiquei",
+   "heard": "fikaï",
+   "rule": "EI"
+  },
+  {
+   "pt": "comprei",
+   "heard": "compraï",
+   "rule": "EI"
+  },
+  {
+   "pt": "dinheiro",
+   "heard": "dinhaïrou",
+   "rule": "EI"
+  },
+  {
+   "pt": "sei",
+   "heard": "saï",
+   "rule": "EI"
+  },
+  {
+   "pt": "bem",
+   "heard": "baïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "tem",
+   "heard": "taïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "também",
+   "heard": "tambaïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "sem",
+   "heard": "saïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "alguém",
+   "heard": "algaïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "vem",
+   "heard": "vaïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "mensagem",
+   "heard": "mènsajaïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "ninguém",
+   "heard": "ningaïn",
+   "rule": "EM"
+  },
+  {
+   "pt": "as aulas",
+   "heard": "azaoulach",
+   "rule": "Z"
+  },
+  {
+   "pt": "às oito",
+   "heard": "azoïtou",
+   "rule": "Z"
+  },
+  {
+   "pt": "dois anos",
+   "heard": "doïzanouch",
+   "rule": "Z"
+  },
+  {
+   "pt": "três anos",
+   "heard": "trêzanouch",
+   "rule": "Z"
+  }
+ ]
+}
