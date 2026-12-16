@@ -5,6 +5,28 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
   const done = page.getByRole('heading', { name: /terminées|terminée/ })
   if (await done.isVisible().catch(() => false)) return 'done'
 
+  // Manche de conjugaison de fin de leçon (première leçon du jour) : on répond juste.
+  // Tout est cherché dans la manche elle-même : l'écran de fin peut la remplacer à tout moment.
+  const round = page.locator('.page', { has: page.locator('.ex-label', { hasText: 'Manche de conjugaison' }) })
+  if (await round.isVisible().catch(() => false)) {
+    const cont = round.getByRole('button', { name: 'Continuer', exact: true })
+    if (await cont.isVisible().catch(() => false)) {
+      await cont.click({ timeout: 2000 }).catch(() => undefined)
+      return 'conj'
+    }
+    const typed = round.locator('input[aria-label="Le verbe conjugué"][data-answer]')
+    if (await typed.isVisible().catch(() => false)) {
+      await typed.fill((await typed.getAttribute('data-answer'))!, { timeout: 2000 }).catch(() => undefined)
+      await round.getByRole('button', { name: 'Vérifier' }).click({ timeout: 2000 }).catch(() => undefined)
+      return 'conj'
+    }
+    const reveal = round.getByRole('button', { name: 'Voir la réponse' })
+    if (await reveal.isVisible().catch(() => false)) await reveal.click({ timeout: 2000 }).catch(() => undefined)
+    await round.locator('[data-correct="true"]').first().click({ timeout: 2000 }).catch(() => undefined)
+    await page.waitForTimeout(100)
+    return 'conj'
+  }
+
   // Tri « Je connais déjà » : par défaut, on ne connaît aucun des prochains mots.
   const triage = page.getByRole('button', { name: 'Je ne les connais pas, on continue' })
   if (await triage.isVisible().catch(() => false)) {
