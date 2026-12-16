@@ -2,6 +2,7 @@
 // répond à voix haute. Le micro écoute la réponse et vérifie la forme du verbe.
 // La question est posée tout de suite (pas d'exemple avant), en une minute au plus.
 // « Je ne comprends pas la question » : traduction tout de suite, Sardi explique, puis aide si on bloque.
+// « Je ne sais pas le conjuguer » : la réponse et la conjugaison tout de suite, puis on la dit (compte raté).
 // Sans micro (« Je ne peux pas parler ») : on choisit la forme dans la réponse écrite.
 // Sans son (« Je ne peux pas écouter ») : la question est écrite.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -90,6 +91,8 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
   const [showQ, setShowQ] = useState(noAudio)
   /** Aide demandée : 1 = question traduite, 2 = début de la réponse, 3 = conjugaison montrée. */
   const [help, setHelp] = useState<0 | 1 | 2 | 3>(0)
+  /** La traduction de la question a été demandée (« Je ne comprends pas la question »). */
+  const [asked, setAsked] = useState(false)
   /** Explication de Sardi (en direct), ou null si Sardi n'est pas joignable. */
   const [sardi, setSardi] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
@@ -167,6 +170,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
 
   const notUnderstood = () => {
     setShowQ(true)
+    setAsked(true)
     moreHelp(1)
     const key = getAiKey()
     if (!key || isOffline()) return
@@ -334,20 +338,27 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
         </button>
       )}
       {!revealed && help === 0 && (
-        <button className="btn ghost small" onClick={notUnderstood}>
-          Je ne comprends pas la question
-        </button>
+        <div className="vq-help-btns">
+          <button className="btn ghost small" onClick={notUnderstood}>
+            Je ne comprends pas la question
+          </button>
+          {mode !== 'choice' && (
+            <button className="btn ghost small" onClick={() => (setShowQ(true), moreHelp(3))}>
+              Je ne sais pas le conjuguer
+            </button>
+          )}
+        </div>
       )}
       {!revealed && help > 0 && (
         <div className="vq-help" role="status">
-          <div className="vq-help-fr">{ph.qf ? <QaLine text={ph.qf} lang="fr" /> : questionFr(ph.cue, ph.gloss)}</div>
-          {sardi !== null && (
+          {asked && <div className="vq-help-fr">{ph.qf ? <QaLine text={ph.qf} lang="fr" /> : questionFr(ph.cue, ph.gloss)}</div>}
+          {asked && sardi !== null && (
             <div className="vq-help-sardi">
               <Sardi size={34} mood={sardi ? 'idle' : 'think'} />
               <div className="small">{sardi ? <Rich text={sardi} /> : 'Sardi traduit…'}</div>
             </div>
           )}
-          {help >= 2 && (
+          {help === 2 && (
             <div className="vq-help-start">
               <div lang="pt-PT" className="vq-help-gap">
                 {before}
@@ -359,7 +370,32 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
               </div>
             </div>
           )}
-          {help >= 3 && <MiniRow v={v} tense={item.tense} person={item.person} />}
+          {help >= 3 && (
+            <div className="vq-conj">
+              <div className="small muted">
+                {item.inf} · {shortTense(item.tense)}
+              </div>
+              <MiniRow v={v} tense={item.tense} person={item.person} />
+              {rule && (
+                <div className="small muted why-rule">
+                  <b>{rule.name}</b> : {rule.rule}
+                </div>
+              )}
+              <div className="vq-conj-answer row" lang="pt-PT">
+                {ph.ac ? (
+                  <QaLine text={ph.ac} lang="pt-PT" />
+                ) : (
+                  <span>
+                    {before}
+                    <b className="vq-form">{ph.ans}</b>
+                    {after}
+                  </span>
+                )}
+                {!noAudio && <AudioButton text={ph.a!} />}
+              </div>
+              {mode === 'mic' && <div className="small">À toi : dis la phrase au micro.</div>}
+            </div>
+          )}
           {help < 3 && (
             <button className="btn ghost small" onClick={() => moreHelp(help === 1 ? 2 : 3)}>
               {help === 1 ? 'Aide-moi à répondre' : 'Voir la conjugaison'}

@@ -187,6 +187,18 @@ test('question posée tout de suite ; « Je ne comprends pas la question » : tr
   await expect(page.getByRole('button', { name: 'Répondre au micro' })).toBeVisible()
 })
 
+test('« Je ne sais pas le conjuguer » : la conjugaison et la phrase réponse tout de suite, puis on la dit', async ({ page }) => {
+  await openQuestion(page)
+  await page.getByRole('button', { name: 'Je ne sais pas le conjuguer' }).click()
+  // Pas de traduction imposée : on a compris la question, c'est le verbe qui manque.
+  await expect(page.locator('.vq-help-fr')).toHaveCount(0)
+  await expect(page.locator('.vq-conj .mini-row .cell.target')).toBeVisible()
+  await expect(page.locator('.vq-conj-answer')).toContainText(/\S/)
+  await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Répondre au micro' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/je-ne-sais-pas-conjuguer.png' })
+})
+
 test('une minute au plus : la réponse s’affiche, mais jamais pendant qu’on parle', async ({ page }) => {
   await page.clock.install()
   await openQuestion(page)
