@@ -25,7 +25,7 @@ describe('verbes dans la leçon du jour', () => {
     expect(item.phrase?.a).toContain(item.phrase!.ans)
   })
 
-  it('les formes à revoir passent d’abord, jamais plus de 2 questions, sur des verbes différents', () => {
+  it('les formes à revoir passent d’abord, jamais plus de LESSON_VERBS questions, sur des verbes différents', () => {
     const now = new Date('2026-12-07T10:00:00Z')
     const past = new Date('2026-11-20T10:00:00Z')
     const cards = new Map<string, CardRecord>()

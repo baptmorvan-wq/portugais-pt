@@ -15,8 +15,8 @@ export const I = 'Imparfait'
 export const FP = 'Futur proche (ir + infinitif)'
 export const EC = 'En cours (estar a + infinitif)'
 
-/** Questions de verbes par leçon (au plus). */
-export const LESSON_VERBS = 2
+/** Questions de verbes par leçon (au plus). 2 → 1 le 16/12 pour raccourcir les leçons. */
+export const LESSON_VERBS = 1
 /** Formes nouvelles par leçon (au plus) : une forme jamais vue est d'abord montrée. */
 export const LESSON_NEW_VERBS = 1
 
@@ -95,7 +95,8 @@ export function lessonVerbItems(data: VerbData, known: string[], cards: Map<stri
     })
     .sort((a, b) => new Date(cards.get(a)!.fsrs.due).getTime() - new Date(cards.get(b)!.fsrs.due).getTime())
   for (const id of due) {
-    if (out.length >= LESSON_VERBS - (hasNew() ? LESSON_NEW_VERBS : 0)) break
+    // Au moins une forme à revoir quand il y en a : une révision en retard passe avant une forme nouvelle.
+    if (out.length >= Math.max(1, LESSON_VERBS - (hasNew() ? LESSON_NEW_VERBS : 0))) break
     take(byCard.get(id)!, false)
   }
   // 2. Une forme nouvelle : un verbe appris au hasard, sa première forme clé pas encore vue.

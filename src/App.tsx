@@ -33,7 +33,7 @@ type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
 
 /** Phrases de l'écoute éclair glissée dans une leçon (la partie complète est dans l'onglet Verbes). */
-const FLASH_IN_LESSON = 4
+const FLASH_IN_LESSON = 3
 
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)

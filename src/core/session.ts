@@ -131,11 +131,15 @@ export function createPracticeSession(ids: string[], now = Date.now(), hard: Set
 }
 
 export const LESSON_NEW = 3
-/** Le soir, un nouveau mot de plus : la nuit qui suit l'installe, et on le retrouve au réveil. */
-export const LESSON_NEW_EVENING = 4
+/**
+ * Le soir, autant de nouveaux mots que le jour : il y en avait un de plus (la nuit qui suit l'installe),
+ * retiré le 16/12 pour raccourcir les leçons. Remonter cette valeur pour remettre le bonus du soir.
+ */
+export const LESSON_NEW_EVENING = 3
 export const EVENING_HOUR = 18
-export const LESSON_REVIEWS = 8
-export const LESSON_MIN_OLD = 7
+/** Leçons raccourcies le 16/12 (8 → 5 révisions, 7 → 5 anciens mots au minimum). */
+export const LESSON_REVIEWS = 5
+export const LESSON_MIN_OLD = 5
 /** Mots appris dans les dernières heures repris à chaud dans une leçon. */
 export const LESSON_HOT = 3
 
@@ -156,7 +160,7 @@ export interface LessonParts {
 export const TRIAGE_SIZE = 8
 
 /**
- * Leçon : les mots à réviser (au plus 8), les mots de la veille d'abord (rappel au réveil),
+ * Leçon : les mots à réviser (au plus 5), les mots de la veille d'abord (rappel au réveil),
  * puis les mots appris dans les dernières heures (à chaud), complétés par des mots déjà
  * appris à retravailler, et quelques nouveaux mots (ceux commencés et pas validés en premier).
  */
