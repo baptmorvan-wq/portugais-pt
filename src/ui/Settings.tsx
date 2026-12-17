@@ -19,6 +19,7 @@ import { dismissRestore } from '../data/autoBackup'
 import { lastStartups, swBuild } from '../platform/startup'
 import { savedTheme } from '../platform/theme'
 import { notifPermission, notifPrefs, notifSupported, resyncNotifications, sendSample, type NotifPermission } from '../platform/notify'
+import { TutorialSettings } from './Tutorial'
 import { LESSON_TIMES, WORDS_PER_DAY_CHOICES, type NotifPrefs } from '../core/notifications'
 
 /** Durée des dernières ouvertures (pour vérifier sur le téléphone que l'app s'ouvre vite). */
@@ -390,6 +391,8 @@ export function SettingsScreen() {
         <TutorKeySetting />
         <ShareQuestionsSetting />
       </div>
+
+      <TutorialSettings />
 
       <h2>Mes données</h2>
       <div className="card stack">

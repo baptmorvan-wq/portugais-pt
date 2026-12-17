@@ -159,7 +159,7 @@ export function VerbsScreen({ onFiches }: { onFiches?: () => void } = {}) {
     <div className="page">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ margin: 0 }}>Conjugaison</h1>
-        <button className="btn ghost small" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
+        <button className="btn ghost small" data-tuto="conj-mode" onClick={switchMode} aria-label={mode === 'oral' ? 'Répondre en écrivant' : 'Répondre à voix haute'}>
           {mode === 'oral' ? <><Drawn name="speak" className="ic" />à voix haute</> : <><Drawn name="keyboard" className="ic" />à l’écrit</>}
         </button>
       </div>
