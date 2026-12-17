@@ -155,6 +155,11 @@ from histoires_build import build as build_stories
 stories, story_texts, story_missing, _ = build_stories(items + forms, verbs, gloss)
 assert not story_missing, 'Mots nouveaux des histoires sans traduction (ajouter dans glossaire.txt) : ' + ', '.join(sorted({t for _, t in story_missing}))
 dump('histoires.json', {'stories': stories})
+# Index des formes → mots du catalogue, pour mesurer la couverture d'un texte dans l'app (histoires
+# générées par Sardi, extrait collé dans « Écoute dehors ») avec les mêmes règles que les histoires.
+from histoires_build import index as story_index, FREE as STORY_FREE, TRANSPARENT as STORY_TRANSPARENT, ALIAS as STORY_ALIAS
+_single, _multi = story_index(items + forms, verbs)
+dump('lemmes.json', {'single': _single, 'multi': _multi, 'free': sorted(STORY_FREE), 'transparent': sorted(STORY_TRANSPARENT), 'alias': STORY_ALIAS})
 dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json', 'stories': 'histoires.json'})
 
 # Oreille portugaise : ce qu'on entend vraiment (voyelles avalées, « ch »…). Données embarquées

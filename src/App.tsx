@@ -34,6 +34,7 @@ import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
 import { StoryReader } from './ui/Story'
+import { Outside } from './ui/Outside'
 import type { Story } from './core/stories'
 import { TutorialLayer, onTutorialNav } from './ui/Tutorial'
 
@@ -64,6 +65,7 @@ export default function App() {
   }
   const [dialogue, setDialogue] = useState<Dialogue | null>(null)
   const [story, setStory] = useState<Story | null>(null)
+  const [outside, setOutside] = useState(false)
   const [homeKey, setHomeKey] = useState(0)
   const [wordsHard, setWordsHard] = useState(false)
   const [showProgress, setShowProgress] = useState(false)
@@ -244,6 +246,8 @@ export default function App() {
           />
         ) : dialogue ? (
           <DialoguePlayer dialogue={dialogue} onBack={() => setDialogue(null)} />
+        ) : outside ? (
+          <Outside onBack={() => setOutside(false)} />
         ) : story ? (
           <StoryReader
             key={story.id}
@@ -304,6 +308,10 @@ export default function App() {
                     window.scrollTo(0, 0)
                   }}
                   onStory={setStory}
+                  onOutside={() => {
+                    setOutside(true)
+                    window.scrollTo(0, 0)
+                  }}
                 />
               )}
               {!showFiches && tab === 'words' && (

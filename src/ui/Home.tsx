@@ -32,9 +32,10 @@ interface Props {
   onFiches?: () => void
   onWeekly?: () => void
   onStory?: (s: Story) => void
+  onOutside?: () => void
 }
 
-export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory, onOutside }: Props) {
   const ficheCount = useFicheCount()
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
@@ -152,7 +153,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       </div>
 
       <ReinstallCard />
-      {onStory && <StoryCard onOpen={onStory} />}
+      {onStory && <StoryCard onOpen={onStory} onOutside={onOutside} />}
 
       {!backupHidden && backupDue(stats.learned) && (
         <div className="card backup-card row spread" style={{ gap: 10, flexWrap: 'wrap' }}>
