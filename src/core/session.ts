@@ -5,6 +5,7 @@
 import type { DrillItem } from './verbDrill'
 import type { FlashQ } from './lessonVerbs'
 import type { EarQ } from './ear'
+import type { ListenQ, SprintQ } from './strand'
 
 export type SessionMode = 'review' | 'learn'
 
@@ -13,6 +14,10 @@ export type LessonExtra =
   | { kind: 'verb'; item: DrillItem; isNew: boolean; at: number; done: boolean }
   | { kind: 'flash'; qs: FlashQ[]; at: number; done: boolean }
   | { kind: 'ear'; qs: EarQ[]; at: number; done: boolean }
+  /** Volet du jour (core/strand.ts) : écouter trois phrases d'une histoire et en choisir le sens. */
+  | { kind: 'listen'; qs: ListenQ[]; title: string; storyId: string; at: number; done: boolean }
+  /** Volet du jour : sprint chronométré sur des mots solides (fluidité). */
+  | { kind: 'sprint'; qs: SprintQ[]; at: number; done: boolean }
 
 export interface SItem {
   id: string
@@ -359,12 +364,20 @@ export function markExtraDone(s: SessionState, index: number): SessionState {
 }
 
 /** Ajoute les verbes à une leçon, répartis entre les mots (le premier après quelques mots). */
-export function withExtras(s: SessionState, verbs: { item: DrillItem; isNew: boolean }[], flash: FlashQ[] | null, ear: EarQ[] | null = null): SessionState {
+export function withExtras(
+  s: SessionState,
+  verbs: { item: DrillItem; isNew: boolean }[],
+  flash: FlashQ[] | null,
+  ear: EarQ[] | null = null,
+  block: { listen?: { qs: ListenQ[]; title: string; storyId: string }; sprint?: SprintQ[] } = {},
+): SessionState {
   const extras: LessonExtra[] = []
   const span = Math.max(6, s.items.length + s.pending.length * 3)
   verbs.forEach((v, k) => extras.push({ kind: 'verb', item: v.item, isNew: v.isNew, at: 2 + Math.round(((k + 0.5) * span) / (verbs.length + 1)), done: false }))
   if (flash?.length) extras.push({ kind: 'flash', qs: flash, at: Math.round(span * 0.6) + 1, done: false })
   if (ear?.length) extras.push({ kind: 'ear', qs: ear, at: Math.round(span * 0.6) + 1, done: false })
+  if (block.listen?.qs.length) extras.push({ kind: 'listen', ...block.listen, at: Math.round(span * 0.6) + 1, done: false })
+  if (block.sprint?.length) extras.push({ kind: 'sprint', qs: block.sprint, at: Math.round(span * 0.6) + 1, done: false })
   extras.sort((a, b) => a.at - b.at)
   for (let k = 1; k < extras.length; k++) if (extras[k].at - extras[k - 1].at < 3) extras[k] = { ...extras[k], at: extras[k - 1].at + 3 }
   return extras.length ? { ...s, extras } : s

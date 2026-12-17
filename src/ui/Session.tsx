@@ -30,6 +30,8 @@ import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
 import { LessonConjRound, lessonConjDue } from './VerbsScreen'
 import { recordVerbAnswer } from './slips'
 import { Flash, flashPoints, type FlashScore } from './Flash'
+import { Listen } from './Listen'
+import { Sprint } from './Sprint'
 import { Ear } from './Ear'
 import { db } from '../data/db'
 import { sttSupported } from '../platform/stt'
@@ -328,6 +330,14 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     setXp((x) => x + pts)
     setState((s) => markExtraDone(s, index))
   }
+  // Sprint de mots solides : de la fluidité, pas un test de mémoire. Il ne compte pas dans le taux de
+  // réussite du jour ; 2 pastéis par mot reconnu (on en reconnaît beaucoup en 40 secondes).
+  const onSprintDone = (index: number, sc: FlashScore) => {
+    const pts = sc.ok * 2
+    stats.current.xp += pts
+    setXp((x) => x + pts)
+    setState((s) => markExtraDone(s, index))
+  }
   const flashAt = useRef<{ index: number; k: number }>({ index: -1, k: 0 })
   const nextFlash = (index: number, qs: FlashQ[]) => () => {
     if (flashAt.current.index !== index) flashAt.current = { index, k: 0 }
@@ -409,6 +419,10 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
               <VerbQuestion item={e.item} isNew={e.isNew} onDone={(a) => void onVerbDone(step.index, e, a)} />
             ) : e.kind === 'ear' ? (
               <Ear qs={e.qs} onDone={(sc) => onFlashDone(step.index, sc)} />
+            ) : e.kind === 'listen' ? (
+              <Listen qs={e.qs} title={e.title} onDone={(sc) => onFlashDone(step.index, sc)} />
+            ) : e.kind === 'sprint' ? (
+              <Sprint qs={e.qs} onDone={(sc) => onSprintDone(step.index, sc)} />
             ) : (
               <Flash next={nextFlash(step.index, e.qs)} onDone={(sc) => onFlashDone(step.index, sc)} />
             )

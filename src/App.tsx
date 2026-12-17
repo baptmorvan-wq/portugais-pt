@@ -8,6 +8,8 @@ import { flashQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
 import { EAR_IN_LESSON, earQuestions } from './core/ear'
 import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
+import { listenBlock, pickStrand, sprintQuestions, type ListenBlock, type SprintQ, type Strand } from './core/strand'
+import { knownFn, loadStories, todayStory } from './data/stories'
 import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
 import { setAudioFiles, setPiperFiles, setSlowFiles } from './platform/tts'
@@ -40,6 +42,8 @@ const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs:
 
 /** Phrases de l'écoute éclair glissée dans une leçon (la partie complète est dans l'onglet Verbes). */
 const FLASH_IN_LESSON = 3
+/** Tour du volet du jour (core/strand.ts) : avance d'un cran à chaque leçon. */
+const STRAND_TURN = 'fala.strandTurn'
 
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -181,10 +185,28 @@ export default function App() {
     const data = verbData()
     const known = knownVerbs(catalog.items, cards, data, verbOf)
     const rng = mulberry32(s.createdAt & 0xffffffff)
-    // Une leçon sur deux : écoute éclair (verbes) ; sinon, l'oreille portugaise (sons du pt-PT).
-    const flash = known.length >= 2 && rng() < 0.5 ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
-    const ear = flash ? null : earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
-    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash, ear)
+    // Volet du jour (core/strand.ts) : un bloc court par leçon, à tour de rôle — écouter une
+    // histoire, l'oreille portugaise, un sprint de mots solides, l'écoute éclair des verbes.
+    const ear = earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
+    const sprint = sprintQuestions(catalog.items, cards, rng)
+    let listen: ListenBlock | null = null
+    try {
+      const stories = await loadStories()
+      const isKnown = knownFn(cards, catalog)
+      const today = await todayStory(stories, isKnown).catch(() => null)
+      listen = listenBlock(stories, isKnown, rng, today?.id)
+    } catch {
+      // Hors ligne sans histoires en cache : le volet passe son tour.
+    }
+    const ready: Record<Strand, boolean> = { ecoute: !!listen, oreille: ear.length > 0, sprint: !!sprint, eclair: known.length >= 2 }
+    const turn = Number(localStorage.getItem(STRAND_TURN) ?? '0') || 0
+    const strand = pickStrand(turn, (x) => ready[x])
+    localStorage.setItem(STRAND_TURN, String(turn + 1))
+    const flash = strand === 'eclair' ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
+    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash, strand === 'oreille' ? ear : null, {
+      ...(strand === 'ecoute' && listen ? { listen } : {}),
+      ...(strand === 'sprint' && sprint ? { sprint: sprint as SprintQ[] } : {}),
+    })
     await saveSession(s)
     setSession(s)
   }

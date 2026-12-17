@@ -3139,3 +3139,13 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .tuto-bubble, .tuto-sardi.talking, .tuto-do, .tuto-hole.tap::after { animation: none; }
 }
+
+/* Volet du jour : écouter une histoire, sprint de mots (core/strand.ts) */
+.listen-choices .choice { font-size: 17px; font-weight: 600; line-height: 1.3; padding: 12px 14px; }
+.listen-choices.done .choice { font-size: 16px; }
+.sprint-word { font-size: 34px; font-weight: 800; text-align: center; margin: 18px 0 10px; animation: sprint-pop 0.18s ease-out; }
+.sprint-choices .choice { min-height: 64px; font-size: 19px; }
+.sprint-ready { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 32px 0 8px; }
+.sprint-clock { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
+@keyframes sprint-pop { from { transform: scale(0.9); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+.no-anim .sprint-word { animation: none; }
