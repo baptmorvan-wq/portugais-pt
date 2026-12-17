@@ -214,7 +214,7 @@ export function TutorialLayer() {
       )}
       <div key={stepKey} className="tuto-bubble" style={pos} role="dialog" aria-label="Sardi te guide" aria-live="polite">
         <span className={`tuto-sardi${talking ? ' talking' : ''}`}>
-          <Sardi size={68} />
+          <Sardi size={68} talk={talking} />
         </span>
         <div className="tuto-card" onClick={() => setShown(step.text.length)}>
           <p>

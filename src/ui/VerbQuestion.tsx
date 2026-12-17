@@ -358,7 +358,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
           {asked && <div className="vq-help-fr">{ph.qf ? <QaLine text={ph.qf} lang="fr" /> : questionFr(ph.cue, ph.gloss)}</div>}
           {asked && sardi !== null && (
             <div className="vq-help-sardi">
-              <Sardi size={34} mood={sardi ? 'idle' : 'think'} />
+              <Sardi size={34} mood={sardi ? 'idle' : 'think'} says={sardi} />
               <div className="small">{sardi ? <Rich text={sardi} /> : 'Sardi traduit…'}</div>
             </div>
           )}

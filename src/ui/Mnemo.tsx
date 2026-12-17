@@ -46,7 +46,7 @@ export function MnemoTip({ item }: { item: Item }) {
   if (state === 'none') return null
   return (
     <div className="mnemo" aria-live="polite">
-      <Sardi size={34} mood={state === 'load' ? 'think' : 'idle'} bubbles={false} />
+      <Sardi size={34} mood={state === 'load' ? 'think' : 'idle'} bubbles={false} says={state === 'ready' ? text : null} />
       <div className="mnemo-body">
         {state === 'load' ? (
           <span className="small muted">Sardi cherche une astuce…</span>

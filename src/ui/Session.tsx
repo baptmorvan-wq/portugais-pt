@@ -39,10 +39,12 @@ import { haptic, sfx } from '../platform/feedback'
 import { useApp } from './context'
 import { ChoiceExercise, chosenItem, FeedbackSheet, IntroCard, itemContext, MatchExercise, OrderExercise, SayExercise, SpeakExercise, TypeExercise, type Result } from './Exercises'
 import { IconClose } from './icons'
-import { Lottie, preloadAnim } from './Lottie'
+import { preloadAnim } from './Lottie'
 import { AzulejoSeal, CountUp, TileBurst, useMotion } from './Motion'
 import { TutorButton } from './Tutor'
 import { Drawn } from './Drawn'
+import { Flame } from './Flame'
+import { Nata } from './Nata'
 import { StreakCelebration } from './StreakCelebration'
 import { hintLevel, hintPoints } from '../core/hint'
 import { hasPhrase, phraseSlot } from '../core/phrase'
@@ -360,12 +362,12 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
         </span>
         <span className="xp-wrap">
           <span key={xp} className={`xp-chip${xp > 0 ? ' bump' : ''}`} aria-label={`${xp} pastéis de nata`}>
-            <Drawn name="nata" className="ic" />
+            <Nata className="ic" />
             <b>{xp}</b>
           </span>
           {xpFloat && (
             <span key={xpFloat.key} className={`xp-float${xpFloat.pts > 10 ? ' bonus' : ''}`} aria-hidden>
-              +{xpFloat.pts} <Drawn name="nata" className="ic" />
+              +{xpFloat.pts} <Nata className="ic" />
             </span>
           )}
         </span>
@@ -433,7 +435,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       {comboShow && (
         <div key={comboShow.key} className={`combo${comboShow.n >= 10 ? ' big' : ''}`} role="status">
           <span className="combo-fire">
-            <Lottie name="fire" size={34} />
+            <Flame size={34} />
           </span>
           <span className="combo-text">
             <b>{comboShow.n} d’affilée !</b>
@@ -600,7 +602,7 @@ function DoneScreen({
         <div className="done-stats">
           <div className="done-stat sun">
             <div>
-              <Drawn name="nata" className="ic" />
+              <Nata className="ic" />
               Pastéis de nata
             </div>
             <div>

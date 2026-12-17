@@ -5,7 +5,6 @@ import { syncNotifications } from '../platform/notify'
 import { LastChanceBanner, useLastChance } from './LastChance'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
-import { Lottie } from './Lottie'
 import { CountUp } from './Motion'
 import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
@@ -14,6 +13,7 @@ import { RestoreCard } from './AutoBackupUI'
 import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
+import { Flame } from './Flame'
 import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
@@ -85,7 +85,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           </div>
         </div>
         <span className={`streak${lessonsToday > 0 ? ' hot' : ''}`} aria-label={`Série de ${stats.streak} jour(s)${lessonsToday > 0 ? '' : ', leçon du jour à faire'}`}>
-          {lessonsToday > 0 ? <Lottie name="fire" size={26} /> : <Drawn name="flame" size={20} className="off" />}
+          {lessonsToday > 0 ? <Flame size={30} /> : <Flame size={24} off />}
           {stats.streak}
         </span>
       </div>

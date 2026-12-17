@@ -44,6 +44,9 @@ export function Tram3D({ glow }: { glow?: boolean }) {
     return (
       <g key={x}>
         <circle cx={cx} cy={cy} r={3.6} fill="url(#tr-wheel)" stroke="#1b2033" strokeWidth={0.7} />
+        <g className="tram3d-wheel" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+          <path d={`M${cx - 2.6},${cy} L${cx + 2.6},${cy} M${cx},${cy - 2.6} L${cx},${cy + 2.6}`} stroke="#8d94a6" strokeWidth={0.55} strokeLinecap="round" />
+        </g>
         <circle cx={cx} cy={cy} r={1.2} fill="#c9ced8" />
       </g>
     )
@@ -93,6 +96,20 @@ export function Tram3D({ glow }: { glow?: boolean }) {
           <stop offset="0.35" stopColor="rgba(150,215,255,0.8)" />
           <stop offset="1" stopColor="rgba(90,170,255,0)" />
         </radialGradient>
+        <radialGradient id="tr-halo">
+          <stop offset="0" stopColor="rgba(255,246,190,0.95)" />
+          <stop offset="1" stopColor="rgba(255,230,140,0)" />
+        </radialGradient>
+        <linearGradient id="tr-glint" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="rgba(255,255,255,0)" />
+          <stop offset="0.5" stopColor="rgba(255,255,255,0.85)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0)" />
+        </linearGradient>
+        <clipPath id="tr-glass-clip">
+          {tramWindows.map((x) => (
+            <polygon key={x} points={sideRect(x, YB + 2.6, x + 8.2, YW)} />
+          ))}
+        </clipPath>
         <radialGradient id="tr-shadow">
           <stop offset="0" stopColor="rgba(20,24,40,0.38)" />
           <stop offset="1" stopColor="rgba(20,24,40,0)" />
@@ -140,6 +157,10 @@ export function Tram3D({ glow }: { glow?: boolean }) {
           <polygon points={sideRect(x + 0.8, YW - 1.6, x + 3.4, YW - 0.6)} fill="rgba(255,255,255,0.75)" />
         </g>
       ))}
+      {/* Reflet qui glisse sur les vitres */}
+      <g clipPath="url(#tr-glass-clip)">
+        <rect className="tram3d-glint" x={-14} y={0} width={8} height={60} fill="url(#tr-glint)" transform="skewX(-25)" />
+      </g>
       {/* Porte avant */}
       <polygon points={sideRect(58.4, Y0 + 2, 62.6, YW)} fill="url(#tr-glass)" stroke="#6b5a2e" strokeWidth={0.5} />
       <polygon points={sideRect(58.4, Y0 + 2, 62.6, YB)} fill="#e0a400" stroke="#6b5a2e" strokeWidth={0.4} />
@@ -155,6 +176,7 @@ export function Tram3D({ glow }: { glow?: boolean }) {
       <text x={proj(T, [TL, YT - 3.6, 5.6]).split(',')[0]} y={proj(T, [TL, YT - 3.6, 5.6]).split(',')[1]} fontSize="3.6" fontWeight={800} fill="#ffcc33" fontFamily="Fredoka Variable, system-ui, sans-serif">28</text>
       <polygon points={frontRect(0, Y0, TD, Y0 + 1.8)} fill="#2b3042" />
       <circle cx={proj(T, [TL, 10, 7.5]).split(',')[0]} cy={proj(T, [TL, 10, 7.5]).split(',')[1]} r={1.6} fill="#fff6c8" stroke="#6b5a2e" strokeWidth={0.4} className="tram3d-light" />
+      <circle cx={proj(T, [TL, 10, 7.5]).split(',')[0]} cy={proj(T, [TL, 10, 7.5]).split(',')[1]} r={4.2} fill="url(#tr-halo)" className="tram3d-halo" />
       <polygon points={frontRect(0, YB - 0.4, TD, YB + 0.9)} fill="#b07800" />
     </svg>
   )
@@ -268,7 +290,8 @@ export function Station3D({ arrived }: { arrived?: boolean }) {
       <polygon points={poly(G, [[TX + TW, 45.8, TZ], [TX + TW, 45.8, TZ + TW], [TX + TW, 46.8, TZ + TW], [TX + TW, 46.8, TZ]])} fill="#264f94" />
       <circle cx={cx} cy={cy} r={3.6} fill="#fffdf6" stroke="#3a3020" strokeWidth={0.5} />
       <path d={ticks} stroke="#1b2033" strokeWidth={0.45} />
-      <path d={`M${cx},${cy} L${cx},${cy - 2} M${cx},${cy} L${cx + 1.5},${cy + 0.5}`} stroke="#1b2033" strokeWidth={0.5} strokeLinecap="round" />
+      <path d={`M${cx},${cy} L${cx + 1.5},${cy + 0.5}`} stroke="#1b2033" strokeWidth={0.5} strokeLinecap="round" />
+      <path className="station3d-minute" style={{ transformOrigin: `${cx}px ${cy}px` }} d={`M${cx},${cy} L${cx},${cy - 2.4}`} stroke="#1b2033" strokeWidth={0.45} strokeLinecap="round" />
       <circle cx={cx} cy={cy} r={0.35} fill="#1b2033" />
       {/* Corniche */}
       <polygon points={poly(G, [[TX - 0.7, TT, TZ - 0.7], [TX + TW + 0.7, TT, TZ - 0.7], [TX + TW + 0.7, TT + 1.4, TZ - 0.7], [TX - 0.7, TT + 1.4, TZ - 0.7]])} fill="#efe3c8" stroke="#5a4a2c" strokeWidth={0.45} />

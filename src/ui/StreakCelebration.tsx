@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { haptic, sfx } from '../platform/feedback'
 import { useApp } from './context'
-import { Drawn } from './Drawn'
+import { Flame } from './Flame'
 import { useMotion } from './Motion'
 
 /*
@@ -55,8 +55,8 @@ export function StreakCelebration({
           ))}
         </span>
         <span className="su-flame">
-          <Drawn name="flame" size={150} className="off su-off" />
-          <Drawn name="flame" size={150} className="su-on" />
+          <Flame size={150} off className="su-off" />
+          <Flame size={150} className="su-on" />
         </span>
       </div>
       <div className="su-count" aria-hidden>

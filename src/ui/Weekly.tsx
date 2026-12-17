@@ -5,6 +5,7 @@ import { getWeekly, markWeeklySeen, weeklyWaiting } from '../data/repo'
 import { weekLabel, type Weekly } from '../core/weekly'
 import { useApp } from './context'
 import { Drawn } from './Drawn'
+import { Flame } from './Flame'
 import { Sardi } from './Sardi'
 import { useSpeak } from './Audio'
 
@@ -73,7 +74,7 @@ export function WeeklyScreen({ onBack, onPractice, onLesson, onSettings }: Props
           <div className="wk-days" role="img" aria-label={`${w.activeDays} jour${w.activeDays > 1 ? 's' : ''} sur 7 avec une leçon`}>
             {w.days.map((d, i) => (
               <div key={d.day} className={`wk-day${d.active ? ' on' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
-                <span>{d.active ? <Drawn name="flame" size={22} /> : null}</span>
+                <span>{d.active ? <Flame size={22} /> : null}</span>
                 <small>{DAY_LETTERS[i]}</small>
               </div>
             ))}
@@ -158,7 +159,7 @@ export function WeeklyScreen({ onBack, onPractice, onLesson, onSettings }: Props
           </section>
 
           <div className="wk-advice">
-            <Sardi size={76} />
+            <Sardi size={76} says={w.advice.text} />
             <div className="wk-bubble">
               <p>{w.advice.text}</p>
               {back === 0 && action === 'lesson' && (

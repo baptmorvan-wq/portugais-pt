@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { lastChanceLeft } from '../core/notifications'
 import { Sardi } from './Sardi'
-import { Drawn } from './Drawn'
+import { Flame } from './Flame'
 
 function clock(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
@@ -30,7 +30,7 @@ export function LastChanceBanner({ left, streak, onLesson }: { left: number; str
       <div className="lc-text">
         <div className="lc-streak">
           <span className="lc-flame">
-            <Drawn name="flame" size={22} className="off" />
+            <Flame size={22} off />
             <i aria-hidden>!</i>
           </span>
           {streak}

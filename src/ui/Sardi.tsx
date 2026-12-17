@@ -6,6 +6,9 @@ import { useEffect, useId, useState } from 'react'
 /** `angry` : Sardi fâchée (sourcils froncés, œil rouge), pour la dernière chance du soir. */
 export type SardiMood = 'idle' | 'think' | 'angry'
 
+/** Durée pendant laquelle Sardi « parle » après un nouveau texte (selon sa longueur). */
+const talkMs = (t: string) => Math.max(1600, Math.min(4200, t.length * 38))
+
 function useReducedMotion() {
   const [r, setR] = useState(() => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
@@ -24,9 +27,33 @@ const INK = '#1b2440'
  * Sardi dessinée en SVG. `size` en pixels (carré). En petit (< 40 px), trait plus épais
  * et moins de détails pour rester lisible.
  */
-export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = '' }: { size?: number; mood?: SardiMood; bubbles?: boolean; className?: string }) {
+export function Sardi({
+  size = 64,
+  mood = 'idle',
+  bubbles = true,
+  className = '',
+  says,
+  talk = false,
+}: {
+  size?: number
+  mood?: SardiMood
+  bubbles?: boolean
+  className?: string
+  /** Texte que Sardi est en train de dire : à chaque nouveau texte, elle parle (bouche, ondes, petits bonds). */
+  says?: string | null
+  /** Sardi parle tant que c'est vrai (ex. lecture à voix haute). */
+  talk?: boolean
+}) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const reduced = useReducedMotion()
+  const [timed, setTimed] = useState(false)
+  const talking = (talk || timed) && !reduced
+  useEffect(() => {
+    if (!says) return
+    setTimed(true)
+    const t = setTimeout(() => setTimed(false), talkMs(says))
+    return () => clearTimeout(t)
+  }, [says])
   const small = size < 40
   const w = small ? 4.4 : size < 80 ? 3 : 2.4
   const boil = `sb${uid}`
@@ -36,7 +63,7 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
   const ink = { stroke: INK, strokeWidth: w, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
   return (
-    <svg className={`sardi ${mood} ${className}`} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <svg className={`sardi ${mood}${talking && mood !== 'angry' ? ' talking' : ''} ${className}`} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
         <filter id={boil} x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={2} result="n">
@@ -57,6 +84,13 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
           <circle className="b b1" cx="12" cy="44" r={small ? 5.2 : 4.2} />
           <circle className="b b2" cx="17" cy="46" r={small ? 3.6 : 2.8} />
           <circle className="b b3" cx="9" cy="47" r={small ? 4.2 : 3.4} />
+        </g>
+      )}
+
+      {talking && !small && (
+        <g className="sardi-voice" fill="none" stroke="var(--sardi-bubble, #6f93e8)" strokeWidth="2.4" strokeLinecap="round">
+          <path className="v v1" d="M4.5 58.5c-1.6 1.8-1.6 4.4 0 6.2" />
+          <path className="v v2" d="M0 55.6c-2.8 3.4-2.8 8.6 0 12" />
         </g>
       )}
 
@@ -107,6 +141,11 @@ export function Sardi({ size = 64, mood = 'idle', bubbles = true, className = ''
           )}
           {angry ? (
             <path d="M10.4 65.2c2.2-2.4 5-2.8 7.8-1.2" fill="none" {...ink} strokeWidth={w * 0.85} />
+          ) : talking ? (
+            <g className="sardi-mouth">
+              <path d="M9.6 61.4c2.6-1 6.4-1 8.8.6-.6 3.2-2.8 5.2-5.2 5.1-2.3-.1-3.8-2.4-3.6-5.7Z" fill="#7a1f2b" {...ink} strokeWidth={w * 0.75} />
+              <path d="M11.4 65.2c1.4-1.1 3.4-1.1 4.8 0-.9 1-3.6 1.1-4.8 0Z" fill="#ff7a8a" />
+            </g>
           ) : (
             <path d="M10.6 62.2c1.9 2.2 4.6 2.9 7.4 1.3" fill="none" {...ink} strokeWidth={w * 0.85} />
           )}
