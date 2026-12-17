@@ -102,7 +102,7 @@ test('2. relance en mode avion : tout est là, on apprend, on pose des questions
   const { ctx, page, errors } = await launch({ offline: true })
   await page.goto(url)
   expect(await bigNumber(page)).toBe(0)
-  await expect(page.getByText(/Hors ligne : tu peux réviser/)).toBeVisible()
+  await expect(page.getByText(/Hors ligne : tout marche/)).toBeVisible()
   await gotoSettings(page)
   await expect(page.getByText(/Prête hors ligne/)).toBeVisible()
   expect(await within(page.evaluate(async (h) => (await fetch(`audio/${h}.mp3`)).status, firstAudio[0]), 'audio en cache')).toBe(200)

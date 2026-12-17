@@ -136,7 +136,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
         {item.note && (isFalseFriend(item.note) ? <div className="note faux-ami"><Drawn name="warning" className="ic" />{item.note}</div> : <div className="note"><Drawn name="idea" className="ic" />{item.note}</div>)}
       </div>
       <div className={after.trim() || undefined} style={{ marginTop: 'auto', paddingTop: 16 }}>
-        {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
+        {!reminder && <div className="small muted say-hint">Répète-le à voix haute.</div>}
         <button className="btn block" data-nosfx onClick={onNext} ref={nextBtn}>
           {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
@@ -781,14 +781,14 @@ export function SpeakExercise({
     }
     setPhase('idle')
     setCanRetry(out.kind === 'nothing' || out.kind === 'timeout' || out.kind === 'error')
-    if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie en parlant juste après avoir touché le micro, ou enregistre-toi ci-dessous.')
+    if (out.kind === 'nothing') setFallback('Je n’ai rien entendu. Réessaie, ou enregistre-toi ci-dessous.')
     else if (out.kind === 'timeout')
-      setFallback('La reconnaissance vocale de l’iPhone n’a rien renvoyé (problème connu d’iOS). Utilise l’enregistrement ci-dessous.')
+      setFallback('Je n’ai rien reçu. Enregistre-toi ci-dessous.')
     else if (out.kind === 'offline')
-      setFallback('Sans réseau, la reconnaissance vocale de l’iPhone ne répond pas ici. Enregistre-toi ci-dessous : tu réécoutes ta voix puis le modèle, et tu juges.')
+      setFallback('Pas de réseau. Enregistre-toi ci-dessous.')
     else if (out.kind === 'denied')
       setFallback('Micro ou dictée refusés. Active la dictée (Réglages > Général > Clavier) et autorise le micro, ou utilise l’enregistrement.')
-    else setFallback('La reconnaissance vocale n’est pas disponible ici. Utilise l’enregistrement ci-dessous.')
+    else setFallback('Enregistre-toi ci-dessous.')
   }
 
   const record = async () => {
@@ -860,7 +860,7 @@ export function SpeakExercise({
           {recorderSupported() ? (
             <>
               <p className="small muted" style={{ margin: 0 }}>
-                Enregistre-toi, réécoute ta voix puis le modèle, et juge toi-même. Ce n’est pas une note automatique.
+                Enregistre-toi, puis compare avec le modèle.
               </p>
               <div className="row" style={{ justifyContent: 'center' }}>
                 {phase !== 'recording' ? (
@@ -1092,8 +1092,8 @@ export function FeedbackSheet({
             </div>
             <div className="small">
               {result.speech.ok
-                ? 'Les mots attendus ont été reconnus. (La reconnaissance vérifie les mots, pas l’accent.)'
-                : 'Les mots soulignés n’ont pas été reconnus. Réécoute le modèle et réessaie plus tard.'}
+                ? 'Tous les mots ont été reconnus.'
+                : 'Les mots soulignés n’ont pas été reconnus. Réécoute le modèle.'}
             </div>
           </div>
         )}
@@ -1228,7 +1228,7 @@ export function SayExercise({ ex, locked, onResult, onNoVoice }: { ex: Exercise;
       )}
       {!shown ? (
         <>
-          <p className="muted small">Cherche-le vraiment avant de regarder : c’est ce qui fait retenir.</p>
+          <p className="muted small">Cherche-le avant de regarder.</p>
           <button className="btn block" style={{ marginTop: 'auto' }} onClick={reveal}>
             Voir la réponse
           </button>

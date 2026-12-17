@@ -481,7 +481,7 @@ function VerbDetail({ v, known, onBack, onPractice }: { v: VerbEntry; known: boo
           Travailler {v.inf}
         </button>
       ) : (
-        <div className="notice info">Apprends d’abord ce verbe comme mot : il entrera ensuite dans l’entraînement.</div>
+        <div className="notice info">Apprends d’abord ce verbe comme mot.</div>
       )}
       <VerbTable hit={{ verb: v, form: v.inf, cells: [] }} />
     </div>
@@ -755,7 +755,7 @@ export function DrillCard({ item, mode, onDone, onNoVoice }: { item: DrillItem; 
         <div className="card" style={{ marginTop: 8 }}>
           {verdict && (
             <div className={`notice ${verdict.ok ? 'ok' : 'err'}`} style={{ marginBottom: 8 }}>
-              {verdict.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : (hint ?? 'Voici la forme. Elle reviendra un peu plus loin.')}
+              {verdict.ok ? (tries ? 'Corrigé tout seul : bravo.' : 'Exact !') : (hint ?? 'Voici la forme.')}
             </div>
           )}
           <div className={`drill-answer row${ph ? " phrase" : ""}`} style={{ justifyContent: "center", gap: 10 }}>

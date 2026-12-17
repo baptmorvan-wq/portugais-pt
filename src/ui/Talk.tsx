@@ -30,7 +30,7 @@ export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
     <div className="page">
       <h1>Conversations</h1>
       <p className="muted">
-        Des situations de la vie au Portugal, de plus en plus difficiles. Écoute la réplique, puis choisis ou dis ta réponse.
+        Écoute la réplique, puis choisis ou dis ta réponse.
       </p>
       <div className="stack">
         {catalog.dialogues.map((d) => {
@@ -215,7 +215,7 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       if (settings.haptics) haptic('wrong')
       return
     }
-    setSpeechMsg(`« ${heard} » : sans Sardi (pas de réseau ou pas de clé), je ne peux juger que les réponses proposées. Touche la plus proche.`)
+    setSpeechMsg(`« ${heard} » : touche la réponse la plus proche.`)
   }
 
   const continueTurn = () => {
