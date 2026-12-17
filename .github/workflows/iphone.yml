@@ -17,6 +17,7 @@ on:
       - 'capacitor.config.json'
       - 'src/platform/native.ts'
       - 'src/platform/widget.ts'
+      - 'src/data/autoBackup.ts'
       - 'src/platform/update.ts'
       - 'scripts/web-manifest.mjs'
       - '.github/workflows/iphone.yml'

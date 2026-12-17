@@ -2,6 +2,7 @@
 // et rappel hebdomadaire : tout est sur le téléphone, un stockage vidé effacerait l'historique.
 import { exportJSON } from './backup'
 import { isNativeApp, shareFileNative, shareImageNative } from '../platform/native'
+import { lastAutoBackup } from './autoBackup'
 
 const KEY = 'fala.lastBackup'
 /** Rappel de sauvegarde au bout de 7 jours. */
@@ -30,6 +31,10 @@ function markBackup(now = Date.now()) {
  */
 export function backupDue(learned: number, now = Date.now()): boolean {
   if (learned < 10) return false
+  // App iPhone : la copie automatique du trousseau survit à la suppression de l'app, le rappel est inutile
+  // tant qu'elle marche (moins de 3 jours).
+  const auto = lastAutoBackup()
+  if (auto?.safe && now - auto.at < 3 * 86400000) return false
   const last = lastBackup()
   if (last === null) {
     markBackup(now - (BACKUP_EVERY_DAYS - 1) * 86400000)
