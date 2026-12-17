@@ -19,6 +19,7 @@ import { haptic, sfx } from '../platform/feedback'
 import { setEasy } from '../data/repo'
 import { Drawn, Picture } from './Drawn'
 import { hintText } from '../core/hint'
+import { PhraseCorrection, type PhraseFeedback } from './Phrase'
 
 /** Marqueurs pour les tests automatisés de bout en bout (jamais actifs en usage normal). */
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
@@ -40,6 +41,8 @@ export interface Result {
   hints?: number
   /** « Je ne sais pas » : réponse montrée tout de suite, sans deviner. */
   gaveUp?: boolean
+  /** Phrase à traduire : de quoi afficher la correction. */
+  phrase?: PhraseFeedback
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -54,6 +57,7 @@ const TYPE_LABEL: Record<string, string> = {
   type: 'Écrire',
   image: 'Nomme l’image',
   trap: 'Piège pour francophone',
+  phrase: 'Traduire une phrase',
 }
 
 // ---------------- Fiche découverte ----------------
@@ -1060,7 +1064,7 @@ export function FeedbackSheet({
                 ? 'Il reviendra bientôt'
                 : 'Pas tout à fait'}
         </h3>
-          <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\nRéponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
+          <TutorButton context={`${itemContext(ex.item, 'Correction d’un exercice')}\nRéponse attendue : ${ex.answer}\n${result.phrase ? `Phrase à traduire : ${result.phrase.src.fr}\nTraduction possible : ${result.phrase.src.pt}\n` : ''}Réponse de l’élève : ${result.given ?? '(choix)'} (${result.quality === 'near' ? 'proche du sens, pas le mot attendu' : ok ? 'juste' : 'fausse'})`} label="Pourquoi ?" />
         </div>
         {ok && result.quality === 'near' && (
           <div>
@@ -1101,7 +1105,8 @@ export function FeedbackSheet({
             </div>
           </div>
         )}
-        {!ok && !result.speech && ex.type !== 'listen' && (
+        {result.phrase && <PhraseCorrection fb={result.phrase} ok={ok} />}
+        {!ok && !result.speech && ex.type !== 'listen' && ex.type !== 'phrase' && (
           <div>
             Bonne réponse : <b lang="pt-PT">{ex.answer}</b>
           </div>
@@ -1119,6 +1124,11 @@ export function FeedbackSheet({
             </div>
           </div>
         )}
+        {ex.type === 'phrase' ? (
+          <div className="small phrase-word">
+            Le mot révisé : <b lang="pt-PT">{ex.item.pt}</b> : {ex.item.fr}
+          </div>
+        ) : (
         <div className="row" style={{ marginTop: 8, gap: 8, alignItems: 'center' }}>
           <AudioButton text={showPt} />
           <div>
@@ -1127,9 +1137,10 @@ export function FeedbackSheet({
             {showPt !== ex.item.pt && <SentenceVerbs text={showPt} prefer={verbOf(ex.item)} />}
           </div>
         </div>
+        )}
         {!ok && onUndo && (
           <button className="linkish small" disabled={undone} onClick={() => void onUndo().then(() => setUndone(true))}>
-            {undone ? 'Pas compté' : result.speech ? 'Le micro m’a mal compris ? Ne pas compter' : 'Erreur de manip ? Ne pas compter'}
+            {undone ? 'Pas compté' : ex.type === 'phrase' ? 'Sardi s’est trompée ? Ne pas compter' : result.speech ? 'Le micro m’a mal compris ? Ne pas compter' : 'Erreur de manip ? Ne pas compter'}
           </button>
         )}
         {ok && (

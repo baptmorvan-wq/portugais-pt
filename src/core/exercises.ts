@@ -52,6 +52,7 @@ const PROMPTS: Record<ExerciseType, string> = {
   type: 'Écris en portugais',
   image: 'Nomme l’image à voix haute',
   trap: 'Que veut dire ce mot ?',
+  phrase: 'Traduis en portugais',
 }
 
 export function canCloze(item: Item): boolean {
@@ -307,6 +308,7 @@ export function buildExercise(
       return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers), near: item.near ?? [], hint: hintPlan(item, pool) }
     case 'speak':
     case 'say':
+    case 'phrase':
       return { ...base, answer: item.pt }
     case 'image':
       return { ...base, answer: item.pt, image: imageOf(item.id) }

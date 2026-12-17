@@ -61,3 +61,4 @@ export type ExerciseType =
   | 'type' // écrire (rare)
   | 'image' // voir une image, dire le mot de mémoire, puis vérifier soi-même
   | 'trap' // faux ami : choisir le sens, dire si on est sûr, puis la correction
+  | 'phrase' // traduire une phrase française en portugais (écrite ou dictée), corrigée par Sardi

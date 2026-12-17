@@ -71,6 +71,8 @@ export interface SessionState {
    * (vidé une fois le tri fait ou passé).
    */
   triage?: string[]
+  /** Étapes où une phrase à traduire a été faite (voir core/phrase.ts). */
+  phrases?: number[]
 }
 
 export type Step =
@@ -91,7 +93,7 @@ export const HARD_REPS = 2
  * Exercices où l'on retrouve le mot soi-même (production). Un nouveau mot n'est validé qu'après
  * au moins un de ceux-là : reconnaître dans un QCM ne prouve pas qu'on saura le dire.
  */
-export const RECALL_TYPES = new Set(['say', 'type', 'image'])
+export const RECALL_TYPES = new Set(['say', 'type', 'image', 'phrase'])
 /** Plafond de bonnes réponses d'un nouveau mot si aucun rappel n'est possible (ni voix ni clavier). */
 const MAX_NEW_CORRECT = NEW_REPS + 2
 /** Étapes entre la fiche d'un nouveau mot et son premier exercice (s'il y a autre chose à faire entre). */
