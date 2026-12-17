@@ -6,6 +6,8 @@ import type { CardRecord } from '../core/srs'
 import { storyOfDay, type Story } from '../core/stories'
 
 const READ = 'story:read:'
+/** Histoires écrites par Sardi (core/storyGen.ts), gardées pour être relues. */
+const GEN = 'story:gen:'
 const TODAY = 'story:today'
 
 let loaded: Promise<Story[]> | null = null
@@ -45,8 +47,61 @@ export async function todayStory(stories: Story[], known: (id: string) => boolea
   const day = dayKey(now)
   const saved = ((await db.meta.get(TODAY))?.value as { day: string; id: string } | undefined) ?? null
   const read = await readStories()
+  // Les histoires écrites par Sardi s'ajoutent à celles du livre.
+  const all = [...stories, ...(await genStories())]
   // L'histoire lue aujourd'hui reste celle du jour (pour la relire) ; sinon on n'en propose pas une déjà lue.
-  const s = storyOfDay(stories, known, read, day, saved)
+  const s = storyOfDay(all, known, read, day, saved)
   if (s && (!saved || saved.day !== day || saved.id !== s.id)) await db.meta.put({ key: TODAY, value: { day, id: s.id } })
   return s
+}
+
+export async function genStories(): Promise<Story[]> {
+  const rows = await db.meta.where('key').startsWith(GEN).toArray()
+  return rows.map((r) => r.value as Story).sort((a, b) => a.id.localeCompare(b.id))
+}
+
+/** Nombre de propositions demandées à Sardi avant d'abandonner. */
+const GEN_TRIES = 3
+/** Mots connus envoyés à Sardi (les plus utiles d'abord) et mots cibles à placer. */
+const GEN_WORDS = 150
+const GEN_TARGETS = 4
+
+/**
+ * Sardi écrit une histoire avec les mots appris : jusqu'à 3 propositions, chacune vérifiée
+ * (couverture ≥ 95 % en lemmes, pas de tournure brésilienne) ; la première qui passe devient
+ * l'histoire du jour. Lève une erreur sans clé, sans réseau, ou si aucune ne passe.
+ */
+export async function writeStory(catalog: Catalog, now = new Date()): Promise<Story> {
+  const { askStoryDraft } = await import('../platform/ai')
+  const { loadLemmas, makeAnnotator } = await import('../core/lemmas')
+  const { storyGenRequest, parseStoryDraft, checkDraft, bestDraft } = await import('../core/storyGen')
+  const [ix, cards, stories, gen] = await Promise.all([loadLemmas(import.meta.env.BASE_URL), getCardsLazy(), loadStories(), genStories()])
+  const known = knownFn(cards, catalog)
+  const an = makeAnnotator(ix, catalog.byId)
+  const learned = catalog.items.filter((it) => it.kind !== 'forme' && known(it.id))
+  const solid = learned.filter((it) => (cards.get(it.id)?.fsrs.stability ?? 0) >= 10)
+  const fragile = learned.filter((it) => (cards.get(it.id)?.fsrs.stability ?? 0) < 10)
+  const pick = <T,>(a: T[], n: number) => [...a].sort(() => Math.random() - 0.5).slice(0, n)
+  const words = pick(solid.length >= 60 ? solid : learned, GEN_WORDS).map((it) => it.pt)
+  const targets = pick(fragile, GEN_TARGETS).map((it) => it.pt)
+  const avoid = [...stories, ...gen].map((s) => s.titleFr).slice(-40)
+  const id = `g${now.getTime()}`
+  const checks = []
+  for (let k = 0; k < GEN_TRIES; k++) {
+    const d = parseStoryDraft(await askStoryDraft(storyGenRequest(words, targets, avoid)))
+    if (!d) continue
+    const c = checkDraft(d, an, known, id)
+    checks.push(c)
+    if (c.ok) break
+  }
+  const best = bestDraft(checks)
+  if (!best) throw new Error('Sardi n’a pas réussi à écrire une histoire assez facile. Réessaie plus tard.')
+  await db.meta.put({ key: GEN + id, value: best.story })
+  await db.meta.put({ key: TODAY, value: { day: dayKey(now), id } })
+  return best.story
+}
+
+async function getCardsLazy() {
+  const { getCards } = await import('./repo')
+  return getCards()
 }

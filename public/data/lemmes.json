@@ -1,0 +1,14930 @@
+{
+ "single": {
+  "zangada": [
+   "a.zangado",
+   "a.zangada"
+  ],
+  "zangado": [
+   "a.zangado"
+  ],
+  "zangados": [
+   "a.zangado"
+  ],
+  "zangadas": [
+   "a.zangado",
+   "a.zangada"
+  ],
+  "cansada": [
+   "a.cansado"
+  ],
+  "cansado": [
+   "a.cansado"
+  ],
+  "cansados": [
+   "a.cansado"
+  ],
+  "cansadas": [
+   "a.cansado"
+  ],
+  "apelida": [
+   "fa.apelido"
+  ],
+  "apelidas": [
+   "fa.apelido"
+  ],
+  "apelido": [
+   "fa.apelido"
+  ],
+  "apelidos": [
+   "fa.apelido"
+  ],
+  "sim": [
+   "b.sim"
+  ],
+  "meio-dia": [
+   "b.meiodia"
+  ],
+  "meio-dias": [
+   "b.meiodia"
+  ],
+  "esquisito": [
+   "fa.esquisito"
+  ],
+  "esquisitas": [
+   "fa.esquisito"
+  ],
+  "esquisita": [
+   "fa.esquisito"
+  ],
+  "esquisitos": [
+   "fa.esquisito"
+  ],
+  "segunda-feira": [
+   "b.segunda"
+  ],
+  "segunda-feiras": [
+   "b.segunda"
+  ],
+  "faço": [
+   "f.fazer.pres.faço",
+   "v.fazer"
+  ],
+  "balcãa": [
+   "fa.balcao"
+  ],
+  "balcãas": [
+   "fa.balcao"
+  ],
+  "balcão": [
+   "fa.balcao"
+  ],
+  "balcãos": [
+   "fa.balcao"
+  ],
+  "famílias": [
+   "b.familia"
+  ],
+  "família": [
+   "b.familia"
+  ],
+  "primeiras": [
+   "b.primeiro"
+  ],
+  "primeiros": [
+   "b.primeiro"
+  ],
+  "primeira": [
+   "b.primeiro"
+  ],
+  "primeiro": [
+   "b.primeiro"
+  ],
+  "não": [
+   "b.nao"
+  ],
+  "dia": [
+   "b.dia"
+  ],
+  "dias": [
+   "b.dia"
+  ],
+  "depende": [
+   "e.depende"
+  ],
+  "quero": [
+   "f.querer.pres.quero",
+   "v.querer"
+  ],
+  "terça-feiras": [
+   "b.terca"
+  ],
+  "terça-feira": [
+   "b.terca"
+  ],
+  "um": [
+   "b.um"
+  ],
+  "talhas": [
+   "fa.talho"
+  ],
+  "talha": [
+   "fa.talho"
+  ],
+  "talhos": [
+   "fa.talho"
+  ],
+  "talho": [
+   "fa.talho"
+  ],
+  "bom": [
+   "a.bom"
+  ],
+  "bons": [
+   "a.bom"
+  ],
+  "olá": [
+   "b.ola"
+  ],
+  "pai": [
+   "b.pai"
+  ],
+  "pais": [
+   "b.pai",
+   "n.pais"
+  ],
+  "posso": [
+   "f.poder.pres.posso",
+   "v.poder"
+  ],
+  "quarta-feiras": [
+   "b.quarta"
+  ],
+  "quarta-feira": [
+   "b.quarta"
+  ],
+  "giras": [
+   "a.giro"
+  ],
+  "gira": [
+   "a.giro"
+  ],
+  "giro": [
+   "a.giro"
+  ],
+  "giros": [
+   "a.giro"
+  ],
+  "dois": [
+   "b.dois"
+  ],
+  "presuntas": [
+   "fa.presunto"
+  ],
+  "presuntos": [
+   "fa.presunto"
+  ],
+  "presunta": [
+   "fa.presunto"
+  ],
+  "presunto": [
+   "fa.presunto"
+  ],
+  "ponho": [
+   "f.por.pres.ponho",
+   "v.por"
+  ],
+  "mãe": [
+   "b.mae"
+  ],
+  "mães": [
+   "b.mae"
+  ],
+  "mês": [
+   "b.mes"
+  ],
+  "mêses": [
+   "b.mes"
+  ],
+  "fixes": [
+   "a.fixe"
+  ],
+  "fixe": [
+   "a.fixe"
+  ],
+  "quinta-feiras": [
+   "b.quinta"
+  ],
+  "quinta-feira": [
+   "b.quinta"
+  ],
+  "três": [
+   "b.tres"
+  ],
+  "precisas": [
+   "f.precisar.pres.precisas",
+   "v.precisarde"
+  ],
+  "salsa": [
+   "fa.salsa"
+  ],
+  "salsas": [
+   "fa.salsa"
+  ],
+  "irmãos": [
+   "b.irmao"
+  ],
+  "irmãas": [
+   "b.irmao"
+  ],
+  "irmão": [
+   "b.irmao"
+  ],
+  "irmãa": [
+   "b.irmao"
+  ],
+  "simpáticos": [
+   "a.simpatico"
+  ],
+  "simpático": [
+   "a.simpatico"
+  ],
+  "simpáticas": [
+   "a.simpatico"
+  ],
+  "simpática": [
+   "a.simpatico"
+  ],
+  "anas": [
+   "b.ano"
+  ],
+  "ano": [
+   "b.ano"
+  ],
+  "ana": [
+   "b.ano"
+  ],
+  "anos": [
+   "b.ano"
+  ],
+  "achas": [
+   "f.achar.pres.achas",
+   "v.acharque"
+  ],
+  "sexta-feira": [
+   "b.sexta"
+  ],
+  "sexta-feiras": [
+   "b.sexta"
+  ],
+  "quatro": [
+   "b.quatro"
+  ],
+  "garrafas": [
+   "fa.garrafa"
+  ],
+  "garrafa": [
+   "fa.garrafa"
+  ],
+  "chatos": [
+   "a.chato"
+  ],
+  "chatas": [
+   "a.chato"
+  ],
+  "chato": [
+   "a.chato"
+  ],
+  "chata": [
+   "a.chato"
+  ],
+  "irmãs": [
+   "b.irma"
+  ],
+  "irmã": [
+   "b.irma"
+  ],
+  "adeus": [
+   "b.adeus"
+  ],
+  "consegues": [
+   "f.conseguir.pres.consegues",
+   "v.conseguir"
+  ],
+  "hora": [
+   "b.hora"
+  ],
+  "horas": [
+   "b.hora"
+  ],
+  "claro": [
+   "e.claro"
+  ],
+  "sábadas": [
+   "b.sabado"
+  ],
+  "sábada": [
+   "b.sabado"
+  ],
+  "sábado": [
+   "b.sabado"
+  ],
+  "sábados": [
+   "b.sabado"
+  ],
+  "engraçados": [
+   "a.engracado"
+  ],
+  "engraçadas": [
+   "a.engracado"
+  ],
+  "engraçada": [
+   "a.engracado"
+  ],
+  "engraçado": [
+   "a.engracado"
+  ],
+  "cinco": [
+   "b.cinco"
+  ],
+  "vaga": [
+   "fa.vaga"
+  ],
+  "vagas": [
+   "fa.vaga"
+  ],
+  "sou": [
+   "f.ser.pres.sou",
+   "v.ser"
+  ],
+  "filhos": [
+   "b.filho"
+  ],
+  "filha": [
+   "b.filho",
+   "b.filha"
+  ],
+  "filho": [
+   "b.filho"
+  ],
+  "filhas": [
+   "b.filho",
+   "b.filha"
+  ],
+  "manhãs": [
+   "b.manha"
+  ],
+  "manhã": [
+   "b.manha"
+  ],
+  "caro": [
+   "a.caro"
+  ],
+  "caras": [
+   "a.caro"
+  ],
+  "cara": [
+   "a.caro"
+  ],
+  "caros": [
+   "a.caro"
+  ],
+  "domingos": [
+   "b.domingo"
+  ],
+  "dominga": [
+   "b.domingo"
+  ],
+  "domingo": [
+   "b.domingo"
+  ],
+  "domingas": [
+   "b.domingo"
+  ],
+  "seis": [
+   "b.seis"
+  ],
+  "estou": [
+   "f.estar.pres.estou",
+   "v.estar"
+  ],
+  "carta": [
+   "fa.carta"
+  ],
+  "cartas": [
+   "fa.carta"
+  ],
+  "barata": [
+   "a.barato"
+  ],
+  "baratas": [
+   "a.barato"
+  ],
+  "barato": [
+   "a.barato"
+  ],
+  "baratos": [
+   "a.barato"
+  ],
+  "desculpe": [
+   "b.desculpe"
+  ],
+  "noite": [
+   "b.noite"
+  ],
+  "noites": [
+   "b.noite"
+  ],
+  "pronto": [
+   "e.pronto"
+  ],
+  "tenho": [
+   "f.ter.pres.tenho",
+   "v.terde",
+   "v.ter"
+  ],
+  "janeira": [
+   "b.janeiro"
+  ],
+  "janeiros": [
+   "b.janeiro"
+  ],
+  "janeiro": [
+   "b.janeiro"
+  ],
+  "janeiras": [
+   "b.janeiro"
+  ],
+  "sete": [
+   "b.sete"
+  ],
+  "pastas": [
+   "fa.pasta"
+  ],
+  "pasta": [
+   "fa.pasta"
+  ],
+  "fáciis": [
+   "a.facil"
+  ],
+  "fácil": [
+   "a.facil"
+  ],
+  "obrigado": [
+   "e.obrigado"
+  ],
+  "avôs": [
+   "b.avo"
+  ],
+  "avô": [
+   "b.avo"
+  ],
+  "vou": [
+   "f.ir.pres.vou",
+   "v.ir",
+   "v.buscar"
+  ],
+  "casa": [
+   "b.casa"
+  ],
+  "casas": [
+   "b.casa"
+  ],
+  "fevereiras": [
+   "b.fevereiro"
+  ],
+  "fevereiro": [
+   "b.fevereiro"
+  ],
+  "fevereira": [
+   "b.fevereiro"
+  ],
+  "fevereiros": [
+   "b.fevereiro"
+  ],
+  "difíciis": [
+   "a.dificil"
+  ],
+  "difícil": [
+   "a.dificil"
+  ],
+  "oito": [
+   "b.oito"
+  ],
+  "ordenado": [
+   "fa.ordenado"
+  ],
+  "ordenada": [
+   "fa.ordenado"
+  ],
+  "ordenados": [
+   "fa.ordenado"
+  ],
+  "ordenadas": [
+   "fa.ordenado"
+  ],
+  "desculpa": [
+   "e.desculpa"
+  ],
+  "fazes": [
+   "f.fazer.pres.fazes",
+   "v.fazer"
+  ],
+  "avó": [
+   "b.avoo"
+  ],
+  "avós": [
+   "b.avoo"
+  ],
+  "cozinhas": [
+   "b.cozinha",
+   "b.cozinhar"
+  ],
+  "cozinha": [
+   "b.cozinha",
+   "b.cozinhar"
+  ],
+  "vermelha": [
+   "b.vermelho"
+  ],
+  "vermelho": [
+   "b.vermelho"
+  ],
+  "vermelhos": [
+   "b.vermelho"
+  ],
+  "vermelhas": [
+   "b.vermelho"
+  ],
+  "marças": [
+   "b.marco"
+  ],
+  "março": [
+   "b.marco"
+  ],
+  "marços": [
+   "b.marco"
+  ],
+  "marça": [
+   "b.marco"
+  ],
+  "nove": [
+   "b.nove"
+  ],
+  "queres": [
+   "f.querer.pres.queres",
+   "v.querer"
+  ],
+  "fata": [
+   "fa.fato"
+  ],
+  "fato": [
+   "fa.fato"
+  ],
+  "fatos": [
+   "fa.fato"
+  ],
+  "fatas": [
+   "fa.fato"
+  ],
+  "maridas": [
+   "b.marido"
+  ],
+  "maridos": [
+   "b.marido"
+  ],
+  "marida": [
+   "b.marido"
+  ],
+  "marido": [
+   "b.marido"
+  ],
+  "cheio": [
+   "a.cheio"
+  ],
+  "cheios": [
+   "a.cheio"
+  ],
+  "cheia": [
+   "a.cheio"
+  ],
+  "cheias": [
+   "a.cheio"
+  ],
+  "salas": [
+   "b.sala"
+  ],
+  "sala": [
+   "b.sala"
+  ],
+  "onde": [
+   "m.onde"
+  ],
+  "pode": [
+   "f.poder.pres.pode",
+   "v.poder"
+  ],
+  "abril": [
+   "b.abril"
+  ],
+  "abriis": [
+   "b.abril"
+  ],
+  "dez": [
+   "b.dez"
+  ],
+  "propinas": [
+   "fa.propina"
+  ],
+  "propina": [
+   "fa.propina"
+  ],
+  "ocupada": [
+   "a.ocupado"
+  ],
+  "ocupadas": [
+   "a.ocupado"
+  ],
+  "ocupado": [
+   "a.ocupado"
+  ],
+  "ocupados": [
+   "a.ocupado"
+  ],
+  "mulheres": [
+   "b.mulher"
+  ],
+  "mulher": [
+   "b.mulher"
+  ],
+  "pões": [
+   "f.por.pres.pões",
+   "v.por"
+  ],
+  "quando": [
+   "m.quando"
+  ],
+  "maias": [
+   "b.maio"
+  ],
+  "maia": [
+   "b.maio"
+  ],
+  "maios": [
+   "b.maio"
+  ],
+  "maio": [
+   "b.maio"
+  ],
+  "azuis": [
+   "b.azul"
+  ],
+  "azul": [
+   "b.azul"
+  ],
+  "doze": [
+   "b.doze"
+  ],
+  "telemóvel": [
+   "n.telemovel"
+  ],
+  "telemóveis": [
+   "n.telemovel"
+  ],
+  "então": [
+   "m.entao"
+  ],
+  "precisa": [
+   "f.precisar.pres.precisa",
+   "v.precisarde"
+  ],
+  "tia": [
+   "b.tio"
+  ],
+  "tias": [
+   "b.tio"
+  ],
+  "tio": [
+   "b.tio"
+  ],
+  "tios": [
+   "b.tio"
+  ],
+  "já": [
+   "m.ja"
+  ],
+  "portas": [
+   "b.porta"
+  ],
+  "porta": [
+   "b.porta"
+  ],
+  "livre": [
+   "a.livre"
+  ],
+  "livres": [
+   "a.livre"
+  ],
+  "quem": [
+   "m.quem"
+  ],
+  "junhas": [
+   "b.junho"
+  ],
+  "junho": [
+   "b.junho"
+  ],
+  "junha": [
+   "b.junho"
+  ],
+  "junhos": [
+   "b.junho"
+  ],
+  "quinze": [
+   "b.quinze"
+  ],
+  "acha": [
+   "f.achar.pres.acha",
+   "v.acharque"
+  ],
+  "autocarra": [
+   "n.autocarro"
+  ],
+  "autocarro": [
+   "n.autocarro"
+  ],
+  "autocarros": [
+   "n.autocarro"
+  ],
+  "autocarras": [
+   "n.autocarro"
+  ],
+  "mas": [
+   "m.mas"
+  ],
+  "crianças": [
+   "b.crianca"
+  ],
+  "criança": [
+   "b.crianca"
+  ],
+  "contentes": [
+   "a.contente"
+  ],
+  "contente": [
+   "a.contente"
+  ],
+  "ainda": [
+   "m.ainda"
+  ],
+  "janelas": [
+   "b.janela"
+  ],
+  "janela": [
+   "b.janela"
+  ],
+  "qual": [
+   "m.qual"
+  ],
+  "consegue": [
+   "f.conseguir.pres.consegue",
+   "v.conseguir"
+  ],
+  "julhas": [
+   "b.julho"
+  ],
+  "julhos": [
+   "b.julho"
+  ],
+  "julha": [
+   "b.julho"
+  ],
+  "julho": [
+   "b.julho"
+  ],
+  "vinte": [
+   "b.vinte"
+  ],
+  "comboias": [
+   "n.comboio"
+  ],
+  "comboio": [
+   "n.comboio"
+  ],
+  "comboios": [
+   "n.comboio"
+  ],
+  "comboia": [
+   "n.comboio"
+  ],
+  "verde": [
+   "b.verde"
+  ],
+  "verdes": [
+   "b.verde"
+  ],
+  "porque": [
+   "m.porque2"
+  ],
+  "bebé": [
+   "b.bebe"
+  ],
+  "bebés": [
+   "b.bebe"
+  ],
+  "venho": [
+   "f.vir.pres.venho",
+   "v.vir"
+  ],
+  "mesas": [
+   "b.mesa"
+  ],
+  "mesa": [
+   "b.mesa"
+  ],
+  "como": [
+   "m.como",
+   "v.comer"
+  ],
+  "agosto": [
+   "b.agosto"
+  ],
+  "agostas": [
+   "b.agosto"
+  ],
+  "agostos": [
+   "b.agosto"
+  ],
+  "agosta": [
+   "b.agosto"
+  ],
+  "preocupadas": [
+   "a.preocupado",
+   "v.preocuparse"
+  ],
+  "preocupado": [
+   "a.preocupado",
+   "v.preocuparse"
+  ],
+  "preocupados": [
+   "a.preocupado",
+   "v.preocuparse"
+  ],
+  "preocupada": [
+   "a.preocupado",
+   "v.preocuparse"
+  ],
+  "trinta": [
+   "b.trinta"
+  ],
+  "paragens": [
+   "n.paragem"
+  ],
+  "paragem": [
+   "n.paragem"
+  ],
+  "também": [
+   "m.tambem"
+  ],
+  "és": [
+   "f.ser.pres.és",
+   "v.ser"
+  ],
+  "pequeno-almoço": [
+   "n.pequenoalmoco"
+  ],
+  "pequeno-almoça": [
+   "n.pequenoalmoco"
+  ],
+  "pequeno-almoços": [
+   "n.pequenoalmoco"
+  ],
+  "pequeno-almoças": [
+   "n.pequenoalmoco"
+  ],
+  "cadeiras": [
+   "b.cadeira"
+  ],
+  "cadeira": [
+   "b.cadeira"
+  ],
+  "doentes": [
+   "a.doente"
+  ],
+  "doente": [
+   "a.doente"
+  ],
+  "setembro": [
+   "b.setembro"
+  ],
+  "setembros": [
+   "b.setembro"
+  ],
+  "setembras": [
+   "b.setembro"
+  ],
+  "setembra": [
+   "b.setembro"
+  ],
+  "cem": [
+   "b.cem"
+  ],
+  "sei": [
+   "f.saber.pres.sei",
+   "v.saber"
+  ],
+  "bilhete": [
+   "n.bilhete"
+  ],
+  "bilhetes": [
+   "n.bilhete"
+  ],
+  "almoços": [
+   "n.almoco"
+  ],
+  "almoço": [
+   "n.almoco",
+   "v.almocar"
+  ],
+  "almoças": [
+   "n.almoco",
+   "v.almocar"
+  ],
+  "almoça": [
+   "n.almoco",
+   "v.almocar"
+  ],
+  "preto": [
+   "b.preto"
+  ],
+  "pretas": [
+   "b.preto"
+  ],
+  "pretos": [
+   "b.preto"
+  ],
+  "preta": [
+   "b.preto"
+  ],
+  "empregada": [
+   "n.empregado"
+  ],
+  "empregado": [
+   "n.empregado"
+  ],
+  "empregadas": [
+   "n.empregado"
+  ],
+  "empregados": [
+   "n.empregado"
+  ],
+  "estás": [
+   "f.estar.pres.estás",
+   "v.estar"
+  ],
+  "outubra": [
+   "b.outubro"
+  ],
+  "outubro": [
+   "b.outubro"
+  ],
+  "outubros": [
+   "b.outubro"
+  ],
+  "outubras": [
+   "b.outubro"
+  ],
+  "mil": [
+   "b.mil"
+  ],
+  "cama": [
+   "b.cama"
+  ],
+  "camas": [
+   "b.cama"
+  ],
+  "certos": [
+   "a.certo"
+  ],
+  "certas": [
+   "a.certo"
+  ],
+  "certa": [
+   "a.certo"
+  ],
+  "certo": [
+   "a.certo"
+  ],
+  "sumas": [
+   "n.sumo"
+  ],
+  "sumo": [
+   "n.sumo"
+  ],
+  "suma": [
+   "n.sumo"
+  ],
+  "sumos": [
+   "n.sumo"
+  ],
+  "sério": [
+   "e.aserio"
+  ],
+  "digo": [
+   "f.dizer.pres.digo",
+   "v.dizer"
+  ],
+  "conta": [
+   "n.conta"
+  ],
+  "contas": [
+   "n.conta"
+  ],
+  "novembra": [
+   "b.novembro"
+  ],
+  "novembras": [
+   "b.novembro"
+  ],
+  "novembros": [
+   "b.novembro"
+  ],
+  "novembro": [
+   "b.novembro"
+  ],
+  "branca": [
+   "b.branco"
+  ],
+  "brancas": [
+   "b.branco"
+  ],
+  "brancos": [
+   "b.branco"
+  ],
+  "branco": [
+   "b.branco"
+  ],
+  "sofá": [
+   "b.sofa"
+  ],
+  "sofás": [
+   "b.sofa"
+  ],
+  "tens": [
+   "f.ter.pres.tens",
+   "v.terde",
+   "v.ter"
+  ],
+  "águas": [
+   "n.agua"
+  ],
+  "água": [
+   "n.agua"
+  ],
+  "ementa": [
+   "n.ementa"
+  ],
+  "ementas": [
+   "n.ementa"
+  ],
+  "quente": [
+   "a.quente"
+  ],
+  "quentes": [
+   "a.quente"
+  ],
+  "quê": [
+   "e.oque"
+  ],
+  "dezembra": [
+   "b.dezembro"
+  ],
+  "dezembros": [
+   "b.dezembro"
+  ],
+  "dezembro": [
+   "b.dezembro"
+  ],
+  "dezembras": [
+   "b.dezembro"
+  ],
+  "vais": [
+   "f.ir.pres.vais",
+   "v.ir",
+   "v.buscar"
+  ],
+  "andar": [
+   "b.andar",
+   "b.andarv"
+  ],
+  "andares": [
+   "b.andar",
+   "b.andarv"
+  ],
+  "copa": [
+   "n.copo"
+  ],
+  "copo": [
+   "n.copo"
+  ],
+  "copas": [
+   "n.copo"
+  ],
+  "copos": [
+   "n.copo"
+  ],
+  "cinzentos": [
+   "b.cinzento"
+  ],
+  "cinzenta": [
+   "b.cinzento"
+  ],
+  "cinzentas": [
+   "b.cinzento"
+  ],
+  "cinzento": [
+   "b.cinzento"
+  ],
+  "olha": [
+   "e.olha",
+   "b.olho"
+  ],
+  "dinheira": [
+   "n.dinheiro"
+  ],
+  "dinheiros": [
+   "n.dinheiro"
+  ],
+  "dinheiro": [
+   "n.dinheiro"
+  ],
+  "dinheiras": [
+   "n.dinheiro"
+  ],
+  "concordo": [
+   "e.concordo"
+  ],
+  "faz": [
+   "f.fazer.pres.faz",
+   "v.fazer"
+  ],
+  "amigos": [
+   "n.amigo"
+  ],
+  "amigas": [
+   "n.amigo"
+  ],
+  "amiga": [
+   "n.amigo"
+  ],
+  "amigo": [
+   "n.amigo"
+  ],
+  "roupa": [
+   "b.roupa"
+  ],
+  "roupas": [
+   "b.roupa"
+  ],
+  "frias": [
+   "a.frio"
+  ],
+  "fria": [
+   "a.frio"
+  ],
+  "frios": [
+   "a.frio"
+  ],
+  "frio": [
+   "a.frio"
+  ],
+  "bica": [
+   "n.bica"
+  ],
+  "bicas": [
+   "n.bica"
+  ],
+  "quis": [
+   "f.querer.perf.quis",
+   "v.querer"
+  ],
+  "multibancas": [
+   "n.multibanco"
+  ],
+  "multibancos": [
+   "n.multibanco"
+  ],
+  "multibanco": [
+   "n.multibanco"
+  ],
+  "multibanca": [
+   "n.multibanco"
+  ],
+  "namorados": [
+   "n.namorado"
+  ],
+  "namorada": [
+   "n.namorado"
+  ],
+  "namoradas": [
+   "n.namorado"
+  ],
+  "namorado": [
+   "n.namorado"
+  ],
+  "próximos": [
+   "a.proximo"
+  ],
+  "próximo": [
+   "a.proximo"
+  ],
+  "próximas": [
+   "a.proximo"
+  ],
+  "próxima": [
+   "a.proximo"
+  ],
+  "loiças": [
+   "b.loica"
+  ],
+  "loiça": [
+   "b.loica"
+  ],
+  "podemos": [
+   "f.poder.pres.podemos",
+   "v.poder"
+  ],
+  "galão": [
+   "n.galao"
+  ],
+  "galãos": [
+   "n.galao"
+  ],
+  "galãas": [
+   "n.galao"
+  ],
+  "galãa": [
+   "n.galao"
+  ],
+  "apetece-me": [
+   "e.apeteceme"
+  ],
+  "trabalhos": [
+   "n.trabalho"
+  ],
+  "trabalho": [
+   "n.trabalho",
+   "v.trabalhar"
+  ],
+  "trabalha": [
+   "n.trabalho",
+   "v.trabalhar"
+  ],
+  "trabalhas": [
+   "n.trabalho",
+   "v.trabalhar"
+  ],
+  "castanha": [
+   "b.castanho"
+  ],
+  "castanhas": [
+   "b.castanho"
+  ],
+  "castanhos": [
+   "b.castanho"
+  ],
+  "castanho": [
+   "b.castanho"
+  ],
+  "rapariga": [
+   "n.rapariga"
+  ],
+  "raparigas": [
+   "n.rapariga"
+  ],
+  "pus": [
+   "f.por.perf.pus",
+   "v.por"
+  ],
+  "aula": [
+   "n.aula"
+  ],
+  "aulas": [
+   "n.aula"
+  ],
+  "imperiais": [
+   "n.imperial"
+  ],
+  "imperial": [
+   "n.imperial"
+  ],
+  "última": [
+   "a.ultimo"
+  ],
+  "último": [
+   "a.ultimo"
+  ],
+  "últimos": [
+   "a.ultimo"
+  ],
+  "últimas": [
+   "a.ultimo"
+  ],
+  "pãa": [
+   "n.pao"
+  ],
+  "pão": [
+   "n.pao"
+  ],
+  "pãos": [
+   "n.pao"
+  ],
+  "pãas": [
+   "n.pao"
+  ],
+  "precisei": [
+   "f.precisar.perf.precisei",
+   "v.precisarde"
+  ],
+  "rapazes": [
+   "n.rapaz"
+  ],
+  "rapaz": [
+   "n.rapaz"
+  ],
+  "devia": [
+   "e.devia"
+  ],
+  "empregos": [
+   "n.emprego"
+  ],
+  "emprega": [
+   "n.emprego"
+  ],
+  "emprego": [
+   "n.emprego"
+  ],
+  "empregas": [
+   "n.emprego"
+  ],
+  "melhor": [
+   "a.melhor"
+  ],
+  "melhores": [
+   "a.melhor"
+  ],
+  "faculdade": [
+   "n.faculdade"
+  ],
+  "faculdades": [
+   "n.faculdade"
+  ],
+  "gente": [
+   "n.agente"
+  ],
+  "achei": [
+   "f.achar.perf.achei",
+   "v.acharque"
+  ],
+  "prato": [
+   "n.prato"
+  ],
+  "pratos": [
+   "n.prato"
+  ],
+  "pratas": [
+   "n.prato"
+  ],
+  "prata": [
+   "n.prato"
+  ],
+  "dói-me": [
+   "e.doime"
+  ],
+  "miúdas": [
+   "n.miudo"
+  ],
+  "miúda": [
+   "n.miudo"
+  ],
+  "miúdo": [
+   "n.miudo"
+  ],
+  "miúdos": [
+   "n.miudo"
+  ],
+  "cor-de-rosa": [
+   "b.rosa"
+  ],
+  "cor-de-rosas": [
+   "b.rosa"
+  ],
+  "reuniãa": [
+   "n.reuniao"
+  ],
+  "reuniãos": [
+   "n.reuniao"
+  ],
+  "reunião": [
+   "n.reuniao"
+  ],
+  "reuniãas": [
+   "n.reuniao"
+  ],
+  "nunca": [
+   "m.nunca"
+  ],
+  "consegui": [
+   "f.conseguir.perf.consegui",
+   "v.conseguir"
+  ],
+  "exames": [
+   "n.exame"
+  ],
+  "exame": [
+   "n.exame"
+  ],
+  "perto": [
+   "a.perto"
+  ],
+  "comida": [
+   "b.comida",
+   "v.comer"
+  ],
+  "comidas": [
+   "b.comida",
+   "v.comer"
+  ],
+  "grande": [
+   "b.grande"
+  ],
+  "grandes": [
+   "b.grande"
+  ],
+  "imenso": [
+   "m.imenso"
+  ],
+  "paises": [
+   "n.pais"
+  ],
+  "pouco": [
+   "b.pouco"
+  ],
+  "vem": [
+   "f.vir.pres.vem",
+   "f.vir.imp.vem",
+   "v.vir"
+  ],
+  "fériases": [
+   "n.ferias"
+  ],
+  "férias": [
+   "n.ferias"
+  ],
+  "sempre": [
+   "m.sempre"
+  ],
+  "jogo": [
+   "n.jogo",
+   "v.jogar"
+  ],
+  "jogas": [
+   "n.jogo",
+   "v.jogar"
+  ],
+  "jogos": [
+   "n.jogo"
+  ],
+  "joga": [
+   "n.jogo",
+   "v.jogar"
+  ],
+  "pequeno": [
+   "b.pequeno"
+  ],
+  "pequena": [
+   "b.pequeno"
+  ],
+  "pequenos": [
+   "b.pequeno"
+  ],
+  "pequenas": [
+   "b.pequeno"
+  ],
+  "longe": [
+   "a.longe"
+  ],
+  "carne": [
+   "b.carne"
+  ],
+  "carnes": [
+   "b.carne"
+  ],
+  "demasiado": [
+   "m.demasiado"
+  ],
+  "é": [
+   "f.ser.pres.é",
+   "v.ser"
+  ],
+  "bocados": [
+   "n.bocado"
+  ],
+  "bocada": [
+   "n.bocado"
+  ],
+  "bocado": [
+   "n.bocado"
+  ],
+  "bocadas": [
+   "n.bocado"
+  ],
+  "nada": [
+   "b.nada",
+   "b.nadar"
+  ],
+  "praias": [
+   "n.praia"
+  ],
+  "praia": [
+   "n.praia"
+  ],
+  "novas": [
+   "b.novo"
+  ],
+  "nova": [
+   "b.novo"
+  ],
+  "novo": [
+   "b.novo"
+  ],
+  "novos": [
+   "b.novo"
+  ],
+  "tempas": [
+   "n.tempo"
+  ],
+  "tempos": [
+   "n.tempo"
+  ],
+  "tempo": [
+   "n.tempo"
+  ],
+  "tempa": [
+   "n.tempo"
+  ],
+  "sabe": [
+   "f.saber.pres.sabe",
+   "v.saber"
+  ],
+  "peixes": [
+   "b.peixe"
+  ],
+  "peixe": [
+   "b.peixe"
+  ],
+  "bastante": [
+   "m.bastante"
+  ],
+  "coisa": [
+   "n.coisa"
+  ],
+  "coisas": [
+   "n.coisa"
+  ],
+  "velha": [
+   "b.velho"
+  ],
+  "velho": [
+   "b.velho"
+  ],
+  "velhos": [
+   "b.velho"
+  ],
+  "velhas": [
+   "b.velho"
+  ],
+  "ninguém": [
+   "b.ninguem"
+  ],
+  "festas": [
+   "n.festa"
+  ],
+  "festa": [
+   "n.festa"
+  ],
+  "há": [
+   "e.ha"
+  ],
+  "está": [
+   "f.estar.pres.está",
+   "v.estar"
+  ],
+  "semanas": [
+   "n.semana"
+  ],
+  "semana": [
+   "n.semana"
+  ],
+  "ontem": [
+   "m.ontem"
+  ],
+  "arroz": [
+   "b.arroz"
+  ],
+  "arrozes": [
+   "b.arroz"
+  ],
+  "bonita": [
+   "b.bonito"
+  ],
+  "bonito": [
+   "b.bonito"
+  ],
+  "bonitos": [
+   "b.bonito"
+  ],
+  "bonitas": [
+   "b.bonito"
+  ],
+  "hoje": [
+   "m.hoje"
+  ],
+  "problemas": [
+   "n.problema"
+  ],
+  "problema": [
+   "n.problema"
+  ],
+  "alguém": [
+   "b.alguem"
+  ],
+  "dou": [
+   "f.dar.pres.dou",
+   "v.dar"
+  ],
+  "mãos": [
+   "b.mao"
+  ],
+  "mão": [
+   "b.mao"
+  ],
+  "mãa": [
+   "b.mao"
+  ],
+  "mãas": [
+   "b.mao"
+  ],
+  "amanhã": [
+   "m.amanha"
+  ],
+  "vez": [
+   "n.vez"
+  ],
+  "vezes": [
+   "n.vez"
+  ],
+  "feios": [
+   "b.feio"
+  ],
+  "feio": [
+   "b.feio"
+  ],
+  "feias": [
+   "b.feio"
+  ],
+  "feia": [
+   "b.feio"
+  ],
+  "agora": [
+   "m.agora"
+  ],
+  "fruta": [
+   "b.fruta"
+  ],
+  "frutas": [
+   "b.fruta"
+  ],
+  "depois": [
+   "m.depois"
+  ],
+  "diz": [
+   "f.dizer.pres.diz",
+   "v.dizer"
+  ],
+  "ideias": [
+   "n.ideia"
+  ],
+  "ideia": [
+   "n.ideia"
+  ],
+  "todos": [
+   "b.todos"
+  ],
+  "barulho": [
+   "n.barulho"
+  ],
+  "barulhas": [
+   "n.barulho"
+  ],
+  "barulha": [
+   "n.barulho"
+  ],
+  "barulhos": [
+   "n.barulho"
+  ],
+  "mau": [
+   "b.mau"
+  ],
+  "maus": [
+   "b.mau"
+  ],
+  "cedo": [
+   "m.cedo"
+  ],
+  "perna": [
+   "b.perna"
+  ],
+  "pernas": [
+   "b.perna"
+  ],
+  "tarde": [
+   "m.tarde"
+  ],
+  "tem": [
+   "f.ter.pres.tem",
+   "v.terde",
+   "v.ter"
+  ],
+  "queijo": [
+   "b.queijo"
+  ],
+  "queijos": [
+   "b.queijo"
+  ],
+  "queija": [
+   "b.queijo"
+  ],
+  "queijas": [
+   "b.queijo"
+  ],
+  "juntos": [
+   "b.juntos"
+  ],
+  "ecrã": [
+   "n.ecra"
+  ],
+  "ecrãs": [
+   "n.ecra"
+  ],
+  "vazios": [
+   "b.vazio"
+  ],
+  "vazias": [
+   "b.vazio"
+  ],
+  "vazio": [
+   "b.vazio"
+  ],
+  "vazia": [
+   "b.vazio"
+  ],
+  "quase": [
+   "b.quase"
+  ],
+  "trânsitos": [
+   "n.transito"
+  ],
+  "trânsita": [
+   "n.transito"
+  ],
+  "trânsitas": [
+   "n.transito"
+  ],
+  "trânsito": [
+   "n.transito"
+  ],
+  "talvez": [
+   "b.talvez"
+  ],
+  "vejo": [
+   "f.ver.pres.vejo",
+   "v.ver"
+  ],
+  "chaves": [
+   "n.chave"
+  ],
+  "chave": [
+   "n.chave"
+  ],
+  "ali": [
+   "b.ali"
+  ],
+  "frango": [
+   "b.frango"
+  ],
+  "frangos": [
+   "b.frango"
+  ],
+  "frangas": [
+   "b.frango"
+  ],
+  "franga": [
+   "b.frango"
+  ],
+  "altos": [
+   "b.alto"
+  ],
+  "alta": [
+   "b.alto"
+  ],
+  "alto": [
+   "b.alto"
+  ],
+  "altas": [
+   "b.alto"
+  ],
+  "dentro": [
+   "b.dentro"
+  ],
+  "braças": [
+   "b.braco"
+  ],
+  "braço": [
+   "b.braco"
+  ],
+  "braça": [
+   "b.braco"
+  ],
+  "braços": [
+   "b.braco"
+  ],
+  "debaixo": [
+   "b.debaixo"
+  ],
+  "vamos": [
+   "f.ir.pres.vamos",
+   "v.ir",
+   "v.buscar"
+  ],
+  "médica": [
+   "n.medico"
+  ],
+  "médicas": [
+   "n.medico"
+  ],
+  "médico": [
+   "n.medico"
+  ],
+  "médicos": [
+   "n.medico"
+  ],
+  "quartos": [
+   "n.quarto"
+  ],
+  "quarto": [
+   "n.quarto"
+  ],
+  "quarta": [
+   "n.quarto"
+  ],
+  "quartas": [
+   "n.quarto"
+  ],
+  "baixos": [
+   "b.baixo"
+  ],
+  "baixa": [
+   "b.baixo"
+  ],
+  "baixo": [
+   "b.baixo"
+  ],
+  "baixas": [
+   "b.baixo"
+  ],
+  "muito": [
+   "b.muito"
+  ],
+  "batata": [
+   "b.batata"
+  ],
+  "batatas": [
+   "b.batata"
+  ],
+  "bem": [
+   "b.bem"
+  ],
+  "fico": [
+   "f.ficar.pres.fico",
+   "v.ficar"
+  ],
+  "costases": [
+   "b.costas"
+  ],
+  "costas": [
+   "b.costas"
+  ],
+  "mal": [
+   "b.mal"
+  ],
+  "constipaçãos": [
+   "n.constipacao"
+  ],
+  "constipação": [
+   "n.constipacao"
+  ],
+  "constipaçãa": [
+   "n.constipacao"
+  ],
+  "constipaçãas": [
+   "n.constipacao"
+  ],
+  "rápida": [
+   "b.rapido"
+  ],
+  "rápidos": [
+   "b.rapido"
+  ],
+  "rápidas": [
+   "b.rapido"
+  ],
+  "rápido": [
+   "b.rapido"
+  ],
+  "mais": [
+   "b.mais"
+  ],
+  "frigoríficos": [
+   "n.frigorifico"
+  ],
+  "frigoríficas": [
+   "n.frigorifico"
+  ],
+  "frigorífico": [
+   "n.frigorifico"
+  ],
+  "frigorífica": [
+   "n.frigorifico"
+  ],
+  "com": [
+   "b.com"
+  ],
+  "fiz": [
+   "f.fazer.perf.fiz",
+   "v.fazer"
+  ],
+  "legumes": [
+   "b.legumes"
+  ],
+  "legumeses": [
+   "b.legumes"
+  ],
+  "sem": [
+   "b.sem"
+  ],
+  "barrigas": [
+   "b.barriga"
+  ],
+  "barriga": [
+   "b.barriga"
+  ],
+  "lento": [
+   "b.lento"
+  ],
+  "lenta": [
+   "b.lento"
+  ],
+  "lentos": [
+   "b.lento"
+  ],
+  "lentas": [
+   "b.lento"
+  ],
+  "boleia": [
+   "n.boleia"
+  ],
+  "boleias": [
+   "n.boleia"
+  ],
+  "queria": [
+   "f.querer.pol.queria",
+   "v.querer"
+  ],
+  "cor": [
+   "b.cor"
+  ],
+  "cores": [
+   "b.cor"
+  ],
+  "açúcar": [
+   "b.acucar"
+  ],
+  "açúcares": [
+   "b.acucar"
+  ],
+  "abertas": [
+   "b.aberto",
+   "v.abrir"
+  ],
+  "aberto": [
+   "b.aberto",
+   "v.abrir"
+  ],
+  "abertos": [
+   "b.aberto",
+   "v.abrir"
+  ],
+  "aberta": [
+   "b.aberto",
+   "v.abrir"
+  ],
+  "dentes": [
+   "b.dente"
+  ],
+  "dente": [
+   "b.dente"
+  ],
+  "pude": [
+   "f.poder.perf.pude",
+   "v.poder"
+  ],
+  "cidades": [
+   "b.cidade"
+  ],
+  "cidade": [
+   "b.cidade"
+  ],
+  "camisolas": [
+   "b.camisola"
+  ],
+  "camisola": [
+   "b.camisola"
+  ],
+  "fechados": [
+   "b.fechado",
+   "v.fechar"
+  ],
+  "fechada": [
+   "b.fechado",
+   "v.fechar"
+  ],
+  "fechado": [
+   "b.fechado",
+   "v.fechar"
+  ],
+  "fechadas": [
+   "b.fechado",
+   "v.fechar"
+  ],
+  "ova": [
+   "b.ovo"
+  ],
+  "ovo": [
+   "b.ovo"
+  ],
+  "ovos": [
+   "b.ovo"
+  ],
+  "ovas": [
+   "b.ovo"
+  ],
+  "pôs": [
+   "f.por.perf.pôs",
+   "v.por"
+  ],
+  "garganta": [
+   "b.garganta"
+  ],
+  "gargantas": [
+   "b.garganta"
+  ],
+  "ruas": [
+   "b.rua"
+  ],
+  "rua": [
+   "b.rua"
+  ],
+  "limpos": [
+   "b.limpo"
+  ],
+  "limpa": [
+   "b.limpo",
+   "b.limpar"
+  ],
+  "limpo": [
+   "b.limpo",
+   "b.limpar"
+  ],
+  "limpas": [
+   "b.limpo",
+   "b.limpar"
+  ],
+  "calçases": [
+   "b.calcas"
+  ],
+  "calças": [
+   "b.calcas"
+  ],
+  "precisava": [
+   "f.precisar.pol.precisava",
+   "v.precisarde"
+  ],
+  "lanches": [
+   "b.lanche"
+  ],
+  "lanche": [
+   "b.lanche"
+  ],
+  "olhos": [
+   "b.olho"
+  ],
+  "olhas": [
+   "b.olho"
+  ],
+  "olho": [
+   "b.olho"
+  ],
+  "sujo": [
+   "b.sujo"
+  ],
+  "suja": [
+   "b.sujo"
+  ],
+  "sujas": [
+   "b.sujo"
+  ],
+  "sujos": [
+   "b.sujo"
+  ],
+  "bancas": [
+   "b.banco"
+  ],
+  "bancos": [
+   "b.banco"
+  ],
+  "banco": [
+   "b.banco"
+  ],
+  "banca": [
+   "b.banco"
+  ],
+  "achava": [
+   "f.achar.impf.achava",
+   "v.acharque"
+  ],
+  "camisa": [
+   "b.camisa"
+  ],
+  "camisas": [
+   "b.camisa"
+  ],
+  "sandes": [
+   "b.sandes"
+  ],
+  "sandeses": [
+   "b.sandes"
+  ],
+  "felizes": [
+   "b.feliz"
+  ],
+  "feliz": [
+   "b.feliz"
+  ],
+  "cabelo": [
+   "b.cabelo"
+  ],
+  "cabelos": [
+   "b.cabelo"
+  ],
+  "cabela": [
+   "b.cabelo"
+  ],
+  "cabelas": [
+   "b.cabelo"
+  ],
+  "conseguiste": [
+   "f.conseguir.perf.conseguiste",
+   "v.conseguir"
+  ],
+  "lojas": [
+   "b.loja"
+  ],
+  "loja": [
+   "b.loja"
+  ],
+  "vestidas": [
+   "b.vestido",
+   "b.vestir"
+  ],
+  "vestida": [
+   "b.vestido",
+   "b.vestir"
+  ],
+  "vestidos": [
+   "b.vestido",
+   "b.vestir"
+  ],
+  "vestido": [
+   "b.vestido",
+   "b.vestir"
+  ],
+  "tristes": [
+   "b.triste"
+  ],
+  "triste": [
+   "b.triste"
+  ],
+  "pastelarias": [
+   "n.pastelaria"
+  ],
+  "pastelaria": [
+   "n.pastelaria"
+  ],
+  "vêm": [
+   "f.vir.pres.vêm",
+   "v.vir"
+  ],
+  "febre": [
+   "b.febre"
+  ],
+  "febres": [
+   "b.febre"
+  ],
+  "mercados": [
+   "b.mercado"
+  ],
+  "mercado": [
+   "b.mercado"
+  ],
+  "mercadas": [
+   "b.mercado"
+  ],
+  "mercada": [
+   "b.mercado"
+  ],
+  "importante": [
+   "b.importante"
+  ],
+  "importantes": [
+   "b.importante"
+  ],
+  "praça": [
+   "b.praca"
+  ],
+  "praças": [
+   "b.praca"
+  ],
+  "são": [
+   "f.ser.pres.são",
+   "v.ser"
+  ],
+  "escolas": [
+   "b.escola"
+  ],
+  "escola": [
+   "b.escola"
+  ],
+  "hospital": [
+   "b.hospital"
+  ],
+  "hospitais": [
+   "b.hospital"
+  ],
+  "piores": [
+   "b.pior"
+  ],
+  "pior": [
+   "b.pior"
+  ],
+  "mares": [
+   "b.mar"
+  ],
+  "mar": [
+   "b.mar"
+  ],
+  "soube": [
+   "f.saber.perf.soube",
+   "v.saber"
+  ],
+  "ria": [
+   "b.rio"
+  ],
+  "rio": [
+   "b.rio"
+  ],
+  "rios": [
+   "b.rio"
+  ],
+  "rias": [
+   "b.rio"
+  ],
+  "aldeias": [
+   "b.aldeia"
+  ],
+  "aldeia": [
+   "b.aldeia"
+  ],
+  "outra": [
+   "b.outro"
+  ],
+  "outros": [
+   "b.outro"
+  ],
+  "outro": [
+   "b.outro"
+  ],
+  "outras": [
+   "b.outro"
+  ],
+  "países": [
+   "b.pais"
+  ],
+  "país": [
+   "b.pais"
+  ],
+  "estamos": [
+   "f.estar.pres.estamos",
+   "v.estar"
+  ],
+  "aviãos": [
+   "b.aviao"
+  ],
+  "avião": [
+   "b.aviao"
+  ],
+  "aviãa": [
+   "b.aviao"
+  ],
+  "aviãas": [
+   "b.aviao"
+  ],
+  "bicicletas": [
+   "b.bicicleta"
+  ],
+  "bicicleta": [
+   "b.bicicleta"
+  ],
+  "mesma": [
+   "b.mesmo"
+  ],
+  "mesmas": [
+   "b.mesmo"
+  ],
+  "mesmos": [
+   "b.mesmo"
+  ],
+  "mesmo": [
+   "b.mesmo"
+  ],
+  "carra": [
+   "b.carro"
+  ],
+  "carras": [
+   "b.carro"
+  ],
+  "carros": [
+   "b.carro"
+  ],
+  "carro": [
+   "b.carro"
+  ],
+  "dá": [
+   "f.dar.pres.dá",
+   "v.dar"
+  ],
+  "preferido": [
+   "b.preferido",
+   "b.preferir"
+  ],
+  "preferida": [
+   "b.preferido",
+   "b.preferir"
+  ],
+  "preferidas": [
+   "b.preferido",
+   "b.preferir"
+  ],
+  "preferidos": [
+   "b.preferido",
+   "b.preferir"
+  ],
+  "disse": [
+   "f.dizer.perf.disse",
+   "v.dizer"
+  ],
+  "sozinha": [
+   "b.sozinho"
+  ],
+  "sozinho": [
+   "b.sozinho"
+  ],
+  "sozinhas": [
+   "b.sozinho"
+  ],
+  "sozinhos": [
+   "b.sozinho"
+  ],
+  "temos": [
+   "f.ter.pres.temos",
+   "v.terde",
+   "v.ter"
+  ],
+  "vês": [
+   "f.ver.pres.vês",
+   "v.ver"
+  ],
+  "fui": [
+   "f.ir.perf.fui",
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "ficas": [
+   "f.ficar.pres.ficas",
+   "v.ficar"
+  ],
+  "fizeste": [
+   "f.fazer.perf.fizeste",
+   "v.fazer"
+  ],
+  "podias": [
+   "f.poder.pol.podias",
+   "v.poder"
+  ],
+  "põe": [
+   "f.por.imp.põe",
+   "v.por"
+  ],
+  "conseguia": [
+   "f.conseguir.impf.conseguia",
+   "v.conseguir"
+  ],
+  "vim": [
+   "f.vir.perf.vim",
+   "v.vir"
+  ],
+  "foi": [
+   "f.ser.perf.foi",
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "sabia": [
+   "f.saber.impf.sabia",
+   "v.saber"
+  ],
+  "estive": [
+   "f.estar.perf.estive",
+   "v.estar"
+  ],
+  "dei": [
+   "f.dar.perf.dei",
+   "v.dar"
+  ],
+  "disseste": [
+   "f.dizer.perf.disseste",
+   "v.dizer"
+  ],
+  "tive": [
+   "f.ter.perf.tive",
+   "v.terde",
+   "v.ter"
+  ],
+  "vi": [
+   "f.ver.perf.vi",
+   "v.ver"
+  ],
+  "veio": [
+   "f.vir.perf.veio",
+   "v.vir"
+  ],
+  "foste": [
+   "f.ir.perf.foste",
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "fica": [
+   "f.ficar.pres.fica",
+   "f.ficar.imp.fica",
+   "v.ficar"
+  ],
+  "fez": [
+   "f.fazer.perf.fez",
+   "v.fazer"
+  ],
+  "era": [
+   "f.ser.impf.era",
+   "v.ser"
+  ],
+  "estava": [
+   "f.estar.impf.estava",
+   "v.estar"
+  ],
+  "deu": [
+   "f.dar.perf.deu",
+   "v.dar"
+  ],
+  "diga": [
+   "f.dizer.imp.diga",
+   "v.dizer"
+  ],
+  "teve": [
+   "f.ter.perf.teve",
+   "v.terde",
+   "v.ter"
+  ],
+  "viu": [
+   "f.ver.perf.viu",
+   "v.ver"
+  ],
+  "fomos": [
+   "f.ir.perf.fomos",
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "fiquei": [
+   "f.ficar.perf.fiquei",
+   "v.ficar"
+  ],
+  "fazia": [
+   "f.fazer.impf.fazia",
+   "v.fazer"
+  ],
+  "tinha": [
+   "f.ter.impf.tinha",
+   "v.terde",
+   "v.ter"
+  ],
+  "vê": [
+   "f.ver.imp.vê",
+   "v.ver"
+  ],
+  "ia": [
+   "f.ir.impf.ia",
+   "v.ir",
+   "v.buscar"
+  ],
+  "ficámos": [
+   "f.ficar.perf.ficámos",
+   "v.ficar"
+  ],
+  "tenho trabalhado": [
+   "f.ter.comp.tenho_trabalhado"
+  ],
+  "vou visitar": [
+   "f.ir.fut.vou_visitar"
+  ],
+  "vamos ver": [
+   "f.ir.fut.vamos_ver"
+  ],
+  "vai": [
+   "f.ir.imp.vai",
+   "v.ir",
+   "v.buscar"
+  ],
+  "punhas": [
+   "v.por"
+  ],
+  "posta": [
+   "v.por"
+  ],
+  "ponham": [
+   "v.por"
+  ],
+  "puseste": [
+   "v.por"
+  ],
+  "poríamos": [
+   "v.por"
+  ],
+  "porão": [
+   "v.por"
+  ],
+  "puseram": [
+   "v.por"
+  ],
+  "porias": [
+   "v.por"
+  ],
+  "ponhas": [
+   "v.por"
+  ],
+  "poriam": [
+   "v.por"
+  ],
+  "ponhamos": [
+   "v.por"
+  ],
+  "porá": [
+   "v.por"
+  ],
+  "posto": [
+   "v.por"
+  ],
+  "pôr": [
+   "v.por"
+  ],
+  "ponha": [
+   "v.por"
+  ],
+  "pusermos": [
+   "v.por"
+  ],
+  "puséssemos": [
+   "v.por"
+  ],
+  "punham": [
+   "v.por"
+  ],
+  "puseres": [
+   "v.por"
+  ],
+  "pusemos": [
+   "v.por"
+  ],
+  "púnhamos": [
+   "v.por"
+  ],
+  "põem": [
+   "v.por"
+  ],
+  "pusesses": [
+   "v.por"
+  ],
+  "puserem": [
+   "v.por"
+  ],
+  "postos": [
+   "v.por"
+  ],
+  "poria": [
+   "v.por"
+  ],
+  "puser": [
+   "v.por"
+  ],
+  "pusessem": [
+   "v.por"
+  ],
+  "poremos": [
+   "v.por"
+  ],
+  "postas": [
+   "v.por"
+  ],
+  "porei": [
+   "v.por"
+  ],
+  "porás": [
+   "v.por"
+  ],
+  "pomos": [
+   "v.por"
+  ],
+  "pusesse": [
+   "v.por"
+  ],
+  "punha": [
+   "v.por"
+  ],
+  "fizeres": [
+   "v.fazer"
+  ],
+  "farias": [
+   "v.fazer"
+  ],
+  "faças": [
+   "v.fazer"
+  ],
+  "fazias": [
+   "v.fazer"
+  ],
+  "fariam": [
+   "v.fazer"
+  ],
+  "façam": [
+   "v.fazer"
+  ],
+  "fizeram": [
+   "v.fazer"
+  ],
+  "fizerem": [
+   "v.fazer"
+  ],
+  "faríamos": [
+   "v.fazer"
+  ],
+  "façamos": [
+   "v.fazer"
+  ],
+  "feitas": [
+   "v.fazer"
+  ],
+  "feitos": [
+   "v.fazer"
+  ],
+  "fizesse": [
+   "v.fazer"
+  ],
+  "fizer": [
+   "v.fazer"
+  ],
+  "fizemos": [
+   "v.fazer"
+  ],
+  "fizesses": [
+   "v.fazer"
+  ],
+  "farão": [
+   "v.fazer"
+  ],
+  "fazer": [
+   "v.fazer"
+  ],
+  "fazíamos": [
+   "v.fazer"
+  ],
+  "faria": [
+   "v.fazer"
+  ],
+  "farás": [
+   "v.fazer"
+  ],
+  "fazemos": [
+   "v.fazer"
+  ],
+  "fizessem": [
+   "v.fazer"
+  ],
+  "faremos": [
+   "v.fazer"
+  ],
+  "fará": [
+   "v.fazer"
+  ],
+  "feita": [
+   "v.fazer"
+  ],
+  "feito": [
+   "v.fazer"
+  ],
+  "faça": [
+   "v.fazer"
+  ],
+  "fizermos": [
+   "v.fazer"
+  ],
+  "fizéssemos": [
+   "v.fazer"
+  ],
+  "fazem": [
+   "v.fazer"
+  ],
+  "faziam": [
+   "v.fazer"
+  ],
+  "farei": [
+   "v.fazer"
+  ],
+  "quiseres": [
+   "v.querer"
+  ],
+  "quererão": [
+   "v.querer"
+  ],
+  "querem": [
+   "v.querer"
+  ],
+  "quererei": [
+   "v.querer"
+  ],
+  "quererá": [
+   "v.querer"
+  ],
+  "quererias": [
+   "v.querer"
+  ],
+  "queira": [
+   "v.querer"
+  ],
+  "quereríamos": [
+   "v.querer"
+  ],
+  "queiramos": [
+   "v.querer"
+  ],
+  "quisemos": [
+   "v.querer"
+  ],
+  "quisesse": [
+   "v.querer"
+  ],
+  "queridos": [
+   "v.querer"
+  ],
+  "quiséssemos": [
+   "v.querer"
+  ],
+  "queiram": [
+   "v.querer"
+  ],
+  "quer": [
+   "v.querer"
+  ],
+  "quereremos": [
+   "v.querer"
+  ],
+  "quererás": [
+   "v.querer"
+  ],
+  "quiser": [
+   "v.querer"
+  ],
+  "quereria": [
+   "v.querer"
+  ],
+  "quisessem": [
+   "v.querer"
+  ],
+  "quiseste": [
+   "v.querer"
+  ],
+  "queríamos": [
+   "v.querer"
+  ],
+  "querida": [
+   "v.querer"
+  ],
+  "querer": [
+   "v.querer"
+  ],
+  "queremos": [
+   "v.querer"
+  ],
+  "queridas": [
+   "v.querer"
+  ],
+  "quisesses": [
+   "v.querer"
+  ],
+  "quiserem": [
+   "v.querer"
+  ],
+  "querido": [
+   "v.querer"
+  ],
+  "quiseram": [
+   "v.querer"
+  ],
+  "queriam": [
+   "v.querer"
+  ],
+  "quereriam": [
+   "v.querer"
+  ],
+  "querias": [
+   "v.querer"
+  ],
+  "queiras": [
+   "v.querer"
+  ],
+  "quisermos": [
+   "v.querer"
+  ],
+  "podidas": [
+   "v.poder"
+  ],
+  "pôde": [
+   "v.poder"
+  ],
+  "poderá": [
+   "v.poder"
+  ],
+  "puderes": [
+   "v.poder"
+  ],
+  "podia": [
+   "v.poder"
+  ],
+  "puder": [
+   "v.poder"
+  ],
+  "poderiam": [
+   "v.poder"
+  ],
+  "poderemos": [
+   "v.poder"
+  ],
+  "podem": [
+   "v.poder"
+  ],
+  "poderás": [
+   "v.poder"
+  ],
+  "pudermos": [
+   "v.poder"
+  ],
+  "pudéssemos": [
+   "v.poder"
+  ],
+  "pudemos": [
+   "v.poder"
+  ],
+  "pudesse": [
+   "v.poder"
+  ],
+  "poderão": [
+   "v.poder"
+  ],
+  "possamos": [
+   "v.poder"
+  ],
+  "poderias": [
+   "v.poder"
+  ],
+  "pudesses": [
+   "v.poder"
+  ],
+  "poderíamos": [
+   "v.poder"
+  ],
+  "possa": [
+   "v.poder"
+  ],
+  "possas": [
+   "v.poder"
+  ],
+  "podidos": [
+   "v.poder"
+  ],
+  "possam": [
+   "v.poder"
+  ],
+  "puderem": [
+   "v.poder"
+  ],
+  "podida": [
+   "v.poder"
+  ],
+  "podido": [
+   "v.poder"
+  ],
+  "poderia": [
+   "v.poder"
+  ],
+  "podiam": [
+   "v.poder"
+  ],
+  "poder": [
+   "v.poder"
+  ],
+  "poderei": [
+   "v.poder"
+  ],
+  "puderam": [
+   "v.poder"
+  ],
+  "pudessem": [
+   "v.poder"
+  ],
+  "pudeste": [
+   "v.poder"
+  ],
+  "podíamos": [
+   "v.poder"
+  ],
+  "podes": [
+   "v.poder"
+  ],
+  "teremos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "teria": [
+   "v.terde",
+   "v.ter"
+  ],
+  "terei": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivermos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tenham": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tenha": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivessem": [
+   "v.terde",
+   "v.ter"
+  ],
+  "terias": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tidas": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivesses": [
+   "v.terde",
+   "v.ter"
+  ],
+  "têm": [
+   "v.terde",
+   "v.ter"
+  ],
+  "terão": [
+   "v.terde",
+   "v.ter"
+  ],
+  "ter": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tiveram": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tiveres": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tenhamos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tiverem": [
+   "v.terde",
+   "v.ter"
+  ],
+  "terás": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tiver": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivesse": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tinhas": [
+   "v.terde",
+   "v.ter"
+  ],
+  "terá": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tinham": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tida": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivéssemos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tidos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "teriam": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tido": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tiveste": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tínhamos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tivemos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "tenhas": [
+   "v.terde",
+   "v.ter"
+  ],
+  "teríamos": [
+   "v.terde",
+   "v.ter"
+  ],
+  "preciso": [
+   "v.precisarde"
+  ],
+  "precisam": [
+   "v.precisarde"
+  ],
+  "precisados": [
+   "v.precisarde"
+  ],
+  "precisaram": [
+   "v.precisarde"
+  ],
+  "precisarei": [
+   "v.precisarde"
+  ],
+  "precisariam": [
+   "v.precisarde"
+  ],
+  "precisassem": [
+   "v.precisarde"
+  ],
+  "precisámos": [
+   "v.precisarde"
+  ],
+  "precisará": [
+   "v.precisarde"
+  ],
+  "precisada": [
+   "v.precisarde"
+  ],
+  "precisem": [
+   "v.precisarde"
+  ],
+  "precisarias": [
+   "v.precisarde"
+  ],
+  "precisaríamos": [
+   "v.precisarde"
+  ],
+  "precisou": [
+   "v.precisarde"
+  ],
+  "precisaste": [
+   "v.precisarde"
+  ],
+  "precise": [
+   "v.precisarde"
+  ],
+  "precisássemos": [
+   "v.precisarde"
+  ],
+  "precisavam": [
+   "v.precisarde"
+  ],
+  "precisadas": [
+   "v.precisarde"
+  ],
+  "precisarão": [
+   "v.precisarde"
+  ],
+  "precisar": [
+   "v.precisarde"
+  ],
+  "precisasses": [
+   "v.precisarde"
+  ],
+  "precisarem": [
+   "v.precisarde"
+  ],
+  "precisavas": [
+   "v.precisarde"
+  ],
+  "precisasse": [
+   "v.precisarde"
+  ],
+  "precisarmos": [
+   "v.precisarde"
+  ],
+  "precisado": [
+   "v.precisarde"
+  ],
+  "precisaremos": [
+   "v.precisarde"
+  ],
+  "precisávamos": [
+   "v.precisarde"
+  ],
+  "precisarás": [
+   "v.precisarde"
+  ],
+  "precises": [
+   "v.precisarde"
+  ],
+  "precisemos": [
+   "v.precisarde"
+  ],
+  "precisaria": [
+   "v.precisarde"
+  ],
+  "precisamos": [
+   "v.precisarde"
+  ],
+  "precisares": [
+   "v.precisarde"
+  ],
+  "tentas": [
+   "v.tentar"
+  ],
+  "tentam": [
+   "v.tentar"
+  ],
+  "tentamos": [
+   "v.tentar"
+  ],
+  "tentará": [
+   "v.tentar"
+  ],
+  "tentaria": [
+   "v.tentar"
+  ],
+  "tentado": [
+   "v.tentar"
+  ],
+  "tentaram": [
+   "v.tentar"
+  ],
+  "tentássemos": [
+   "v.tentar"
+  ],
+  "tentados": [
+   "v.tentar"
+  ],
+  "tentarias": [
+   "v.tentar"
+  ],
+  "tentes": [
+   "v.tentar"
+  ],
+  "tentei": [
+   "v.tentar"
+  ],
+  "tentarmos": [
+   "v.tentar"
+  ],
+  "tentaríamos": [
+   "v.tentar"
+  ],
+  "tentadas": [
+   "v.tentar"
+  ],
+  "tenta": [
+   "v.tentar"
+  ],
+  "tento": [
+   "v.tentar"
+  ],
+  "tentava": [
+   "v.tentar"
+  ],
+  "tentou": [
+   "v.tentar"
+  ],
+  "tentassem": [
+   "v.tentar"
+  ],
+  "tentares": [
+   "v.tentar"
+  ],
+  "tentasses": [
+   "v.tentar"
+  ],
+  "tentasse": [
+   "v.tentar"
+  ],
+  "tente": [
+   "v.tentar"
+  ],
+  "tentarão": [
+   "v.tentar"
+  ],
+  "tentaste": [
+   "v.tentar"
+  ],
+  "tentar": [
+   "v.tentar"
+  ],
+  "tentariam": [
+   "v.tentar"
+  ],
+  "tentarem": [
+   "v.tentar"
+  ],
+  "tentavas": [
+   "v.tentar"
+  ],
+  "tentaremos": [
+   "v.tentar"
+  ],
+  "tentavam": [
+   "v.tentar"
+  ],
+  "tentada": [
+   "v.tentar"
+  ],
+  "tentámos": [
+   "v.tentar"
+  ],
+  "tentávamos": [
+   "v.tentar"
+  ],
+  "tentarei": [
+   "v.tentar"
+  ],
+  "tentarás": [
+   "v.tentar"
+  ],
+  "tentem": [
+   "v.tentar"
+  ],
+  "tentemos": [
+   "v.tentar"
+  ],
+  "conseguir": [
+   "v.conseguir"
+  ],
+  "conseguirem": [
+   "v.conseguir"
+  ],
+  "consigamos": [
+   "v.conseguir"
+  ],
+  "conseguisse": [
+   "v.conseguir"
+  ],
+  "conseguirmos": [
+   "v.conseguir"
+  ],
+  "conseguida": [
+   "v.conseguir"
+  ],
+  "conseguias": [
+   "v.conseguir"
+  ],
+  "conseguirá": [
+   "v.conseguir"
+  ],
+  "conseguiam": [
+   "v.conseguir"
+  ],
+  "conseguisses": [
+   "v.conseguir"
+  ],
+  "conseguirás": [
+   "v.conseguir"
+  ],
+  "consigo": [
+   "v.conseguir"
+  ],
+  "conseguirias": [
+   "v.conseguir"
+  ],
+  "conseguíamos": [
+   "v.conseguir"
+  ],
+  "conseguido": [
+   "v.conseguir"
+  ],
+  "conseguimos": [
+   "v.conseguir"
+  ],
+  "conseguissem": [
+   "v.conseguir"
+  ],
+  "conseguires": [
+   "v.conseguir"
+  ],
+  "conseguiram": [
+   "v.conseguir"
+  ],
+  "conseguiríamos": [
+   "v.conseguir"
+  ],
+  "consigam": [
+   "v.conseguir"
+  ],
+  "consigas": [
+   "v.conseguir"
+  ],
+  "conseguiriam": [
+   "v.conseguir"
+  ],
+  "conseguíssemos": [
+   "v.conseguir"
+  ],
+  "conseguidas": [
+   "v.conseguir"
+  ],
+  "conseguirei": [
+   "v.conseguir"
+  ],
+  "conseguirão": [
+   "v.conseguir"
+  ],
+  "conseguiria": [
+   "v.conseguir"
+  ],
+  "conseguidos": [
+   "v.conseguir"
+  ],
+  "conseguem": [
+   "v.conseguir"
+  ],
+  "conseguiu": [
+   "v.conseguir"
+  ],
+  "conseguiremos": [
+   "v.conseguir"
+  ],
+  "consiga": [
+   "v.conseguir"
+  ],
+  "achavam": [
+   "v.acharque"
+  ],
+  "acharias": [
+   "v.acharque"
+  ],
+  "achavas": [
+   "v.acharque"
+  ],
+  "achaste": [
+   "v.acharque"
+  ],
+  "achado": [
+   "v.acharque"
+  ],
+  "achados": [
+   "v.acharque"
+  ],
+  "achará": [
+   "v.acharque"
+  ],
+  "aches": [
+   "v.acharque"
+  ],
+  "achasse": [
+   "v.acharque"
+  ],
+  "acharam": [
+   "v.acharque"
+  ],
+  "acharão": [
+   "v.acharque"
+  ],
+  "acham": [
+   "v.acharque"
+  ],
+  "acharmos": [
+   "v.acharque"
+  ],
+  "acharei": [
+   "v.acharque"
+  ],
+  "acharem": [
+   "v.acharque"
+  ],
+  "ache": [
+   "v.acharque"
+  ],
+  "achada": [
+   "v.acharque"
+  ],
+  "achares": [
+   "v.acharque"
+  ],
+  "achem": [
+   "v.acharque"
+  ],
+  "acharia": [
+   "v.acharque"
+  ],
+  "achariam": [
+   "v.acharque"
+  ],
+  "achássemos": [
+   "v.acharque"
+  ],
+  "achar": [
+   "v.acharque"
+  ],
+  "achadas": [
+   "v.acharque"
+  ],
+  "acharás": [
+   "v.acharque"
+  ],
+  "achámos": [
+   "v.acharque"
+  ],
+  "achamos": [
+   "v.acharque"
+  ],
+  "acho": [
+   "v.acharque"
+  ],
+  "achávamos": [
+   "v.acharque"
+  ],
+  "acharemos": [
+   "v.acharque"
+  ],
+  "achemos": [
+   "v.acharque"
+  ],
+  "acharíamos": [
+   "v.acharque"
+  ],
+  "achou": [
+   "v.acharque"
+  ],
+  "achassem": [
+   "v.acharque"
+  ],
+  "achasses": [
+   "v.acharque"
+  ],
+  "esperaremos": [
+   "v.esperar"
+  ],
+  "esperar": [
+   "v.esperar"
+  ],
+  "esperada": [
+   "v.esperar"
+  ],
+  "esperes": [
+   "v.esperar"
+  ],
+  "esperem": [
+   "v.esperar"
+  ],
+  "esperássemos": [
+   "v.esperar"
+  ],
+  "esperados": [
+   "v.esperar"
+  ],
+  "esperarias": [
+   "v.esperar"
+  ],
+  "esperava": [
+   "v.esperar"
+  ],
+  "esperavas": [
+   "v.esperar"
+  ],
+  "espera": [
+   "v.esperar"
+  ],
+  "esperemos": [
+   "v.esperar"
+  ],
+  "esperarão": [
+   "v.esperar"
+  ],
+  "esperam": [
+   "v.esperar"
+  ],
+  "esperávamos": [
+   "v.esperar"
+  ],
+  "esperariam": [
+   "v.esperar"
+  ],
+  "esperaste": [
+   "v.esperar"
+  ],
+  "esperarmos": [
+   "v.esperar"
+  ],
+  "esperaríamos": [
+   "v.esperar"
+  ],
+  "esperamos": [
+   "v.esperar"
+  ],
+  "esperarem": [
+   "v.esperar"
+  ],
+  "esperei": [
+   "v.esperar"
+  ],
+  "esperavam": [
+   "v.esperar"
+  ],
+  "esperassem": [
+   "v.esperar"
+  ],
+  "espero": [
+   "v.esperar"
+  ],
+  "esperarás": [
+   "v.esperar"
+  ],
+  "esperaram": [
+   "v.esperar"
+  ],
+  "esperasses": [
+   "v.esperar"
+  ],
+  "esperas": [
+   "v.esperar"
+  ],
+  "esperou": [
+   "v.esperar"
+  ],
+  "esperadas": [
+   "v.esperar"
+  ],
+  "esperarei": [
+   "v.esperar"
+  ],
+  "esperares": [
+   "v.esperar"
+  ],
+  "esperámos": [
+   "v.esperar"
+  ],
+  "esperaria": [
+   "v.esperar"
+  ],
+  "esperasse": [
+   "v.esperar"
+  ],
+  "espere": [
+   "v.esperar"
+  ],
+  "esperará": [
+   "v.esperar"
+  ],
+  "esperado": [
+   "v.esperar"
+  ],
+  "trazia": [
+   "v.trazer"
+  ],
+  "trouxerem": [
+   "v.trazer"
+  ],
+  "trarás": [
+   "v.trazer"
+  ],
+  "trouxe": [
+   "v.trazer"
+  ],
+  "trazias": [
+   "v.trazer"
+  ],
+  "trouxermos": [
+   "v.trazer"
+  ],
+  "trazido": [
+   "v.trazer"
+  ],
+  "trouxeste": [
+   "v.trazer"
+  ],
+  "traria": [
+   "v.trazer"
+  ],
+  "trazidos": [
+   "v.trazer"
+  ],
+  "trarias": [
+   "v.trazer"
+  ],
+  "trazem": [
+   "v.trazer"
+  ],
+  "tragamos": [
+   "v.trazer"
+  ],
+  "trouxesses": [
+   "v.trazer"
+  ],
+  "trago": [
+   "v.trazer"
+  ],
+  "traríamos": [
+   "v.trazer"
+  ],
+  "tragam": [
+   "v.trazer"
+  ],
+  "trouxesse": [
+   "v.trazer"
+  ],
+  "trazer": [
+   "v.trazer"
+  ],
+  "trazidas": [
+   "v.trazer"
+  ],
+  "traremos": [
+   "v.trazer"
+  ],
+  "trouxeres": [
+   "v.trazer"
+  ],
+  "trarei": [
+   "v.trazer"
+  ],
+  "trazemos": [
+   "v.trazer"
+  ],
+  "trouxer": [
+   "v.trazer"
+  ],
+  "trouxemos": [
+   "v.trazer"
+  ],
+  "tragas": [
+   "v.trazer"
+  ],
+  "trouxessem": [
+   "v.trazer"
+  ],
+  "trazida": [
+   "v.trazer"
+  ],
+  "trariam": [
+   "v.trazer"
+  ],
+  "traga": [
+   "v.trazer"
+  ],
+  "traziam": [
+   "v.trazer"
+  ],
+  "trouxeram": [
+   "v.trazer"
+  ],
+  "trazíamos": [
+   "v.trazer"
+  ],
+  "trarão": [
+   "v.trazer"
+  ],
+  "traz": [
+   "v.trazer"
+  ],
+  "trazes": [
+   "v.trazer"
+  ],
+  "trará": [
+   "v.trazer"
+  ],
+  "trouxéssemos": [
+   "v.trazer"
+  ],
+  "levará": [
+   "v.levar"
+  ],
+  "levarão": [
+   "v.levar"
+  ],
+  "levámos": [
+   "v.levar"
+  ],
+  "levares": [
+   "v.levar"
+  ],
+  "levarmos": [
+   "v.levar"
+  ],
+  "levado": [
+   "v.levar"
+  ],
+  "levar": [
+   "v.levar"
+  ],
+  "levas": [
+   "v.levar"
+  ],
+  "levemos": [
+   "v.levar"
+  ],
+  "leva": [
+   "v.levar"
+  ],
+  "levam": [
+   "v.levar"
+  ],
+  "leve": [
+   "v.levar"
+  ],
+  "levarei": [
+   "v.levar"
+  ],
+  "levaria": [
+   "v.levar"
+  ],
+  "levei": [
+   "v.levar"
+  ],
+  "levarias": [
+   "v.levar"
+  ],
+  "levariam": [
+   "v.levar"
+  ],
+  "levasse": [
+   "v.levar"
+  ],
+  "levassem": [
+   "v.levar"
+  ],
+  "levamos": [
+   "v.levar"
+  ],
+  "levem": [
+   "v.levar"
+  ],
+  "levássemos": [
+   "v.levar"
+  ],
+  "levarem": [
+   "v.levar"
+  ],
+  "levo": [
+   "v.levar"
+  ],
+  "levou": [
+   "v.levar"
+  ],
+  "levadas": [
+   "v.levar"
+  ],
+  "levados": [
+   "v.levar"
+  ],
+  "levávamos": [
+   "v.levar"
+  ],
+  "levasses": [
+   "v.levar"
+  ],
+  "levaremos": [
+   "v.levar"
+  ],
+  "levavas": [
+   "v.levar"
+  ],
+  "levava": [
+   "v.levar"
+  ],
+  "levarás": [
+   "v.levar"
+  ],
+  "levaríamos": [
+   "v.levar"
+  ],
+  "levaram": [
+   "v.levar"
+  ],
+  "levavam": [
+   "v.levar"
+  ],
+  "levaste": [
+   "v.levar"
+  ],
+  "levada": [
+   "v.levar"
+  ],
+  "leves": [
+   "v.levar"
+  ],
+  "tirarias": [
+   "v.tirar"
+  ],
+  "tiraram": [
+   "v.tirar"
+  ],
+  "tiravam": [
+   "v.tirar"
+  ],
+  "tiravas": [
+   "v.tirar"
+  ],
+  "tirarem": [
+   "v.tirar"
+  ],
+  "tirasse": [
+   "v.tirar"
+  ],
+  "tiraste": [
+   "v.tirar"
+  ],
+  "tiraríamos": [
+   "v.tirar"
+  ],
+  "tirarás": [
+   "v.tirar"
+  ],
+  "tirássemos": [
+   "v.tirar"
+  ],
+  "tirada": [
+   "v.tirar"
+  ],
+  "tira": [
+   "v.tirar"
+  ],
+  "tirámos": [
+   "v.tirar"
+  ],
+  "tiradas": [
+   "v.tirar"
+  ],
+  "tirares": [
+   "v.tirar"
+  ],
+  "tirei": [
+   "v.tirar"
+  ],
+  "tirariam": [
+   "v.tirar"
+  ],
+  "tirassem": [
+   "v.tirar"
+  ],
+  "tiremos": [
+   "v.tirar"
+  ],
+  "tirados": [
+   "v.tirar"
+  ],
+  "tirar": [
+   "v.tirar"
+  ],
+  "tirado": [
+   "v.tirar"
+  ],
+  "tirarão": [
+   "v.tirar"
+  ],
+  "tires": [
+   "v.tirar"
+  ],
+  "tirará": [
+   "v.tirar"
+  ],
+  "tirarmos": [
+   "v.tirar"
+  ],
+  "tirávamos": [
+   "v.tirar"
+  ],
+  "tirou": [
+   "v.tirar"
+  ],
+  "tirem": [
+   "v.tirar"
+  ],
+  "tiro": [
+   "v.tirar"
+  ],
+  "tire": [
+   "v.tirar"
+  ],
+  "tiraremos": [
+   "v.tirar"
+  ],
+  "tiraria": [
+   "v.tirar"
+  ],
+  "tirasses": [
+   "v.tirar"
+  ],
+  "tirava": [
+   "v.tirar"
+  ],
+  "tiras": [
+   "v.tirar"
+  ],
+  "tiram": [
+   "v.tirar"
+  ],
+  "tirarei": [
+   "v.tirar"
+  ],
+  "tiramos": [
+   "v.tirar"
+  ],
+  "deixariam": [
+   "v.deixar"
+  ],
+  "deixares": [
+   "v.deixar"
+  ],
+  "deixaram": [
+   "v.deixar"
+  ],
+  "deixarmos": [
+   "v.deixar"
+  ],
+  "deixaríamos": [
+   "v.deixar"
+  ],
+  "deixaria": [
+   "v.deixar"
+  ],
+  "deixarei": [
+   "v.deixar"
+  ],
+  "deixam": [
+   "v.deixar"
+  ],
+  "deixar": [
+   "v.deixar"
+  ],
+  "deixa": [
+   "v.deixar"
+  ],
+  "deixaste": [
+   "v.deixar"
+  ],
+  "deixarás": [
+   "v.deixar"
+  ],
+  "deixava": [
+   "v.deixar"
+  ],
+  "deixará": [
+   "v.deixar"
+  ],
+  "deixo": [
+   "v.deixar"
+  ],
+  "deixados": [
+   "v.deixar"
+  ],
+  "deixem": [
+   "v.deixar"
+  ],
+  "deixarão": [
+   "v.deixar"
+  ],
+  "deixarias": [
+   "v.deixar"
+  ],
+  "deixassem": [
+   "v.deixar"
+  ],
+  "deixávamos": [
+   "v.deixar"
+  ],
+  "deixei": [
+   "v.deixar"
+  ],
+  "deixássemos": [
+   "v.deixar"
+  ],
+  "deixámos": [
+   "v.deixar"
+  ],
+  "deixadas": [
+   "v.deixar"
+  ],
+  "deixamos": [
+   "v.deixar"
+  ],
+  "deixarem": [
+   "v.deixar"
+  ],
+  "deixado": [
+   "v.deixar"
+  ],
+  "deixas": [
+   "v.deixar"
+  ],
+  "deixes": [
+   "v.deixar"
+  ],
+  "deixe": [
+   "v.deixar"
+  ],
+  "deixaremos": [
+   "v.deixar"
+  ],
+  "deixasse": [
+   "v.deixar"
+  ],
+  "deixavas": [
+   "v.deixar"
+  ],
+  "deixemos": [
+   "v.deixar"
+  ],
+  "deixasses": [
+   "v.deixar"
+  ],
+  "deixavam": [
+   "v.deixar"
+  ],
+  "deixada": [
+   "v.deixar"
+  ],
+  "deixou": [
+   "v.deixar"
+  ],
+  "lembrava": [
+   "v.lembrarse"
+  ],
+  "lembrem": [
+   "v.lembrarse"
+  ],
+  "lembrasse": [
+   "v.lembrarse"
+  ],
+  "lembravas": [
+   "v.lembrarse"
+  ],
+  "lembrámos": [
+   "v.lembrarse"
+  ],
+  "lembrei": [
+   "v.lembrarse"
+  ],
+  "lembre": [
+   "v.lembrarse"
+  ],
+  "lembraria": [
+   "v.lembrarse"
+  ],
+  "lembrarei": [
+   "v.lembrarse"
+  ],
+  "lembrados": [
+   "v.lembrarse"
+  ],
+  "lembrou": [
+   "v.lembrarse"
+  ],
+  "lembramos": [
+   "v.lembrarse"
+  ],
+  "lembrasses": [
+   "v.lembrarse"
+  ],
+  "lembraríamos": [
+   "v.lembrarse"
+  ],
+  "lembras": [
+   "v.lembrarse"
+  ],
+  "lembrado": [
+   "v.lembrarse"
+  ],
+  "lembres": [
+   "v.lembrarse"
+  ],
+  "lembrarmos": [
+   "v.lembrarse"
+  ],
+  "lembrarão": [
+   "v.lembrarse"
+  ],
+  "lembremos": [
+   "v.lembrarse"
+  ],
+  "lembrassem": [
+   "v.lembrarse"
+  ],
+  "lembrar": [
+   "v.lembrarse"
+  ],
+  "lembraste": [
+   "v.lembrarse"
+  ],
+  "lembrariam": [
+   "v.lembrarse"
+  ],
+  "lembro": [
+   "v.lembrarse"
+  ],
+  "lembrávamos": [
+   "v.lembrarse"
+  ],
+  "lembra": [
+   "v.lembrarse"
+  ],
+  "lembrará": [
+   "v.lembrarse"
+  ],
+  "lembradas": [
+   "v.lembrarse"
+  ],
+  "lembraram": [
+   "v.lembrarse"
+  ],
+  "lembraremos": [
+   "v.lembrarse"
+  ],
+  "lembravam": [
+   "v.lembrarse"
+  ],
+  "lembrarias": [
+   "v.lembrarse"
+  ],
+  "lembram": [
+   "v.lembrarse"
+  ],
+  "lembrares": [
+   "v.lembrarse"
+  ],
+  "lembrada": [
+   "v.lembrarse"
+  ],
+  "lembrarás": [
+   "v.lembrarse"
+  ],
+  "lembrássemos": [
+   "v.lembrarse"
+  ],
+  "lembrarem": [
+   "v.lembrarse"
+  ],
+  "esquecemos": [
+   "v.esquecer"
+  ],
+  "esqueças": [
+   "v.esquecer"
+  ],
+  "esqueces": [
+   "v.esquecer"
+  ],
+  "esquecêssemos": [
+   "v.esquecer"
+  ],
+  "esquecidas": [
+   "v.esquecer"
+  ],
+  "esquecia": [
+   "v.esquecer"
+  ],
+  "esqueçamos": [
+   "v.esquecer"
+  ],
+  "esquecesses": [
+   "v.esquecer"
+  ],
+  "esquecido": [
+   "v.esquecer"
+  ],
+  "esquecíamos": [
+   "v.esquecer"
+  ],
+  "esqueceres": [
+   "v.esquecer"
+  ],
+  "esquecem": [
+   "v.esquecer"
+  ],
+  "esquecerei": [
+   "v.esquecer"
+  ],
+  "esqueceu": [
+   "v.esquecer"
+  ],
+  "esqueço": [
+   "v.esquecer"
+  ],
+  "esquecida": [
+   "v.esquecer"
+  ],
+  "esqueçam": [
+   "v.esquecer"
+  ],
+  "esquecerá": [
+   "v.esquecer"
+  ],
+  "esqueceriam": [
+   "v.esquecer"
+  ],
+  "esqueceste": [
+   "v.esquecer"
+  ],
+  "esquecias": [
+   "v.esquecer"
+  ],
+  "esquecerias": [
+   "v.esquecer"
+  ],
+  "esqueciam": [
+   "v.esquecer"
+  ],
+  "esqueceram": [
+   "v.esquecer"
+  ],
+  "esquece": [
+   "v.esquecer"
+  ],
+  "esquecerem": [
+   "v.esquecer"
+  ],
+  "esquecesse": [
+   "v.esquecer"
+  ],
+  "esquecerás": [
+   "v.esquecer"
+  ],
+  "esqueci": [
+   "v.esquecer"
+  ],
+  "esqueceremos": [
+   "v.esquecer"
+  ],
+  "esquecerão": [
+   "v.esquecer"
+  ],
+  "esqueceria": [
+   "v.esquecer"
+  ],
+  "esqueça": [
+   "v.esquecer"
+  ],
+  "esquecessem": [
+   "v.esquecer"
+  ],
+  "esqueceríamos": [
+   "v.esquecer"
+  ],
+  "esquecidos": [
+   "v.esquecer"
+  ],
+  "esquecermos": [
+   "v.esquecer"
+  ],
+  "esquecer": [
+   "v.esquecer"
+  ],
+  "serias": [
+   "v.ser"
+  ],
+  "seríamos": [
+   "v.ser"
+  ],
+  "fôssemos": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "foram": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "serei": [
+   "v.ser"
+  ],
+  "seriam": [
+   "v.ser"
+  ],
+  "sejam": [
+   "v.ser"
+  ],
+  "seria": [
+   "v.ser"
+  ],
+  "fores": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "serão": [
+   "v.ser"
+  ],
+  "fosse": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "fossem": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "forem": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "sido": [
+   "v.ser"
+  ],
+  "sida": [
+   "v.ser"
+  ],
+  "sidas": [
+   "v.ser"
+  ],
+  "será": [
+   "v.ser"
+  ],
+  "eras": [
+   "v.ser"
+  ],
+  "sê": [
+   "v.ser"
+  ],
+  "sejas": [
+   "v.ser"
+  ],
+  "seremos": [
+   "v.ser"
+  ],
+  "ser": [
+   "v.ser"
+  ],
+  "éramos": [
+   "v.ser"
+  ],
+  "seja": [
+   "v.ser"
+  ],
+  "fosses": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "somos": [
+   "v.ser"
+  ],
+  "eram": [
+   "v.ser"
+  ],
+  "formos": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "sejamos": [
+   "v.ser"
+  ],
+  "serás": [
+   "v.ser"
+  ],
+  "sidos": [
+   "v.ser"
+  ],
+  "for": [
+   "v.ser",
+   "v.ir",
+   "v.buscar"
+  ],
+  "estados": [
+   "v.estar"
+  ],
+  "estiver": [
+   "v.estar"
+  ],
+  "estivessem": [
+   "v.estar"
+  ],
+  "estivemos": [
+   "v.estar"
+  ],
+  "esteja": [
+   "v.estar"
+  ],
+  "estiverem": [
+   "v.estar"
+  ],
+  "estivesses": [
+   "v.estar"
+  ],
+  "estaríamos": [
+   "v.estar"
+  ],
+  "estado": [
+   "v.estar"
+  ],
+  "estão": [
+   "v.estar"
+  ],
+  "estejamos": [
+   "v.estar"
+  ],
+  "estar": [
+   "v.estar"
+  ],
+  "estivermos": [
+   "v.estar"
+  ],
+  "estaria": [
+   "v.estar"
+  ],
+  "estariam": [
+   "v.estar"
+  ],
+  "estejam": [
+   "v.estar"
+  ],
+  "estarás": [
+   "v.estar"
+  ],
+  "estada": [
+   "v.estar"
+  ],
+  "estiveram": [
+   "v.estar"
+  ],
+  "estiveres": [
+   "v.estar"
+  ],
+  "estávamos": [
+   "v.estar"
+  ],
+  "estarei": [
+   "v.estar"
+  ],
+  "estará": [
+   "v.estar"
+  ],
+  "estarão": [
+   "v.estar"
+  ],
+  "estavas": [
+   "v.estar"
+  ],
+  "estivesse": [
+   "v.estar"
+  ],
+  "estiveste": [
+   "v.estar"
+  ],
+  "esteve": [
+   "v.estar"
+  ],
+  "estejas": [
+   "v.estar"
+  ],
+  "estaremos": [
+   "v.estar"
+  ],
+  "estivéssemos": [
+   "v.estar"
+  ],
+  "estarias": [
+   "v.estar"
+  ],
+  "estavam": [
+   "v.estar"
+  ],
+  "estadas": [
+   "v.estar"
+  ],
+  "iremos": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "irás": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "vás": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "irá": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "irão": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "ida": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "iríamos": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "idas": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "íamos": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "irei": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "iria": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "iam": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "vão": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "iriam": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "ir": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "ido": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "irias": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "idos": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "ias": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "vá": [
+   "v.ir",
+   "v.buscar"
+  ],
+  "vindo": [
+   "v.vir"
+  ],
+  "vieste": [
+   "v.vir"
+  ],
+  "venha": [
+   "v.vir"
+  ],
+  "virias": [
+   "v.vir"
+  ],
+  "venhamos": [
+   "v.vir"
+  ],
+  "virão": [
+   "v.vir"
+  ],
+  "vier": [
+   "v.vir"
+  ],
+  "viriam": [
+   "v.vir"
+  ],
+  "viria": [
+   "v.vir"
+  ],
+  "viermos": [
+   "v.vir"
+  ],
+  "vierem": [
+   "v.vir"
+  ],
+  "viéssemos": [
+   "v.vir"
+  ],
+  "vindas": [
+   "v.vir"
+  ],
+  "virá": [
+   "v.vir"
+  ],
+  "viríamos": [
+   "v.vir"
+  ],
+  "vinda": [
+   "v.vir"
+  ],
+  "vinhas": [
+   "v.vir"
+  ],
+  "vieram": [
+   "v.vir"
+  ],
+  "vínhamos": [
+   "v.vir"
+  ],
+  "virás": [
+   "v.vir"
+  ],
+  "viessem": [
+   "v.vir"
+  ],
+  "viesses": [
+   "v.vir"
+  ],
+  "viremos": [
+   "v.vir"
+  ],
+  "viesse": [
+   "v.vir"
+  ],
+  "vinha": [
+   "v.vir"
+  ],
+  "vieres": [
+   "v.vir"
+  ],
+  "vindos": [
+   "v.vir"
+  ],
+  "vimos": [
+   "v.vir",
+   "v.ver"
+  ],
+  "virei": [
+   "v.vir"
+  ],
+  "vir": [
+   "v.vir",
+   "v.ver"
+  ],
+  "vinham": [
+   "v.vir"
+  ],
+  "venham": [
+   "v.vir"
+  ],
+  "venhas": [
+   "v.vir"
+  ],
+  "vens": [
+   "v.vir"
+  ],
+  "viemos": [
+   "v.vir"
+  ],
+  "saberia": [
+   "v.saber"
+  ],
+  "sabiam": [
+   "v.saber"
+  ],
+  "sabidos": [
+   "v.saber"
+  ],
+  "soubemos": [
+   "v.saber"
+  ],
+  "sabias": [
+   "v.saber"
+  ],
+  "soubesses": [
+   "v.saber"
+  ],
+  "saibas": [
+   "v.saber"
+  ],
+  "saiba": [
+   "v.saber"
+  ],
+  "soubessem": [
+   "v.saber"
+  ],
+  "saberás": [
+   "v.saber"
+  ],
+  "saibam": [
+   "v.saber"
+  ],
+  "saberá": [
+   "v.saber"
+  ],
+  "souberes": [
+   "v.saber"
+  ],
+  "sabíamos": [
+   "v.saber"
+  ],
+  "soubermos": [
+   "v.saber"
+  ],
+  "saberei": [
+   "v.saber"
+  ],
+  "saberiam": [
+   "v.saber"
+  ],
+  "soubeste": [
+   "v.saber"
+  ],
+  "saber": [
+   "v.saber"
+  ],
+  "souber": [
+   "v.saber"
+  ],
+  "saberíamos": [
+   "v.saber"
+  ],
+  "saibamos": [
+   "v.saber"
+  ],
+  "sabemos": [
+   "v.saber"
+  ],
+  "saberemos": [
+   "v.saber"
+  ],
+  "souberem": [
+   "v.saber"
+  ],
+  "sabido": [
+   "v.saber"
+  ],
+  "sabem": [
+   "v.saber"
+  ],
+  "sabidas": [
+   "v.saber"
+  ],
+  "soubesse": [
+   "v.saber"
+  ],
+  "sabida": [
+   "v.saber"
+  ],
+  "souberam": [
+   "v.saber"
+  ],
+  "soubéssemos": [
+   "v.saber"
+  ],
+  "saberão": [
+   "v.saber"
+  ],
+  "saberias": [
+   "v.saber"
+  ],
+  "sabes": [
+   "v.saber"
+  ],
+  "dizíamos": [
+   "v.dizer"
+  ],
+  "disseres": [
+   "v.dizer"
+  ],
+  "dizemos": [
+   "v.dizer"
+  ],
+  "dirás": [
+   "v.dizer"
+  ],
+  "dita": [
+   "v.dizer"
+  ],
+  "dirão": [
+   "v.dizer"
+  ],
+  "dizia": [
+   "v.dizer"
+  ],
+  "dizias": [
+   "v.dizer"
+  ],
+  "dissemos": [
+   "v.dizer"
+  ],
+  "dissesses": [
+   "v.dizer"
+  ],
+  "diremos": [
+   "v.dizer"
+  ],
+  "diríamos": [
+   "v.dizer"
+  ],
+  "digamos": [
+   "v.dizer"
+  ],
+  "dizem": [
+   "v.dizer"
+  ],
+  "dissessem": [
+   "v.dizer"
+  ],
+  "dissesse": [
+   "v.dizer"
+  ],
+  "disser": [
+   "v.dizer"
+  ],
+  "digas": [
+   "v.dizer"
+  ],
+  "diria": [
+   "v.dizer"
+  ],
+  "dissermos": [
+   "v.dizer"
+  ],
+  "dirá": [
+   "v.dizer"
+  ],
+  "dizes": [
+   "v.dizer"
+  ],
+  "diziam": [
+   "v.dizer"
+  ],
+  "disseram": [
+   "v.dizer"
+  ],
+  "diriam": [
+   "v.dizer"
+  ],
+  "direi": [
+   "v.dizer"
+  ],
+  "dirias": [
+   "v.dizer"
+  ],
+  "disséssemos": [
+   "v.dizer"
+  ],
+  "dizer": [
+   "v.dizer"
+  ],
+  "ditas": [
+   "v.dizer"
+  ],
+  "disserem": [
+   "v.dizer"
+  ],
+  "dito": [
+   "v.dizer"
+  ],
+  "ditos": [
+   "v.dizer"
+  ],
+  "digam": [
+   "v.dizer"
+  ],
+  "falavas": [
+   "v.falar"
+  ],
+  "falaria": [
+   "v.falar"
+  ],
+  "falarias": [
+   "v.falar"
+  ],
+  "falada": [
+   "v.falar"
+  ],
+  "fala": [
+   "v.falar"
+  ],
+  "falar": [
+   "v.falar"
+  ],
+  "falarás": [
+   "v.falar"
+  ],
+  "falasse": [
+   "v.falar"
+  ],
+  "falares": [
+   "v.falar"
+  ],
+  "falaríamos": [
+   "v.falar"
+  ],
+  "falados": [
+   "v.falar"
+  ],
+  "falarão": [
+   "v.falar"
+  ],
+  "falariam": [
+   "v.falar"
+  ],
+  "falaram": [
+   "v.falar"
+  ],
+  "fales": [
+   "v.falar"
+  ],
+  "falei": [
+   "v.falar"
+  ],
+  "falemos": [
+   "v.falar"
+  ],
+  "falo": [
+   "v.falar"
+  ],
+  "falamos": [
+   "v.falar"
+  ],
+  "falasses": [
+   "v.falar"
+  ],
+  "falas": [
+   "v.falar"
+  ],
+  "falou": [
+   "v.falar"
+  ],
+  "falado": [
+   "v.falar"
+  ],
+  "faladas": [
+   "v.falar"
+  ],
+  "falássemos": [
+   "v.falar"
+  ],
+  "falávamos": [
+   "v.falar"
+  ],
+  "falará": [
+   "v.falar"
+  ],
+  "falaremos": [
+   "v.falar"
+  ],
+  "fale": [
+   "v.falar"
+  ],
+  "falam": [
+   "v.falar"
+  ],
+  "falava": [
+   "v.falar"
+  ],
+  "falarei": [
+   "v.falar"
+  ],
+  "falarem": [
+   "v.falar"
+  ],
+  "falem": [
+   "v.falar"
+  ],
+  "falavam": [
+   "v.falar"
+  ],
+  "falámos": [
+   "v.falar"
+  ],
+  "falarmos": [
+   "v.falar"
+  ],
+  "falassem": [
+   "v.falar"
+  ],
+  "falaste": [
+   "v.falar"
+  ],
+  "gostem": [
+   "v.gostarde"
+  ],
+  "gostamos": [
+   "v.gostarde"
+  ],
+  "gostariam": [
+   "v.gostarde"
+  ],
+  "gostámos": [
+   "v.gostarde"
+  ],
+  "gostarei": [
+   "v.gostarde"
+  ],
+  "gostaram": [
+   "v.gostarde"
+  ],
+  "gostarão": [
+   "v.gostarde"
+  ],
+  "gostasse": [
+   "v.gostarde"
+  ],
+  "gostavam": [
+   "v.gostarde"
+  ],
+  "gostava": [
+   "v.gostarde"
+  ],
+  "gostaremos": [
+   "v.gostarde"
+  ],
+  "gostes": [
+   "v.gostarde"
+  ],
+  "gosta": [
+   "v.gostarde"
+  ],
+  "gostado": [
+   "v.gostarde"
+  ],
+  "gostaria": [
+   "v.gostarde"
+  ],
+  "gosto": [
+   "v.gostarde"
+  ],
+  "gostam": [
+   "v.gostarde"
+  ],
+  "gostavas": [
+   "v.gostarde"
+  ],
+  "goste": [
+   "v.gostarde"
+  ],
+  "gostávamos": [
+   "v.gostarde"
+  ],
+  "gostada": [
+   "v.gostarde"
+  ],
+  "gostarem": [
+   "v.gostarde"
+  ],
+  "gostassem": [
+   "v.gostarde"
+  ],
+  "gostei": [
+   "v.gostarde"
+  ],
+  "gostadas": [
+   "v.gostarde"
+  ],
+  "gostaríamos": [
+   "v.gostarde"
+  ],
+  "gostará": [
+   "v.gostarde"
+  ],
+  "gostares": [
+   "v.gostarde"
+  ],
+  "gostou": [
+   "v.gostarde"
+  ],
+  "gostaste": [
+   "v.gostarde"
+  ],
+  "gostemos": [
+   "v.gostarde"
+  ],
+  "gostados": [
+   "v.gostarde"
+  ],
+  "gostarmos": [
+   "v.gostarde"
+  ],
+  "gostas": [
+   "v.gostarde"
+  ],
+  "gostarias": [
+   "v.gostarde"
+  ],
+  "gostássemos": [
+   "v.gostarde"
+  ],
+  "gostar": [
+   "v.gostarde"
+  ],
+  "gostarás": [
+   "v.gostarde"
+  ],
+  "gostasses": [
+   "v.gostarde"
+  ],
+  "percebas": [
+   "v.perceber"
+  ],
+  "percebeu": [
+   "v.perceber"
+  ],
+  "perceberam": [
+   "v.perceber"
+  ],
+  "percebeste": [
+   "v.perceber"
+  ],
+  "percebo": [
+   "v.perceber"
+  ],
+  "perceberei": [
+   "v.perceber"
+  ],
+  "percebia": [
+   "v.perceber"
+  ],
+  "perceberíamos": [
+   "v.perceber"
+  ],
+  "perceberias": [
+   "v.perceber"
+  ],
+  "percebida": [
+   "v.perceber"
+  ],
+  "perceberes": [
+   "v.perceber"
+  ],
+  "percebermos": [
+   "v.perceber"
+  ],
+  "perceberá": [
+   "v.perceber"
+  ],
+  "percebe": [
+   "v.perceber"
+  ],
+  "percebem": [
+   "v.perceber"
+  ],
+  "percebes": [
+   "v.perceber"
+  ],
+  "percebesses": [
+   "v.perceber"
+  ],
+  "perceberão": [
+   "v.perceber"
+  ],
+  "percebesse": [
+   "v.perceber"
+  ],
+  "percebíamos": [
+   "v.perceber"
+  ],
+  "percebi": [
+   "v.perceber"
+  ],
+  "perceberiam": [
+   "v.perceber"
+  ],
+  "perceberem": [
+   "v.perceber"
+  ],
+  "percebessem": [
+   "v.perceber"
+  ],
+  "percebido": [
+   "v.perceber"
+  ],
+  "percebidas": [
+   "v.perceber"
+  ],
+  "perceberás": [
+   "v.perceber"
+  ],
+  "percebamos": [
+   "v.perceber"
+  ],
+  "perceberemos": [
+   "v.perceber"
+  ],
+  "percebêssemos": [
+   "v.perceber"
+  ],
+  "percebias": [
+   "v.perceber"
+  ],
+  "percebam": [
+   "v.perceber"
+  ],
+  "perceba": [
+   "v.perceber"
+  ],
+  "perceberia": [
+   "v.perceber"
+  ],
+  "perceber": [
+   "v.perceber"
+  ],
+  "percebiam": [
+   "v.perceber"
+  ],
+  "percebidos": [
+   "v.perceber"
+  ],
+  "percebemos": [
+   "v.perceber"
+  ],
+  "puxam": [
+   "fa.puxar"
+  ],
+  "puxámos": [
+   "fa.puxar"
+  ],
+  "puxarias": [
+   "fa.puxar"
+  ],
+  "puxará": [
+   "fa.puxar"
+  ],
+  "puxar": [
+   "fa.puxar"
+  ],
+  "puxasses": [
+   "fa.puxar"
+  ],
+  "puxaste": [
+   "fa.puxar"
+  ],
+  "puxariam": [
+   "fa.puxar"
+  ],
+  "puxados": [
+   "fa.puxar"
+  ],
+  "puxaremos": [
+   "fa.puxar"
+  ],
+  "puxarmos": [
+   "fa.puxar"
+  ],
+  "puxarem": [
+   "fa.puxar"
+  ],
+  "puxa": [
+   "fa.puxar"
+  ],
+  "puxas": [
+   "fa.puxar"
+  ],
+  "puxava": [
+   "fa.puxar"
+  ],
+  "puxemos": [
+   "fa.puxar"
+  ],
+  "puxado": [
+   "fa.puxar"
+  ],
+  "puxasse": [
+   "fa.puxar"
+  ],
+  "puxarás": [
+   "fa.puxar"
+  ],
+  "puxares": [
+   "fa.puxar"
+  ],
+  "puxes": [
+   "fa.puxar"
+  ],
+  "puxem": [
+   "fa.puxar"
+  ],
+  "puxada": [
+   "fa.puxar"
+  ],
+  "puxaram": [
+   "fa.puxar"
+  ],
+  "puxarei": [
+   "fa.puxar"
+  ],
+  "puxaria": [
+   "fa.puxar"
+  ],
+  "puxe": [
+   "fa.puxar"
+  ],
+  "puxamos": [
+   "fa.puxar"
+  ],
+  "puxássemos": [
+   "fa.puxar"
+  ],
+  "puxadas": [
+   "fa.puxar"
+  ],
+  "puxassem": [
+   "fa.puxar"
+  ],
+  "puxávamos": [
+   "fa.puxar"
+  ],
+  "puxaríamos": [
+   "fa.puxar"
+  ],
+  "puxavas": [
+   "fa.puxar"
+  ],
+  "puxou": [
+   "fa.puxar"
+  ],
+  "puxei": [
+   "fa.puxar"
+  ],
+  "puxo": [
+   "fa.puxar"
+  ],
+  "puxavam": [
+   "fa.puxar"
+  ],
+  "puxarão": [
+   "fa.puxar"
+  ],
+  "dermos": [
+   "v.dar"
+  ],
+  "dado": [
+   "v.dar"
+  ],
+  "darás": [
+   "v.dar"
+  ],
+  "dás": [
+   "v.dar"
+  ],
+  "dar": [
+   "v.dar"
+  ],
+  "darei": [
+   "v.dar"
+  ],
+  "darias": [
+   "v.dar"
+  ],
+  "desses": [
+   "v.dar"
+  ],
+  "derem": [
+   "v.dar"
+  ],
+  "deste": [
+   "v.dar"
+  ],
+  "darão": [
+   "v.dar"
+  ],
+  "dadas": [
+   "v.dar"
+  ],
+  "desse": [
+   "v.dar"
+  ],
+  "daria": [
+   "v.dar"
+  ],
+  "deem": [
+   "v.dar"
+  ],
+  "dava": [
+   "v.dar"
+  ],
+  "dês": [
+   "v.dar"
+  ],
+  "dessem": [
+   "v.dar"
+  ],
+  "dados": [
+   "v.dar"
+  ],
+  "dada": [
+   "v.dar"
+  ],
+  "davas": [
+   "v.dar"
+  ],
+  "davam": [
+   "v.dar"
+  ],
+  "dariam": [
+   "v.dar"
+  ],
+  "dão": [
+   "v.dar"
+  ],
+  "dê": [
+   "v.dar"
+  ],
+  "deres": [
+   "v.dar"
+  ],
+  "demos": [
+   "v.dar"
+  ],
+  "damos": [
+   "v.dar"
+  ],
+  "dará": [
+   "v.dar"
+  ],
+  "daríamos": [
+   "v.dar"
+  ],
+  "der": [
+   "v.dar"
+  ],
+  "daremos": [
+   "v.dar"
+  ],
+  "déssemos": [
+   "v.dar"
+  ],
+  "deram": [
+   "v.dar"
+  ],
+  "dávamos": [
+   "v.dar"
+  ],
+  "via": [
+   "v.ver"
+  ],
+  "veria": [
+   "v.ver"
+  ],
+  "veja": [
+   "v.ver"
+  ],
+  "viste": [
+   "v.ver"
+  ],
+  "veríamos": [
+   "v.ver"
+  ],
+  "vistas": [
+   "v.ver",
+   "b.vestir"
+  ],
+  "vistos": [
+   "v.ver"
+  ],
+  "vemos": [
+   "v.ver"
+  ],
+  "ver": [
+   "v.ver"
+  ],
+  "vejam": [
+   "v.ver"
+  ],
+  "verás": [
+   "v.ver"
+  ],
+  "veriam": [
+   "v.ver"
+  ],
+  "veremos": [
+   "v.ver"
+  ],
+  "verá": [
+   "v.ver"
+  ],
+  "visto": [
+   "v.ver",
+   "b.vestir"
+  ],
+  "viam": [
+   "v.ver"
+  ],
+  "vissem": [
+   "v.ver"
+  ],
+  "víamos": [
+   "v.ver"
+  ],
+  "verão": [
+   "v.ver"
+  ],
+  "vejas": [
+   "v.ver"
+  ],
+  "virmos": [
+   "v.ver"
+  ],
+  "verias": [
+   "v.ver"
+  ],
+  "veem": [
+   "v.ver"
+  ],
+  "visse": [
+   "v.ver"
+  ],
+  "viram": [
+   "v.ver"
+  ],
+  "vista": [
+   "v.ver",
+   "b.vestir"
+  ],
+  "vejamos": [
+   "v.ver"
+  ],
+  "víssemos": [
+   "v.ver"
+  ],
+  "verei": [
+   "v.ver"
+  ],
+  "vires": [
+   "v.ver"
+  ],
+  "vias": [
+   "v.ver"
+  ],
+  "virem": [
+   "v.ver"
+  ],
+  "visses": [
+   "v.ver"
+  ],
+  "ficaríamos": [
+   "v.ficar"
+  ],
+  "ficamos": [
+   "v.ficar"
+  ],
+  "ficada": [
+   "v.ficar"
+  ],
+  "ficarei": [
+   "v.ficar"
+  ],
+  "fiquem": [
+   "v.ficar"
+  ],
+  "ficados": [
+   "v.ficar"
+  ],
+  "ficarias": [
+   "v.ficar"
+  ],
+  "ficasses": [
+   "v.ficar"
+  ],
+  "ficadas": [
+   "v.ficar"
+  ],
+  "ficássemos": [
+   "v.ficar"
+  ],
+  "ficará": [
+   "v.ficar"
+  ],
+  "ficarmos": [
+   "v.ficar"
+  ],
+  "ficam": [
+   "v.ficar"
+  ],
+  "ficavas": [
+   "v.ficar"
+  ],
+  "ficaste": [
+   "v.ficar"
+  ],
+  "ficado": [
+   "v.ficar"
+  ],
+  "ficaremos": [
+   "v.ficar"
+  ],
+  "ficariam": [
+   "v.ficar"
+  ],
+  "ficasse": [
+   "v.ficar"
+  ],
+  "ficar": [
+   "v.ficar"
+  ],
+  "ficares": [
+   "v.ficar"
+  ],
+  "ficávamos": [
+   "v.ficar"
+  ],
+  "ficarão": [
+   "v.ficar"
+  ],
+  "ficava": [
+   "v.ficar"
+  ],
+  "fique": [
+   "v.ficar"
+  ],
+  "ficou": [
+   "v.ficar"
+  ],
+  "ficarem": [
+   "v.ficar"
+  ],
+  "fiquemos": [
+   "v.ficar"
+  ],
+  "ficassem": [
+   "v.ficar"
+  ],
+  "ficaria": [
+   "v.ficar"
+  ],
+  "ficaram": [
+   "v.ficar"
+  ],
+  "ficavam": [
+   "v.ficar"
+  ],
+  "ficarás": [
+   "v.ficar"
+  ],
+  "fiques": [
+   "v.ficar"
+  ],
+  "empurrarias": [
+   "fa.empurrar"
+  ],
+  "empurrarei": [
+   "fa.empurrar"
+  ],
+  "empurrará": [
+   "fa.empurrar"
+  ],
+  "empurravam": [
+   "fa.empurrar"
+  ],
+  "empurres": [
+   "fa.empurrar"
+  ],
+  "empurrasse": [
+   "fa.empurrar"
+  ],
+  "empurrarem": [
+   "fa.empurrar"
+  ],
+  "empurrarás": [
+   "fa.empurrar"
+  ],
+  "empurrariam": [
+   "fa.empurrar"
+  ],
+  "empurrássemos": [
+   "fa.empurrar"
+  ],
+  "empurrares": [
+   "fa.empurrar"
+  ],
+  "empurrávamos": [
+   "fa.empurrar"
+  ],
+  "empurraríamos": [
+   "fa.empurrar"
+  ],
+  "empurra": [
+   "fa.empurrar"
+  ],
+  "empurrámos": [
+   "fa.empurrar"
+  ],
+  "empurrado": [
+   "fa.empurrar"
+  ],
+  "empurraremos": [
+   "fa.empurrar"
+  ],
+  "empurram": [
+   "fa.empurrar"
+  ],
+  "empurras": [
+   "fa.empurrar"
+  ],
+  "empurrou": [
+   "fa.empurrar"
+  ],
+  "empurrava": [
+   "fa.empurrar"
+  ],
+  "empurrem": [
+   "fa.empurrar"
+  ],
+  "empurrarão": [
+   "fa.empurrar"
+  ],
+  "empurro": [
+   "fa.empurrar"
+  ],
+  "empurremos": [
+   "fa.empurrar"
+  ],
+  "empurraste": [
+   "fa.empurrar"
+  ],
+  "empurraram": [
+   "fa.empurrar"
+  ],
+  "empurramos": [
+   "fa.empurrar"
+  ],
+  "empurrados": [
+   "fa.empurrar"
+  ],
+  "empurraria": [
+   "fa.empurrar"
+  ],
+  "empurrei": [
+   "fa.empurrar"
+  ],
+  "empurrassem": [
+   "fa.empurrar"
+  ],
+  "empurrar": [
+   "fa.empurrar"
+  ],
+  "empurrada": [
+   "fa.empurrar"
+  ],
+  "empurrarmos": [
+   "fa.empurrar"
+  ],
+  "empurre": [
+   "fa.empurrar"
+  ],
+  "empurradas": [
+   "fa.empurrar"
+  ],
+  "empurrasses": [
+   "fa.empurrar"
+  ],
+  "empurravas": [
+   "fa.empurrar"
+  ],
+  "sais": [
+   "v.sair"
+  ],
+  "sairei": [
+   "v.sair"
+  ],
+  "saíram": [
+   "v.sair"
+  ],
+  "saídas": [
+   "v.sair"
+  ],
+  "saísse": [
+   "v.sair"
+  ],
+  "saíssemos": [
+   "v.sair"
+  ],
+  "saída": [
+   "v.sair"
+  ],
+  "sairias": [
+   "v.sair"
+  ],
+  "saias": [
+   "v.sair"
+  ],
+  "saia": [
+   "v.sair"
+  ],
+  "saía": [
+   "v.sair"
+  ],
+  "sairmos": [
+   "v.sair"
+  ],
+  "sairia": [
+   "v.sair"
+  ],
+  "sairão": [
+   "v.sair"
+  ],
+  "saídos": [
+   "v.sair"
+  ],
+  "sair": [
+   "v.sair"
+  ],
+  "saías": [
+   "v.sair"
+  ],
+  "sai": [
+   "v.sair"
+  ],
+  "saiu": [
+   "v.sair"
+  ],
+  "sairá": [
+   "v.sair"
+  ],
+  "saíamos": [
+   "v.sair"
+  ],
+  "saído": [
+   "v.sair"
+  ],
+  "sairás": [
+   "v.sair"
+  ],
+  "saíssem": [
+   "v.sair"
+  ],
+  "saio": [
+   "v.sair"
+  ],
+  "saí": [
+   "v.sair"
+  ],
+  "saíste": [
+   "v.sair"
+  ],
+  "saiamos": [
+   "v.sair"
+  ],
+  "saírem": [
+   "v.sair"
+  ],
+  "saem": [
+   "v.sair"
+  ],
+  "sairemos": [
+   "v.sair"
+  ],
+  "sairíamos": [
+   "v.sair"
+  ],
+  "saiam": [
+   "v.sair"
+  ],
+  "saísses": [
+   "v.sair"
+  ],
+  "sairiam": [
+   "v.sair"
+  ],
+  "saíres": [
+   "v.sair"
+  ],
+  "saíam": [
+   "v.sair"
+  ],
+  "saímos": [
+   "v.sair"
+  ],
+  "chegam": [
+   "v.chegar"
+  ],
+  "chegaram": [
+   "v.chegar"
+  ],
+  "chegadas": [
+   "v.chegar"
+  ],
+  "cheguem": [
+   "v.chegar"
+  ],
+  "chegarás": [
+   "v.chegar"
+  ],
+  "chegada": [
+   "v.chegar"
+  ],
+  "chegavam": [
+   "v.chegar"
+  ],
+  "chegavas": [
+   "v.chegar"
+  ],
+  "chegaria": [
+   "v.chegar"
+  ],
+  "chegas": [
+   "v.chegar"
+  ],
+  "chegávamos": [
+   "v.chegar"
+  ],
+  "chegaremos": [
+   "v.chegar"
+  ],
+  "chegássemos": [
+   "v.chegar"
+  ],
+  "chegámos": [
+   "v.chegar"
+  ],
+  "chegava": [
+   "v.chegar"
+  ],
+  "chegarão": [
+   "v.chegar"
+  ],
+  "chegaste": [
+   "v.chegar"
+  ],
+  "chega": [
+   "v.chegar"
+  ],
+  "chegassem": [
+   "v.chegar"
+  ],
+  "chegar": [
+   "v.chegar"
+  ],
+  "chegarei": [
+   "v.chegar"
+  ],
+  "chegado": [
+   "v.chegar"
+  ],
+  "cheguemos": [
+   "v.chegar"
+  ],
+  "chegasses": [
+   "v.chegar"
+  ],
+  "chegue": [
+   "v.chegar"
+  ],
+  "chegamos": [
+   "v.chegar"
+  ],
+  "chegaríamos": [
+   "v.chegar"
+  ],
+  "chegares": [
+   "v.chegar"
+  ],
+  "chegariam": [
+   "v.chegar"
+  ],
+  "chegarias": [
+   "v.chegar"
+  ],
+  "chegarmos": [
+   "v.chegar"
+  ],
+  "chegados": [
+   "v.chegar"
+  ],
+  "chegasse": [
+   "v.chegar"
+  ],
+  "chegou": [
+   "v.chegar"
+  ],
+  "chegues": [
+   "v.chegar"
+  ],
+  "chego": [
+   "v.chegar"
+  ],
+  "cheguei": [
+   "v.chegar"
+  ],
+  "chegarem": [
+   "v.chegar"
+  ],
+  "chegará": [
+   "v.chegar"
+  ],
+  "voltarmos": [
+   "v.voltar"
+  ],
+  "voltava": [
+   "v.voltar"
+  ],
+  "voltará": [
+   "v.voltar"
+  ],
+  "voltasse": [
+   "v.voltar"
+  ],
+  "voltaríamos": [
+   "v.voltar"
+  ],
+  "voltados": [
+   "v.voltar"
+  ],
+  "voltássemos": [
+   "v.voltar"
+  ],
+  "voltaram": [
+   "v.voltar"
+  ],
+  "voltavas": [
+   "v.voltar"
+  ],
+  "volte": [
+   "v.voltar"
+  ],
+  "voltei": [
+   "v.voltar"
+  ],
+  "voltasses": [
+   "v.voltar"
+  ],
+  "voltarem": [
+   "v.voltar"
+  ],
+  "voltaria": [
+   "v.voltar"
+  ],
+  "voltar": [
+   "v.voltar"
+  ],
+  "voltes": [
+   "v.voltar"
+  ],
+  "voltado": [
+   "v.voltar"
+  ],
+  "volta": [
+   "v.voltar"
+  ],
+  "voltassem": [
+   "v.voltar"
+  ],
+  "voltou": [
+   "v.voltar"
+  ],
+  "voltaste": [
+   "v.voltar"
+  ],
+  "voltariam": [
+   "v.voltar"
+  ],
+  "voltarei": [
+   "v.voltar"
+  ],
+  "voltávamos": [
+   "v.voltar"
+  ],
+  "voltarás": [
+   "v.voltar"
+  ],
+  "voltarão": [
+   "v.voltar"
+  ],
+  "voltem": [
+   "v.voltar"
+  ],
+  "voltas": [
+   "v.voltar"
+  ],
+  "voltarias": [
+   "v.voltar"
+  ],
+  "voltamos": [
+   "v.voltar"
+  ],
+  "voltadas": [
+   "v.voltar"
+  ],
+  "volto": [
+   "v.voltar"
+  ],
+  "voltemos": [
+   "v.voltar"
+  ],
+  "voltaremos": [
+   "v.voltar"
+  ],
+  "voltam": [
+   "v.voltar"
+  ],
+  "voltares": [
+   "v.voltar"
+  ],
+  "voltada": [
+   "v.voltar"
+  ],
+  "voltavam": [
+   "v.voltar"
+  ],
+  "voltámos": [
+   "v.voltar"
+  ],
+  "atenderíamos": [
+   "fa.atender"
+  ],
+  "atendermos": [
+   "fa.atender"
+  ],
+  "atendas": [
+   "fa.atender"
+  ],
+  "atenderá": [
+   "fa.atender"
+  ],
+  "atendam": [
+   "fa.atender"
+  ],
+  "atenderem": [
+   "fa.atender"
+  ],
+  "atendidos": [
+   "fa.atender"
+  ],
+  "atendias": [
+   "fa.atender"
+  ],
+  "atendiam": [
+   "fa.atender"
+  ],
+  "atenderam": [
+   "fa.atender"
+  ],
+  "atende": [
+   "fa.atender"
+  ],
+  "atendeste": [
+   "fa.atender"
+  ],
+  "atendíamos": [
+   "fa.atender"
+  ],
+  "atendesses": [
+   "fa.atender"
+  ],
+  "atendemos": [
+   "fa.atender"
+  ],
+  "atenderes": [
+   "fa.atender"
+  ],
+  "atendida": [
+   "fa.atender"
+  ],
+  "atendessem": [
+   "fa.atender"
+  ],
+  "atendi": [
+   "fa.atender"
+  ],
+  "atendo": [
+   "fa.atender"
+  ],
+  "atendem": [
+   "fa.atender"
+  ],
+  "atendido": [
+   "fa.atender"
+  ],
+  "atendeu": [
+   "fa.atender"
+  ],
+  "atender": [
+   "fa.atender"
+  ],
+  "atendesse": [
+   "fa.atender"
+  ],
+  "atendidas": [
+   "fa.atender"
+  ],
+  "atenderás": [
+   "fa.atender"
+  ],
+  "atenderiam": [
+   "fa.atender"
+  ],
+  "atenderemos": [
+   "fa.atender"
+  ],
+  "atenderias": [
+   "fa.atender"
+  ],
+  "atenderão": [
+   "fa.atender"
+  ],
+  "atenderia": [
+   "fa.atender"
+  ],
+  "atenda": [
+   "fa.atender"
+  ],
+  "atendes": [
+   "fa.atender"
+  ],
+  "atenderei": [
+   "fa.atender"
+  ],
+  "atendêssemos": [
+   "fa.atender"
+  ],
+  "atendia": [
+   "fa.atender"
+  ],
+  "atendamos": [
+   "fa.atender"
+  ],
+  "reparavas": [
+   "fa.reparar"
+  ],
+  "reparada": [
+   "fa.reparar"
+  ],
+  "reparasse": [
+   "fa.reparar"
+  ],
+  "reparei": [
+   "fa.reparar"
+  ],
+  "reparasses": [
+   "fa.reparar"
+  ],
+  "repararei": [
+   "fa.reparar"
+  ],
+  "reparam": [
+   "fa.reparar"
+  ],
+  "reparava": [
+   "fa.reparar"
+  ],
+  "reparado": [
+   "fa.reparar"
+  ],
+  "reparas": [
+   "fa.reparar"
+  ],
+  "repara": [
+   "fa.reparar"
+  ],
+  "reparariam": [
+   "fa.reparar"
+  ],
+  "reparemos": [
+   "fa.reparar"
+  ],
+  "reparaste": [
+   "fa.reparar"
+  ],
+  "repararás": [
+   "fa.reparar"
+  ],
+  "reparamos": [
+   "fa.reparar"
+  ],
+  "reparados": [
+   "fa.reparar"
+  ],
+  "reparem": [
+   "fa.reparar"
+  ],
+  "repararias": [
+   "fa.reparar"
+  ],
+  "reparares": [
+   "fa.reparar"
+  ],
+  "repararíamos": [
+   "fa.reparar"
+  ],
+  "reparar": [
+   "fa.reparar"
+  ],
+  "reparo": [
+   "fa.reparar"
+  ],
+  "repararmos": [
+   "fa.reparar"
+  ],
+  "reparassem": [
+   "fa.reparar"
+  ],
+  "reparámos": [
+   "fa.reparar"
+  ],
+  "reparávamos": [
+   "fa.reparar"
+  ],
+  "repararia": [
+   "fa.reparar"
+  ],
+  "repare": [
+   "fa.reparar"
+  ],
+  "repares": [
+   "fa.reparar"
+  ],
+  "repararem": [
+   "fa.reparar"
+  ],
+  "reparavam": [
+   "fa.reparar"
+  ],
+  "repararemos": [
+   "fa.reparar"
+  ],
+  "reparou": [
+   "fa.reparar"
+  ],
+  "reparadas": [
+   "fa.reparar"
+  ],
+  "repararam": [
+   "fa.reparar"
+  ],
+  "reparará": [
+   "fa.reparar"
+  ],
+  "repararão": [
+   "fa.reparar"
+  ],
+  "reparássemos": [
+   "fa.reparar"
+  ],
+  "comecemos": [
+   "v.comecar"
+  ],
+  "começadas": [
+   "v.comecar"
+  ],
+  "começassem": [
+   "v.comecar"
+  ],
+  "começaste": [
+   "v.comecar"
+  ],
+  "começará": [
+   "v.comecar"
+  ],
+  "começaremos": [
+   "v.comecar"
+  ],
+  "começavam": [
+   "v.comecar"
+  ],
+  "começamos": [
+   "v.comecar"
+  ],
+  "começava": [
+   "v.comecar"
+  ],
+  "começou": [
+   "v.comecar"
+  ],
+  "começarei": [
+   "v.comecar"
+  ],
+  "começa": [
+   "v.comecar"
+  ],
+  "começarás": [
+   "v.comecar"
+  ],
+  "começaríamos": [
+   "v.comecar"
+  ],
+  "comeces": [
+   "v.comecar"
+  ],
+  "começarem": [
+   "v.comecar"
+  ],
+  "comecem": [
+   "v.comecar"
+  ],
+  "começo": [
+   "v.comecar"
+  ],
+  "começasse": [
+   "v.comecar"
+  ],
+  "começássemos": [
+   "v.comecar"
+  ],
+  "começam": [
+   "v.comecar"
+  ],
+  "começado": [
+   "v.comecar"
+  ],
+  "começaria": [
+   "v.comecar"
+  ],
+  "começares": [
+   "v.comecar"
+  ],
+  "começarão": [
+   "v.comecar"
+  ],
+  "começar": [
+   "v.comecar"
+  ],
+  "começariam": [
+   "v.comecar"
+  ],
+  "comecei": [
+   "v.comecar"
+  ],
+  "começarmos": [
+   "v.comecar"
+  ],
+  "começámos": [
+   "v.comecar"
+  ],
+  "começados": [
+   "v.comecar"
+  ],
+  "começavas": [
+   "v.comecar"
+  ],
+  "começaram": [
+   "v.comecar"
+  ],
+  "começarias": [
+   "v.comecar"
+  ],
+  "começada": [
+   "v.comecar"
+  ],
+  "comece": [
+   "v.comecar"
+  ],
+  "começávamos": [
+   "v.comecar"
+  ],
+  "começas": [
+   "v.comecar"
+  ],
+  "começasses": [
+   "v.comecar"
+  ],
+  "acabar": [
+   "v.acabar"
+  ],
+  "acabe": [
+   "v.acabar"
+  ],
+  "acabarei": [
+   "v.acabar"
+  ],
+  "acabas": [
+   "v.acabar"
+  ],
+  "acabasse": [
+   "v.acabar"
+  ],
+  "acabei": [
+   "v.acabar"
+  ],
+  "acabarem": [
+   "v.acabar"
+  ],
+  "acabado": [
+   "v.acabar"
+  ],
+  "acabam": [
+   "v.acabar"
+  ],
+  "acabadas": [
+   "v.acabar"
+  ],
+  "acabarmos": [
+   "v.acabar"
+  ],
+  "acaba": [
+   "v.acabar"
+  ],
+  "acabaram": [
+   "v.acabar"
+  ],
+  "acabes": [
+   "v.acabar"
+  ],
+  "acabariam": [
+   "v.acabar"
+  ],
+  "acabarão": [
+   "v.acabar"
+  ],
+  "acabará": [
+   "v.acabar"
+  ],
+  "acabou": [
+   "v.acabar"
+  ],
+  "acabavam": [
+   "v.acabar"
+  ],
+  "acabemos": [
+   "v.acabar"
+  ],
+  "acabares": [
+   "v.acabar"
+  ],
+  "acabaríamos": [
+   "v.acabar"
+  ],
+  "acabem": [
+   "v.acabar"
+  ],
+  "acabasses": [
+   "v.acabar"
+  ],
+  "acabaremos": [
+   "v.acabar"
+  ],
+  "acabassem": [
+   "v.acabar"
+  ],
+  "acabaste": [
+   "v.acabar"
+  ],
+  "acabada": [
+   "v.acabar"
+  ],
+  "acabaria": [
+   "v.acabar"
+  ],
+  "acabarás": [
+   "v.acabar"
+  ],
+  "acabamos": [
+   "v.acabar"
+  ],
+  "acabados": [
+   "v.acabar"
+  ],
+  "acabarias": [
+   "v.acabar"
+  ],
+  "acabássemos": [
+   "v.acabar"
+  ],
+  "acabavas": [
+   "v.acabar"
+  ],
+  "acabávamos": [
+   "v.acabar"
+  ],
+  "acabámos": [
+   "v.acabar"
+  ],
+  "acabava": [
+   "v.acabar"
+  ],
+  "acabo": [
+   "v.acabar"
+  ],
+  "pensem": [
+   "v.pensar"
+  ],
+  "pensássemos": [
+   "v.pensar"
+  ],
+  "pensassem": [
+   "v.pensar"
+  ],
+  "pensam": [
+   "v.pensar"
+  ],
+  "pensemos": [
+   "v.pensar"
+  ],
+  "pensaria": [
+   "v.pensar"
+  ],
+  "pensaste": [
+   "v.pensar"
+  ],
+  "pensavam": [
+   "v.pensar"
+  ],
+  "pensarias": [
+   "v.pensar"
+  ],
+  "pensamos": [
+   "v.pensar"
+  ],
+  "pensariam": [
+   "v.pensar"
+  ],
+  "pensaram": [
+   "v.pensar"
+  ],
+  "pensado": [
+   "v.pensar"
+  ],
+  "pensasses": [
+   "v.pensar"
+  ],
+  "pensarem": [
+   "v.pensar"
+  ],
+  "pensasse": [
+   "v.pensar"
+  ],
+  "pensávamos": [
+   "v.pensar"
+  ],
+  "penso": [
+   "v.pensar"
+  ],
+  "pensa": [
+   "v.pensar"
+  ],
+  "pensámos": [
+   "v.pensar"
+  ],
+  "pensarás": [
+   "v.pensar"
+  ],
+  "pensarmos": [
+   "v.pensar"
+  ],
+  "pensaríamos": [
+   "v.pensar"
+  ],
+  "pensavas": [
+   "v.pensar"
+  ],
+  "pensou": [
+   "v.pensar"
+  ],
+  "pensava": [
+   "v.pensar"
+  ],
+  "pensados": [
+   "v.pensar"
+  ],
+  "pensaremos": [
+   "v.pensar"
+  ],
+  "pensarei": [
+   "v.pensar"
+  ],
+  "pensada": [
+   "v.pensar"
+  ],
+  "pensadas": [
+   "v.pensar"
+  ],
+  "pensei": [
+   "v.pensar"
+  ],
+  "pensas": [
+   "v.pensar"
+  ],
+  "pensará": [
+   "v.pensar"
+  ],
+  "pensarão": [
+   "v.pensar"
+  ],
+  "pense": [
+   "v.pensar"
+  ],
+  "pensar": [
+   "v.pensar"
+  ],
+  "pensares": [
+   "v.pensar"
+  ],
+  "penses": [
+   "v.pensar"
+  ],
+  "ouvisse": [
+   "v.ouvir"
+  ],
+  "ouçamos": [
+   "v.ouvir"
+  ],
+  "ouvidos": [
+   "v.ouvir"
+  ],
+  "ouvem": [
+   "v.ouvir"
+  ],
+  "ouvirá": [
+   "v.ouvir"
+  ],
+  "ouviria": [
+   "v.ouvir"
+  ],
+  "ouviremos": [
+   "v.ouvir"
+  ],
+  "ouvisses": [
+   "v.ouvir"
+  ],
+  "ouvires": [
+   "v.ouvir"
+  ],
+  "ouvíamos": [
+   "v.ouvir"
+  ],
+  "ouviriam": [
+   "v.ouvir"
+  ],
+  "ouvia": [
+   "v.ouvir"
+  ],
+  "ouvidas": [
+   "v.ouvir"
+  ],
+  "ouvíssemos": [
+   "v.ouvir"
+  ],
+  "ouvirias": [
+   "v.ouvir"
+  ],
+  "ouviste": [
+   "v.ouvir"
+  ],
+  "ouvirmos": [
+   "v.ouvir"
+  ],
+  "ouço": [
+   "v.ouvir"
+  ],
+  "ouças": [
+   "v.ouvir"
+  ],
+  "ouvido": [
+   "v.ouvir"
+  ],
+  "ouve": [
+   "v.ouvir"
+  ],
+  "ouviu": [
+   "v.ouvir"
+  ],
+  "ouvida": [
+   "v.ouvir"
+  ],
+  "ouvirei": [
+   "v.ouvir"
+  ],
+  "ouvimos": [
+   "v.ouvir"
+  ],
+  "ouvias": [
+   "v.ouvir"
+  ],
+  "ouçam": [
+   "v.ouvir"
+  ],
+  "ouvissem": [
+   "v.ouvir"
+  ],
+  "ouvir": [
+   "v.ouvir"
+  ],
+  "ouvi": [
+   "v.ouvir"
+  ],
+  "ouviríamos": [
+   "v.ouvir"
+  ],
+  "ouvirão": [
+   "v.ouvir"
+  ],
+  "ouviram": [
+   "v.ouvir"
+  ],
+  "ouvirás": [
+   "v.ouvir"
+  ],
+  "ouves": [
+   "v.ouvir"
+  ],
+  "ouça": [
+   "v.ouvir"
+  ],
+  "ouviam": [
+   "v.ouvir"
+  ],
+  "ouvirem": [
+   "v.ouvir"
+  ],
+  "sentirias": [
+   "v.sentirse"
+  ],
+  "sentia": [
+   "v.sentirse"
+  ],
+  "sentido": [
+   "v.sentirse"
+  ],
+  "sentidas": [
+   "v.sentirse"
+  ],
+  "sentem": [
+   "v.sentirse"
+  ],
+  "sentiam": [
+   "v.sentirse"
+  ],
+  "sentidos": [
+   "v.sentirse"
+  ],
+  "sentimos": [
+   "v.sentirse"
+  ],
+  "sentissem": [
+   "v.sentirse"
+  ],
+  "sintam": [
+   "v.sentirse"
+  ],
+  "sentes": [
+   "v.sentirse"
+  ],
+  "sentisse": [
+   "v.sentirse"
+  ],
+  "sentiríamos": [
+   "v.sentirse"
+  ],
+  "senti": [
+   "v.sentirse"
+  ],
+  "sentíamos": [
+   "v.sentirse"
+  ],
+  "sinta": [
+   "v.sentirse"
+  ],
+  "sentida": [
+   "v.sentirse"
+  ],
+  "sentirei": [
+   "v.sentirse"
+  ],
+  "sentiram": [
+   "v.sentirse"
+  ],
+  "sintas": [
+   "v.sentirse"
+  ],
+  "sente": [
+   "v.sentirse"
+  ],
+  "sentirás": [
+   "v.sentirse"
+  ],
+  "sentirão": [
+   "v.sentirse"
+  ],
+  "sentirmos": [
+   "v.sentirse"
+  ],
+  "sentirá": [
+   "v.sentirse"
+  ],
+  "sentisses": [
+   "v.sentirse"
+  ],
+  "sentir": [
+   "v.sentirse"
+  ],
+  "sentiria": [
+   "v.sentirse"
+  ],
+  "sentias": [
+   "v.sentirse"
+  ],
+  "sintamos": [
+   "v.sentirse"
+  ],
+  "sentíssemos": [
+   "v.sentirse"
+  ],
+  "sinto": [
+   "v.sentirse"
+  ],
+  "sentires": [
+   "v.sentirse"
+  ],
+  "sentirem": [
+   "v.sentirse"
+  ],
+  "sentiste": [
+   "v.sentirse"
+  ],
+  "sentiriam": [
+   "v.sentirse"
+  ],
+  "sentiu": [
+   "v.sentirse"
+  ],
+  "sentiremos": [
+   "v.sentirse"
+  ],
+  "encontrarem": [
+   "v.encontrar"
+  ],
+  "encontrávamos": [
+   "v.encontrar"
+  ],
+  "encontrados": [
+   "v.encontrar"
+  ],
+  "encontramos": [
+   "v.encontrar"
+  ],
+  "encontrariam": [
+   "v.encontrar"
+  ],
+  "encontre": [
+   "v.encontrar"
+  ],
+  "encontrada": [
+   "v.encontrar"
+  ],
+  "encontrássemos": [
+   "v.encontrar"
+  ],
+  "encontrará": [
+   "v.encontrar"
+  ],
+  "encontrarmos": [
+   "v.encontrar"
+  ],
+  "encontrar": [
+   "v.encontrar"
+  ],
+  "encontraram": [
+   "v.encontrar"
+  ],
+  "encontravas": [
+   "v.encontrar"
+  ],
+  "encontrei": [
+   "v.encontrar"
+  ],
+  "encontrado": [
+   "v.encontrar"
+  ],
+  "encontravam": [
+   "v.encontrar"
+  ],
+  "encontraria": [
+   "v.encontrar"
+  ],
+  "encontradas": [
+   "v.encontrar"
+  ],
+  "encontrava": [
+   "v.encontrar"
+  ],
+  "encontrasses": [
+   "v.encontrar"
+  ],
+  "encontraríamos": [
+   "v.encontrar"
+  ],
+  "encontram": [
+   "v.encontrar"
+  ],
+  "encontrámos": [
+   "v.encontrar"
+  ],
+  "encontrarão": [
+   "v.encontrar"
+  ],
+  "encontremos": [
+   "v.encontrar"
+  ],
+  "encontrassem": [
+   "v.encontrar"
+  ],
+  "encontrares": [
+   "v.encontrar"
+  ],
+  "encontres": [
+   "v.encontrar"
+  ],
+  "encontrarás": [
+   "v.encontrar"
+  ],
+  "encontrasse": [
+   "v.encontrar"
+  ],
+  "encontra": [
+   "v.encontrar"
+  ],
+  "encontro": [
+   "v.encontrar"
+  ],
+  "encontrem": [
+   "v.encontrar"
+  ],
+  "encontraste": [
+   "v.encontrar"
+  ],
+  "encontraremos": [
+   "v.encontrar"
+  ],
+  "encontrarias": [
+   "v.encontrar"
+  ],
+  "encontrou": [
+   "v.encontrar"
+  ],
+  "encontras": [
+   "v.encontrar"
+  ],
+  "encontrarei": [
+   "v.encontrar"
+  ],
+  "pedisse": [
+   "v.pedir"
+  ],
+  "pediriam": [
+   "v.pedir"
+  ],
+  "pedias": [
+   "v.pedir"
+  ],
+  "pedi": [
+   "v.pedir"
+  ],
+  "pedidas": [
+   "v.pedir"
+  ],
+  "pedisses": [
+   "v.pedir"
+  ],
+  "pediam": [
+   "v.pedir"
+  ],
+  "pediram": [
+   "v.pedir"
+  ],
+  "pedirás": [
+   "v.pedir"
+  ],
+  "pedirão": [
+   "v.pedir"
+  ],
+  "pedirem": [
+   "v.pedir"
+  ],
+  "pedimos": [
+   "v.pedir"
+  ],
+  "pedirmos": [
+   "v.pedir"
+  ],
+  "pedíssemos": [
+   "v.pedir"
+  ],
+  "pediremos": [
+   "v.pedir"
+  ],
+  "pedidos": [
+   "v.pedir"
+  ],
+  "pedem": [
+   "v.pedir"
+  ],
+  "pediste": [
+   "v.pedir"
+  ],
+  "pediríamos": [
+   "v.pedir"
+  ],
+  "pedirá": [
+   "v.pedir"
+  ],
+  "pedido": [
+   "v.pedir"
+  ],
+  "pedires": [
+   "v.pedir"
+  ],
+  "pedia": [
+   "v.pedir"
+  ],
+  "pedirias": [
+   "v.pedir"
+  ],
+  "pediria": [
+   "v.pedir"
+  ],
+  "pedíamos": [
+   "v.pedir"
+  ],
+  "peçam": [
+   "v.pedir"
+  ],
+  "pedissem": [
+   "v.pedir"
+  ],
+  "peço": [
+   "v.pedir"
+  ],
+  "pede": [
+   "v.pedir"
+  ],
+  "pedes": [
+   "v.pedir"
+  ],
+  "pediu": [
+   "v.pedir"
+  ],
+  "peça": [
+   "v.pedir"
+  ],
+  "pedida": [
+   "v.pedir"
+  ],
+  "peçamos": [
+   "v.pedir"
+  ],
+  "peças": [
+   "v.pedir"
+  ],
+  "pedirei": [
+   "v.pedir"
+  ],
+  "pedir": [
+   "v.pedir"
+  ],
+  "perguntas": [
+   "v.perguntar"
+  ],
+  "perguntam": [
+   "v.perguntar"
+  ],
+  "perguntados": [
+   "v.perguntar"
+  ],
+  "perguntaria": [
+   "v.perguntar"
+  ],
+  "perguntares": [
+   "v.perguntar"
+  ],
+  "perguntariam": [
+   "v.perguntar"
+  ],
+  "perguntado": [
+   "v.perguntar"
+  ],
+  "perguntamos": [
+   "v.perguntar"
+  ],
+  "pergunto": [
+   "v.perguntar"
+  ],
+  "perguntarão": [
+   "v.perguntar"
+  ],
+  "pergunte": [
+   "v.perguntar"
+  ],
+  "perguntarem": [
+   "v.perguntar"
+  ],
+  "perguntarás": [
+   "v.perguntar"
+  ],
+  "perguntávamos": [
+   "v.perguntar"
+  ],
+  "perguntasses": [
+   "v.perguntar"
+  ],
+  "perguntássemos": [
+   "v.perguntar"
+  ],
+  "perguntaremos": [
+   "v.perguntar"
+  ],
+  "perguntadas": [
+   "v.perguntar"
+  ],
+  "perguntaste": [
+   "v.perguntar"
+  ],
+  "perguntaram": [
+   "v.perguntar"
+  ],
+  "perguntarias": [
+   "v.perguntar"
+  ],
+  "perguntarei": [
+   "v.perguntar"
+  ],
+  "perguntes": [
+   "v.perguntar"
+  ],
+  "perguntasse": [
+   "v.perguntar"
+  ],
+  "perguntámos": [
+   "v.perguntar"
+  ],
+  "perguntassem": [
+   "v.perguntar"
+  ],
+  "perguntou": [
+   "v.perguntar"
+  ],
+  "perguntemos": [
+   "v.perguntar"
+  ],
+  "perguntarmos": [
+   "v.perguntar"
+  ],
+  "perguntada": [
+   "v.perguntar"
+  ],
+  "perguntava": [
+   "v.perguntar"
+  ],
+  "perguntei": [
+   "v.perguntar"
+  ],
+  "perguntar": [
+   "v.perguntar"
+  ],
+  "perguntavas": [
+   "v.perguntar"
+  ],
+  "perguntaríamos": [
+   "v.perguntar"
+  ],
+  "perguntem": [
+   "v.perguntar"
+  ],
+  "perguntavam": [
+   "v.perguntar"
+  ],
+  "pergunta": [
+   "v.perguntar"
+  ],
+  "perguntará": [
+   "v.perguntar"
+  ],
+  "pagariam": [
+   "v.pagar"
+  ],
+  "pagarias": [
+   "v.pagar"
+  ],
+  "pagaram": [
+   "v.pagar"
+  ],
+  "pagarmos": [
+   "v.pagar"
+  ],
+  "pagar": [
+   "v.pagar"
+  ],
+  "paguem": [
+   "v.pagar"
+  ],
+  "paguemos": [
+   "v.pagar"
+  ],
+  "pagares": [
+   "v.pagar"
+  ],
+  "pagarás": [
+   "v.pagar"
+  ],
+  "pago": [
+   "v.pagar"
+  ],
+  "pagaria": [
+   "v.pagar"
+  ],
+  "pagavas": [
+   "v.pagar"
+  ],
+  "pagávamos": [
+   "v.pagar"
+  ],
+  "paguei": [
+   "v.pagar"
+  ],
+  "pagássemos": [
+   "v.pagar"
+  ],
+  "pagarem": [
+   "v.pagar"
+  ],
+  "pagasses": [
+   "v.pagar"
+  ],
+  "pagou": [
+   "v.pagar"
+  ],
+  "pagaríamos": [
+   "v.pagar"
+  ],
+  "pagam": [
+   "v.pagar"
+  ],
+  "pagarei": [
+   "v.pagar"
+  ],
+  "pagues": [
+   "v.pagar"
+  ],
+  "pagas": [
+   "v.pagar"
+  ],
+  "pagasse": [
+   "v.pagar"
+  ],
+  "pagaremos": [
+   "v.pagar"
+  ],
+  "pagámos": [
+   "v.pagar"
+  ],
+  "pagassem": [
+   "v.pagar"
+  ],
+  "pagamos": [
+   "v.pagar"
+  ],
+  "pagava": [
+   "v.pagar"
+  ],
+  "pagarão": [
+   "v.pagar"
+  ],
+  "pagos": [
+   "v.pagar"
+  ],
+  "pagará": [
+   "v.pagar"
+  ],
+  "pagaste": [
+   "v.pagar"
+  ],
+  "pague": [
+   "v.pagar"
+  ],
+  "paga": [
+   "v.pagar"
+  ],
+  "pagavam": [
+   "v.pagar"
+  ],
+  "comprado": [
+   "v.comprar"
+  ],
+  "comprarei": [
+   "v.comprar"
+  ],
+  "compremos": [
+   "v.comprar"
+  ],
+  "compram": [
+   "v.comprar"
+  ],
+  "comprasse": [
+   "v.comprar"
+  ],
+  "comprarmos": [
+   "v.comprar"
+  ],
+  "comprarão": [
+   "v.comprar"
+  ],
+  "comprávamos": [
+   "v.comprar"
+  ],
+  "comprassem": [
+   "v.comprar"
+  ],
+  "compraste": [
+   "v.comprar"
+  ],
+  "comprámos": [
+   "v.comprar"
+  ],
+  "comprasses": [
+   "v.comprar"
+  ],
+  "comprássemos": [
+   "v.comprar"
+  ],
+  "compraríamos": [
+   "v.comprar"
+  ],
+  "comprava": [
+   "v.comprar"
+  ],
+  "compravam": [
+   "v.comprar"
+  ],
+  "comprou": [
+   "v.comprar"
+  ],
+  "compraram": [
+   "v.comprar"
+  ],
+  "comprada": [
+   "v.comprar"
+  ],
+  "comprei": [
+   "v.comprar"
+  ],
+  "comprarás": [
+   "v.comprar"
+  ],
+  "comprarem": [
+   "v.comprar"
+  ],
+  "compre": [
+   "v.comprar"
+  ],
+  "comprares": [
+   "v.comprar"
+  ],
+  "compra": [
+   "v.comprar"
+  ],
+  "compramos": [
+   "v.comprar"
+  ],
+  "compravas": [
+   "v.comprar"
+  ],
+  "comprar": [
+   "v.comprar"
+  ],
+  "compro": [
+   "v.comprar"
+  ],
+  "compraremos": [
+   "v.comprar"
+  ],
+  "comprariam": [
+   "v.comprar"
+  ],
+  "compradas": [
+   "v.comprar"
+  ],
+  "compraria": [
+   "v.comprar"
+  ],
+  "comprados": [
+   "v.comprar"
+  ],
+  "comprarias": [
+   "v.comprar"
+  ],
+  "compras": [
+   "v.comprar"
+  ],
+  "comprem": [
+   "v.comprar"
+  ],
+  "comprará": [
+   "v.comprar"
+  ],
+  "compres": [
+   "v.comprar"
+  ],
+  "trabalhei": [
+   "v.trabalhar"
+  ],
+  "trabalhará": [
+   "v.trabalhar"
+  ],
+  "trabalhássemos": [
+   "v.trabalhar"
+  ],
+  "trabalhamos": [
+   "v.trabalhar"
+  ],
+  "trabalharei": [
+   "v.trabalhar"
+  ],
+  "trabalhariam": [
+   "v.trabalhar"
+  ],
+  "trabalhámos": [
+   "v.trabalhar"
+  ],
+  "trabalhavas": [
+   "v.trabalhar"
+  ],
+  "trabalhavam": [
+   "v.trabalhar"
+  ],
+  "trabalharia": [
+   "v.trabalhar"
+  ],
+  "trabalhávamos": [
+   "v.trabalhar"
+  ],
+  "trabalharem": [
+   "v.trabalhar"
+  ],
+  "trabalhadas": [
+   "v.trabalhar"
+  ],
+  "trabalhava": [
+   "v.trabalhar"
+  ],
+  "trabalhada": [
+   "v.trabalhar"
+  ],
+  "trabalharás": [
+   "v.trabalhar"
+  ],
+  "trabalhado": [
+   "v.trabalhar"
+  ],
+  "trabalhemos": [
+   "v.trabalhar"
+  ],
+  "trabalhados": [
+   "v.trabalhar"
+  ],
+  "trabalharíamos": [
+   "v.trabalhar"
+  ],
+  "trabalhou": [
+   "v.trabalhar"
+  ],
+  "trabalharão": [
+   "v.trabalhar"
+  ],
+  "trabalharam": [
+   "v.trabalhar"
+  ],
+  "trabalhes": [
+   "v.trabalhar"
+  ],
+  "trabalhaste": [
+   "v.trabalhar"
+  ],
+  "trabalhasses": [
+   "v.trabalhar"
+  ],
+  "trabalhassem": [
+   "v.trabalhar"
+  ],
+  "trabalhasse": [
+   "v.trabalhar"
+  ],
+  "trabalhar": [
+   "v.trabalhar"
+  ],
+  "trabalharmos": [
+   "v.trabalhar"
+  ],
+  "trabalhem": [
+   "v.trabalhar"
+  ],
+  "trabalhares": [
+   "v.trabalhar"
+  ],
+  "trabalharemos": [
+   "v.trabalhar"
+  ],
+  "trabalham": [
+   "v.trabalhar"
+  ],
+  "trabalharias": [
+   "v.trabalhar"
+  ],
+  "trabalhe": [
+   "v.trabalhar"
+  ],
+  "estudadas": [
+   "v.estudar"
+  ],
+  "estudada": [
+   "v.estudar"
+  ],
+  "estudavam": [
+   "v.estudar"
+  ],
+  "estudávamos": [
+   "v.estudar"
+  ],
+  "estudarmos": [
+   "v.estudar"
+  ],
+  "estudares": [
+   "v.estudar"
+  ],
+  "estudasse": [
+   "v.estudar"
+  ],
+  "estudarem": [
+   "v.estudar"
+  ],
+  "estude": [
+   "v.estudar"
+  ],
+  "estudaríamos": [
+   "v.estudar"
+  ],
+  "estudarei": [
+   "v.estudar"
+  ],
+  "estudas": [
+   "v.estudar"
+  ],
+  "estudavas": [
+   "v.estudar"
+  ],
+  "estudemos": [
+   "v.estudar"
+  ],
+  "estudarás": [
+   "v.estudar"
+  ],
+  "estudariam": [
+   "v.estudar"
+  ],
+  "estudaremos": [
+   "v.estudar"
+  ],
+  "estudaria": [
+   "v.estudar"
+  ],
+  "estudaram": [
+   "v.estudar"
+  ],
+  "estudássemos": [
+   "v.estudar"
+  ],
+  "estudassem": [
+   "v.estudar"
+  ],
+  "estudado": [
+   "v.estudar"
+  ],
+  "estudou": [
+   "v.estudar"
+  ],
+  "estudarias": [
+   "v.estudar"
+  ],
+  "estudar": [
+   "v.estudar"
+  ],
+  "estudamos": [
+   "v.estudar"
+  ],
+  "estudes": [
+   "v.estudar"
+  ],
+  "estudo": [
+   "v.estudar"
+  ],
+  "estudaste": [
+   "v.estudar"
+  ],
+  "estudava": [
+   "v.estudar"
+  ],
+  "estudámos": [
+   "v.estudar"
+  ],
+  "estudem": [
+   "v.estudar"
+  ],
+  "estudasses": [
+   "v.estudar"
+  ],
+  "estudará": [
+   "v.estudar"
+  ],
+  "estudados": [
+   "v.estudar"
+  ],
+  "estudarão": [
+   "v.estudar"
+  ],
+  "estuda": [
+   "v.estudar"
+  ],
+  "estudei": [
+   "v.estudar"
+  ],
+  "estudam": [
+   "v.estudar"
+  ],
+  "morei": [
+   "v.morar"
+  ],
+  "moraremos": [
+   "v.morar"
+  ],
+  "morada": [
+   "v.morar"
+  ],
+  "moramos": [
+   "v.morar"
+  ],
+  "morem": [
+   "v.morar"
+  ],
+  "moras": [
+   "v.morar"
+  ],
+  "moremos": [
+   "v.morar"
+  ],
+  "morariam": [
+   "v.morar"
+  ],
+  "moravam": [
+   "v.morar"
+  ],
+  "morássemos": [
+   "v.morar"
+  ],
+  "morarão": [
+   "v.morar"
+  ],
+  "morados": [
+   "v.morar"
+  ],
+  "morarmos": [
+   "v.morar"
+  ],
+  "morar": [
+   "v.morar"
+  ],
+  "morarei": [
+   "v.morar"
+  ],
+  "morava": [
+   "v.morar"
+  ],
+  "morasse": [
+   "v.morar"
+  ],
+  "moraram": [
+   "v.morar"
+  ],
+  "morado": [
+   "v.morar"
+  ],
+  "morasses": [
+   "v.morar"
+  ],
+  "moraste": [
+   "v.morar"
+  ],
+  "morarás": [
+   "v.morar"
+  ],
+  "moradas": [
+   "v.morar"
+  ],
+  "mora": [
+   "v.morar"
+  ],
+  "morarias": [
+   "v.morar"
+  ],
+  "moraríamos": [
+   "v.morar"
+  ],
+  "more": [
+   "v.morar"
+  ],
+  "morassem": [
+   "v.morar"
+  ],
+  "morarem": [
+   "v.morar"
+  ],
+  "morámos": [
+   "v.morar"
+  ],
+  "moraria": [
+   "v.morar"
+  ],
+  "morou": [
+   "v.morar"
+  ],
+  "morará": [
+   "v.morar"
+  ],
+  "moro": [
+   "v.morar"
+  ],
+  "moram": [
+   "v.morar"
+  ],
+  "moravas": [
+   "v.morar"
+  ],
+  "mores": [
+   "v.morar"
+  ],
+  "morávamos": [
+   "v.morar"
+  ],
+  "morares": [
+   "v.morar"
+  ],
+  "conheceriam": [
+   "v.conhecer"
+  ],
+  "conheceria": [
+   "v.conhecer"
+  ],
+  "conheceremos": [
+   "v.conhecer"
+  ],
+  "conhecêssemos": [
+   "v.conhecer"
+  ],
+  "conhecidos": [
+   "v.conhecer"
+  ],
+  "conhecerias": [
+   "v.conhecer"
+  ],
+  "conheçamos": [
+   "v.conhecer"
+  ],
+  "conheçam": [
+   "v.conhecer"
+  ],
+  "conhecessem": [
+   "v.conhecer"
+  ],
+  "conheças": [
+   "v.conhecer"
+  ],
+  "conhecido": [
+   "v.conhecer"
+  ],
+  "conhecias": [
+   "v.conhecer"
+  ],
+  "conheci": [
+   "v.conhecer"
+  ],
+  "conheces": [
+   "v.conhecer"
+  ],
+  "conhecerão": [
+   "v.conhecer"
+  ],
+  "conhecesse": [
+   "v.conhecer"
+  ],
+  "conheceram": [
+   "v.conhecer"
+  ],
+  "conhecidas": [
+   "v.conhecer"
+  ],
+  "conhecerei": [
+   "v.conhecer"
+  ],
+  "conhecida": [
+   "v.conhecer"
+  ],
+  "conheceu": [
+   "v.conhecer"
+  ],
+  "conheceríamos": [
+   "v.conhecer"
+  ],
+  "conheceste": [
+   "v.conhecer"
+  ],
+  "conheciam": [
+   "v.conhecer"
+  ],
+  "conhecermos": [
+   "v.conhecer"
+  ],
+  "conhecia": [
+   "v.conhecer"
+  ],
+  "conhecíamos": [
+   "v.conhecer"
+  ],
+  "conhecerás": [
+   "v.conhecer"
+  ],
+  "conheceres": [
+   "v.conhecer"
+  ],
+  "conhecerem": [
+   "v.conhecer"
+  ],
+  "conhecemos": [
+   "v.conhecer"
+  ],
+  "conheça": [
+   "v.conhecer"
+  ],
+  "conhecesses": [
+   "v.conhecer"
+  ],
+  "conhece": [
+   "v.conhecer"
+  ],
+  "conheço": [
+   "v.conhecer"
+  ],
+  "conhecem": [
+   "v.conhecer"
+  ],
+  "conhecer": [
+   "v.conhecer"
+  ],
+  "conhecerá": [
+   "v.conhecer"
+  ],
+  "parecessem": [
+   "v.parecer"
+  ],
+  "parecer": [
+   "v.parecer"
+  ],
+  "pareces": [
+   "v.parecer"
+  ],
+  "pareça": [
+   "v.parecer"
+  ],
+  "pareças": [
+   "v.parecer"
+  ],
+  "parecesses": [
+   "v.parecer"
+  ],
+  "pareçam": [
+   "v.parecer"
+  ],
+  "parecidas": [
+   "v.parecer"
+  ],
+  "parecíamos": [
+   "v.parecer"
+  ],
+  "parecermos": [
+   "v.parecer"
+  ],
+  "pareceu": [
+   "v.parecer"
+  ],
+  "parecemos": [
+   "v.parecer"
+  ],
+  "parecem": [
+   "v.parecer"
+  ],
+  "pareceram": [
+   "v.parecer"
+  ],
+  "pareciam": [
+   "v.parecer"
+  ],
+  "parecerá": [
+   "v.parecer"
+  ],
+  "pareceríamos": [
+   "v.parecer"
+  ],
+  "parecias": [
+   "v.parecer"
+  ],
+  "parecerias": [
+   "v.parecer"
+  ],
+  "parece": [
+   "v.parecer"
+  ],
+  "pareceria": [
+   "v.parecer"
+  ],
+  "pareçamos": [
+   "v.parecer"
+  ],
+  "parecerem": [
+   "v.parecer"
+  ],
+  "parecerás": [
+   "v.parecer"
+  ],
+  "parecerão": [
+   "v.parecer"
+  ],
+  "pareceriam": [
+   "v.parecer"
+  ],
+  "parecerei": [
+   "v.parecer"
+  ],
+  "pareço": [
+   "v.parecer"
+  ],
+  "parecêssemos": [
+   "v.parecer"
+  ],
+  "parecida": [
+   "v.parecer"
+  ],
+  "pareceres": [
+   "v.parecer"
+  ],
+  "parecidos": [
+   "v.parecer"
+  ],
+  "pareceremos": [
+   "v.parecer"
+  ],
+  "parecia": [
+   "v.parecer"
+  ],
+  "parecido": [
+   "v.parecer"
+  ],
+  "pareceste": [
+   "v.parecer"
+  ],
+  "parecesse": [
+   "v.parecer"
+  ],
+  "pareci": [
+   "v.parecer"
+  ],
+  "ajudará": [
+   "v.ajudar"
+  ],
+  "ajudasses": [
+   "v.ajudar"
+  ],
+  "ajudássemos": [
+   "v.ajudar"
+  ],
+  "ajudarias": [
+   "v.ajudar"
+  ],
+  "ajudávamos": [
+   "v.ajudar"
+  ],
+  "ajudaram": [
+   "v.ajudar"
+  ],
+  "ajudo": [
+   "v.ajudar"
+  ],
+  "ajudavam": [
+   "v.ajudar"
+  ],
+  "ajudadas": [
+   "v.ajudar"
+  ],
+  "ajudes": [
+   "v.ajudar"
+  ],
+  "ajudassem": [
+   "v.ajudar"
+  ],
+  "ajudados": [
+   "v.ajudar"
+  ],
+  "ajudaria": [
+   "v.ajudar"
+  ],
+  "ajudariam": [
+   "v.ajudar"
+  ],
+  "ajudarmos": [
+   "v.ajudar"
+  ],
+  "ajudarás": [
+   "v.ajudar"
+  ],
+  "ajudou": [
+   "v.ajudar"
+  ],
+  "ajudámos": [
+   "v.ajudar"
+  ],
+  "ajudado": [
+   "v.ajudar"
+  ],
+  "ajudarão": [
+   "v.ajudar"
+  ],
+  "ajudam": [
+   "v.ajudar"
+  ],
+  "ajudar": [
+   "v.ajudar"
+  ],
+  "ajudada": [
+   "v.ajudar"
+  ],
+  "ajudava": [
+   "v.ajudar"
+  ],
+  "ajudamos": [
+   "v.ajudar"
+  ],
+  "ajudei": [
+   "v.ajudar"
+  ],
+  "ajudaste": [
+   "v.ajudar"
+  ],
+  "ajudem": [
+   "v.ajudar"
+  ],
+  "ajuda": [
+   "v.ajudar"
+  ],
+  "ajudas": [
+   "v.ajudar"
+  ],
+  "ajudares": [
+   "v.ajudar"
+  ],
+  "ajudaremos": [
+   "v.ajudar"
+  ],
+  "ajudavas": [
+   "v.ajudar"
+  ],
+  "ajudasse": [
+   "v.ajudar"
+  ],
+  "ajudaríamos": [
+   "v.ajudar"
+  ],
+  "ajudemos": [
+   "v.ajudar"
+  ],
+  "ajudarei": [
+   "v.ajudar"
+  ],
+  "ajudarem": [
+   "v.ajudar"
+  ],
+  "ajude": [
+   "v.ajudar"
+  ],
+  "ligarem": [
+   "v.ligar"
+  ],
+  "ligaria": [
+   "v.ligar"
+  ],
+  "ligues": [
+   "v.ligar"
+  ],
+  "ligará": [
+   "v.ligar"
+  ],
+  "liguemos": [
+   "v.ligar"
+  ],
+  "ligados": [
+   "v.ligar"
+  ],
+  "ligassem": [
+   "v.ligar"
+  ],
+  "ligares": [
+   "v.ligar"
+  ],
+  "liguei": [
+   "v.ligar"
+  ],
+  "ligo": [
+   "v.ligar"
+  ],
+  "ligámos": [
+   "v.ligar"
+  ],
+  "ligou": [
+   "v.ligar"
+  ],
+  "ligue": [
+   "v.ligar"
+  ],
+  "ligada": [
+   "v.ligar"
+  ],
+  "ligariam": [
+   "v.ligar"
+  ],
+  "ligamos": [
+   "v.ligar"
+  ],
+  "ligavam": [
+   "v.ligar"
+  ],
+  "ligam": [
+   "v.ligar"
+  ],
+  "ligarias": [
+   "v.ligar"
+  ],
+  "ligarmos": [
+   "v.ligar"
+  ],
+  "ligasses": [
+   "v.ligar"
+  ],
+  "ligava": [
+   "v.ligar"
+  ],
+  "ligaríamos": [
+   "v.ligar"
+  ],
+  "ligarás": [
+   "v.ligar"
+  ],
+  "ligarão": [
+   "v.ligar"
+  ],
+  "ligarei": [
+   "v.ligar"
+  ],
+  "ligar": [
+   "v.ligar"
+  ],
+  "ligado": [
+   "v.ligar"
+  ],
+  "ligadas": [
+   "v.ligar"
+  ],
+  "ligas": [
+   "v.ligar"
+  ],
+  "ligaremos": [
+   "v.ligar"
+  ],
+  "liga": [
+   "v.ligar"
+  ],
+  "ligavas": [
+   "v.ligar"
+  ],
+  "ligássemos": [
+   "v.ligar"
+  ],
+  "ligaste": [
+   "v.ligar"
+  ],
+  "ligasse": [
+   "v.ligar"
+  ],
+  "ligávamos": [
+   "v.ligar"
+  ],
+  "liguem": [
+   "v.ligar"
+  ],
+  "ligaram": [
+   "v.ligar"
+  ],
+  "apanhados": [
+   "v.apanhar"
+  ],
+  "apanhem": [
+   "v.apanhar"
+  ],
+  "apanhariam": [
+   "v.apanhar"
+  ],
+  "apanhávamos": [
+   "v.apanhar"
+  ],
+  "apanharíamos": [
+   "v.apanhar"
+  ],
+  "apanhares": [
+   "v.apanhar"
+  ],
+  "apanhe": [
+   "v.apanhar"
+  ],
+  "apanha": [
+   "v.apanhar"
+  ],
+  "apanhemos": [
+   "v.apanhar"
+  ],
+  "apanhada": [
+   "v.apanhar"
+  ],
+  "apanharmos": [
+   "v.apanhar"
+  ],
+  "apanham": [
+   "v.apanhar"
+  ],
+  "apanhamos": [
+   "v.apanhar"
+  ],
+  "apanhasses": [
+   "v.apanhar"
+  ],
+  "apanhassem": [
+   "v.apanhar"
+  ],
+  "apanharemos": [
+   "v.apanhar"
+  ],
+  "apanharia": [
+   "v.apanhar"
+  ],
+  "apanho": [
+   "v.apanhar"
+  ],
+  "apanharei": [
+   "v.apanhar"
+  ],
+  "apanhado": [
+   "v.apanhar"
+  ],
+  "apanhaste": [
+   "v.apanhar"
+  ],
+  "apanhássemos": [
+   "v.apanhar"
+  ],
+  "apanharem": [
+   "v.apanhar"
+  ],
+  "apanhes": [
+   "v.apanhar"
+  ],
+  "apanhasse": [
+   "v.apanhar"
+  ],
+  "apanhavas": [
+   "v.apanhar"
+  ],
+  "apanhar": [
+   "v.apanhar"
+  ],
+  "apanhas": [
+   "v.apanhar"
+  ],
+  "apanhámos": [
+   "v.apanhar"
+  ],
+  "apanharias": [
+   "v.apanhar"
+  ],
+  "apanharás": [
+   "v.apanhar"
+  ],
+  "apanhará": [
+   "v.apanhar"
+  ],
+  "apanharão": [
+   "v.apanhar"
+  ],
+  "apanhei": [
+   "v.apanhar"
+  ],
+  "apanhou": [
+   "v.apanhar"
+  ],
+  "apanhavam": [
+   "v.apanhar"
+  ],
+  "apanhadas": [
+   "v.apanhar"
+  ],
+  "apanharam": [
+   "v.apanhar"
+  ],
+  "apanhava": [
+   "v.apanhar"
+  ],
+  "passares": [
+   "v.passar"
+  ],
+  "passadas": [
+   "v.passar"
+  ],
+  "passamos": [
+   "v.passar"
+  ],
+  "passes": [
+   "v.passar"
+  ],
+  "passassem": [
+   "v.passar"
+  ],
+  "passaria": [
+   "v.passar"
+  ],
+  "passasses": [
+   "v.passar"
+  ],
+  "passei": [
+   "v.passar"
+  ],
+  "passávamos": [
+   "v.passar"
+  ],
+  "passarei": [
+   "v.passar"
+  ],
+  "passarem": [
+   "v.passar"
+  ],
+  "passasse": [
+   "v.passar"
+  ],
+  "passarmos": [
+   "v.passar"
+  ],
+  "passo": [
+   "v.passar"
+  ],
+  "passem": [
+   "v.passar"
+  ],
+  "passemos": [
+   "v.passar"
+  ],
+  "passa": [
+   "v.passar"
+  ],
+  "passaste": [
+   "v.passar"
+  ],
+  "passaríamos": [
+   "v.passar"
+  ],
+  "passariam": [
+   "v.passar"
+  ],
+  "passavas": [
+   "v.passar"
+  ],
+  "passaram": [
+   "v.passar"
+  ],
+  "passámos": [
+   "v.passar"
+  ],
+  "passavam": [
+   "v.passar"
+  ],
+  "passava": [
+   "v.passar"
+  ],
+  "passarias": [
+   "v.passar"
+  ],
+  "passássemos": [
+   "v.passar"
+  ],
+  "passado": [
+   "v.passar"
+  ],
+  "passada": [
+   "v.passar"
+  ],
+  "passar": [
+   "v.passar"
+  ],
+  "passe": [
+   "v.passar"
+  ],
+  "passas": [
+   "v.passar"
+  ],
+  "passará": [
+   "v.passar"
+  ],
+  "passam": [
+   "v.passar"
+  ],
+  "passarão": [
+   "v.passar"
+  ],
+  "passarás": [
+   "v.passar"
+  ],
+  "passaremos": [
+   "v.passar"
+  ],
+  "passou": [
+   "v.passar"
+  ],
+  "passados": [
+   "v.passar"
+  ],
+  "perderia": [
+   "v.perder"
+  ],
+  "perder": [
+   "v.perder"
+  ],
+  "perderei": [
+   "v.perder"
+  ],
+  "perdessem": [
+   "v.perder"
+  ],
+  "perdias": [
+   "v.perder"
+  ],
+  "perdidos": [
+   "v.perder"
+  ],
+  "perdíamos": [
+   "v.perder"
+  ],
+  "perderem": [
+   "v.perder"
+  ],
+  "perco": [
+   "v.perder"
+  ],
+  "perdem": [
+   "v.perder"
+  ],
+  "percam": [
+   "v.perder"
+  ],
+  "perdeu": [
+   "v.perder"
+  ],
+  "perdiam": [
+   "v.perder"
+  ],
+  "perca": [
+   "v.perder"
+  ],
+  "perdia": [
+   "v.perder"
+  ],
+  "perdeste": [
+   "v.perder"
+  ],
+  "perdesses": [
+   "v.perder"
+  ],
+  "perdi": [
+   "v.perder"
+  ],
+  "perdermos": [
+   "v.perder"
+  ],
+  "perdes": [
+   "v.perder"
+  ],
+  "perdida": [
+   "v.perder"
+  ],
+  "perdemos": [
+   "v.perder"
+  ],
+  "perdesse": [
+   "v.perder"
+  ],
+  "perderiam": [
+   "v.perder"
+  ],
+  "perdêssemos": [
+   "v.perder"
+  ],
+  "perderão": [
+   "v.perder"
+  ],
+  "perdidas": [
+   "v.perder"
+  ],
+  "perdido": [
+   "v.perder"
+  ],
+  "perderam": [
+   "v.perder"
+  ],
+  "percas": [
+   "v.perder"
+  ],
+  "percamos": [
+   "v.perder"
+  ],
+  "perderes": [
+   "v.perder"
+  ],
+  "perderias": [
+   "v.perder"
+  ],
+  "perderemos": [
+   "v.perder"
+  ],
+  "perderá": [
+   "v.perder"
+  ],
+  "perderíamos": [
+   "v.perder"
+  ],
+  "perde": [
+   "v.perder"
+  ],
+  "perderás": [
+   "v.perder"
+  ],
+  "jantaste": [
+   "v.jantar"
+  ],
+  "jantes": [
+   "v.jantar"
+  ],
+  "jantará": [
+   "v.jantar"
+  ],
+  "jantarem": [
+   "v.jantar"
+  ],
+  "jantado": [
+   "v.jantar"
+  ],
+  "jantaremos": [
+   "v.jantar"
+  ],
+  "jantarás": [
+   "v.jantar"
+  ],
+  "jantaria": [
+   "v.jantar"
+  ],
+  "jantados": [
+   "v.jantar"
+  ],
+  "jantasse": [
+   "v.jantar"
+  ],
+  "jantávamos": [
+   "v.jantar"
+  ],
+  "jantamos": [
+   "v.jantar"
+  ],
+  "janto": [
+   "v.jantar"
+  ],
+  "jantemos": [
+   "v.jantar"
+  ],
+  "jantadas": [
+   "v.jantar"
+  ],
+  "jantava": [
+   "v.jantar"
+  ],
+  "jantavam": [
+   "v.jantar"
+  ],
+  "jantarias": [
+   "v.jantar"
+  ],
+  "jantares": [
+   "v.jantar"
+  ],
+  "jantou": [
+   "v.jantar"
+  ],
+  "jantasses": [
+   "v.jantar"
+  ],
+  "jantarmos": [
+   "v.jantar"
+  ],
+  "jantada": [
+   "v.jantar"
+  ],
+  "jantarão": [
+   "v.jantar"
+  ],
+  "jantámos": [
+   "v.jantar"
+  ],
+  "jantassem": [
+   "v.jantar"
+  ],
+  "jantam": [
+   "v.jantar"
+  ],
+  "jante": [
+   "v.jantar"
+  ],
+  "jantarei": [
+   "v.jantar"
+  ],
+  "jantem": [
+   "v.jantar"
+  ],
+  "jantas": [
+   "v.jantar"
+  ],
+  "jantar": [
+   "v.jantar"
+  ],
+  "jantavas": [
+   "v.jantar"
+  ],
+  "jantássemos": [
+   "v.jantar"
+  ],
+  "jantei": [
+   "v.jantar"
+  ],
+  "jantariam": [
+   "v.jantar"
+  ],
+  "jantaríamos": [
+   "v.jantar"
+  ],
+  "janta": [
+   "v.jantar"
+  ],
+  "jantaram": [
+   "v.jantar"
+  ],
+  "almoçava": [
+   "v.almocar"
+  ],
+  "almoçará": [
+   "v.almocar"
+  ],
+  "almoçarem": [
+   "v.almocar"
+  ],
+  "almoçávamos": [
+   "v.almocar"
+  ],
+  "almoçar": [
+   "v.almocar"
+  ],
+  "almoçámos": [
+   "v.almocar"
+  ],
+  "almoçaríamos": [
+   "v.almocar"
+  ],
+  "almoçarei": [
+   "v.almocar"
+  ],
+  "almoçarão": [
+   "v.almocar"
+  ],
+  "almoçada": [
+   "v.almocar"
+  ],
+  "almoçares": [
+   "v.almocar"
+  ],
+  "almoçássemos": [
+   "v.almocar"
+  ],
+  "almoçou": [
+   "v.almocar"
+  ],
+  "almoçadas": [
+   "v.almocar"
+  ],
+  "almoçassem": [
+   "v.almocar"
+  ],
+  "almoçado": [
+   "v.almocar"
+  ],
+  "almoçavas": [
+   "v.almocar"
+  ],
+  "almocei": [
+   "v.almocar"
+  ],
+  "almoçaste": [
+   "v.almocar"
+  ],
+  "almoçarás": [
+   "v.almocar"
+  ],
+  "almoçaria": [
+   "v.almocar"
+  ],
+  "almoçariam": [
+   "v.almocar"
+  ],
+  "almoce": [
+   "v.almocar"
+  ],
+  "almoçavam": [
+   "v.almocar"
+  ],
+  "almoçarmos": [
+   "v.almocar"
+  ],
+  "almoçaram": [
+   "v.almocar"
+  ],
+  "almocemos": [
+   "v.almocar"
+  ],
+  "almoçarias": [
+   "v.almocar"
+  ],
+  "almoçados": [
+   "v.almocar"
+  ],
+  "almoçamos": [
+   "v.almocar"
+  ],
+  "almoçaremos": [
+   "v.almocar"
+  ],
+  "almoçasses": [
+   "v.almocar"
+  ],
+  "almoçam": [
+   "v.almocar"
+  ],
+  "almoçasse": [
+   "v.almocar"
+  ],
+  "almoces": [
+   "v.almocar"
+  ],
+  "almocem": [
+   "v.almocar"
+  ],
+  "beberiam": [
+   "v.beber"
+  ],
+  "bebêssemos": [
+   "v.beber"
+  ],
+  "bebido": [
+   "v.beber"
+  ],
+  "beberia": [
+   "v.beber"
+  ],
+  "beberás": [
+   "v.beber"
+  ],
+  "beberei": [
+   "v.beber"
+  ],
+  "bebe": [
+   "v.beber"
+  ],
+  "beberes": [
+   "v.beber"
+  ],
+  "bebas": [
+   "v.beber"
+  ],
+  "bebiam": [
+   "v.beber"
+  ],
+  "beberem": [
+   "v.beber"
+  ],
+  "bebeu": [
+   "v.beber"
+  ],
+  "beberam": [
+   "v.beber"
+  ],
+  "beba": [
+   "v.beber"
+  ],
+  "beberá": [
+   "v.beber"
+  ],
+  "bebeste": [
+   "v.beber"
+  ],
+  "beber": [
+   "v.beber"
+  ],
+  "bebo": [
+   "v.beber"
+  ],
+  "bebessem": [
+   "v.beber"
+  ],
+  "bebemos": [
+   "v.beber"
+  ],
+  "beberias": [
+   "v.beber"
+  ],
+  "bebermos": [
+   "v.beber"
+  ],
+  "bebam": [
+   "v.beber"
+  ],
+  "bebesse": [
+   "v.beber"
+  ],
+  "bebesses": [
+   "v.beber"
+  ],
+  "bebias": [
+   "v.beber"
+  ],
+  "bebamos": [
+   "v.beber"
+  ],
+  "bebidas": [
+   "v.beber"
+  ],
+  "bebidos": [
+   "v.beber"
+  ],
+  "bebida": [
+   "v.beber"
+  ],
+  "beberíamos": [
+   "v.beber"
+  ],
+  "bebíamos": [
+   "v.beber"
+  ],
+  "beberemos": [
+   "v.beber"
+  ],
+  "bebem": [
+   "v.beber"
+  ],
+  "beberão": [
+   "v.beber"
+  ],
+  "bebes": [
+   "v.beber"
+  ],
+  "bebia": [
+   "v.beber"
+  ],
+  "bebi": [
+   "v.beber"
+  ],
+  "comem": [
+   "v.comer"
+  ],
+  "comas": [
+   "v.comer"
+  ],
+  "comeremos": [
+   "v.comer"
+  ],
+  "comido": [
+   "v.comer"
+  ],
+  "comesse": [
+   "v.comer"
+  ],
+  "comeres": [
+   "v.comer"
+  ],
+  "comes": [
+   "v.comer"
+  ],
+  "comiam": [
+   "v.comer"
+  ],
+  "comíamos": [
+   "v.comer"
+  ],
+  "comeria": [
+   "v.comer"
+  ],
+  "comi": [
+   "v.comer"
+  ],
+  "comidos": [
+   "v.comer"
+  ],
+  "coma": [
+   "v.comer"
+  ],
+  "comeu": [
+   "v.comer"
+  ],
+  "comam": [
+   "v.comer"
+  ],
+  "comeram": [
+   "v.comer"
+  ],
+  "comerias": [
+   "v.comer"
+  ],
+  "comamos": [
+   "v.comer"
+  ],
+  "comêssemos": [
+   "v.comer"
+  ],
+  "comesses": [
+   "v.comer"
+  ],
+  "comermos": [
+   "v.comer"
+  ],
+  "comia": [
+   "v.comer"
+  ],
+  "comerei": [
+   "v.comer"
+  ],
+  "comerem": [
+   "v.comer"
+  ],
+  "comemos": [
+   "v.comer"
+  ],
+  "comerão": [
+   "v.comer"
+  ],
+  "comerá": [
+   "v.comer"
+  ],
+  "comeste": [
+   "v.comer"
+  ],
+  "come": [
+   "v.comer"
+  ],
+  "comer": [
+   "v.comer"
+  ],
+  "comessem": [
+   "v.comer"
+  ],
+  "comeriam": [
+   "v.comer"
+  ],
+  "comias": [
+   "v.comer"
+  ],
+  "comeríamos": [
+   "v.comer"
+  ],
+  "comerás": [
+   "v.comer"
+  ],
+  "dormiam": [
+   "v.dormir"
+  ],
+  "dormirão": [
+   "v.dormir"
+  ],
+  "dormissem": [
+   "v.dormir"
+  ],
+  "dormíamos": [
+   "v.dormir"
+  ],
+  "dormidos": [
+   "v.dormir"
+  ],
+  "dormidas": [
+   "v.dormir"
+  ],
+  "dormiremos": [
+   "v.dormir"
+  ],
+  "dormirem": [
+   "v.dormir"
+  ],
+  "dormirias": [
+   "v.dormir"
+  ],
+  "dormisse": [
+   "v.dormir"
+  ],
+  "dormiríamos": [
+   "v.dormir"
+  ],
+  "dormia": [
+   "v.dormir"
+  ],
+  "dormisses": [
+   "v.dormir"
+  ],
+  "dormem": [
+   "v.dormir"
+  ],
+  "dormires": [
+   "v.dormir"
+  ],
+  "dormiu": [
+   "v.dormir"
+  ],
+  "durmas": [
+   "v.dormir"
+  ],
+  "dormida": [
+   "v.dormir"
+  ],
+  "durmam": [
+   "v.dormir"
+  ],
+  "dormias": [
+   "v.dormir"
+  ],
+  "dormiria": [
+   "v.dormir"
+  ],
+  "dormirmos": [
+   "v.dormir"
+  ],
+  "durmamos": [
+   "v.dormir"
+  ],
+  "dormes": [
+   "v.dormir"
+  ],
+  "dormirá": [
+   "v.dormir"
+  ],
+  "dormiriam": [
+   "v.dormir"
+  ],
+  "dormi": [
+   "v.dormir"
+  ],
+  "dormiram": [
+   "v.dormir"
+  ],
+  "dormirás": [
+   "v.dormir"
+  ],
+  "dormido": [
+   "v.dormir"
+  ],
+  "dormiste": [
+   "v.dormir"
+  ],
+  "durma": [
+   "v.dormir"
+  ],
+  "dormíssemos": [
+   "v.dormir"
+  ],
+  "dormimos": [
+   "v.dormir"
+  ],
+  "durmo": [
+   "v.dormir"
+  ],
+  "dorme": [
+   "v.dormir"
+  ],
+  "dormir": [
+   "v.dormir"
+  ],
+  "dormirei": [
+   "v.dormir"
+  ],
+  "acordassem": [
+   "v.acordar"
+  ],
+  "acordou": [
+   "v.acordar"
+  ],
+  "acordas": [
+   "v.acordar"
+  ],
+  "acorda": [
+   "v.acordar"
+  ],
+  "acordássemos": [
+   "v.acordar"
+  ],
+  "acordadas": [
+   "v.acordar"
+  ],
+  "acordaria": [
+   "v.acordar"
+  ],
+  "acordarão": [
+   "v.acordar"
+  ],
+  "acordar": [
+   "v.acordar"
+  ],
+  "acordarem": [
+   "v.acordar"
+  ],
+  "acordará": [
+   "v.acordar"
+  ],
+  "acordámos": [
+   "v.acordar"
+  ],
+  "acordei": [
+   "v.acordar"
+  ],
+  "acordavam": [
+   "v.acordar"
+  ],
+  "acordasse": [
+   "v.acordar"
+  ],
+  "acordaste": [
+   "v.acordar"
+  ],
+  "acordava": [
+   "v.acordar"
+  ],
+  "acordavas": [
+   "v.acordar"
+  ],
+  "acorde": [
+   "v.acordar"
+  ],
+  "acordada": [
+   "v.acordar"
+  ],
+  "acordarias": [
+   "v.acordar"
+  ],
+  "acordarmos": [
+   "v.acordar"
+  ],
+  "acordo": [
+   "v.acordar"
+  ],
+  "acordarei": [
+   "v.acordar"
+  ],
+  "acordarás": [
+   "v.acordar"
+  ],
+  "acordaríamos": [
+   "v.acordar"
+  ],
+  "acordados": [
+   "v.acordar"
+  ],
+  "acordasses": [
+   "v.acordar"
+  ],
+  "acordes": [
+   "v.acordar"
+  ],
+  "acordam": [
+   "v.acordar"
+  ],
+  "acordamos": [
+   "v.acordar"
+  ],
+  "acordariam": [
+   "v.acordar"
+  ],
+  "acordaram": [
+   "v.acordar"
+  ],
+  "acordávamos": [
+   "v.acordar"
+  ],
+  "acordaremos": [
+   "v.acordar"
+  ],
+  "acordem": [
+   "v.acordar"
+  ],
+  "acordado": [
+   "v.acordar"
+  ],
+  "acordares": [
+   "v.acordar"
+  ],
+  "acordemos": [
+   "v.acordar"
+  ],
+  "levantasse": [
+   "v.levantarse"
+  ],
+  "levantámos": [
+   "v.levantarse"
+  ],
+  "levantaríamos": [
+   "v.levantarse"
+  ],
+  "levantariam": [
+   "v.levantarse"
+  ],
+  "levanta": [
+   "v.levantarse"
+  ],
+  "levantasses": [
+   "v.levantarse"
+  ],
+  "levantado": [
+   "v.levantarse"
+  ],
+  "levantaria": [
+   "v.levantarse"
+  ],
+  "levantou": [
+   "v.levantarse"
+  ],
+  "levantávamos": [
+   "v.levantarse"
+  ],
+  "levantemos": [
+   "v.levantarse"
+  ],
+  "levantados": [
+   "v.levantarse"
+  ],
+  "levantaste": [
+   "v.levantarse"
+  ],
+  "levante": [
+   "v.levantarse"
+  ],
+  "levantadas": [
+   "v.levantarse"
+  ],
+  "levantarás": [
+   "v.levantarse"
+  ],
+  "levantassem": [
+   "v.levantarse"
+  ],
+  "levantássemos": [
+   "v.levantarse"
+  ],
+  "levantei": [
+   "v.levantarse"
+  ],
+  "levantarei": [
+   "v.levantarse"
+  ],
+  "levantarias": [
+   "v.levantarse"
+  ],
+  "levantamos": [
+   "v.levantarse"
+  ],
+  "levanto": [
+   "v.levantarse"
+  ],
+  "levantes": [
+   "v.levantarse"
+  ],
+  "levantavas": [
+   "v.levantarse"
+  ],
+  "levantarem": [
+   "v.levantarse"
+  ],
+  "levantava": [
+   "v.levantarse"
+  ],
+  "levantarmos": [
+   "v.levantarse"
+  ],
+  "levantares": [
+   "v.levantarse"
+  ],
+  "levantada": [
+   "v.levantarse"
+  ],
+  "levantará": [
+   "v.levantarse"
+  ],
+  "levantavam": [
+   "v.levantarse"
+  ],
+  "levantarão": [
+   "v.levantarse"
+  ],
+  "levantar": [
+   "v.levantarse"
+  ],
+  "levantam": [
+   "v.levantarse"
+  ],
+  "levantaram": [
+   "v.levantarse"
+  ],
+  "levantem": [
+   "v.levantarse"
+  ],
+  "levantaremos": [
+   "v.levantarse"
+  ],
+  "levantas": [
+   "v.levantarse"
+  ],
+  "abrimos": [
+   "v.abrir"
+  ],
+  "abriremos": [
+   "v.abrir"
+  ],
+  "abríssemos": [
+   "v.abrir"
+  ],
+  "abrirem": [
+   "v.abrir"
+  ],
+  "abrissem": [
+   "v.abrir"
+  ],
+  "abriu": [
+   "v.abrir"
+  ],
+  "abrisses": [
+   "v.abrir"
+  ],
+  "abriram": [
+   "v.abrir"
+  ],
+  "abriam": [
+   "v.abrir"
+  ],
+  "abririas": [
+   "v.abrir"
+  ],
+  "abrirei": [
+   "v.abrir"
+  ],
+  "abrem": [
+   "v.abrir"
+  ],
+  "abriria": [
+   "v.abrir"
+  ],
+  "abrirá": [
+   "v.abrir"
+  ],
+  "abramos": [
+   "v.abrir"
+  ],
+  "abram": [
+   "v.abrir"
+  ],
+  "abrirmos": [
+   "v.abrir"
+  ],
+  "abrir": [
+   "v.abrir"
+  ],
+  "abrisse": [
+   "v.abrir"
+  ],
+  "abras": [
+   "v.abrir"
+  ],
+  "abririam": [
+   "v.abrir"
+  ],
+  "abrias": [
+   "v.abrir"
+  ],
+  "abrirás": [
+   "v.abrir"
+  ],
+  "abriríamos": [
+   "v.abrir"
+  ],
+  "abra": [
+   "v.abrir"
+  ],
+  "abres": [
+   "v.abrir"
+  ],
+  "abriste": [
+   "v.abrir"
+  ],
+  "abrirão": [
+   "v.abrir"
+  ],
+  "abria": [
+   "v.abrir"
+  ],
+  "abri": [
+   "v.abrir"
+  ],
+  "abre": [
+   "v.abrir"
+  ],
+  "abrires": [
+   "v.abrir"
+  ],
+  "abríamos": [
+   "v.abrir"
+  ],
+  "abro": [
+   "v.abrir"
+  ],
+  "fechávamos": [
+   "v.fechar"
+  ],
+  "fechavas": [
+   "v.fechar"
+  ],
+  "fecharmos": [
+   "v.fechar"
+  ],
+  "fechaste": [
+   "v.fechar"
+  ],
+  "fechem": [
+   "v.fechar"
+  ],
+  "fecha": [
+   "v.fechar"
+  ],
+  "fechará": [
+   "v.fechar"
+  ],
+  "fechar": [
+   "v.fechar"
+  ],
+  "fecharei": [
+   "v.fechar"
+  ],
+  "fecho": [
+   "v.fechar"
+  ],
+  "fecharás": [
+   "v.fechar"
+  ],
+  "fechei": [
+   "v.fechar"
+  ],
+  "fechemos": [
+   "v.fechar"
+  ],
+  "fecharia": [
+   "v.fechar"
+  ],
+  "fechasses": [
+   "v.fechar"
+  ],
+  "fechassem": [
+   "v.fechar"
+  ],
+  "feche": [
+   "v.fechar"
+  ],
+  "fechava": [
+   "v.fechar"
+  ],
+  "fecham": [
+   "v.fechar"
+  ],
+  "fechariam": [
+   "v.fechar"
+  ],
+  "fechamos": [
+   "v.fechar"
+  ],
+  "fechássemos": [
+   "v.fechar"
+  ],
+  "fechou": [
+   "v.fechar"
+  ],
+  "fechares": [
+   "v.fechar"
+  ],
+  "fecharíamos": [
+   "v.fechar"
+  ],
+  "fecharias": [
+   "v.fechar"
+  ],
+  "fecharemos": [
+   "v.fechar"
+  ],
+  "fecharem": [
+   "v.fechar"
+  ],
+  "fechasse": [
+   "v.fechar"
+  ],
+  "fecharão": [
+   "v.fechar"
+  ],
+  "fechámos": [
+   "v.fechar"
+  ],
+  "fechavam": [
+   "v.fechar"
+  ],
+  "feches": [
+   "v.fechar"
+  ],
+  "fechas": [
+   "v.fechar"
+  ],
+  "fecharam": [
+   "v.fechar"
+  ],
+  "conduz": [
+   "v.conduzir"
+  ],
+  "conduzem": [
+   "v.conduzir"
+  ],
+  "conduzido": [
+   "v.conduzir"
+  ],
+  "conduzirão": [
+   "v.conduzir"
+  ],
+  "conduzam": [
+   "v.conduzir"
+  ],
+  "conduziriam": [
+   "v.conduzir"
+  ],
+  "conduziria": [
+   "v.conduzir"
+  ],
+  "conduziste": [
+   "v.conduzir"
+  ],
+  "conduzida": [
+   "v.conduzir"
+  ],
+  "conduzirás": [
+   "v.conduzir"
+  ],
+  "conduzas": [
+   "v.conduzir"
+  ],
+  "conduzidas": [
+   "v.conduzir"
+  ],
+  "conduzires": [
+   "v.conduzir"
+  ],
+  "conduzisses": [
+   "v.conduzir"
+  ],
+  "conduzias": [
+   "v.conduzir"
+  ],
+  "conduzamos": [
+   "v.conduzir"
+  ],
+  "conduzirem": [
+   "v.conduzir"
+  ],
+  "conduzir": [
+   "v.conduzir"
+  ],
+  "conduzissem": [
+   "v.conduzir"
+  ],
+  "conduzes": [
+   "v.conduzir"
+  ],
+  "conduzi": [
+   "v.conduzir"
+  ],
+  "conduziram": [
+   "v.conduzir"
+  ],
+  "conduzirias": [
+   "v.conduzir"
+  ],
+  "conduzidos": [
+   "v.conduzir"
+  ],
+  "conduziu": [
+   "v.conduzir"
+  ],
+  "conduza": [
+   "v.conduzir"
+  ],
+  "conduzimos": [
+   "v.conduzir"
+  ],
+  "conduzia": [
+   "v.conduzir"
+  ],
+  "conduziam": [
+   "v.conduzir"
+  ],
+  "conduzíamos": [
+   "v.conduzir"
+  ],
+  "conduziríamos": [
+   "v.conduzir"
+  ],
+  "conduziremos": [
+   "v.conduzir"
+  ],
+  "conduzirá": [
+   "v.conduzir"
+  ],
+  "conduzo": [
+   "v.conduzir"
+  ],
+  "conduzíssemos": [
+   "v.conduzir"
+  ],
+  "conduzirei": [
+   "v.conduzir"
+  ],
+  "conduzirmos": [
+   "v.conduzir"
+  ],
+  "conduzisse": [
+   "v.conduzir"
+  ],
+  "arranjará": [
+   "v.arranjar"
+  ],
+  "arranjasse": [
+   "v.arranjar"
+  ],
+  "arranjar": [
+   "v.arranjar"
+  ],
+  "arranjares": [
+   "v.arranjar"
+  ],
+  "arranjariam": [
+   "v.arranjar"
+  ],
+  "arranjemos": [
+   "v.arranjar"
+  ],
+  "arranjamos": [
+   "v.arranjar"
+  ],
+  "arranjam": [
+   "v.arranjar"
+  ],
+  "arranjem": [
+   "v.arranjar"
+  ],
+  "arranjarmos": [
+   "v.arranjar"
+  ],
+  "arranjaram": [
+   "v.arranjar"
+  ],
+  "arranjássemos": [
+   "v.arranjar"
+  ],
+  "arranjávamos": [
+   "v.arranjar"
+  ],
+  "arranjaremos": [
+   "v.arranjar"
+  ],
+  "arranjaríamos": [
+   "v.arranjar"
+  ],
+  "arranjassem": [
+   "v.arranjar"
+  ],
+  "arranjarem": [
+   "v.arranjar"
+  ],
+  "arranje": [
+   "v.arranjar"
+  ],
+  "arranjarão": [
+   "v.arranjar"
+  ],
+  "arranjava": [
+   "v.arranjar"
+  ],
+  "arranjarei": [
+   "v.arranjar"
+  ],
+  "arranjei": [
+   "v.arranjar"
+  ],
+  "arranjavam": [
+   "v.arranjar"
+  ],
+  "arranjasses": [
+   "v.arranjar"
+  ],
+  "arranjado": [
+   "v.arranjar"
+  ],
+  "arranjada": [
+   "v.arranjar"
+  ],
+  "arranjados": [
+   "v.arranjar"
+  ],
+  "arranjarias": [
+   "v.arranjar"
+  ],
+  "arranjarás": [
+   "v.arranjar"
+  ],
+  "arranjaria": [
+   "v.arranjar"
+  ],
+  "arranja": [
+   "v.arranjar"
+  ],
+  "arranjavas": [
+   "v.arranjar"
+  ],
+  "arranjaste": [
+   "v.arranjar"
+  ],
+  "arranjo": [
+   "v.arranjar"
+  ],
+  "arranjes": [
+   "v.arranjar"
+  ],
+  "arranjas": [
+   "v.arranjar"
+  ],
+  "arranjámos": [
+   "v.arranjar"
+  ],
+  "arranjou": [
+   "v.arranjar"
+  ],
+  "arranjadas": [
+   "v.arranjar"
+  ],
+  "marcarem": [
+   "v.marcar"
+  ],
+  "marcado": [
+   "v.marcar"
+  ],
+  "marcamos": [
+   "v.marcar"
+  ],
+  "marcámos": [
+   "v.marcar"
+  ],
+  "marcará": [
+   "v.marcar"
+  ],
+  "marcarei": [
+   "v.marcar"
+  ],
+  "marco": [
+   "v.marcar"
+  ],
+  "marcávamos": [
+   "v.marcar"
+  ],
+  "marque": [
+   "v.marcar"
+  ],
+  "marcarás": [
+   "v.marcar"
+  ],
+  "marquem": [
+   "v.marcar"
+  ],
+  "marcavas": [
+   "v.marcar"
+  ],
+  "marcaste": [
+   "v.marcar"
+  ],
+  "marcaremos": [
+   "v.marcar"
+  ],
+  "marcados": [
+   "v.marcar"
+  ],
+  "marcar": [
+   "v.marcar"
+  ],
+  "marcas": [
+   "v.marcar"
+  ],
+  "marcou": [
+   "v.marcar"
+  ],
+  "marcavam": [
+   "v.marcar"
+  ],
+  "marcarias": [
+   "v.marcar"
+  ],
+  "marcasses": [
+   "v.marcar"
+  ],
+  "marcadas": [
+   "v.marcar"
+  ],
+  "marcariam": [
+   "v.marcar"
+  ],
+  "marquemos": [
+   "v.marcar"
+  ],
+  "marcaríamos": [
+   "v.marcar"
+  ],
+  "marcava": [
+   "v.marcar"
+  ],
+  "marcares": [
+   "v.marcar"
+  ],
+  "marcaram": [
+   "v.marcar"
+  ],
+  "marcam": [
+   "v.marcar"
+  ],
+  "marcada": [
+   "v.marcar"
+  ],
+  "marca": [
+   "v.marcar"
+  ],
+  "marcasse": [
+   "v.marcar"
+  ],
+  "marques": [
+   "v.marcar"
+  ],
+  "marcarmos": [
+   "v.marcar"
+  ],
+  "marcássemos": [
+   "v.marcar"
+  ],
+  "marquei": [
+   "v.marcar"
+  ],
+  "marcassem": [
+   "v.marcar"
+  ],
+  "marcarão": [
+   "v.marcar"
+  ],
+  "marcaria": [
+   "v.marcar"
+  ],
+  "combinarei": [
+   "v.combinar"
+  ],
+  "combinarem": [
+   "v.combinar"
+  ],
+  "combinarias": [
+   "v.combinar"
+  ],
+  "combinavam": [
+   "v.combinar"
+  ],
+  "combina": [
+   "v.combinar"
+  ],
+  "combinaríamos": [
+   "v.combinar"
+  ],
+  "combinavas": [
+   "v.combinar"
+  ],
+  "combinasses": [
+   "v.combinar"
+  ],
+  "combinares": [
+   "v.combinar"
+  ],
+  "combinássemos": [
+   "v.combinar"
+  ],
+  "combinemos": [
+   "v.combinar"
+  ],
+  "combinasse": [
+   "v.combinar"
+  ],
+  "combino": [
+   "v.combinar"
+  ],
+  "combinou": [
+   "v.combinar"
+  ],
+  "combinamos": [
+   "v.combinar"
+  ],
+  "combinado": [
+   "v.combinar"
+  ],
+  "combinar": [
+   "v.combinar"
+  ],
+  "combinados": [
+   "v.combinar"
+  ],
+  "combinem": [
+   "v.combinar"
+  ],
+  "combines": [
+   "v.combinar"
+  ],
+  "combinarás": [
+   "v.combinar"
+  ],
+  "combinam": [
+   "v.combinar"
+  ],
+  "combinaram": [
+   "v.combinar"
+  ],
+  "combinava": [
+   "v.combinar"
+  ],
+  "combine": [
+   "v.combinar"
+  ],
+  "combinassem": [
+   "v.combinar"
+  ],
+  "combinarmos": [
+   "v.combinar"
+  ],
+  "combinada": [
+   "v.combinar"
+  ],
+  "combinas": [
+   "v.combinar"
+  ],
+  "combinaremos": [
+   "v.combinar"
+  ],
+  "combinadas": [
+   "v.combinar"
+  ],
+  "combinarão": [
+   "v.combinar"
+  ],
+  "combinei": [
+   "v.combinar"
+  ],
+  "combinaste": [
+   "v.combinar"
+  ],
+  "combinaria": [
+   "v.combinar"
+  ],
+  "combinariam": [
+   "v.combinar"
+  ],
+  "combinará": [
+   "v.combinar"
+  ],
+  "combinávamos": [
+   "v.combinar"
+  ],
+  "combinámos": [
+   "v.combinar"
+  ],
+  "aproveitadas": [
+   "v.aproveitar"
+  ],
+  "aproveitou": [
+   "v.aproveitar"
+  ],
+  "aproveito": [
+   "v.aproveitar"
+  ],
+  "aproveitávamos": [
+   "v.aproveitar"
+  ],
+  "aproveitasse": [
+   "v.aproveitar"
+  ],
+  "aproveites": [
+   "v.aproveitar"
+  ],
+  "aproveitamos": [
+   "v.aproveitar"
+  ],
+  "aproveitaríamos": [
+   "v.aproveitar"
+  ],
+  "aproveitares": [
+   "v.aproveitar"
+  ],
+  "aproveitar": [
+   "v.aproveitar"
+  ],
+  "aproveitem": [
+   "v.aproveitar"
+  ],
+  "aproveitarias": [
+   "v.aproveitar"
+  ],
+  "aproveitarás": [
+   "v.aproveitar"
+  ],
+  "aproveitam": [
+   "v.aproveitar"
+  ],
+  "aproveitaste": [
+   "v.aproveitar"
+  ],
+  "aproveitarei": [
+   "v.aproveitar"
+  ],
+  "aproveitariam": [
+   "v.aproveitar"
+  ],
+  "aproveitas": [
+   "v.aproveitar"
+  ],
+  "aproveitarem": [
+   "v.aproveitar"
+  ],
+  "aproveitado": [
+   "v.aproveitar"
+  ],
+  "aproveitámos": [
+   "v.aproveitar"
+  ],
+  "aproveita": [
+   "v.aproveitar"
+  ],
+  "aproveitei": [
+   "v.aproveitar"
+  ],
+  "aproveitados": [
+   "v.aproveitar"
+  ],
+  "aproveitava": [
+   "v.aproveitar"
+  ],
+  "aproveitavam": [
+   "v.aproveitar"
+  ],
+  "aproveitará": [
+   "v.aproveitar"
+  ],
+  "aproveitaremos": [
+   "v.aproveitar"
+  ],
+  "aproveitaram": [
+   "v.aproveitar"
+  ],
+  "aproveitemos": [
+   "v.aproveitar"
+  ],
+  "aproveitaria": [
+   "v.aproveitar"
+  ],
+  "aproveitassem": [
+   "v.aproveitar"
+  ],
+  "aproveitarmos": [
+   "v.aproveitar"
+  ],
+  "aproveitada": [
+   "v.aproveitar"
+  ],
+  "aproveitasses": [
+   "v.aproveitar"
+  ],
+  "aproveitássemos": [
+   "v.aproveitar"
+  ],
+  "aproveite": [
+   "v.aproveitar"
+  ],
+  "aproveitarão": [
+   "v.aproveitar"
+  ],
+  "aproveitavas": [
+   "v.aproveitar"
+  ],
+  "mudarem": [
+   "v.mudar"
+  ],
+  "mudou": [
+   "v.mudar"
+  ],
+  "mudamos": [
+   "v.mudar"
+  ],
+  "mudemos": [
+   "v.mudar"
+  ],
+  "mudaram": [
+   "v.mudar"
+  ],
+  "mudadas": [
+   "v.mudar"
+  ],
+  "mudada": [
+   "v.mudar"
+  ],
+  "mudaste": [
+   "v.mudar"
+  ],
+  "mudarás": [
+   "v.mudar"
+  ],
+  "mudar": [
+   "v.mudar"
+  ],
+  "mudarão": [
+   "v.mudar"
+  ],
+  "mudarias": [
+   "v.mudar"
+  ],
+  "mudaríamos": [
+   "v.mudar"
+  ],
+  "mudava": [
+   "v.mudar"
+  ],
+  "mudasse": [
+   "v.mudar"
+  ],
+  "mudássemos": [
+   "v.mudar"
+  ],
+  "mudassem": [
+   "v.mudar"
+  ],
+  "mudávamos": [
+   "v.mudar"
+  ],
+  "mudei": [
+   "v.mudar"
+  ],
+  "muda": [
+   "v.mudar"
+  ],
+  "mudavam": [
+   "v.mudar"
+  ],
+  "mudámos": [
+   "v.mudar"
+  ],
+  "mudados": [
+   "v.mudar"
+  ],
+  "mudará": [
+   "v.mudar"
+  ],
+  "mudares": [
+   "v.mudar"
+  ],
+  "mudaremos": [
+   "v.mudar"
+  ],
+  "mudaria": [
+   "v.mudar"
+  ],
+  "mudado": [
+   "v.mudar"
+  ],
+  "mudarei": [
+   "v.mudar"
+  ],
+  "mudarmos": [
+   "v.mudar"
+  ],
+  "mudariam": [
+   "v.mudar"
+  ],
+  "mude": [
+   "v.mudar"
+  ],
+  "mudes": [
+   "v.mudar"
+  ],
+  "mudo": [
+   "v.mudar"
+  ],
+  "mudavas": [
+   "v.mudar"
+  ],
+  "mudem": [
+   "v.mudar"
+  ],
+  "mudasses": [
+   "v.mudar"
+  ],
+  "mudas": [
+   "v.mudar"
+  ],
+  "mudam": [
+   "v.mudar"
+  ],
+  "preocupares": [
+   "v.preocuparse"
+  ],
+  "preocupará": [
+   "v.preocuparse"
+  ],
+  "preocupou": [
+   "v.preocuparse"
+  ],
+  "preocupes": [
+   "v.preocuparse"
+  ],
+  "preocupasse": [
+   "v.preocuparse"
+  ],
+  "preocupávamos": [
+   "v.preocuparse"
+  ],
+  "preocupam": [
+   "v.preocuparse"
+  ],
+  "preocuparíamos": [
+   "v.preocuparse"
+  ],
+  "preocupem": [
+   "v.preocuparse"
+  ],
+  "preocupo": [
+   "v.preocuparse"
+  ],
+  "preocuparei": [
+   "v.preocuparse"
+  ],
+  "preocupava": [
+   "v.preocuparse"
+  ],
+  "preocupe": [
+   "v.preocuparse"
+  ],
+  "preocupamos": [
+   "v.preocuparse"
+  ],
+  "preocupássemos": [
+   "v.preocuparse"
+  ],
+  "preocuparás": [
+   "v.preocuparse"
+  ],
+  "preocupavas": [
+   "v.preocuparse"
+  ],
+  "preocuparias": [
+   "v.preocuparse"
+  ],
+  "preocuparmos": [
+   "v.preocuparse"
+  ],
+  "preocuparão": [
+   "v.preocuparse"
+  ],
+  "preocupámos": [
+   "v.preocuparse"
+  ],
+  "preocupaste": [
+   "v.preocuparse"
+  ],
+  "preocupariam": [
+   "v.preocuparse"
+  ],
+  "preocupavam": [
+   "v.preocuparse"
+  ],
+  "preocupa": [
+   "v.preocuparse"
+  ],
+  "preocupar": [
+   "v.preocuparse"
+  ],
+  "preocuparam": [
+   "v.preocuparse"
+  ],
+  "preocuparemos": [
+   "v.preocuparse"
+  ],
+  "preocupas": [
+   "v.preocuparse"
+  ],
+  "preocupasses": [
+   "v.preocuparse"
+  ],
+  "preocupemos": [
+   "v.preocuparse"
+  ],
+  "preocupei": [
+   "v.preocuparse"
+  ],
+  "preocuparia": [
+   "v.preocuparse"
+  ],
+  "preocuparem": [
+   "v.preocuparse"
+  ],
+  "preocupassem": [
+   "v.preocuparse"
+  ],
+  "divertido": [
+   "v.divertirse"
+  ],
+  "divirto": [
+   "v.divertirse"
+  ],
+  "divertiríamos": [
+   "v.divertirse"
+  ],
+  "divertiu": [
+   "v.divertirse"
+  ],
+  "divertirá": [
+   "v.divertirse"
+  ],
+  "divertidas": [
+   "v.divertirse"
+  ],
+  "divertia": [
+   "v.divertirse"
+  ],
+  "diverte": [
+   "v.divertirse"
+  ],
+  "divertiam": [
+   "v.divertirse"
+  ],
+  "divertisse": [
+   "v.divertirse"
+  ],
+  "divertisses": [
+   "v.divertirse"
+  ],
+  "divertiram": [
+   "v.divertirse"
+  ],
+  "divertem": [
+   "v.divertirse"
+  ],
+  "divertirão": [
+   "v.divertirse"
+  ],
+  "divertissem": [
+   "v.divertirse"
+  ],
+  "divertirmos": [
+   "v.divertirse"
+  ],
+  "divertirei": [
+   "v.divertirse"
+  ],
+  "divertíssemos": [
+   "v.divertirse"
+  ],
+  "divertias": [
+   "v.divertirse"
+  ],
+  "divertiriam": [
+   "v.divertirse"
+  ],
+  "divirtas": [
+   "v.divertirse"
+  ],
+  "divertir": [
+   "v.divertirse"
+  ],
+  "divertirás": [
+   "v.divertirse"
+  ],
+  "divertirem": [
+   "v.divertirse"
+  ],
+  "divertíamos": [
+   "v.divertirse"
+  ],
+  "divertes": [
+   "v.divertirse"
+  ],
+  "divertirias": [
+   "v.divertirse"
+  ],
+  "divertires": [
+   "v.divertirse"
+  ],
+  "divertiria": [
+   "v.divertirse"
+  ],
+  "divirtamos": [
+   "v.divertirse"
+  ],
+  "divertiste": [
+   "v.divertirse"
+  ],
+  "divertida": [
+   "v.divertirse"
+  ],
+  "divertimos": [
+   "v.divertirse"
+  ],
+  "divertidos": [
+   "v.divertirse"
+  ],
+  "diverti": [
+   "v.divertirse"
+  ],
+  "divirtam": [
+   "v.divertirse"
+  ],
+  "divirta": [
+   "v.divertirse"
+  ],
+  "divertiremos": [
+   "v.divertirse"
+  ],
+  "lemos": [
+   "v.ler"
+  ],
+  "leria": [
+   "v.ler"
+  ],
+  "líamos": [
+   "v.ler"
+  ],
+  "lessem": [
+   "v.ler"
+  ],
+  "leres": [
+   "v.ler"
+  ],
+  "lia": [
+   "v.ler"
+  ],
+  "lida": [
+   "v.ler"
+  ],
+  "leiamos": [
+   "v.ler"
+  ],
+  "leiam": [
+   "v.ler"
+  ],
+  "leia": [
+   "v.ler"
+  ],
+  "lerei": [
+   "v.ler"
+  ],
+  "lidas": [
+   "v.ler"
+  ],
+  "lerias": [
+   "v.ler"
+  ],
+  "lêssemos": [
+   "v.ler"
+  ],
+  "lesse": [
+   "v.ler"
+  ],
+  "leríamos": [
+   "v.ler"
+  ],
+  "lerás": [
+   "v.ler"
+  ],
+  "li": [
+   "v.ler"
+  ],
+  "lido": [
+   "v.ler"
+  ],
+  "lesses": [
+   "v.ler"
+  ],
+  "ler": [
+   "v.ler"
+  ],
+  "leste": [
+   "v.ler"
+  ],
+  "leem": [
+   "v.ler"
+  ],
+  "leriam": [
+   "v.ler"
+  ],
+  "leio": [
+   "v.ler"
+  ],
+  "lidos": [
+   "v.ler"
+  ],
+  "lias": [
+   "v.ler"
+  ],
+  "lerá": [
+   "v.ler"
+  ],
+  "leias": [
+   "v.ler"
+  ],
+  "leremos": [
+   "v.ler"
+  ],
+  "lerem": [
+   "v.ler"
+  ],
+  "lê": [
+   "v.ler"
+  ],
+  "liam": [
+   "v.ler"
+  ],
+  "lermos": [
+   "v.ler"
+  ],
+  "lerão": [
+   "v.ler"
+  ],
+  "leram": [
+   "v.ler"
+  ],
+  "leu": [
+   "v.ler"
+  ],
+  "lês": [
+   "v.ler"
+  ],
+  "escreves": [
+   "v.escrever"
+  ],
+  "escrevia": [
+   "v.escrever"
+  ],
+  "escreveram": [
+   "v.escrever"
+  ],
+  "escrita": [
+   "v.escrever"
+  ],
+  "escreveres": [
+   "v.escrever"
+  ],
+  "escreveremos": [
+   "v.escrever"
+  ],
+  "escreveriam": [
+   "v.escrever"
+  ],
+  "escrevêssemos": [
+   "v.escrever"
+  ],
+  "escrevem": [
+   "v.escrever"
+  ],
+  "escrever": [
+   "v.escrever"
+  ],
+  "escreviam": [
+   "v.escrever"
+  ],
+  "escrevamos": [
+   "v.escrever"
+  ],
+  "escreverem": [
+   "v.escrever"
+  ],
+  "escritas": [
+   "v.escrever"
+  ],
+  "escrevermos": [
+   "v.escrever"
+  ],
+  "escrevesse": [
+   "v.escrever"
+  ],
+  "escreveria": [
+   "v.escrever"
+  ],
+  "escrevias": [
+   "v.escrever"
+  ],
+  "escrevíamos": [
+   "v.escrever"
+  ],
+  "escreverei": [
+   "v.escrever"
+  ],
+  "escrevemos": [
+   "v.escrever"
+  ],
+  "escreverás": [
+   "v.escrever"
+  ],
+  "escreverão": [
+   "v.escrever"
+  ],
+  "escrito": [
+   "v.escrever"
+  ],
+  "escrevas": [
+   "v.escrever"
+  ],
+  "escreveríamos": [
+   "v.escrever"
+  ],
+  "escrevessem": [
+   "v.escrever"
+  ],
+  "escreveste": [
+   "v.escrever"
+  ],
+  "escreve": [
+   "v.escrever"
+  ],
+  "escreva": [
+   "v.escrever"
+  ],
+  "escritos": [
+   "v.escrever"
+  ],
+  "escrevesses": [
+   "v.escrever"
+  ],
+  "escreverias": [
+   "v.escrever"
+  ],
+  "escreveu": [
+   "v.escrever"
+  ],
+  "escrevo": [
+   "v.escrever"
+  ],
+  "escreverá": [
+   "v.escrever"
+  ],
+  "escrevam": [
+   "v.escrever"
+  ],
+  "escrevi": [
+   "v.escrever"
+  ],
+  "jogaram": [
+   "v.jogar"
+  ],
+  "joguei": [
+   "v.jogar"
+  ],
+  "jogarmos": [
+   "v.jogar"
+  ],
+  "jogaste": [
+   "v.jogar"
+  ],
+  "jogarão": [
+   "v.jogar"
+  ],
+  "jogavam": [
+   "v.jogar"
+  ],
+  "jogaríamos": [
+   "v.jogar"
+  ],
+  "jogada": [
+   "v.jogar"
+  ],
+  "jogues": [
+   "v.jogar"
+  ],
+  "jogasse": [
+   "v.jogar"
+  ],
+  "jogarem": [
+   "v.jogar"
+  ],
+  "jogará": [
+   "v.jogar"
+  ],
+  "joguem": [
+   "v.jogar"
+  ],
+  "jogares": [
+   "v.jogar"
+  ],
+  "jogados": [
+   "v.jogar"
+  ],
+  "jogado": [
+   "v.jogar"
+  ],
+  "jogadas": [
+   "v.jogar"
+  ],
+  "jogasses": [
+   "v.jogar"
+  ],
+  "jogarás": [
+   "v.jogar"
+  ],
+  "jogava": [
+   "v.jogar"
+  ],
+  "jogamos": [
+   "v.jogar"
+  ],
+  "jogavas": [
+   "v.jogar"
+  ],
+  "jogarias": [
+   "v.jogar"
+  ],
+  "jogam": [
+   "v.jogar"
+  ],
+  "jogámos": [
+   "v.jogar"
+  ],
+  "jogaremos": [
+   "v.jogar"
+  ],
+  "joguemos": [
+   "v.jogar"
+  ],
+  "jogarei": [
+   "v.jogar"
+  ],
+  "jogou": [
+   "v.jogar"
+  ],
+  "jogassem": [
+   "v.jogar"
+  ],
+  "jogariam": [
+   "v.jogar"
+  ],
+  "jogássemos": [
+   "v.jogar"
+  ],
+  "jogaria": [
+   "v.jogar"
+  ],
+  "jogávamos": [
+   "v.jogar"
+  ],
+  "jogar": [
+   "v.jogar"
+  ],
+  "jogue": [
+   "v.jogar"
+  ],
+  "alugariam": [
+   "v.alugar"
+  ],
+  "alugadas": [
+   "v.alugar"
+  ],
+  "aluguei": [
+   "v.alugar"
+  ],
+  "alugassem": [
+   "v.alugar"
+  ],
+  "alugam": [
+   "v.alugar"
+  ],
+  "alugasse": [
+   "v.alugar"
+  ],
+  "alugado": [
+   "v.alugar"
+  ],
+  "alugaremos": [
+   "v.alugar"
+  ],
+  "alugavas": [
+   "v.alugar"
+  ],
+  "alugue": [
+   "v.alugar"
+  ],
+  "alugarmos": [
+   "v.alugar"
+  ],
+  "alugados": [
+   "v.alugar"
+  ],
+  "aluga": [
+   "v.alugar"
+  ],
+  "alugavam": [
+   "v.alugar"
+  ],
+  "alugámos": [
+   "v.alugar"
+  ],
+  "alugaríamos": [
+   "v.alugar"
+  ],
+  "alugaria": [
+   "v.alugar"
+  ],
+  "alugarão": [
+   "v.alugar"
+  ],
+  "alugarás": [
+   "v.alugar"
+  ],
+  "alugaram": [
+   "v.alugar"
+  ],
+  "alugo": [
+   "v.alugar"
+  ],
+  "alugarei": [
+   "v.alugar"
+  ],
+  "alugada": [
+   "v.alugar"
+  ],
+  "alugar": [
+   "v.alugar"
+  ],
+  "alugamos": [
+   "v.alugar"
+  ],
+  "alugará": [
+   "v.alugar"
+  ],
+  "alugarias": [
+   "v.alugar"
+  ],
+  "alugava": [
+   "v.alugar"
+  ],
+  "alugaste": [
+   "v.alugar"
+  ],
+  "alugares": [
+   "v.alugar"
+  ],
+  "alugássemos": [
+   "v.alugar"
+  ],
+  "alugávamos": [
+   "v.alugar"
+  ],
+  "alugasses": [
+   "v.alugar"
+  ],
+  "aluguemos": [
+   "v.alugar"
+  ],
+  "alugas": [
+   "v.alugar"
+  ],
+  "aluguem": [
+   "v.alugar"
+  ],
+  "alugues": [
+   "v.alugar"
+  ],
+  "alugou": [
+   "v.alugar"
+  ],
+  "alugarem": [
+   "v.alugar"
+  ],
+  "ganharia": [
+   "v.ganhar"
+  ],
+  "ganhariam": [
+   "v.ganhar"
+  ],
+  "ganharmos": [
+   "v.ganhar"
+  ],
+  "ganharíamos": [
+   "v.ganhar"
+  ],
+  "ganha": [
+   "v.ganhar"
+  ],
+  "ganhavas": [
+   "v.ganhar"
+  ],
+  "ganhes": [
+   "v.ganhar"
+  ],
+  "ganhar": [
+   "v.ganhar"
+  ],
+  "ganhe": [
+   "v.ganhar"
+  ],
+  "ganhávamos": [
+   "v.ganhar"
+  ],
+  "ganhassem": [
+   "v.ganhar"
+  ],
+  "ganharam": [
+   "v.ganhar"
+  ],
+  "ganhasse": [
+   "v.ganhar"
+  ],
+  "ganharem": [
+   "v.ganhar"
+  ],
+  "ganham": [
+   "v.ganhar"
+  ],
+  "ganharemos": [
+   "v.ganhar"
+  ],
+  "ganhava": [
+   "v.ganhar"
+  ],
+  "ganharei": [
+   "v.ganhar"
+  ],
+  "ganho": [
+   "v.ganhar"
+  ],
+  "ganhámos": [
+   "v.ganhar"
+  ],
+  "ganhei": [
+   "v.ganhar"
+  ],
+  "ganhavam": [
+   "v.ganhar"
+  ],
+  "ganhasses": [
+   "v.ganhar"
+  ],
+  "ganhas": [
+   "v.ganhar"
+  ],
+  "ganhos": [
+   "v.ganhar"
+  ],
+  "ganhássemos": [
+   "v.ganhar"
+  ],
+  "ganhaste": [
+   "v.ganhar"
+  ],
+  "ganhamos": [
+   "v.ganhar"
+  ],
+  "ganharás": [
+   "v.ganhar"
+  ],
+  "ganhará": [
+   "v.ganhar"
+  ],
+  "ganhem": [
+   "v.ganhar"
+  ],
+  "ganhemos": [
+   "v.ganhar"
+  ],
+  "ganharão": [
+   "v.ganhar"
+  ],
+  "ganharias": [
+   "v.ganhar"
+  ],
+  "ganhou": [
+   "v.ganhar"
+  ],
+  "ganhares": [
+   "v.ganhar"
+  ],
+  "alinhou": [
+   "v.alinhar"
+  ],
+  "alinharias": [
+   "v.alinhar"
+  ],
+  "alinharem": [
+   "v.alinhar"
+  ],
+  "alinhássemos": [
+   "v.alinhar"
+  ],
+  "alinhavam": [
+   "v.alinhar"
+  ],
+  "alinhes": [
+   "v.alinhar"
+  ],
+  "alinhei": [
+   "v.alinhar"
+  ],
+  "alinhávamos": [
+   "v.alinhar"
+  ],
+  "alinharemos": [
+   "v.alinhar"
+  ],
+  "alinhava": [
+   "v.alinhar"
+  ],
+  "alinhem": [
+   "v.alinhar"
+  ],
+  "alinhado": [
+   "v.alinhar"
+  ],
+  "alinhaste": [
+   "v.alinhar"
+  ],
+  "alinhe": [
+   "v.alinhar"
+  ],
+  "alinharam": [
+   "v.alinhar"
+  ],
+  "alinhar": [
+   "v.alinhar"
+  ],
+  "alinharmos": [
+   "v.alinhar"
+  ],
+  "alinhasses": [
+   "v.alinhar"
+  ],
+  "alinhará": [
+   "v.alinhar"
+  ],
+  "alinharão": [
+   "v.alinhar"
+  ],
+  "alinharei": [
+   "v.alinhar"
+  ],
+  "alinharíamos": [
+   "v.alinhar"
+  ],
+  "alinhassem": [
+   "v.alinhar"
+  ],
+  "alinhadas": [
+   "v.alinhar"
+  ],
+  "alinha": [
+   "v.alinhar"
+  ],
+  "alinharia": [
+   "v.alinhar"
+  ],
+  "alinhares": [
+   "v.alinhar"
+  ],
+  "alinhemos": [
+   "v.alinhar"
+  ],
+  "alinhados": [
+   "v.alinhar"
+  ],
+  "alinhas": [
+   "v.alinhar"
+  ],
+  "alinhamos": [
+   "v.alinhar"
+  ],
+  "alinho": [
+   "v.alinhar"
+  ],
+  "alinhasse": [
+   "v.alinhar"
+  ],
+  "alinhavas": [
+   "v.alinhar"
+  ],
+  "alinhada": [
+   "v.alinhar"
+  ],
+  "alinharás": [
+   "v.alinhar"
+  ],
+  "alinhariam": [
+   "v.alinhar"
+  ],
+  "alinhámos": [
+   "v.alinhar"
+  ],
+  "alinham": [
+   "v.alinhar"
+  ],
+  "andadas": [
+   "b.andarv"
+  ],
+  "ando": [
+   "b.andarv"
+  ],
+  "andariam": [
+   "b.andarv"
+  ],
+  "andarei": [
+   "b.andarv"
+  ],
+  "andassem": [
+   "b.andarv"
+  ],
+  "andasse": [
+   "b.andarv"
+  ],
+  "andássemos": [
+   "b.andarv"
+  ],
+  "andaremos": [
+   "b.andarv"
+  ],
+  "andam": [
+   "b.andarv"
+  ],
+  "andada": [
+   "b.andarv"
+  ],
+  "andei": [
+   "b.andarv"
+  ],
+  "andes": [
+   "b.andarv"
+  ],
+  "andámos": [
+   "b.andarv"
+  ],
+  "anda": [
+   "b.andarv"
+  ],
+  "andaríamos": [
+   "b.andarv"
+  ],
+  "andarmos": [
+   "b.andarv"
+  ],
+  "andemos": [
+   "b.andarv"
+  ],
+  "andados": [
+   "b.andarv"
+  ],
+  "ande": [
+   "b.andarv"
+  ],
+  "andará": [
+   "b.andarv"
+  ],
+  "andaram": [
+   "b.andarv"
+  ],
+  "andavas": [
+   "b.andarv"
+  ],
+  "andaria": [
+   "b.andarv"
+  ],
+  "andaste": [
+   "b.andarv"
+  ],
+  "andado": [
+   "b.andarv"
+  ],
+  "andou": [
+   "b.andarv"
+  ],
+  "andem": [
+   "b.andarv"
+  ],
+  "andarão": [
+   "b.andarv"
+  ],
+  "andava": [
+   "b.andarv"
+  ],
+  "andasses": [
+   "b.andarv"
+  ],
+  "andávamos": [
+   "b.andarv"
+  ],
+  "andarias": [
+   "b.andarv"
+  ],
+  "andarás": [
+   "b.andarv"
+  ],
+  "andavam": [
+   "b.andarv"
+  ],
+  "andarem": [
+   "b.andarv"
+  ],
+  "andas": [
+   "b.andarv"
+  ],
+  "andamos": [
+   "b.andarv"
+  ],
+  "tomei": [
+   "b.tomar"
+  ],
+  "tomada": [
+   "b.tomar"
+  ],
+  "tomes": [
+   "b.tomar"
+  ],
+  "tomarias": [
+   "b.tomar"
+  ],
+  "tomarmos": [
+   "b.tomar"
+  ],
+  "tomas": [
+   "b.tomar"
+  ],
+  "tomavam": [
+   "b.tomar"
+  ],
+  "tomámos": [
+   "b.tomar"
+  ],
+  "tomadas": [
+   "b.tomar"
+  ],
+  "tomaria": [
+   "b.tomar"
+  ],
+  "toma": [
+   "b.tomar"
+  ],
+  "tomem": [
+   "b.tomar"
+  ],
+  "tomares": [
+   "b.tomar"
+  ],
+  "tomava": [
+   "b.tomar"
+  ],
+  "tomasse": [
+   "b.tomar"
+  ],
+  "tomaste": [
+   "b.tomar"
+  ],
+  "tomo": [
+   "b.tomar"
+  ],
+  "tomávamos": [
+   "b.tomar"
+  ],
+  "tomemos": [
+   "b.tomar"
+  ],
+  "tomássemos": [
+   "b.tomar"
+  ],
+  "tomou": [
+   "b.tomar"
+  ],
+  "tomará": [
+   "b.tomar"
+  ],
+  "tomam": [
+   "b.tomar"
+  ],
+  "tomaríamos": [
+   "b.tomar"
+  ],
+  "tomasses": [
+   "b.tomar"
+  ],
+  "tomamos": [
+   "b.tomar"
+  ],
+  "tomado": [
+   "b.tomar"
+  ],
+  "tomaremos": [
+   "b.tomar"
+  ],
+  "tomariam": [
+   "b.tomar"
+  ],
+  "tomaram": [
+   "b.tomar"
+  ],
+  "tomar": [
+   "b.tomar"
+  ],
+  "tomassem": [
+   "b.tomar"
+  ],
+  "tomarei": [
+   "b.tomar"
+  ],
+  "tomavas": [
+   "b.tomar"
+  ],
+  "tomarem": [
+   "b.tomar"
+  ],
+  "tomarás": [
+   "b.tomar"
+  ],
+  "tomarão": [
+   "b.tomar"
+  ],
+  "tome": [
+   "b.tomar"
+  ],
+  "tomados": [
+   "b.tomar"
+  ],
+  "chamei": [
+   "b.chamarse"
+  ],
+  "chamarão": [
+   "b.chamarse"
+  ],
+  "chamem": [
+   "b.chamarse"
+  ],
+  "chamavam": [
+   "b.chamarse"
+  ],
+  "chamaram": [
+   "b.chamarse"
+  ],
+  "chama": [
+   "b.chamarse"
+  ],
+  "chamarmos": [
+   "b.chamarse"
+  ],
+  "chamarás": [
+   "b.chamarse"
+  ],
+  "chamámos": [
+   "b.chamarse"
+  ],
+  "chamaste": [
+   "b.chamarse"
+  ],
+  "chamamos": [
+   "b.chamarse"
+  ],
+  "chamam": [
+   "b.chamarse"
+  ],
+  "chamares": [
+   "b.chamarse"
+  ],
+  "chamo": [
+   "b.chamarse"
+  ],
+  "chamemos": [
+   "b.chamarse"
+  ],
+  "chamarem": [
+   "b.chamarse"
+  ],
+  "chamou": [
+   "b.chamarse"
+  ],
+  "chamarei": [
+   "b.chamarse"
+  ],
+  "chamava": [
+   "b.chamarse"
+  ],
+  "chamasse": [
+   "b.chamarse"
+  ],
+  "chamássemos": [
+   "b.chamarse"
+  ],
+  "chamávamos": [
+   "b.chamarse"
+  ],
+  "chamadas": [
+   "b.chamarse"
+  ],
+  "chames": [
+   "b.chamarse"
+  ],
+  "chamavas": [
+   "b.chamarse"
+  ],
+  "chamassem": [
+   "b.chamarse"
+  ],
+  "chamar": [
+   "b.chamarse"
+  ],
+  "chamas": [
+   "b.chamarse"
+  ],
+  "chamaria": [
+   "b.chamarse"
+  ],
+  "chamaríamos": [
+   "b.chamarse"
+  ],
+  "chame": [
+   "b.chamarse"
+  ],
+  "chamada": [
+   "b.chamarse"
+  ],
+  "chamaremos": [
+   "b.chamarse"
+  ],
+  "chamará": [
+   "b.chamarse"
+  ],
+  "chamarias": [
+   "b.chamarse"
+  ],
+  "chamasses": [
+   "b.chamarse"
+  ],
+  "chamado": [
+   "b.chamarse"
+  ],
+  "chamados": [
+   "b.chamarse"
+  ],
+  "chamariam": [
+   "b.chamarse"
+  ],
+  "venderá": [
+   "b.vender"
+  ],
+  "vendêssemos": [
+   "b.vender"
+  ],
+  "vendeste": [
+   "b.vender"
+  ],
+  "venderem": [
+   "b.vender"
+  ],
+  "vendíamos": [
+   "b.vender"
+  ],
+  "vendi": [
+   "b.vender"
+  ],
+  "vendo": [
+   "b.vender"
+  ],
+  "venderam": [
+   "b.vender"
+  ],
+  "venderemos": [
+   "b.vender"
+  ],
+  "venderás": [
+   "b.vender"
+  ],
+  "vendeu": [
+   "b.vender"
+  ],
+  "vendia": [
+   "b.vender"
+  ],
+  "venderiam": [
+   "b.vender"
+  ],
+  "vendiam": [
+   "b.vender"
+  ],
+  "vendido": [
+   "b.vender"
+  ],
+  "vendesses": [
+   "b.vender"
+  ],
+  "vendemos": [
+   "b.vender"
+  ],
+  "venderia": [
+   "b.vender"
+  ],
+  "vendes": [
+   "b.vender"
+  ],
+  "venderias": [
+   "b.vender"
+  ],
+  "vendias": [
+   "b.vender"
+  ],
+  "venderes": [
+   "b.vender"
+  ],
+  "vendermos": [
+   "b.vender"
+  ],
+  "venderei": [
+   "b.vender"
+  ],
+  "vendida": [
+   "b.vender"
+  ],
+  "vendam": [
+   "b.vender"
+  ],
+  "vendidas": [
+   "b.vender"
+  ],
+  "vendamos": [
+   "b.vender"
+  ],
+  "vendem": [
+   "b.vender"
+  ],
+  "vendidos": [
+   "b.vender"
+  ],
+  "vendas": [
+   "b.vender"
+  ],
+  "venda": [
+   "b.vender"
+  ],
+  "venderão": [
+   "b.vender"
+  ],
+  "vende": [
+   "b.vender"
+  ],
+  "vendessem": [
+   "b.vender"
+  ],
+  "vendesse": [
+   "b.vender"
+  ],
+  "venderíamos": [
+   "b.vender"
+  ],
+  "vender": [
+   "b.vender"
+  ],
+  "lavo": [
+   "b.lavar"
+  ],
+  "lavarmos": [
+   "b.lavar"
+  ],
+  "lavaremos": [
+   "b.lavar"
+  ],
+  "lavarei": [
+   "b.lavar"
+  ],
+  "lavadas": [
+   "b.lavar"
+  ],
+  "lavaria": [
+   "b.lavar"
+  ],
+  "lave": [
+   "b.lavar"
+  ],
+  "lavada": [
+   "b.lavar"
+  ],
+  "lavarás": [
+   "b.lavar"
+  ],
+  "lavássemos": [
+   "b.lavar"
+  ],
+  "lavam": [
+   "b.lavar"
+  ],
+  "lavasses": [
+   "b.lavar"
+  ],
+  "lavasse": [
+   "b.lavar"
+  ],
+  "lavas": [
+   "b.lavar"
+  ],
+  "lavavas": [
+   "b.lavar"
+  ],
+  "lavávamos": [
+   "b.lavar"
+  ],
+  "lavaríamos": [
+   "b.lavar"
+  ],
+  "lavares": [
+   "b.lavar"
+  ],
+  "lavados": [
+   "b.lavar"
+  ],
+  "lavar": [
+   "b.lavar"
+  ],
+  "lavava": [
+   "b.lavar"
+  ],
+  "lavará": [
+   "b.lavar"
+  ],
+  "lavamos": [
+   "b.lavar"
+  ],
+  "lava": [
+   "b.lavar"
+  ],
+  "lavaste": [
+   "b.lavar"
+  ],
+  "lavou": [
+   "b.lavar"
+  ],
+  "lavámos": [
+   "b.lavar"
+  ],
+  "lavei": [
+   "b.lavar"
+  ],
+  "lavarias": [
+   "b.lavar"
+  ],
+  "lavem": [
+   "b.lavar"
+  ],
+  "lavaram": [
+   "b.lavar"
+  ],
+  "lavassem": [
+   "b.lavar"
+  ],
+  "lavarão": [
+   "b.lavar"
+  ],
+  "lavemos": [
+   "b.lavar"
+  ],
+  "lavado": [
+   "b.lavar"
+  ],
+  "lavariam": [
+   "b.lavar"
+  ],
+  "laves": [
+   "b.lavar"
+  ],
+  "lavarem": [
+   "b.lavar"
+  ],
+  "lavavam": [
+   "b.lavar"
+  ],
+  "cozinhem": [
+   "b.cozinhar"
+  ],
+  "cozinhados": [
+   "b.cozinhar"
+  ],
+  "cozinharmos": [
+   "b.cozinhar"
+  ],
+  "cozinhamos": [
+   "b.cozinhar"
+  ],
+  "cozinharem": [
+   "b.cozinhar"
+  ],
+  "cozinharei": [
+   "b.cozinhar"
+  ],
+  "cozinhares": [
+   "b.cozinhar"
+  ],
+  "cozinham": [
+   "b.cozinhar"
+  ],
+  "cozinhou": [
+   "b.cozinhar"
+  ],
+  "cozinhará": [
+   "b.cozinhar"
+  ],
+  "cozinharias": [
+   "b.cozinhar"
+  ],
+  "cozinhavas": [
+   "b.cozinhar"
+  ],
+  "cozinhemos": [
+   "b.cozinhar"
+  ],
+  "cozinhávamos": [
+   "b.cozinhar"
+  ],
+  "cozinhado": [
+   "b.cozinhar"
+  ],
+  "cozinho": [
+   "b.cozinhar"
+  ],
+  "cozinharíamos": [
+   "b.cozinhar"
+  ],
+  "cozinhadas": [
+   "b.cozinhar"
+  ],
+  "cozinhar": [
+   "b.cozinhar"
+  ],
+  "cozinhássemos": [
+   "b.cozinhar"
+  ],
+  "cozinhei": [
+   "b.cozinhar"
+  ],
+  "cozinhava": [
+   "b.cozinhar"
+  ],
+  "cozinharia": [
+   "b.cozinhar"
+  ],
+  "cozinharemos": [
+   "b.cozinhar"
+  ],
+  "cozinhaste": [
+   "b.cozinhar"
+  ],
+  "cozinharão": [
+   "b.cozinhar"
+  ],
+  "cozinharás": [
+   "b.cozinhar"
+  ],
+  "cozinhada": [
+   "b.cozinhar"
+  ],
+  "cozinhasses": [
+   "b.cozinhar"
+  ],
+  "cozinhámos": [
+   "b.cozinhar"
+  ],
+  "cozinhassem": [
+   "b.cozinhar"
+  ],
+  "cozinhariam": [
+   "b.cozinhar"
+  ],
+  "cozinharam": [
+   "b.cozinhar"
+  ],
+  "cozinhasse": [
+   "b.cozinhar"
+  ],
+  "cozinhavam": [
+   "b.cozinhar"
+  ],
+  "cozinhes": [
+   "b.cozinhar"
+  ],
+  "cozinhe": [
+   "b.cozinhar"
+  ],
+  "limparem": [
+   "b.limpar"
+  ],
+  "limpem": [
+   "b.limpar"
+  ],
+  "limpaste": [
+   "b.limpar"
+  ],
+  "limparam": [
+   "b.limpar"
+  ],
+  "limparão": [
+   "b.limpar"
+  ],
+  "limpará": [
+   "b.limpar"
+  ],
+  "limpávamos": [
+   "b.limpar"
+  ],
+  "limpassem": [
+   "b.limpar"
+  ],
+  "limpemos": [
+   "b.limpar"
+  ],
+  "limpares": [
+   "b.limpar"
+  ],
+  "limpadas": [
+   "b.limpar"
+  ],
+  "limparmos": [
+   "b.limpar"
+  ],
+  "limpei": [
+   "b.limpar"
+  ],
+  "limpou": [
+   "b.limpar"
+  ],
+  "limpasses": [
+   "b.limpar"
+  ],
+  "limpássemos": [
+   "b.limpar"
+  ],
+  "limparei": [
+   "b.limpar"
+  ],
+  "limparia": [
+   "b.limpar"
+  ],
+  "limpado": [
+   "b.limpar"
+  ],
+  "limpados": [
+   "b.limpar"
+  ],
+  "limpavas": [
+   "b.limpar"
+  ],
+  "limpasse": [
+   "b.limpar"
+  ],
+  "limpar": [
+   "b.limpar"
+  ],
+  "limparás": [
+   "b.limpar"
+  ],
+  "limpava": [
+   "b.limpar"
+  ],
+  "limpada": [
+   "b.limpar"
+  ],
+  "limpam": [
+   "b.limpar"
+  ],
+  "limpavam": [
+   "b.limpar"
+  ],
+  "limpariam": [
+   "b.limpar"
+  ],
+  "limparíamos": [
+   "b.limpar"
+  ],
+  "limparias": [
+   "b.limpar"
+  ],
+  "limpes": [
+   "b.limpar"
+  ],
+  "limparemos": [
+   "b.limpar"
+  ],
+  "limpámos": [
+   "b.limpar"
+  ],
+  "limpamos": [
+   "b.limpar"
+  ],
+  "limpe": [
+   "b.limpar"
+  ],
+  "entrares": [
+   "b.entrar"
+  ],
+  "entrarás": [
+   "b.entrar"
+  ],
+  "entrarem": [
+   "b.entrar"
+  ],
+  "entraste": [
+   "b.entrar"
+  ],
+  "entrávamos": [
+   "b.entrar"
+  ],
+  "entrem": [
+   "b.entrar"
+  ],
+  "entrada": [
+   "b.entrar"
+  ],
+  "entraremos": [
+   "b.entrar"
+  ],
+  "entra": [
+   "b.entrar"
+  ],
+  "entrasse": [
+   "b.entrar"
+  ],
+  "entro": [
+   "b.entrar"
+  ],
+  "entrasses": [
+   "b.entrar"
+  ],
+  "entrará": [
+   "b.entrar"
+  ],
+  "entre": [
+   "b.entrar"
+  ],
+  "entram": [
+   "b.entrar"
+  ],
+  "entres": [
+   "b.entrar"
+  ],
+  "entraríamos": [
+   "b.entrar"
+  ],
+  "entrarei": [
+   "b.entrar"
+  ],
+  "entrariam": [
+   "b.entrar"
+  ],
+  "entrássemos": [
+   "b.entrar"
+  ],
+  "entrou": [
+   "b.entrar"
+  ],
+  "entraria": [
+   "b.entrar"
+  ],
+  "entramos": [
+   "b.entrar"
+  ],
+  "entrarias": [
+   "b.entrar"
+  ],
+  "entrarmos": [
+   "b.entrar"
+  ],
+  "entrei": [
+   "b.entrar"
+  ],
+  "entrarão": [
+   "b.entrar"
+  ],
+  "entrassem": [
+   "b.entrar"
+  ],
+  "entrado": [
+   "b.entrar"
+  ],
+  "entras": [
+   "b.entrar"
+  ],
+  "entrados": [
+   "b.entrar"
+  ],
+  "entrámos": [
+   "b.entrar"
+  ],
+  "entraram": [
+   "b.entrar"
+  ],
+  "entravas": [
+   "b.entrar"
+  ],
+  "entradas": [
+   "b.entrar"
+  ],
+  "entrar": [
+   "b.entrar"
+  ],
+  "entrava": [
+   "b.entrar"
+  ],
+  "entravam": [
+   "b.entrar"
+  ],
+  "entremos": [
+   "b.entrar"
+  ],
+  "subirá": [
+   "b.subir"
+  ],
+  "subirei": [
+   "b.subir"
+  ],
+  "subam": [
+   "b.subir"
+  ],
+  "suba": [
+   "b.subir"
+  ],
+  "subiremos": [
+   "b.subir"
+  ],
+  "subissem": [
+   "b.subir"
+  ],
+  "subirem": [
+   "b.subir"
+  ],
+  "subirás": [
+   "b.subir"
+  ],
+  "subi": [
+   "b.subir"
+  ],
+  "subidas": [
+   "b.subir"
+  ],
+  "sobes": [
+   "b.subir"
+  ],
+  "subias": [
+   "b.subir"
+  ],
+  "subíssemos": [
+   "b.subir"
+  ],
+  "subir": [
+   "b.subir"
+  ],
+  "sobem": [
+   "b.subir"
+  ],
+  "subidos": [
+   "b.subir"
+  ],
+  "subíamos": [
+   "b.subir"
+  ],
+  "subimos": [
+   "b.subir"
+  ],
+  "subiu": [
+   "b.subir"
+  ],
+  "subiria": [
+   "b.subir"
+  ],
+  "subires": [
+   "b.subir"
+  ],
+  "subiríamos": [
+   "b.subir"
+  ],
+  "subido": [
+   "b.subir"
+  ],
+  "subirmos": [
+   "b.subir"
+  ],
+  "subiam": [
+   "b.subir"
+  ],
+  "subida": [
+   "b.subir"
+  ],
+  "subo": [
+   "b.subir"
+  ],
+  "subiste": [
+   "b.subir"
+  ],
+  "sobe": [
+   "b.subir"
+  ],
+  "subamos": [
+   "b.subir"
+  ],
+  "subisses": [
+   "b.subir"
+  ],
+  "subirias": [
+   "b.subir"
+  ],
+  "subas": [
+   "b.subir"
+  ],
+  "subisse": [
+   "b.subir"
+  ],
+  "subiriam": [
+   "b.subir"
+  ],
+  "subirão": [
+   "b.subir"
+  ],
+  "subiram": [
+   "b.subir"
+  ],
+  "subia": [
+   "b.subir"
+  ],
+  "descia": [
+   "b.descer"
+  ],
+  "desceria": [
+   "b.descer"
+  ],
+  "descêssemos": [
+   "b.descer"
+  ],
+  "descem": [
+   "b.descer"
+  ],
+  "desceriam": [
+   "b.descer"
+  ],
+  "desçam": [
+   "b.descer"
+  ],
+  "descesses": [
+   "b.descer"
+  ],
+  "descerei": [
+   "b.descer"
+  ],
+  "desceremos": [
+   "b.descer"
+  ],
+  "desças": [
+   "b.descer"
+  ],
+  "descidas": [
+   "b.descer"
+  ],
+  "descerão": [
+   "b.descer"
+  ],
+  "descido": [
+   "b.descer"
+  ],
+  "descerás": [
+   "b.descer"
+  ],
+  "descerias": [
+   "b.descer"
+  ],
+  "desces": [
+   "b.descer"
+  ],
+  "desci": [
+   "b.descer"
+  ],
+  "descerem": [
+   "b.descer"
+  ],
+  "descer": [
+   "b.descer"
+  ],
+  "desça": [
+   "b.descer"
+  ],
+  "desceríamos": [
+   "b.descer"
+  ],
+  "descias": [
+   "b.descer"
+  ],
+  "descerá": [
+   "b.descer"
+  ],
+  "desçamos": [
+   "b.descer"
+  ],
+  "descidos": [
+   "b.descer"
+  ],
+  "desceres": [
+   "b.descer"
+  ],
+  "desce": [
+   "b.descer"
+  ],
+  "descesse": [
+   "b.descer"
+  ],
+  "descíamos": [
+   "b.descer"
+  ],
+  "desciam": [
+   "b.descer"
+  ],
+  "descermos": [
+   "b.descer"
+  ],
+  "descessem": [
+   "b.descer"
+  ],
+  "descemos": [
+   "b.descer"
+  ],
+  "desceste": [
+   "b.descer"
+  ],
+  "desço": [
+   "b.descer"
+  ],
+  "desceram": [
+   "b.descer"
+  ],
+  "desceu": [
+   "b.descer"
+  ],
+  "descida": [
+   "b.descer"
+  ],
+  "mostrasse": [
+   "b.mostrar"
+  ],
+  "mostraram": [
+   "b.mostrar"
+  ],
+  "mostrado": [
+   "b.mostrar"
+  ],
+  "mostrasses": [
+   "b.mostrar"
+  ],
+  "mostrar": [
+   "b.mostrar"
+  ],
+  "mostrares": [
+   "b.mostrar"
+  ],
+  "mostrará": [
+   "b.mostrar"
+  ],
+  "mostrados": [
+   "b.mostrar"
+  ],
+  "mostradas": [
+   "b.mostrar"
+  ],
+  "mostrei": [
+   "b.mostrar"
+  ],
+  "mostrarão": [
+   "b.mostrar"
+  ],
+  "mostraria": [
+   "b.mostrar"
+  ],
+  "mostrarem": [
+   "b.mostrar"
+  ],
+  "mostravam": [
+   "b.mostrar"
+  ],
+  "mostram": [
+   "b.mostrar"
+  ],
+  "mostraremos": [
+   "b.mostrar"
+  ],
+  "mostre": [
+   "b.mostrar"
+  ],
+  "mostrarias": [
+   "b.mostrar"
+  ],
+  "mostrem": [
+   "b.mostrar"
+  ],
+  "mostrámos": [
+   "b.mostrar"
+  ],
+  "mostrada": [
+   "b.mostrar"
+  ],
+  "mostras": [
+   "b.mostrar"
+  ],
+  "mostrava": [
+   "b.mostrar"
+  ],
+  "mostro": [
+   "b.mostrar"
+  ],
+  "mostrávamos": [
+   "b.mostrar"
+  ],
+  "mostraríamos": [
+   "b.mostrar"
+  ],
+  "mostrarás": [
+   "b.mostrar"
+  ],
+  "mostres": [
+   "b.mostrar"
+  ],
+  "mostrássemos": [
+   "b.mostrar"
+  ],
+  "mostrassem": [
+   "b.mostrar"
+  ],
+  "mostremos": [
+   "b.mostrar"
+  ],
+  "mostra": [
+   "b.mostrar"
+  ],
+  "mostrariam": [
+   "b.mostrar"
+  ],
+  "mostramos": [
+   "b.mostrar"
+  ],
+  "mostrou": [
+   "b.mostrar"
+  ],
+  "mostrarei": [
+   "b.mostrar"
+  ],
+  "mostraste": [
+   "b.mostrar"
+  ],
+  "mostravas": [
+   "b.mostrar"
+  ],
+  "mostrarmos": [
+   "b.mostrar"
+  ],
+  "usarmos": [
+   "b.usar"
+  ],
+  "usavam": [
+   "b.usar"
+  ],
+  "usarão": [
+   "b.usar"
+  ],
+  "usarás": [
+   "b.usar"
+  ],
+  "usem": [
+   "b.usar"
+  ],
+  "usámos": [
+   "b.usar"
+  ],
+  "usado": [
+   "b.usar"
+  ],
+  "usaríamos": [
+   "b.usar"
+  ],
+  "uses": [
+   "b.usar"
+  ],
+  "usassem": [
+   "b.usar"
+  ],
+  "usam": [
+   "b.usar"
+  ],
+  "usaram": [
+   "b.usar"
+  ],
+  "usava": [
+   "b.usar"
+  ],
+  "usaste": [
+   "b.usar"
+  ],
+  "usada": [
+   "b.usar"
+  ],
+  "usarem": [
+   "b.usar"
+  ],
+  "usa": [
+   "b.usar"
+  ],
+  "usemos": [
+   "b.usar"
+  ],
+  "usares": [
+   "b.usar"
+  ],
+  "usássemos": [
+   "b.usar"
+  ],
+  "usados": [
+   "b.usar"
+  ],
+  "usaremos": [
+   "b.usar"
+  ],
+  "usei": [
+   "b.usar"
+  ],
+  "usou": [
+   "b.usar"
+  ],
+  "usávamos": [
+   "b.usar"
+  ],
+  "usadas": [
+   "b.usar"
+  ],
+  "usarias": [
+   "b.usar"
+  ],
+  "usaria": [
+   "b.usar"
+  ],
+  "usarei": [
+   "b.usar"
+  ],
+  "usará": [
+   "b.usar"
+  ],
+  "usasse": [
+   "b.usar"
+  ],
+  "uso": [
+   "b.usar"
+  ],
+  "usasses": [
+   "b.usar"
+  ],
+  "usavas": [
+   "b.usar"
+  ],
+  "use": [
+   "b.usar"
+  ],
+  "usas": [
+   "b.usar"
+  ],
+  "usar": [
+   "b.usar"
+  ],
+  "usamos": [
+   "b.usar"
+  ],
+  "usariam": [
+   "b.usar"
+  ],
+  "vestirás": [
+   "b.vestir"
+  ],
+  "vestissem": [
+   "b.vestir"
+  ],
+  "vestiremos": [
+   "b.vestir"
+  ],
+  "vestiríamos": [
+   "b.vestir"
+  ],
+  "vestiriam": [
+   "b.vestir"
+  ],
+  "vestiram": [
+   "b.vestir"
+  ],
+  "vestem": [
+   "b.vestir"
+  ],
+  "vesti": [
+   "b.vestir"
+  ],
+  "vestisses": [
+   "b.vestir"
+  ],
+  "vestíssemos": [
+   "b.vestir"
+  ],
+  "vestimos": [
+   "b.vestir"
+  ],
+  "vestiam": [
+   "b.vestir"
+  ],
+  "vestir": [
+   "b.vestir"
+  ],
+  "vestia": [
+   "b.vestir"
+  ],
+  "vistamos": [
+   "b.vestir"
+  ],
+  "vestiste": [
+   "b.vestir"
+  ],
+  "vestíamos": [
+   "b.vestir"
+  ],
+  "vestias": [
+   "b.vestir"
+  ],
+  "vestes": [
+   "b.vestir"
+  ],
+  "vestiria": [
+   "b.vestir"
+  ],
+  "vestirias": [
+   "b.vestir"
+  ],
+  "vestirem": [
+   "b.vestir"
+  ],
+  "vestiu": [
+   "b.vestir"
+  ],
+  "vestirão": [
+   "b.vestir"
+  ],
+  "vestisse": [
+   "b.vestir"
+  ],
+  "vistam": [
+   "b.vestir"
+  ],
+  "veste": [
+   "b.vestir"
+  ],
+  "vestirmos": [
+   "b.vestir"
+  ],
+  "vestirei": [
+   "b.vestir"
+  ],
+  "vestires": [
+   "b.vestir"
+  ],
+  "vestirá": [
+   "b.vestir"
+  ],
+  "nadaremos": [
+   "b.nadar"
+  ],
+  "nadado": [
+   "b.nadar"
+  ],
+  "nadarmos": [
+   "b.nadar"
+  ],
+  "nadam": [
+   "b.nadar"
+  ],
+  "nade": [
+   "b.nadar"
+  ],
+  "nadaste": [
+   "b.nadar"
+  ],
+  "nadou": [
+   "b.nadar"
+  ],
+  "nadariam": [
+   "b.nadar"
+  ],
+  "nadássemos": [
+   "b.nadar"
+  ],
+  "nadassem": [
+   "b.nadar"
+  ],
+  "nadarem": [
+   "b.nadar"
+  ],
+  "nadaram": [
+   "b.nadar"
+  ],
+  "nado": [
+   "b.nadar"
+  ],
+  "nadas": [
+   "b.nadar"
+  ],
+  "nadávamos": [
+   "b.nadar"
+  ],
+  "nadaríamos": [
+   "b.nadar"
+  ],
+  "nadados": [
+   "b.nadar"
+  ],
+  "nadámos": [
+   "b.nadar"
+  ],
+  "nadares": [
+   "b.nadar"
+  ],
+  "nadasse": [
+   "b.nadar"
+  ],
+  "nadadas": [
+   "b.nadar"
+  ],
+  "nadava": [
+   "b.nadar"
+  ],
+  "nadasses": [
+   "b.nadar"
+  ],
+  "nadem": [
+   "b.nadar"
+  ],
+  "nadarás": [
+   "b.nadar"
+  ],
+  "nadavas": [
+   "b.nadar"
+  ],
+  "nadamos": [
+   "b.nadar"
+  ],
+  "nadavam": [
+   "b.nadar"
+  ],
+  "nademos": [
+   "b.nadar"
+  ],
+  "nadei": [
+   "b.nadar"
+  ],
+  "nadarias": [
+   "b.nadar"
+  ],
+  "nades": [
+   "b.nadar"
+  ],
+  "nadaria": [
+   "b.nadar"
+  ],
+  "nadar": [
+   "b.nadar"
+  ],
+  "nadará": [
+   "b.nadar"
+  ],
+  "nadarei": [
+   "b.nadar"
+  ],
+  "nadada": [
+   "b.nadar"
+  ],
+  "nadarão": [
+   "b.nadar"
+  ],
+  "cantavas": [
+   "b.cantar"
+  ],
+  "cantavam": [
+   "b.cantar"
+  ],
+  "cantam": [
+   "b.cantar"
+  ],
+  "cantarias": [
+   "b.cantar"
+  ],
+  "cantará": [
+   "b.cantar"
+  ],
+  "cantada": [
+   "b.cantar"
+  ],
+  "cantados": [
+   "b.cantar"
+  ],
+  "cantaste": [
+   "b.cantar"
+  ],
+  "canto": [
+   "b.cantar"
+  ],
+  "cantarei": [
+   "b.cantar"
+  ],
+  "cantares": [
+   "b.cantar"
+  ],
+  "cantarão": [
+   "b.cantar"
+  ],
+  "cantariam": [
+   "b.cantar"
+  ],
+  "canta": [
+   "b.cantar"
+  ],
+  "cantou": [
+   "b.cantar"
+  ],
+  "cantássemos": [
+   "b.cantar"
+  ],
+  "cantei": [
+   "b.cantar"
+  ],
+  "cantas": [
+   "b.cantar"
+  ],
+  "cantarás": [
+   "b.cantar"
+  ],
+  "cantado": [
+   "b.cantar"
+  ],
+  "cantava": [
+   "b.cantar"
+  ],
+  "cantaremos": [
+   "b.cantar"
+  ],
+  "cantávamos": [
+   "b.cantar"
+  ],
+  "cantasse": [
+   "b.cantar"
+  ],
+  "cantámos": [
+   "b.cantar"
+  ],
+  "cantaríamos": [
+   "b.cantar"
+  ],
+  "cantaram": [
+   "b.cantar"
+  ],
+  "cantarmos": [
+   "b.cantar"
+  ],
+  "cantarem": [
+   "b.cantar"
+  ],
+  "cantem": [
+   "b.cantar"
+  ],
+  "cantasses": [
+   "b.cantar"
+  ],
+  "cantamos": [
+   "b.cantar"
+  ],
+  "cantes": [
+   "b.cantar"
+  ],
+  "cantadas": [
+   "b.cantar"
+  ],
+  "cante": [
+   "b.cantar"
+  ],
+  "cantemos": [
+   "b.cantar"
+  ],
+  "cantaria": [
+   "b.cantar"
+  ],
+  "cantassem": [
+   "b.cantar"
+  ],
+  "cantar": [
+   "b.cantar"
+  ],
+  "dançarem": [
+   "b.dancar"
+  ],
+  "danço": [
+   "b.dancar"
+  ],
+  "dançada": [
+   "b.dancar"
+  ],
+  "dançaste": [
+   "b.dancar"
+  ],
+  "dancei": [
+   "b.dancar"
+  ],
+  "dançaria": [
+   "b.dancar"
+  ],
+  "dançado": [
+   "b.dancar"
+  ],
+  "dançou": [
+   "b.dancar"
+  ],
+  "dançares": [
+   "b.dancar"
+  ],
+  "dançariam": [
+   "b.dancar"
+  ],
+  "dançava": [
+   "b.dancar"
+  ],
+  "dançavam": [
+   "b.dancar"
+  ],
+  "dançarmos": [
+   "b.dancar"
+  ],
+  "dançaríamos": [
+   "b.dancar"
+  ],
+  "dança": [
+   "b.dancar"
+  ],
+  "dançará": [
+   "b.dancar"
+  ],
+  "dançadas": [
+   "b.dancar"
+  ],
+  "danças": [
+   "b.dancar"
+  ],
+  "dance": [
+   "b.dancar"
+  ],
+  "dançassem": [
+   "b.dancar"
+  ],
+  "dançar": [
+   "b.dancar"
+  ],
+  "dançarão": [
+   "b.dancar"
+  ],
+  "dances": [
+   "b.dancar"
+  ],
+  "dançasse": [
+   "b.dancar"
+  ],
+  "dançarás": [
+   "b.dancar"
+  ],
+  "dancem": [
+   "b.dancar"
+  ],
+  "dançamos": [
+   "b.dancar"
+  ],
+  "dançam": [
+   "b.dancar"
+  ],
+  "dançássemos": [
+   "b.dancar"
+  ],
+  "dançámos": [
+   "b.dancar"
+  ],
+  "dançarei": [
+   "b.dancar"
+  ],
+  "dançávamos": [
+   "b.dancar"
+  ],
+  "dancemos": [
+   "b.dancar"
+  ],
+  "dançarias": [
+   "b.dancar"
+  ],
+  "dançados": [
+   "b.dancar"
+  ],
+  "dançavas": [
+   "b.dancar"
+  ],
+  "dançasses": [
+   "b.dancar"
+  ],
+  "dançaremos": [
+   "b.dancar"
+  ],
+  "dançaram": [
+   "b.dancar"
+  ],
+  "viaje": [
+   "b.viajar"
+  ],
+  "viajarei": [
+   "b.viajar"
+  ],
+  "viajes": [
+   "b.viajar"
+  ],
+  "viajarem": [
+   "b.viajar"
+  ],
+  "viaja": [
+   "b.viajar"
+  ],
+  "viajaria": [
+   "b.viajar"
+  ],
+  "viajo": [
+   "b.viajar"
+  ],
+  "viajaremos": [
+   "b.viajar"
+  ],
+  "viajada": [
+   "b.viajar"
+  ],
+  "viajaram": [
+   "b.viajar"
+  ],
+  "viajarias": [
+   "b.viajar"
+  ],
+  "viajas": [
+   "b.viajar"
+  ],
+  "viajar": [
+   "b.viajar"
+  ],
+  "viajares": [
+   "b.viajar"
+  ],
+  "viajavas": [
+   "b.viajar"
+  ],
+  "viajadas": [
+   "b.viajar"
+  ],
+  "viajado": [
+   "b.viajar"
+  ],
+  "viajamos": [
+   "b.viajar"
+  ],
+  "viajariam": [
+   "b.viajar"
+  ],
+  "viajava": [
+   "b.viajar"
+  ],
+  "viajará": [
+   "b.viajar"
+  ],
+  "viajarás": [
+   "b.viajar"
+  ],
+  "viajámos": [
+   "b.viajar"
+  ],
+  "viajarão": [
+   "b.viajar"
+  ],
+  "viajei": [
+   "b.viajar"
+  ],
+  "viajem": [
+   "b.viajar"
+  ],
+  "viajássemos": [
+   "b.viajar"
+  ],
+  "viajaste": [
+   "b.viajar"
+  ],
+  "viajaríamos": [
+   "b.viajar"
+  ],
+  "viajarmos": [
+   "b.viajar"
+  ],
+  "viajemos": [
+   "b.viajar"
+  ],
+  "viajam": [
+   "b.viajar"
+  ],
+  "viajasses": [
+   "b.viajar"
+  ],
+  "viajavam": [
+   "b.viajar"
+  ],
+  "viajou": [
+   "b.viajar"
+  ],
+  "viajasse": [
+   "b.viajar"
+  ],
+  "viajávamos": [
+   "b.viajar"
+  ],
+  "viajados": [
+   "b.viajar"
+  ],
+  "viajassem": [
+   "b.viajar"
+  ],
+  "explicarias": [
+   "b.explicar"
+  ],
+  "explicariam": [
+   "b.explicar"
+  ],
+  "explicamos": [
+   "b.explicar"
+  ],
+  "explicam": [
+   "b.explicar"
+  ],
+  "explicar": [
+   "b.explicar"
+  ],
+  "expliques": [
+   "b.explicar"
+  ],
+  "explicarão": [
+   "b.explicar"
+  ],
+  "explicavam": [
+   "b.explicar"
+  ],
+  "explicaríamos": [
+   "b.explicar"
+  ],
+  "expliquem": [
+   "b.explicar"
+  ],
+  "explicados": [
+   "b.explicar"
+  ],
+  "explicarei": [
+   "b.explicar"
+  ],
+  "explicará": [
+   "b.explicar"
+  ],
+  "expliquei": [
+   "b.explicar"
+  ],
+  "explicássemos": [
+   "b.explicar"
+  ],
+  "explicado": [
+   "b.explicar"
+  ],
+  "explicasse": [
+   "b.explicar"
+  ],
+  "explico": [
+   "b.explicar"
+  ],
+  "explicava": [
+   "b.explicar"
+  ],
+  "expliquemos": [
+   "b.explicar"
+  ],
+  "explicámos": [
+   "b.explicar"
+  ],
+  "explicassem": [
+   "b.explicar"
+  ],
+  "explicarmos": [
+   "b.explicar"
+  ],
+  "explicares": [
+   "b.explicar"
+  ],
+  "explicou": [
+   "b.explicar"
+  ],
+  "explica": [
+   "b.explicar"
+  ],
+  "explicadas": [
+   "b.explicar"
+  ],
+  "explicasses": [
+   "b.explicar"
+  ],
+  "explicavas": [
+   "b.explicar"
+  ],
+  "explique": [
+   "b.explicar"
+  ],
+  "explicaram": [
+   "b.explicar"
+  ],
+  "explicaremos": [
+   "b.explicar"
+  ],
+  "explicarás": [
+   "b.explicar"
+  ],
+  "explicaste": [
+   "b.explicar"
+  ],
+  "explicas": [
+   "b.explicar"
+  ],
+  "explicávamos": [
+   "b.explicar"
+  ],
+  "explicada": [
+   "b.explicar"
+  ],
+  "explicaria": [
+   "b.explicar"
+  ],
+  "explicarem": [
+   "b.explicar"
+  ],
+  "aprenda": [
+   "b.aprender"
+  ],
+  "aprendeste": [
+   "b.aprender"
+  ],
+  "aprendamos": [
+   "b.aprender"
+  ],
+  "aprenderá": [
+   "b.aprender"
+  ],
+  "aprendidas": [
+   "b.aprender"
+  ],
+  "aprender": [
+   "b.aprender"
+  ],
+  "aprendias": [
+   "b.aprender"
+  ],
+  "aprendam": [
+   "b.aprender"
+  ],
+  "aprendêssemos": [
+   "b.aprender"
+  ],
+  "aprenderem": [
+   "b.aprender"
+  ],
+  "aprendia": [
+   "b.aprender"
+  ],
+  "aprendesses": [
+   "b.aprender"
+  ],
+  "aprendemos": [
+   "b.aprender"
+  ],
+  "aprenderemos": [
+   "b.aprender"
+  ],
+  "aprenderei": [
+   "b.aprender"
+  ],
+  "aprenderiam": [
+   "b.aprender"
+  ],
+  "aprende": [
+   "b.aprender"
+  ],
+  "aprendíamos": [
+   "b.aprender"
+  ],
+  "aprendesse": [
+   "b.aprender"
+  ],
+  "aprenderás": [
+   "b.aprender"
+  ],
+  "aprenderes": [
+   "b.aprender"
+  ],
+  "aprenderão": [
+   "b.aprender"
+  ],
+  "aprenderam": [
+   "b.aprender"
+  ],
+  "aprendem": [
+   "b.aprender"
+  ],
+  "aprendermos": [
+   "b.aprender"
+  ],
+  "aprendessem": [
+   "b.aprender"
+  ],
+  "aprendas": [
+   "b.aprender"
+  ],
+  "aprendiam": [
+   "b.aprender"
+  ],
+  "aprendo": [
+   "b.aprender"
+  ],
+  "aprendi": [
+   "b.aprender"
+  ],
+  "aprendes": [
+   "b.aprender"
+  ],
+  "aprenderia": [
+   "b.aprender"
+  ],
+  "aprenderias": [
+   "b.aprender"
+  ],
+  "aprendido": [
+   "b.aprender"
+  ],
+  "aprendida": [
+   "b.aprender"
+  ],
+  "aprendeu": [
+   "b.aprender"
+  ],
+  "aprenderíamos": [
+   "b.aprender"
+  ],
+  "aprendidos": [
+   "b.aprender"
+  ],
+  "ensinar": [
+   "b.ensinar"
+  ],
+  "ensinamos": [
+   "b.ensinar"
+  ],
+  "ensinaremos": [
+   "b.ensinar"
+  ],
+  "ensinaria": [
+   "b.ensinar"
+  ],
+  "ensinarei": [
+   "b.ensinar"
+  ],
+  "ensino": [
+   "b.ensinar"
+  ],
+  "ensinadas": [
+   "b.ensinar"
+  ],
+  "ensinassem": [
+   "b.ensinar"
+  ],
+  "ensinarem": [
+   "b.ensinar"
+  ],
+  "ensine": [
+   "b.ensinar"
+  ],
+  "ensinasses": [
+   "b.ensinar"
+  ],
+  "ensinámos": [
+   "b.ensinar"
+  ],
+  "ensinarias": [
+   "b.ensinar"
+  ],
+  "ensinaram": [
+   "b.ensinar"
+  ],
+  "ensinaste": [
+   "b.ensinar"
+  ],
+  "ensinavam": [
+   "b.ensinar"
+  ],
+  "ensinarão": [
+   "b.ensinar"
+  ],
+  "ensinemos": [
+   "b.ensinar"
+  ],
+  "ensinava": [
+   "b.ensinar"
+  ],
+  "ensinarmos": [
+   "b.ensinar"
+  ],
+  "ensinados": [
+   "b.ensinar"
+  ],
+  "ensinavas": [
+   "b.ensinar"
+  ],
+  "ensinaríamos": [
+   "b.ensinar"
+  ],
+  "ensinarás": [
+   "b.ensinar"
+  ],
+  "ensinado": [
+   "b.ensinar"
+  ],
+  "ensinasse": [
+   "b.ensinar"
+  ],
+  "ensinas": [
+   "b.ensinar"
+  ],
+  "ensines": [
+   "b.ensinar"
+  ],
+  "ensinávamos": [
+   "b.ensinar"
+  ],
+  "ensinariam": [
+   "b.ensinar"
+  ],
+  "ensinares": [
+   "b.ensinar"
+  ],
+  "ensinei": [
+   "b.ensinar"
+  ],
+  "ensinada": [
+   "b.ensinar"
+  ],
+  "ensinem": [
+   "b.ensinar"
+  ],
+  "ensinássemos": [
+   "b.ensinar"
+  ],
+  "ensinam": [
+   "b.ensinar"
+  ],
+  "ensinará": [
+   "b.ensinar"
+  ],
+  "ensina": [
+   "b.ensinar"
+  ],
+  "ensinou": [
+   "b.ensinar"
+  ],
+  "responderias": [
+   "b.responder"
+  ],
+  "respondamos": [
+   "b.responder"
+  ],
+  "respondam": [
+   "b.responder"
+  ],
+  "responderemos": [
+   "b.responder"
+  ],
+  "respondi": [
+   "b.responder"
+  ],
+  "respondidos": [
+   "b.responder"
+  ],
+  "respondias": [
+   "b.responder"
+  ],
+  "respondêssemos": [
+   "b.responder"
+  ],
+  "responderiam": [
+   "b.responder"
+  ],
+  "respondessem": [
+   "b.responder"
+  ],
+  "responderes": [
+   "b.responder"
+  ],
+  "respondeste": [
+   "b.responder"
+  ],
+  "respondermos": [
+   "b.responder"
+  ],
+  "responderás": [
+   "b.responder"
+  ],
+  "respondes": [
+   "b.responder"
+  ],
+  "responderei": [
+   "b.responder"
+  ],
+  "respondeu": [
+   "b.responder"
+  ],
+  "respondiam": [
+   "b.responder"
+  ],
+  "respondemos": [
+   "b.responder"
+  ],
+  "responderam": [
+   "b.responder"
+  ],
+  "responderíamos": [
+   "b.responder"
+  ],
+  "respondesse": [
+   "b.responder"
+  ],
+  "respondíamos": [
+   "b.responder"
+  ],
+  "responderão": [
+   "b.responder"
+  ],
+  "responderem": [
+   "b.responder"
+  ],
+  "responde": [
+   "b.responder"
+  ],
+  "respondia": [
+   "b.responder"
+  ],
+  "responda": [
+   "b.responder"
+  ],
+  "responderia": [
+   "b.responder"
+  ],
+  "respondidas": [
+   "b.responder"
+  ],
+  "respondida": [
+   "b.responder"
+  ],
+  "respondido": [
+   "b.responder"
+  ],
+  "respondas": [
+   "b.responder"
+  ],
+  "respondo": [
+   "b.responder"
+  ],
+  "respondem": [
+   "b.responder"
+  ],
+  "responderá": [
+   "b.responder"
+  ],
+  "respondesses": [
+   "b.responder"
+  ],
+  "responder": [
+   "b.responder"
+  ],
+  "recebas": [
+   "b.receber"
+  ],
+  "receberem": [
+   "b.receber"
+  ],
+  "recebi": [
+   "b.receber"
+  ],
+  "recebidos": [
+   "b.receber"
+  ],
+  "recebemos": [
+   "b.receber"
+  ],
+  "receberes": [
+   "b.receber"
+  ],
+  "receba": [
+   "b.receber"
+  ],
+  "receberão": [
+   "b.receber"
+  ],
+  "recebo": [
+   "b.receber"
+  ],
+  "recebe": [
+   "b.receber"
+  ],
+  "recebesses": [
+   "b.receber"
+  ],
+  "recebem": [
+   "b.receber"
+  ],
+  "recebessem": [
+   "b.receber"
+  ],
+  "recebiam": [
+   "b.receber"
+  ],
+  "receberás": [
+   "b.receber"
+  ],
+  "receber": [
+   "b.receber"
+  ],
+  "receberíamos": [
+   "b.receber"
+  ],
+  "receberei": [
+   "b.receber"
+  ],
+  "recebia": [
+   "b.receber"
+  ],
+  "recebíamos": [
+   "b.receber"
+  ],
+  "recebêssemos": [
+   "b.receber"
+  ],
+  "recebeste": [
+   "b.receber"
+  ],
+  "receberá": [
+   "b.receber"
+  ],
+  "recebido": [
+   "b.receber"
+  ],
+  "receberam": [
+   "b.receber"
+  ],
+  "recebidas": [
+   "b.receber"
+  ],
+  "recebamos": [
+   "b.receber"
+  ],
+  "recebam": [
+   "b.receber"
+  ],
+  "recebes": [
+   "b.receber"
+  ],
+  "receberemos": [
+   "b.receber"
+  ],
+  "receberiam": [
+   "b.receber"
+  ],
+  "receberia": [
+   "b.receber"
+  ],
+  "receberias": [
+   "b.receber"
+  ],
+  "recebeu": [
+   "b.receber"
+  ],
+  "recebesse": [
+   "b.receber"
+  ],
+  "recebias": [
+   "b.receber"
+  ],
+  "recebermos": [
+   "b.receber"
+  ],
+  "recebida": [
+   "b.receber"
+  ],
+  "acontecermos": [
+   "b.acontecer"
+  ],
+  "aconteço": [
+   "b.acontecer"
+  ],
+  "acontecêssemos": [
+   "b.acontecer"
+  ],
+  "aconteças": [
+   "b.acontecer"
+  ],
+  "aconteceres": [
+   "b.acontecer"
+  ],
+  "aconteça": [
+   "b.acontecer"
+  ],
+  "acontecia": [
+   "b.acontecer"
+  ],
+  "acontecesse": [
+   "b.acontecer"
+  ],
+  "aconteçamos": [
+   "b.acontecer"
+  ],
+  "aconteciam": [
+   "b.acontecer"
+  ],
+  "acontecido": [
+   "b.acontecer"
+  ],
+  "acontecerei": [
+   "b.acontecer"
+  ],
+  "acontecem": [
+   "b.acontecer"
+  ],
+  "aconteceriam": [
+   "b.acontecer"
+  ],
+  "acontecessem": [
+   "b.acontecer"
+  ],
+  "aconteceste": [
+   "b.acontecer"
+  ],
+  "acontecesses": [
+   "b.acontecer"
+  ],
+  "acontecidas": [
+   "b.acontecer"
+  ],
+  "aconteces": [
+   "b.acontecer"
+  ],
+  "aconteçam": [
+   "b.acontecer"
+  ],
+  "acontecerias": [
+   "b.acontecer"
+  ],
+  "acontecemos": [
+   "b.acontecer"
+  ],
+  "aconteceremos": [
+   "b.acontecer"
+  ],
+  "acontecerem": [
+   "b.acontecer"
+  ],
+  "aconteceria": [
+   "b.acontecer"
+  ],
+  "acontecida": [
+   "b.acontecer"
+  ],
+  "aconteci": [
+   "b.acontecer"
+  ],
+  "acontecerão": [
+   "b.acontecer"
+  ],
+  "aconteceu": [
+   "b.acontecer"
+  ],
+  "acontecerás": [
+   "b.acontecer"
+  ],
+  "acontecerá": [
+   "b.acontecer"
+  ],
+  "acontece": [
+   "b.acontecer"
+  ],
+  "aconteceríamos": [
+   "b.acontecer"
+  ],
+  "acontecíamos": [
+   "b.acontecer"
+  ],
+  "acontecer": [
+   "b.acontecer"
+  ],
+  "acontecidos": [
+   "b.acontecer"
+  ],
+  "acontecias": [
+   "b.acontecer"
+  ],
+  "aconteceram": [
+   "b.acontecer"
+  ],
+  "cairei": [
+   "b.cair"
+  ],
+  "cairá": [
+   "b.cair"
+  ],
+  "cairás": [
+   "b.cair"
+  ],
+  "caímos": [
+   "b.cair"
+  ],
+  "cairemos": [
+   "b.cair"
+  ],
+  "cairias": [
+   "b.cair"
+  ],
+  "cairmos": [
+   "b.cair"
+  ],
+  "caísse": [
+   "b.cair"
+  ],
+  "caíram": [
+   "b.cair"
+  ],
+  "caiam": [
+   "b.cair"
+  ],
+  "caiu": [
+   "b.cair"
+  ],
+  "caíam": [
+   "b.cair"
+  ],
+  "caio": [
+   "b.cair"
+  ],
+  "caías": [
+   "b.cair"
+  ],
+  "cairíamos": [
+   "b.cair"
+  ],
+  "caídas": [
+   "b.cair"
+  ],
+  "caíssem": [
+   "b.cair"
+  ],
+  "caíamos": [
+   "b.cair"
+  ],
+  "caias": [
+   "b.cair"
+  ],
+  "caem": [
+   "b.cair"
+  ],
+  "caia": [
+   "b.cair"
+  ],
+  "caí": [
+   "b.cair"
+  ],
+  "cai": [
+   "b.cair"
+  ],
+  "caía": [
+   "b.cair"
+  ],
+  "caíres": [
+   "b.cair"
+  ],
+  "caiamos": [
+   "b.cair"
+  ],
+  "caísses": [
+   "b.cair"
+  ],
+  "cais": [
+   "b.cair"
+  ],
+  "cairão": [
+   "b.cair"
+  ],
+  "caíste": [
+   "b.cair"
+  ],
+  "caída": [
+   "b.cair"
+  ],
+  "caírem": [
+   "b.cair"
+  ],
+  "cairia": [
+   "b.cair"
+  ],
+  "cairiam": [
+   "b.cair"
+  ],
+  "caído": [
+   "b.cair"
+  ],
+  "cair": [
+   "b.cair"
+  ],
+  "caídos": [
+   "b.cair"
+  ],
+  "caíssemos": [
+   "b.cair"
+  ],
+  "partiam": [
+   "b.partir"
+  ],
+  "partiria": [
+   "b.partir"
+  ],
+  "partem": [
+   "b.partir"
+  ],
+  "partir": [
+   "b.partir"
+  ],
+  "partisses": [
+   "b.partir"
+  ],
+  "partirei": [
+   "b.partir"
+  ],
+  "partia": [
+   "b.partir"
+  ],
+  "partíamos": [
+   "b.partir"
+  ],
+  "partiriam": [
+   "b.partir"
+  ],
+  "partíssemos": [
+   "b.partir"
+  ],
+  "partires": [
+   "b.partir"
+  ],
+  "partissem": [
+   "b.partir"
+  ],
+  "partiram": [
+   "b.partir"
+  ],
+  "partirão": [
+   "b.partir"
+  ],
+  "partiste": [
+   "b.partir"
+  ],
+  "partias": [
+   "b.partir"
+  ],
+  "partiu": [
+   "b.partir"
+  ],
+  "partirá": [
+   "b.partir"
+  ],
+  "partes": [
+   "b.partir"
+  ],
+  "partidas": [
+   "b.partir"
+  ],
+  "partimos": [
+   "b.partir"
+  ],
+  "partirás": [
+   "b.partir"
+  ],
+  "parto": [
+   "b.partir"
+  ],
+  "partisse": [
+   "b.partir"
+  ],
+  "partirias": [
+   "b.partir"
+  ],
+  "parte": [
+   "b.partir"
+  ],
+  "partirem": [
+   "b.partir"
+  ],
+  "partida": [
+   "b.partir"
+  ],
+  "partido": [
+   "b.partir"
+  ],
+  "partidos": [
+   "b.partir"
+  ],
+  "partirmos": [
+   "b.partir"
+  ],
+  "parta": [
+   "b.partir"
+  ],
+  "partas": [
+   "b.partir"
+  ],
+  "partamos": [
+   "b.partir"
+  ],
+  "partam": [
+   "b.partir"
+  ],
+  "partiremos": [
+   "b.partir"
+  ],
+  "partiríamos": [
+   "b.partir"
+  ],
+  "parti": [
+   "b.partir"
+  ],
+  "mandamos": [
+   "b.mandar"
+  ],
+  "mandássemos": [
+   "b.mandar"
+  ],
+  "mandar": [
+   "b.mandar"
+  ],
+  "mandavam": [
+   "b.mandar"
+  ],
+  "mandasses": [
+   "b.mandar"
+  ],
+  "mandaremos": [
+   "b.mandar"
+  ],
+  "mandava": [
+   "b.mandar"
+  ],
+  "mandada": [
+   "b.mandar"
+  ],
+  "mandas": [
+   "b.mandar"
+  ],
+  "mandares": [
+   "b.mandar"
+  ],
+  "mandado": [
+   "b.mandar"
+  ],
+  "mandam": [
+   "b.mandar"
+  ],
+  "mandarás": [
+   "b.mandar"
+  ],
+  "mandes": [
+   "b.mandar"
+  ],
+  "manda": [
+   "b.mandar"
+  ],
+  "mandaram": [
+   "b.mandar"
+  ],
+  "mandámos": [
+   "b.mandar"
+  ],
+  "mandaste": [
+   "b.mandar"
+  ],
+  "mandaríamos": [
+   "b.mandar"
+  ],
+  "mandados": [
+   "b.mandar"
+  ],
+  "mande": [
+   "b.mandar"
+  ],
+  "mandadas": [
+   "b.mandar"
+  ],
+  "mandou": [
+   "b.mandar"
+  ],
+  "mandem": [
+   "b.mandar"
+  ],
+  "mandassem": [
+   "b.mandar"
+  ],
+  "mandarão": [
+   "b.mandar"
+  ],
+  "mandarei": [
+   "b.mandar"
+  ],
+  "mandavas": [
+   "b.mandar"
+  ],
+  "mandará": [
+   "b.mandar"
+  ],
+  "mandaria": [
+   "b.mandar"
+  ],
+  "mandariam": [
+   "b.mandar"
+  ],
+  "mandei": [
+   "b.mandar"
+  ],
+  "mandarias": [
+   "b.mandar"
+  ],
+  "mandemos": [
+   "b.mandar"
+  ],
+  "mandasse": [
+   "b.mandar"
+  ],
+  "mandarmos": [
+   "b.mandar"
+  ],
+  "mandarem": [
+   "b.mandar"
+  ],
+  "mandávamos": [
+   "b.mandar"
+  ],
+  "mando": [
+   "b.mandar"
+  ],
+  "chovessem": [
+   "b.chover"
+  ],
+  "chove": [
+   "b.chover"
+  ],
+  "choveram": [
+   "b.chover"
+  ],
+  "chovo": [
+   "b.chover"
+  ],
+  "choveríamos": [
+   "b.chover"
+  ],
+  "choveremos": [
+   "b.chover"
+  ],
+  "chovia": [
+   "b.chover"
+  ],
+  "chovamos": [
+   "b.chover"
+  ],
+  "chovesses": [
+   "b.chover"
+  ],
+  "choveres": [
+   "b.chover"
+  ],
+  "chovermos": [
+   "b.chover"
+  ],
+  "choveu": [
+   "b.chover"
+  ],
+  "chovias": [
+   "b.chover"
+  ],
+  "choverás": [
+   "b.chover"
+  ],
+  "chova": [
+   "b.chover"
+  ],
+  "chovi": [
+   "b.chover"
+  ],
+  "choves": [
+   "b.chover"
+  ],
+  "choviam": [
+   "b.chover"
+  ],
+  "chovêssemos": [
+   "b.chover"
+  ],
+  "chovidos": [
+   "b.chover"
+  ],
+  "chovidas": [
+   "b.chover"
+  ],
+  "choverá": [
+   "b.chover"
+  ],
+  "choveriam": [
+   "b.chover"
+  ],
+  "chover": [
+   "b.chover"
+  ],
+  "chovas": [
+   "b.chover"
+  ],
+  "chovam": [
+   "b.chover"
+  ],
+  "chovíamos": [
+   "b.chover"
+  ],
+  "chovem": [
+   "b.chover"
+  ],
+  "chovesse": [
+   "b.chover"
+  ],
+  "chovemos": [
+   "b.chover"
+  ],
+  "chovido": [
+   "b.chover"
+  ],
+  "choverei": [
+   "b.chover"
+  ],
+  "choverem": [
+   "b.chover"
+  ],
+  "choverão": [
+   "b.chover"
+  ],
+  "chovida": [
+   "b.chover"
+  ],
+  "choveste": [
+   "b.chover"
+  ],
+  "choveria": [
+   "b.chover"
+  ],
+  "choverias": [
+   "b.chover"
+  ],
+  "preferimos": [
+   "b.preferir"
+  ],
+  "preferiu": [
+   "b.preferir"
+  ],
+  "preferirá": [
+   "b.preferir"
+  ],
+  "preferires": [
+   "b.preferir"
+  ],
+  "prefiro": [
+   "b.preferir"
+  ],
+  "prefiram": [
+   "b.preferir"
+  ],
+  "preferisse": [
+   "b.preferir"
+  ],
+  "preferíssemos": [
+   "b.preferir"
+  ],
+  "preferirão": [
+   "b.preferir"
+  ],
+  "preferi": [
+   "b.preferir"
+  ],
+  "preferes": [
+   "b.preferir"
+  ],
+  "preferiam": [
+   "b.preferir"
+  ],
+  "preferias": [
+   "b.preferir"
+  ],
+  "preferir": [
+   "b.preferir"
+  ],
+  "preferia": [
+   "b.preferir"
+  ],
+  "prefiramos": [
+   "b.preferir"
+  ],
+  "preferiríamos": [
+   "b.preferir"
+  ],
+  "prefeririam": [
+   "b.preferir"
+  ],
+  "preferirás": [
+   "b.preferir"
+  ],
+  "preferiria": [
+   "b.preferir"
+  ],
+  "preferirias": [
+   "b.preferir"
+  ],
+  "preferissem": [
+   "b.preferir"
+  ],
+  "preferirei": [
+   "b.preferir"
+  ],
+  "preferiremos": [
+   "b.preferir"
+  ],
+  "preferíamos": [
+   "b.preferir"
+  ],
+  "preferiram": [
+   "b.preferir"
+  ],
+  "preferirem": [
+   "b.preferir"
+  ],
+  "preferirmos": [
+   "b.preferir"
+  ],
+  "prefere": [
+   "b.preferir"
+  ],
+  "preferiste": [
+   "b.preferir"
+  ],
+  "preferem": [
+   "b.preferir"
+  ],
+  "prefiras": [
+   "b.preferir"
+  ],
+  "preferisses": [
+   "b.preferir"
+  ],
+  "prefira": [
+   "b.preferir"
+  ],
+  "procurassem": [
+   "b.procurar"
+  ],
+  "procuras": [
+   "b.procurar"
+  ],
+  "procurada": [
+   "b.procurar"
+  ],
+  "procuremos": [
+   "b.procurar"
+  ],
+  "procurávamos": [
+   "b.procurar"
+  ],
+  "procuradas": [
+   "b.procurar"
+  ],
+  "procurariam": [
+   "b.procurar"
+  ],
+  "procurasse": [
+   "b.procurar"
+  ],
+  "procurados": [
+   "b.procurar"
+  ],
+  "procurarão": [
+   "b.procurar"
+  ],
+  "procurámos": [
+   "b.procurar"
+  ],
+  "procuraria": [
+   "b.procurar"
+  ],
+  "procurarmos": [
+   "b.procurar"
+  ],
+  "procurei": [
+   "b.procurar"
+  ],
+  "procurares": [
+   "b.procurar"
+  ],
+  "procurar": [
+   "b.procurar"
+  ],
+  "procurarás": [
+   "b.procurar"
+  ],
+  "procurou": [
+   "b.procurar"
+  ],
+  "procuro": [
+   "b.procurar"
+  ],
+  "procurasses": [
+   "b.procurar"
+  ],
+  "procurarias": [
+   "b.procurar"
+  ],
+  "procuram": [
+   "b.procurar"
+  ],
+  "procuraste": [
+   "b.procurar"
+  ],
+  "procuramos": [
+   "b.procurar"
+  ],
+  "procuravam": [
+   "b.procurar"
+  ],
+  "procuraram": [
+   "b.procurar"
+  ],
+  "procurem": [
+   "b.procurar"
+  ],
+  "procurado": [
+   "b.procurar"
+  ],
+  "procuraremos": [
+   "b.procurar"
+  ],
+  "procuravas": [
+   "b.procurar"
+  ],
+  "procurarem": [
+   "b.procurar"
+  ],
+  "procurava": [
+   "b.procurar"
+  ],
+  "procure": [
+   "b.procurar"
+  ],
+  "procura": [
+   "b.procurar"
+  ],
+  "procurará": [
+   "b.procurar"
+  ],
+  "procurarei": [
+   "b.procurar"
+  ],
+  "procuraríamos": [
+   "b.procurar"
+  ],
+  "procures": [
+   "b.procurar"
+  ],
+  "procurássemos": [
+   "b.procurar"
+  ]
+ },
+ "multi": {
+  "não tenho a certeza": "e.naotenhoacerteza",
+  "pensava que": "e.pensavaque",
+  "acabei de": "e.acabeide",
+  "que é que queres dizer": "e.oquequeresdizer",
+  "bom dia": "b.bomdia",
+  "fim de semana": "e.fimdesemana",
+  "não tive tempo": "e.naotivetempo",
+  "não percebi": "e.naopercebi",
+  "boa tarde": "b.boatarde",
+  "se calhar": "e.secalhar",
+  "podes repetir": "e.podesrepetir",
+  "boa noite": "b.boanoite",
+  "está bem": "e.estabem",
+  "como é que se diz": "e.comosediz",
+  "que quer dizer": "e.oquequerdizer",
+  "pois é": "e.pois",
+  "se faz favor": "e.sefazfavor",
+  "muito prazer": "b.prazer",
+  "como correu": "e.comocorreu",
+  "faça favor": "e.fazfavor",
+  "até logo": "e.atelogo",
+  "acho que sim": "e.acheiquesim",
+  "casa de banho": "n.casadebanho",
+  "não faz mal": "e.naofazmal",
+  "ou seja": "e.ouseja",
+  "tanto faz": "e.tantofaz",
+  "quanto custa": "e.quantocusta",
+  "gostava de": "e.gostavade",
+  "que horas": "e.aquehoras",
+  "tenho saudades": "e.tenhosaudades",
+  "tens razão": "e.temrazao",
+  "estou farto": "e.estoufarto",
+  "estou a trabalhar": "e.estouatrabalhar",
+  "é preciso": "e.eprecis",
+  "estou à espera": "e.estouaespera",
+  "quer dizer": "e.querdizer",
+  "não vale a pena": "e.naovalepena",
+  "tenho fome": "e.tenhofome",
+  "estou com pressa": "e.estoucompressa",
+  "na minha opinião": "e.naminhaopiniao",
+  "tenho sono": "e.tenhosono",
+  "de vez em quando": "e.devezemquando",
+  "não faço ideia": "e.naofacoideia",
+  "parece-me que": "e.pareceme",
+  "às vezes": "m.asvezes",
+  "é uma seca": "e.seca",
+  "daqui a": "e.daquia",
+  "ao lado": "b.aolado"
+ },
+ "free": [
+  "a",
+  "agora",
+  "ainda",
+  "ali",
+  "amanhã",
+  "antes",
+  "ao",
+  "aos",
+  "aquela",
+  "aquele",
+  "aqui",
+  "aquilo",
+  "as",
+  "até",
+  "bem",
+  "cada",
+  "catorze",
+  "cinquenta",
+  "com",
+  "comigo",
+  "como",
+  "connosco",
+  "contigo",
+  "cá",
+  "da",
+  "das",
+  "de",
+  "dela",
+  "delas",
+  "dele",
+  "deles",
+  "depois",
+  "dezanove",
+  "dezasseis",
+  "dezassete",
+  "dezoito",
+  "do",
+  "dos",
+  "duas",
+  "dum",
+  "duma",
+  "e",
+  "ela",
+  "elas",
+  "ele",
+  "eles",
+  "em",
+  "então",
+  "essa",
+  "essas",
+  "esse",
+  "esses",
+  "esta",
+  "estas",
+  "este",
+  "estes",
+  "eu",
+  "havia",
+  "hoje",
+  "há",
+  "isso",
+  "isto",
+  "já",
+  "la",
+  "las",
+  "lhe",
+  "lhes",
+  "lo",
+  "los",
+  "lá",
+  "mais",
+  "mal",
+  "mas",
+  "me",
+  "meia",
+  "menos",
+  "meu",
+  "meus",
+  "mim",
+  "minha",
+  "minhas",
+  "muita",
+  "muitas",
+  "muito",
+  "muitos",
+  "na",
+  "nada",
+  "nas",
+  "no",
+  "no-la",
+  "nos",
+  "nossa",
+  "nossas",
+  "nosso",
+  "nossos",
+  "novecentos",
+  "num",
+  "numa",
+  "nunca",
+  "não",
+  "nós",
+  "o",
+  "onde",
+  "ontem",
+  "onze",
+  "os",
+  "ou",
+  "outra",
+  "outras",
+  "outro",
+  "outros",
+  "para",
+  "pela",
+  "pelas",
+  "pelo",
+  "pelos",
+  "por",
+  "porque",
+  "qual",
+  "quando",
+  "quarenta",
+  "que",
+  "quem",
+  "se",
+  "sempre",
+  "seu",
+  "seus",
+  "si",
+  "sim",
+  "sua",
+  "suas",
+  "só",
+  "também",
+  "tanta",
+  "tantas",
+  "tanto",
+  "tantos",
+  "te",
+  "teu",
+  "teus",
+  "ti",
+  "toda",
+  "todas",
+  "todo",
+  "todos",
+  "treze",
+  "tu",
+  "tua",
+  "tuas",
+  "tudo",
+  "tão",
+  "um",
+  "uma",
+  "umas",
+  "uns",
+  "você",
+  "vocês",
+  "vos",
+  "vossa",
+  "vossas",
+  "vosso",
+  "vós",
+  "zero",
+  "à",
+  "às",
+  "é"
+ ],
+ "transparent": [
+  "aeroporto",
+  "café",
+  "centro",
+  "chocolate",
+  "cinema",
+  "comercial",
+  "elevador",
+  "enorme",
+  "euro",
+  "euros",
+  "família",
+  "filme",
+  "finalmente",
+  "fotografias",
+  "francês",
+  "futebol",
+  "horrível",
+  "inglês",
+  "internet",
+  "lista",
+  "matemática",
+  "metro",
+  "minuto",
+  "minutos",
+  "música",
+  "nervosa",
+  "omelete",
+  "paciência",
+  "parque",
+  "perfeito",
+  "pizza",
+  "pizzas",
+  "português",
+  "professora",
+  "restaurante",
+  "supermercado",
+  "surpresa",
+  "telefone",
+  "tomates",
+  "turista"
+ ],
+ "alias": {
+  "boa": "a.bom",
+  "boas": "a.bom",
+  "bons": "a.bom",
+  "meses": "b.mes",
+  "custa": "e.quantocusta",
+  "custam": "e.quantocusta",
+  "quanto": "e.quantocusta",
+  "lado": "b.aolado",
+  "saudades": "e.tenhosaudades",
+  "obrigada": "e.obrigado",
+  "correu": "e.comocorreu",
+  "corre": "e.comocorreu",
+  "desculpe": "b.desculpe"
+ }
+}

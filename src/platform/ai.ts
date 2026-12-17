@@ -5,6 +5,7 @@ import { verbData } from '../core/verbs'
 import { slipTenses } from '../core/verbSlips'
 import { cleanMnemo, MNEMO_PROMPT, mnemoRequest } from '../core/mnemonic'
 import type { Item } from '../core/types'
+import { STORY_GEN_PROMPT } from '../core/storyGen'
 import { FICHE_PROMPT, ficheRequest, parseFicheJSON, type Fiche } from '../core/fiche'
 import { parsePhraseSource, parsePhraseVerdict, PHRASE_JUDGE_PROMPT, PHRASE_MAKER_PROMPT, phraseJudgeRequest, phraseMakerRequest, type PhraseSource, type PhraseVerdict } from '../core/phrase'
 
@@ -311,6 +312,13 @@ export async function makePhrase(item: Item, avoid: string[], ms = 7000): Promis
     .then((raw) => parsePhraseSource(raw, item))
     .catch(() => null)
   return Promise.race([ask, timeout])
+}
+
+/** Brouillon d'histoire (JSON brut) écrit par Sardi avec les mots donnés. Lève une erreur sans clé ni réseau. */
+export async function askStoryDraft(request: string): Promise<string> {
+  const key = getAiKey()
+  if (!key) throw new Error('Ajoute ta clé Gemini (Réglages) pour que Sardi écrive des histoires.')
+  return generate(key, STORY_GEN_PROMPT, [{ role: 'user', parts: [{ text: request }] }], { temperature: 0.9, maxOutputTokens: 1200, responseMimeType: 'application/json' }, () => undefined)
 }
 
 /** Astuce mnémotechnique pour un mot difficile. Lève une erreur sans clé ni réseau. */

@@ -3166,3 +3166,15 @@ code {
 .dictee-fix .d-ok { color: var(--mint-ink); }
 .dictee-fix .d-ko { color: var(--coral-deep); text-decoration: underline wavy; }
 .ear-sentence[hidden] { display: none; }
+
+/* Écoute dehors */
+.outside-link { margin-top: 8px; }
+.outside-pod { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.outside-pod .small { display: block; }
+.outside-level { font-weight: 800; font-size: 13px; padding: 4px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); white-space: nowrap; }
+.outside-text { width: 100%; min-height: 120px; resize: vertical; font-size: 16px; }
+.outside-res { margin-top: 14px; }
+.outside-pct { font-size: 40px; font-weight: 800; color: var(--blue-deep); }
+.outside-res h3 { margin: 14px 0 6px; }
+.story-write { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.story-write-err { color: var(--coral-deep); margin: 0; }

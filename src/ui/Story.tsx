@@ -1,9 +1,10 @@
 // Histoire du jour de Sardi : un petit texte fait de mots déjà appris, lu à voix haute,
 // chaque mot touchable pour sa traduction, la version française en gardant « FR » appuyé.
 import { useEffect, useRef, useState } from 'react'
-import { coverage, wordState, type Story } from '../core/stories'
+import { coverage, pickStory, wordState, type Story } from '../core/stories'
 import { getCards } from '../data/repo'
-import { knownFn, loadStories, markStoryRead, readStories, todayStory } from '../data/stories'
+import { genStories, knownFn, loadStories, markStoryRead, readStories, todayStory, writeStory } from '../data/stories'
+import { getAiKey } from '../platform/ai'
 import { glossOf } from '../core/gloss'
 import { findVerbs, verbGloss } from '../core/verbs'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
@@ -20,9 +21,19 @@ import { Drawn } from './Drawn'
 import { IconBack, IconSnail } from './icons'
 
 /** Carte de l'accueil : l'histoire du jour, si une histoire est assez facile pour les mots appris. */
-export function StoryCard({ onOpen }: { onOpen: (s: Story) => void }) {
+/** Mots appris à partir desquels Sardi peut écrire une histoire (autant que pour la 1re histoire du livre). */
+const GEN_MIN_KNOWN = 150
+
+/** Les histoires écrites par Sardi ont un id « g… » (data/stories.ts). */
+export const isGenerated = (s: Story) => s.id.startsWith('g')
+
+/** Carte de l'accueil : l'histoire du jour, si une histoire est assez facile pour les mots appris. */
+export function StoryCard({ onOpen, onOutside }: { onOpen: (s: Story) => void; onOutside?: () => void }) {
   const { catalog } = useApp()
   const [state, setState] = useState<{ story: Story; pct: number; read: boolean } | null>(null)
+  // Toutes les histoires faciles sont lues : Sardi peut en écrire une nouvelle (avec une clé IA).
+  const [canWrite, setCanWrite] = useState(false)
+  const [writing, setWriting] = useState<'idle' | 'busy' | string>('idle')
   useEffect(() => {
     let alive = true
     void (async () => {
@@ -30,7 +41,11 @@ export function StoryCard({ onOpen }: { onOpen: (s: Story) => void }) {
         const [stories, cards, read] = await Promise.all([loadStories(), getCards(), readStories()])
         const known = knownFn(cards, catalog)
         const story = await todayStory(stories, known)
-        if (alive && story) setState({ story, pct: Math.round(coverage(story, known).ratio * 100), read: read.has(story.id) })
+        if (!alive) return
+        if (story) setState({ story, pct: Math.round(coverage(story, known).ratio * 100), read: read.has(story.id) })
+        const nKnown = [...cards.keys()].filter(known).length
+        const left = pickStory([...stories, ...(await genStories())], known, read)
+        if (alive) setCanWrite(!!getAiKey() && nKnown >= GEN_MIN_KNOWN && (!story || read.has(story.id)) && !left)
       } catch {
         /* pas d'histoire (fichier absent hors ligne) : la carte ne s'affiche pas */
       }
@@ -39,20 +54,48 @@ export function StoryCard({ onOpen }: { onOpen: (s: Story) => void }) {
       alive = false
     }
   }, [catalog])
-  if (!state) return null
+  const write = async () => {
+    setWriting('busy')
+    try {
+      const s = await writeStory(catalog)
+      setWriting('idle')
+      onOpen(s)
+    } catch (e) {
+      setWriting(e instanceof Error && e.message.startsWith('Sardi') ? e.message : 'Sardi n’arrive pas à écrire pour l’instant. Vérifie ta connexion et réessaie.')
+    }
+  }
+  if (!state && !canWrite) return null
   return (
     <>
       <h2>Histoire du jour</h2>
-      <button className={`story-card${state.read ? ' read' : ''}`} onClick={() => onOpen(state.story)}>
-        <span className="story-card-sardi" aria-hidden>
-          <Sardi size={52} bubbles={false} />
-        </span>
-        <span style={{ flex: 1 }}>
-          <b lang="pt-PT">{state.story.title}</b>
-          <span className="small">{state.read ? 'Lue · à relire quand tu veux' : `${state.pct} % de mots que tu connais`}</span>
-        </span>
-        {state.read ? <Drawn name="ok" size={28} /> : <Drawn name="book" size={30} />}
-      </button>
+      {state && (
+        <button className={`story-card${state.read ? ' read' : ''}`} onClick={() => onOpen(state.story)}>
+          <span className="story-card-sardi" aria-hidden>
+            <Sardi size={52} bubbles={false} />
+          </span>
+          <span style={{ flex: 1 }}>
+            <b lang="pt-PT">{state.story.title}</b>
+            <span className="small">
+              {state.read ? 'Lue · à relire quand tu veux' : `${state.pct} % de mots que tu connais`}
+              {isGenerated(state.story) && ' · écrite par Sardi'}
+            </span>
+          </span>
+          {state.read ? <Drawn name="ok" size={28} /> : <Drawn name="book" size={30} />}
+        </button>
+      )}
+      {canWrite && (
+        <div className="story-write">
+          <button className="btn small" onClick={() => void write()} disabled={writing === 'busy'}>
+            {writing === 'busy' ? 'Sardi écrit ton histoire…' : 'Une nouvelle histoire de Sardi'}
+          </button>
+          {writing !== 'idle' && writing !== 'busy' && <p className="small story-write-err">{writing}</p>}
+        </div>
+      )}
+      {onOutside && (
+        <button className="btn ghost small outside-link" onClick={onOutside}>
+          Écouter des podcasts
+        </button>
+      )}
     </>
   )
 }
