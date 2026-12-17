@@ -81,7 +81,7 @@ export function Ear({ qs, onDone }: { qs: EarQ[]; onDone: (s: FlashScore) => voi
       <div className="ex-title">{noAudio ? 'Quel mot se dit comme ça ?' : 'Quel mot entends-tu ?'}</div>
       {picked ? (
         <div className="ear-reveal" role="status">
-          <div className="ear-sentence">
+          <div className="ear-sentence" hidden={q.pair}>
             <Marked text={q.text} word={q.word} />
             {!noAudio && (
               <span className="row" style={{ gap: 8 }}>

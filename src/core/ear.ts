@@ -24,11 +24,42 @@ export interface EarQ {
   heard: string
   /** Règle en une ligne. */
   rule: string
-  /** Trois mots écrits, dont le bon, dans le désordre. */
+  /** Trois mots écrits, dont le bon, dans le désordre (deux pour une paire d'accent). */
   choices: string[]
+  /** Paire d'accent (fábrica / fabrica) : on entend un mot seul. */
+  pair?: boolean
 }
 
 export const EAR_WORDS: EarWord[] = data.words
+
+/** Paire d'accent : deux mots qui ne diffèrent que par la syllabe forte (ou une voyelle ouverte/fermée). */
+export interface EarPairWord {
+  pt: string
+  heard: string
+  fr: string
+}
+export const EAR_PAIRS: [EarPairWord, EarPairWord][] = data.pairs as [EarPairWord, EarPairWord][]
+
+/**
+ * Question « paire d'accent » : on entend un des deux mots, on choisit lequel est écrit. La
+ * réponse montre la syllabe forte des deux et leur sens.
+ */
+export function pairQuestion(rng: Rng, avoid: Set<string> = new Set()): EarQ {
+  const ok = EAR_PAIRS.filter(([a, b]) => !avoid.has(a.pt) && !avoid.has(b.pt))
+  const list = ok.length ? ok : EAR_PAIRS
+  const pair = list[Math.floor(rng() * list.length)]
+  const k = rng() < 0.5 ? 0 : 1
+  const [a, b] = [pair[k], pair[1 - k]]
+  return {
+    text: a.pt,
+    word: a.pt,
+    answer: a.pt,
+    heard: a.heard,
+    rule: `${a.pt} = ${a.fr} · ${b.pt} « ${b.heard} » = ${b.fr}`,
+    choices: shuffle([a.pt, b.pt], rng),
+    pair: true,
+  }
+}
 export const EAR_RULES: Record<string, string> = data.rules
 
 /** Questions d'une Oreille portugaise dans une leçon. */
@@ -101,5 +132,8 @@ export function earQuestions(items: Item[], cards: Map<string, CardRecord>, n: n
       })
     }
   }
-  return out.length >= n ? out : []
+  if (out.length < n) return []
+  // La dernière question est une paire d'accent (l'oreille rate souvent la syllabe forte).
+  const kept = out.slice(0, n - 1)
+  return [...kept, pairQuestion(rng, new Set(kept.flatMap((q) => q.choices)))]
 }
