@@ -150,7 +150,25 @@ check_traps(verbs)
 dump('verbes.json', {'units': UNITS, 'traps': TRAPS, 'tenses': TENSES, 'persons': PERSONS, 'bridges': BRIDGES, 'families': FAMILY_INFO,
                      'practice': PRACTICE_TENSES, 'sayPronouns': SAY_PRONOUNS,
                      'levels': LEVELS, 'structures': STRUCTURES, 'verbs': verbs})
-dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json'})
+# Histoires du jour de Sardi : chaque mot relié au mot du catalogue qu'il utilise.
+from histoires_build import build as build_stories
+stories, story_texts, story_missing, _ = build_stories(items + forms, verbs, gloss)
+assert not story_missing, 'Mots nouveaux des histoires sans traduction (ajouter dans glossaire.txt) : ' + ', '.join(sorted({t for _, t in story_missing}))
+dump('histoires.json', {'stories': stories})
+dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogues': ['dialogues.json'], 'paradigms': 'paradigmes.json', 'glossary': 'glossaire.json', 'verbs': 'verbes.json', 'stories': 'histoires.json'})
+
+# Oreille portugaise : ce qu'on entend vraiment (voyelles avalées, « ch »…). Données embarquées
+# dans l'app (src/data/oreille.json) ; chaque mot doit apparaître dans une phrase d'exemple.
+import re as _re
+from oreille import EAR, RULES
+_sents = [it['ex']['pt'] for it in items + forms]
+for w, heard, rule in EAR:
+    assert rule in RULES, (w, rule)
+    pat = _re.compile(r'(?<![\wÀ-ÿ-])' + _re.escape(w) + r'(?![\wÀ-ÿ-])', _re.I)
+    assert any(pat.search(x) for x in _sents), f'Oreille : « {w} » ne figure dans aucune phrase d’exemple'
+assert len({w for w, _, _ in EAR}) == len(EAR), 'Oreille : mot en double'
+with open(os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'oreille.json'), 'w', encoding='utf-8') as f:
+    json.dump({'rules': RULES, 'words': [{'pt': w, 'heard': h, 'rule': r} for w, h, r in EAR]}, f, ensure_ascii=False, indent=1)
 
 # Liste de tous les textes à vocaliser (pour la génération audio).
 texts = set()
@@ -169,6 +187,8 @@ for v in verbs.values():
             texts.add(f'{SAY_PRONOUNS[p]} {form}')
 texts.update(phrase_texts)
 texts.update(unit_texts)
+texts.update(story_texts)
+texts.update(w for w, _, _ in EAR)
 with open(os.path.join(os.path.dirname(__file__), 'tts_texts.json'), 'w', encoding='utf-8') as f:
     json.dump(sorted(texts), f, ensure_ascii=False, indent=0)
-print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(texts)} textes audio')
+print(f'{len(verbs)} verbes ({checked} formes vérifiées avec UniMorph), {len(items)} mots/expressions, {len(forms)} formes, {len(dialogues)} conversations, {len(stories)} histoires, {len(texts)} textes audio')

@@ -72,7 +72,8 @@ jobs:
         run: |
           npx vite build --outDir dist-ios
           node scripts/web-manifest.mjs dist-ios
-          rsync -a --exclude '/audio/**.mp3' dist-ios/ dist/ios-web/
+          cp -R dist-ios dist/ios-web
+          find dist/ios-web/audio -name '*.mp3' -delete
           cat dist/ios-web/fala-version.json
           du -sh dist/ios-web
 
