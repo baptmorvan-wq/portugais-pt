@@ -18,6 +18,8 @@ on:
       - 'src/platform/native.ts'
       - 'src/platform/widget.ts'
       - 'src/data/autoBackup.ts'
+      - 'src/platform/update.ts'
+      - 'scripts/web-manifest.mjs'
       - '.github/workflows/iphone.yml'
 
 permissions:
@@ -70,7 +72,10 @@ jobs:
           du -sh public/audio
 
       - name: Construire l'app web (chemins relatifs)
-        run: npm run build
+        run: |
+          npm run build
+          # Fiche de la version embarquée : l'app s'en sert pour se mettre à jour sans réinstaller.
+          node scripts/web-manifest.mjs dist
 
       - name: Copier dans le projet iPhone
         run: npx cap sync ios
@@ -119,6 +124,8 @@ jobs:
           test -f $APP/public/index.html
           grep -q 'src="./assets/' $APP/public/index.html
           test -f $APP/capacitor.config.json
+          test -f $APP/public/fala-build.json
+          head -c 120 $APP/public/fala-build.json; echo
           N=$(find $APP/public/audio -name '*.mp3' | wc -l)
           echo "$N voix embarquées"
           test "$N" -gt 5000

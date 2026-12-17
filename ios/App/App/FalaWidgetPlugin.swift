@@ -37,11 +37,14 @@ public class FalaWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         let raw = call.getArray("words") ?? []
         let words: [FalaShared.Word] = raw.compactMap { v in
             guard let o = v as? JSObject, let id = o["id"] as? String, let fr = o["fr"] as? String, let pt = o["pt"] as? String else { return nil }
-            return FalaShared.Word(id: id, fr: fr, pt: pt, tip: o["tip"] as? String)
+            return FalaShared.Word(id: id, fr: fr, pt: pt, tip: o["tip"] as? String, wrong: (o["wrong"] as? JSArray)?.compactMap { $0 as? String })
         }
         let changed = FalaShared.loadWords() != words
         let ok = changed ? FalaShared.saveWords(words) : FalaShared.defaults != nil
-        if changed { WidgetCenter.shared.reloadTimelines(ofKind: FalaShared.widgetKind) }
+        if changed {
+            WidgetCenter.shared.reloadTimelines(ofKind: FalaShared.widgetKind)
+            WidgetCenter.shared.reloadTimelines(ofKind: FalaShared.quizKind)
+        }
         call.resolve(["ok": ok, "changed": changed])
     }
 

@@ -10,6 +10,7 @@ import { recorderSupported } from '../platform/recorder'
 import { PAIR_SOUNDS, SUCCESS_SOUNDS, preloadAllSounds, sfx, soundDiagnostics, vibrationSupported } from '../platform/feedback'
 import { useApp } from './context'
 import { isNativeApp } from '../platform/native'
+import { AppUpdateSetting } from './AppUpdate'
 import { clearOfflineAudio, downloadOffline, offlineStatus, offlineSupported, offlineWanted, subscribeOffline, type OfflineStatus, type Progress } from '../platform/offline'
 import { useOnline } from './useOnline'
 import { Drawn } from './Drawn'
@@ -436,6 +437,8 @@ export function SettingsScreen() {
           </div>
         </>
       )}
+
+      <AppUpdateSetting />
 
       <h2>À propos</h2>
       <div className="card small muted stack">
