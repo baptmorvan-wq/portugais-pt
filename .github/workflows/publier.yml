@@ -66,6 +66,17 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
 
+      # Version de l'app iPhone (chemins relatifs) : l'app la télécharge pour se mettre à jour sans
+      # réinstaller (voir src/platform/update.ts). Les voix ne sont pas recopiées : l'app prend celles du site.
+      - name: Version web de l'app iPhone (mise à jour sans réinstaller)
+        run: |
+          npx vite build --outDir dist-ios
+          node scripts/web-manifest.mjs dist-ios
+          cp -R dist-ios dist/ios-web
+          find dist/ios-web/audio -name '*.mp3' -delete
+          cat dist/ios-web/fala-version.json
+          du -sh dist/ios-web
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

@@ -16,6 +16,7 @@ import { Drawn } from './Drawn'
 import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
+import { ReinstallCard } from './AppUpdate'
 import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
 import type { Story } from '../core/stories'
@@ -148,6 +149,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         </div>
       </div>
 
+      <ReinstallCard />
       {onStory && <StoryCard onOpen={onStory} />}
 
       {!backupHidden && backupDue(stats.learned) && (
