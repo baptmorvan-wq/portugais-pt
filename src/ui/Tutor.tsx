@@ -255,7 +255,7 @@ export function TutorSheet() {
       <div className="tutor-sheet" role="dialog" aria-label="Sardi, ta tutrice" onClick={(e) => e.stopPropagation()}>
         <div className="row spread">
           <div className="tutor-head">
-            <Sardi size={58} mood={busy || voice === 'stt' ? 'think' : 'idle'} />
+            <Sardi size={58} mood={busy && msgs[msgs.length - 1]?.role !== 'model' ? 'think' : voice === 'stt' ? 'think' : 'idle'} says={msgs[msgs.length - 1]?.role === 'model' ? msgs[msgs.length - 1].text : null} />
             <div>
               <b>Sardi</b>
               <small>Ta tutrice de portugais (IA)</small>

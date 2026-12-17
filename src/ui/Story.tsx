@@ -145,7 +145,7 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
         ) : (
           <>
             <div className="story-head">
-              <Sardi size={64} />
+              <Sardi size={64} talk={playing} />
               <div>
                 <h1 lang={held ? 'fr' : 'pt-PT'}>{held ? story.titleFr : story.title}</h1>
                 {cov && <div className="small muted">{Math.round(cov.ratio * 100)} % de mots connus</div>}
@@ -204,7 +204,7 @@ function StoryDone({ story, unknown, others, onOpen, onBack }: { story: Story; u
   return (
     <div className="story-done">
       <div className="story-head">
-        <Sardi size={72} />
+        <Sardi size={72} says="Muito bem!" />
         <div>
           <h1 lang="pt-PT">Muito bem!</h1>
           <div className="small muted">
