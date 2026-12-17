@@ -3,30 +3,34 @@ import SwiftUI
 import WidgetKit
 
 // Widget « Mots difficiles » de Fala (écran d'accueil et écran de verrouillage).
-// Le mot français s'affiche, le portugais reste caché : on le cherche dans sa tête, puis on
-// touche « Voir ». Un nouveau mot toutes les 2 heures, de 7 h à 23 h. Toucher le reste du
-// widget ouvre Fala sur une mini-révision qui commence par ce mot.
+// Deux mots français s'affichent, le portugais reste caché : on les cherche dans sa tête, puis on
+// touche « Voir ». Deux nouveaux mots toutes les 2 heures, de 7 h à 23 h. Toucher le reste du
+// widget ouvre Fala sur une mini-révision qui commence par le premier.
 
 // MARK: - Données
 
 struct WordEntry: TimelineEntry {
     let date: Date
-    let word: FalaShared.Word?
-    /// Identifie le créneau et le mot : « Voir » ne révèle que ce mot-là, à ce moment-là.
+    /// Les mots du créneau : 2 en général (1 si la liste n'en a qu'un).
+    let words: [FalaShared.Word]
+    /// Identifie le créneau et ses mots : « Voir » ne les révèle qu'à ce moment-là.
     let key: String
     let revealed: Bool
 }
 
 struct Provider: TimelineProvider {
-    static let sample = FalaShared.Word(id: "exemple", fr: "la tasse", pt: "a chávena", tip: nil)
+    static let samples = [
+        FalaShared.Word(id: "exemple1", fr: "la tasse", pt: "a chávena", tip: nil),
+        FalaShared.Word(id: "exemple2", fr: "la fenêtre", pt: "a janela", tip: nil),
+    ]
 
     func placeholder(in context: Context) -> WordEntry {
-        WordEntry(date: .now, word: Self.sample, key: "", revealed: false)
+        WordEntry(date: .now, words: Self.samples, key: "", revealed: false)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WordEntry) -> Void) {
         let e = Self.entry(at: .now)
-        completion(context.isPreview && e.word == nil ? placeholder(in: context) : e)
+        completion(context.isPreview && e.words.isEmpty ? placeholder(in: context) : e)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
@@ -39,23 +43,26 @@ struct Provider: TimelineProvider {
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 
+    /// Mots montrés ensemble à chaque créneau.
+    static let perSlot = 2
+
     static func entry(at date: Date) -> WordEntry {
-        let words = FalaShared.loadWords()
+        let all = FalaShared.loadWords()
         let s = FalaShared.slotStart(date)
-        guard !words.isEmpty else { return WordEntry(date: date, word: nil, key: "", revealed: false) }
-        let n = words.count
-        let index = ((s.day * FalaShared.slotsPerDay + s.slot) % n + n) % n
-        let word = words[index]
-        let key = "\(s.day)-\(s.slot)-\(word.id)"
+        guard !all.isEmpty else { return WordEntry(date: date, words: [], key: "", revealed: false) }
+        let n = all.count
+        let base = ((s.day * FalaShared.slotsPerDay + s.slot) * perSlot % n + n) % n
+        let words = (0..<min(perSlot, n)).map { all[(base + $0) % n] }
+        let key = "\(s.day)-\(s.slot)-" + words.map(\.id).joined(separator: "+")
         let revealed = FalaShared.defaults?.string(forKey: FalaShared.revealedKey) == key
-        return WordEntry(date: date, word: word, key: key, revealed: revealed)
+        return WordEntry(date: date, words: words, key: key, revealed: revealed)
     }
 }
 
 // MARK: - Bouton « Voir »
 
 struct RevealWordIntent: AppIntent {
-    static var title: LocalizedStringResource = "Voir le mot portugais"
+    static var title: LocalizedStringResource = "Voir les mots portugais"
     static var isDiscoverable = false
 
     @Parameter(title: "Mot")
@@ -115,39 +122,61 @@ struct VoirButton: View {
 /// Emplacement du mot caché : un trait pointillé, comme une case à remplir.
 struct HiddenSlot: View {
     var width: CGFloat = 86
+    var height: CGFloat = 26
     var body: some View {
-        RoundedRectangle(cornerRadius: 8)
+        RoundedRectangle(cornerRadius: 7)
             .strokeBorder(Color.falaLine, style: StrokeStyle(lineWidth: 2, dash: [5, 4]))
-            .frame(width: width, height: 26)
+            .frame(width: width, height: height)
             .accessibilityLabel("Mot portugais caché")
+    }
+}
+
+/// Un mot : le français, puis le portugais une fois révélé (sinon une case pointillée).
+struct WordRow: View {
+    let word: FalaShared.Word
+    let revealed: Bool
+    var fr: CGFloat = 16
+    var pt: CGFloat = 18
+    var tip = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(word.fr)
+                .font(rounded(fr, .semibold))
+                .foregroundStyle(Color.falaInk)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            if revealed {
+                Text(word.pt)
+                    .font(rounded(pt, .bold))
+                    .foregroundStyle(Color.falaBlue)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                if tip, let t = word.tip, !t.isEmpty {
+                    Text(t)
+                        .font(rounded(11, .regular))
+                        .foregroundStyle(Color.falaInk2)
+                        .lineLimit(1)
+                }
+            } else {
+                HiddenSlot(width: 70, height: pt + 2)
+            }
+        }
     }
 }
 
 struct SmallView: View {
     let entry: WordEntry
     var body: some View {
-        if let w = entry.word {
-            VStack(alignment: .leading, spacing: 6) {
-                Image("Sardi").resizable().scaledToFit().frame(width: 56, height: 28)
-                Spacer(minLength: 0)
-                Text(w.fr)
-                    .font(rounded(19, .semibold))
-                    .foregroundStyle(Color.falaInk)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.6)
-                if entry.revealed {
-                    Text(w.pt)
-                        .font(rounded(21, .bold))
-                        .foregroundStyle(Color.falaBlue)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.6)
-                } else {
-                    VoirButton(key: entry.key, compact: true)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        } else {
+        if entry.words.isEmpty {
             EmptyStateView()
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(entry.words, id: \.id) { WordRow(word: $0, revealed: entry.revealed, fr: 15, pt: 17) }
+                Spacer(minLength: 0)
+                if !entry.revealed { VoirButton(key: entry.key, compact: true) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 }
@@ -155,40 +184,20 @@ struct SmallView: View {
 struct MediumView: View {
     let entry: WordEntry
     var body: some View {
-        if let w = entry.word {
+        if entry.words.isEmpty {
+            EmptyStateView()
+        } else {
             HStack(alignment: .center, spacing: 14) {
-                Image("Sardi").resizable().scaledToFit().frame(width: 84)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(w.fr)
-                        .font(rounded(21, .semibold))
-                        .foregroundStyle(Color.falaInk)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    if entry.revealed {
-                        Text(w.pt)
-                            .font(rounded(24, .bold))
-                            .foregroundStyle(Color.falaBlue)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
-                        if let tip = w.tip, !tip.isEmpty {
-                            Text(tip)
-                                .font(rounded(13, .regular))
-                                .foregroundStyle(Color.falaInk2)
-                                .lineLimit(3)
-                                .minimumScaleFactor(0.85)
-                        }
-                    } else {
-                        HStack(spacing: 10) {
-                            HiddenSlot()
-                            VoirButton(key: entry.key)
-                        }
-                    }
+                VStack(spacing: 10) {
+                    Image("Sardi").resizable().scaledToFit().frame(width: 72)
+                    if !entry.revealed { VoirButton(key: entry.key) }
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(entry.words, id: \.id) { WordRow(word: $0, revealed: entry.revealed, fr: 17, pt: 20, tip: true) }
                 }
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            EmptyStateView()
         }
     }
 }
@@ -210,32 +219,35 @@ struct EmptyStateView: View {
 struct RectangularView: View {
     let entry: WordEntry
     var body: some View {
-        if let w = entry.word {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(w.fr)
-                    .font(rounded(15, .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                if entry.revealed {
-                    Text(w.pt)
-                        .font(rounded(19, .bold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .widgetAccentable()
-                } else {
+        if entry.words.isEmpty {
+            Text("Ouvre Fala").font(rounded(15, .semibold))
+        } else {
+            VStack(alignment: .leading, spacing: 1) {
+                ForEach(entry.words, id: \.id) { w in
+                    if entry.revealed {
+                        (Text(w.fr + " → ").font(rounded(13, .medium)) + Text(w.pt).font(rounded(15, .bold)))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .widgetAccentable()
+                    } else {
+                        Text(w.fr + " → ?")
+                            .font(rounded(15, .semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                    }
+                }
+                if !entry.revealed {
                     Button(intent: RevealWordIntent(key: entry.key)) {
                         Text("Voir")
-                            .font(rounded(14, .bold))
+                            .font(rounded(13, .bold))
                             .padding(.horizontal, 12)
-                            .padding(.vertical, 3)
+                            .padding(.vertical, 2)
                             .background(Capsule().fill(.white.opacity(0.25)))
                     }
                     .buttonStyle(.plain)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-        } else {
-            Text("Ouvre Fala").font(rounded(15, .semibold))
         }
     }
 }
@@ -244,10 +256,12 @@ struct RectangularView: View {
 struct InlineView: View {
     let entry: WordEntry
     var body: some View {
-        if let w = entry.word {
-            Text("\(w.fr) → \(entry.revealed ? w.pt : "?")")
-        } else {
+        if entry.words.isEmpty {
             Text("Fala")
+        } else if entry.revealed {
+            Text(entry.words.map(\.pt).joined(separator: " · "))
+        } else {
+            Text(entry.words.map(\.fr).joined(separator: " · ") + " → ?")
         }
     }
 }
@@ -258,7 +272,7 @@ struct FalaWidgetView: View {
 
     var body: some View {
         content
-            .widgetURL(FalaShared.openURL(for: entry.word?.id))
+            .widgetURL(FalaShared.openURL(for: entry.words.first?.id))
             .containerBackground(for: .widget) {
                 switch family {
                 case .accessoryRectangular, .accessoryInline, .accessoryCircular: Color.clear
@@ -283,7 +297,7 @@ struct HardWordsWidget: Widget {
             FalaWidgetView(entry: entry)
         }
         .configurationDisplayName("Mots difficiles")
-        .description("Retrouve le mot portugais, puis touche Voir.")
+        .description("Retrouve les mots portugais, puis touche Voir.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -292,5 +306,6 @@ struct HardWordsWidget: Widget {
 struct FalaWidgetBundle: WidgetBundle {
     var body: some Widget {
         HardWordsWidget()
+        QuizWidget()
     }
 }

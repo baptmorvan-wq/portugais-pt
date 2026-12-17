@@ -11,6 +11,10 @@ enum FalaShared {
     static let wordsKey = "widgetWords"
     static let revealedKey = "widgetRevealed"
     static let widgetKind = "FalaMotsDifficiles"
+    static let quizKind = "FalaQuiz"
+    /// Widget Quiz : combien de mots déjà répondus (fait avancer d'un mot) et dernière réponse.
+    static let quizDoneKey = "quizDone"
+    static let quizLastKey = "quizLast"
     static let urlScheme = "fala"
 
     struct Word: Codable, Hashable {
@@ -19,6 +23,8 @@ enum FalaShared {
         let pt: String
         /// Astuce mnémotechnique de Sardi, si elle existe.
         let tip: String?
+        /// Mauvaises réponses pour le widget Quiz (autres mots portugais du même genre).
+        var wrong: [String]? = nil
     }
 
     static func groupCandidates() -> [String] {

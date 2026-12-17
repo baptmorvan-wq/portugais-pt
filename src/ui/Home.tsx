@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getStats, loadSession, type Stats } from '../data/repo'
 import { syncWidget } from '../platform/widget'
+import { syncNotifications } from '../platform/notify'
+import { LastChanceBanner, useLastChance } from './LastChance'
 import type { SessionState } from '../core/session'
 import { useApp } from './context'
 import { Lottie } from './Lottie'
@@ -14,6 +16,10 @@ import { Drawn } from './Drawn'
 import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
+import { ReinstallCard } from './AppUpdate'
+import { WeeklyHomeCard } from './Weekly'
+import { StoryCard } from './Story'
+import type { Story } from '../core/stories'
 
 interface Props {
   onLesson: () => void
@@ -23,9 +29,11 @@ interface Props {
   onShowHard: () => void
   onProgress: () => void
   onFiches?: () => void
+  onWeekly?: () => void
+  onStory?: (s: Story) => void
 }
 
-export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches }: Props) {
+export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory }: Props) {
   const ficheCount = useFicheCount()
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
@@ -36,10 +44,12 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   useEffect(() => {
     getStats(catalog).then((s) => {
       setStats(s)
-      void syncWidget(catalog, s.hard)
+      void syncWidget(catalog, s.hard).then(() => syncNotifications(catalog, s))
     })
     loadSession().then((s) => setSaved(s && s.items.some((i) => !i.done) ? s : null))
   }, [catalog])
+
+  const lastChance = useLastChance(!!stats && stats.lessonsToday > 0)
 
   useEffect(() => {
     if (stats)
@@ -85,6 +95,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         </div>
       )}
       <QueueHomeCard />
+      {lastChance !== null && <LastChanceBanner left={lastChance} streak={stats.streak} onLesson={saved ? () => onResume(saved) : onLesson} />}
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
@@ -118,6 +129,8 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         )}
       </section>
 
+      {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
+
       <div className="stats">
         <div className="stat mint">
           <i aria-hidden />
@@ -135,6 +148,9 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
           <span>à réviser</span>
         </div>
       </div>
+
+      <ReinstallCard />
+      {onStory && <StoryCard onOpen={onStory} />}
 
       {!backupHidden && backupDue(stats.learned) && (
         <div className="card backup-card row spread" style={{ gap: 10, flexWrap: 'wrap' }}>
@@ -203,6 +219,12 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         <button className="btn ghost block" style={{ marginTop: 12 }} onClick={onProgress}>
           Voir mes statistiques et mes erreurs
         </button>
+        {onWeekly && stats.learned > 0 && (
+          <button className="btn ghost block home-fiches" style={{ marginTop: 8 }} onClick={onWeekly}>
+            <Drawn name="chart" className="ic" />
+            Bilan de la semaine
+          </button>
+        )}
         {ficheCount > 0 && onFiches && (
           <button className="btn ghost block home-fiches" style={{ marginTop: 8 }} onClick={onFiches}>
             <Drawn name="fiche" className="ic" />

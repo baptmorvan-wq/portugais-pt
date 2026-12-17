@@ -17,10 +17,12 @@ import {
 } from '../core/srs'
 import { LESSON_HOT, TRIAGE_SIZE, type SessionState, type SItem } from '../core/session'
 import { BACKLOG, dailyGoal, type DailyGoal } from '../core/daily'
-import { analyse, type Difficulty } from '../core/difficult'
+import { analyse, fragileMaxGap, isFragile, type Difficulty } from '../core/difficult'
+import type { NotifPrefs } from '../core/notifications'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
+import { bilanMonday, bilanOffered, computeWeekly, weekKey, type Weekly } from '../core/weekly'
 import { consolidation, newWordsAfterConsolidation, type Consolidation } from '../core/consolidate'
 import { isTransparent, isTransparentId } from '../core/transparent'
 import { effectiveDue, HOT_HOURS, isHot, memoryDay, memoryState, type LoggedAttempt, type MemoryState } from '../core/memory'
@@ -132,8 +134,15 @@ export async function recordFinished(si: SItem, now = new Date()): Promise<CardR
     await db.reviews.add({ itemId: si.id, at: now, rating: grade, state: rec.fsrs.state })
     // Mot difficile : il revient dès le lendemain, quel que soit l'intervalle FSRS,
     // jusqu'à ce qu'il sorte de la liste des mots difficiles.
-    if (wasLearned && (await isHard(si.id))) {
+    const diff = wasLearned ? await difficultyOf(si.id) : undefined
+    if (diff?.hard) {
       const cap = tomorrowMorning(now)
+      if (new Date(next.fsrs.due).getTime() > cap.getTime()) next = { ...next, fsrs: { ...next.fsrs, due: cap } }
+    } else if (wasLearned && isFragile(diff, next.fsrs.lapses, now)) {
+      // Mot qui s'oublie souvent : pas de grand saut, l'écart au plus double (voir core/difficult.ts).
+      const prev = rec.fsrs.last_review ? new Date(rec.fsrs.last_review) : rec.lastSeen ? new Date(rec.lastSeen) : now
+      const cap = tomorrowMorning(now)
+      cap.setDate(cap.getDate() + fragileMaxGap((now.getTime() - prev.getTime()) / 86400000) - 1)
       if (new Date(next.fsrs.due).getTime() > cap.getTime()) next = { ...next, fsrs: { ...next.fsrs, due: cap } }
     }
     await db.cards.put(next)
@@ -190,9 +199,9 @@ export async function setEasy(id: string, easy: boolean, now = new Date()): Prom
 
 // ---------- Mots difficiles ----------
 
-async function isHard(id: string): Promise<boolean> {
+async function difficultyOf(id: string): Promise<Difficulty> {
   const logs = await db.logs.where('itemId').equals(id).toArray()
-  return analyse(logs).hard
+  return analyse(logs)
 }
 
 async function attemptsByItem(): Promise<Map<string, LoggedAttempt[]>> {
@@ -571,6 +580,8 @@ export interface Settings {
   newPerDay: number
   /** Mode jour (clair), nuit (sombre) ou automatique comme l'iPhone. Absent : on garde celui du téléphone. */
   theme?: 'auto' | 'light' | 'dark'
+  /** Notifications de l'app iPhone (rappels, mots difficiles, dernière chance). Absent : réglages par défaut. */
+  notif?: NotifPrefs
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -728,4 +739,42 @@ export async function saveMnemo(id: string, text: string): Promise<Mnemo> {
   const m: Mnemo = { text, seen: [...(prev?.seen ?? []), text].slice(-6) }
   await db.meta.put({ key: `mnemo:${id}`, value: m })
   return m
+}
+
+// ---------- Bilan de la semaine ----------
+
+/** Bilan d'une semaine (`back` = 0 : la plus récente, voir core/weekly.ts). */
+export async function getWeekly(catalog: Catalog, back = 0, now = new Date()): Promise<Weekly> {
+  const [{ cards, diff }, logs, days, settings] = await Promise.all([getProgress(), db.logs.toArray(), db.days.toArray(), getSettings()])
+  const dayMap = new Map(days.map((d) => [d.day, d]))
+  return computeWeekly({
+    logs,
+    cards,
+    byId: catalog.byId,
+    hard: new Set(hardIds(diff, cards, catalog)),
+    activeDay: (k) => {
+      const d = dayMap.get(k)
+      if (!d) return false
+      return k >= LESSON_STREAK_FROM ? (d.lessons ?? 0) > 0 : d.correct + d.wrong > 0
+    },
+    monday: bilanMonday(now, back),
+    newPerDay: settings.newPerDay,
+  })
+}
+
+const WEEKLY_SEEN = 'weekly:seen'
+
+/** Le bilan de la semaine attend sur l'accueil : du dimanche au mercredi, pas encore ouvert, semaine travaillée. */
+export async function weeklyWaiting(now = new Date()): Promise<boolean> {
+  if (!bilanOffered(now)) return false
+  const monday = bilanMonday(now)
+  const seen = (await db.meta.get(WEEKLY_SEEN))?.value
+  if (seen === weekKey(monday)) return false
+  const end = new Date(monday)
+  end.setDate(end.getDate() + 7)
+  return (await db.logs.where('at').between(monday, end).limit(1).count()) > 0
+}
+
+export async function markWeeklySeen(now = new Date()): Promise<void> {
+  await db.meta.put({ key: WEEKLY_SEEN, value: weekKey(bilanMonday(now)) })
 }
