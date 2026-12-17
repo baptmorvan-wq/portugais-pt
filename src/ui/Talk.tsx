@@ -27,7 +27,7 @@ export function TalkList({ onOpen }: { onOpen: (d: Dialogue) => void }) {
     getDialogueResults().then(setResults)
   }, [])
   return (
-    <div className="page">
+    <div className="page" data-tuto="parler">
       <h1>Conversations</h1>
       <p className="muted">
         Des situations de la vie au Portugal, de plus en plus difficiles. Écoute la réplique, puis choisis ou dis ta réponse.

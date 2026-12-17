@@ -137,7 +137,7 @@ export function IntroCard({ item, reminder, onNext }: { item: Item; reminder?: b
       </div>
       <div className={after.trim() || undefined} style={{ marginTop: 'auto', paddingTop: 16 }}>
         {!reminder && <div className="small muted say-hint">Répète-le à voix haute : le dire aide à le retenir.</div>}
-        <button className="btn block" data-nosfx onClick={onNext} ref={nextBtn}>
+        <button className="btn block" data-nosfx data-tuto={reminder ? undefined : 'je-l-ai-dit'} onClick={onNext} ref={nextBtn}>
           {reminder ? 'C’est noté' : 'Je l’ai dit'}
         </button>
       </div>

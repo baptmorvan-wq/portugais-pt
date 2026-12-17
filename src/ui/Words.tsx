@@ -72,7 +72,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
   }, [filter, hardCount])
 
   return (
-    <div className="page">
+    <div className="page" data-tuto="mots">
       <h1>Vocabulaire</h1>
       <input className="search" type="search" placeholder="Chercher en français ou en portugais" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Chercher un mot" />
       <div className="chips" style={{ marginTop: 10 }}>
@@ -147,7 +147,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                 <span className={`badge ${m === 'nouveau' ? 'soft' : 'mastery-' + m}`}>{m === 'nouveau' ? it.level : MASTERY_LABEL[m]}</span>
               </button>
               {isOpen && (
-                <div style={{ padding: '4px 4px 14px' }}>
+                <div style={{ padding: '4px 4px 14px' }} data-tuto="mot-ouvert">
                   <div className="row" style={{ gap: 8 }}>
                     <AudioButton text={it.pt} />
                     <AudioButton text={it.pt} slow />
