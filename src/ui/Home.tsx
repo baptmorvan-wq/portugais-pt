@@ -92,7 +92,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
 
       {!online && (
         <div className="notice info small" role="status" style={{ marginTop: 12 }}>
-          Hors ligne : tu peux réviser et apprendre normalement. Pose quand même tes questions à Sardi : elle y répondra quand tu auras du réseau.
+          Hors ligne : tout marche. Sardi répondra à tes questions quand le réseau revient.
         </div>
       )}
       {stats.learned === 0 && <RestoreCard />}

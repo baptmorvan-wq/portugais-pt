@@ -189,7 +189,7 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
                 ),
               )}
             </article>
-            {cov && cov.unknown.length > 0 && !held && <p className="small muted story-legend">Souligné en orange : pas encore appris. Touche un mot pour le traduire.</p>}
+            {cov && cov.unknown.length > 0 && !held && <p className="small muted story-legend">Touche un mot pour le traduire.</p>}
             <button className="btn block cta" style={{ marginTop: 16 }} onClick={() => void finish()} aria-label={`J’ai lu l’histoire : ${fullText.slice(0, 40)}…`}>
               J’ai lu l’histoire
             </button>
