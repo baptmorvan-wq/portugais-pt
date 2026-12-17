@@ -38,6 +38,12 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     await intro.click({ timeout: 2000 }).catch(() => undefined)
     return 'intro'
   }
+  // Sprint des mots (volet du jour) : on lance le chrono.
+  const go = page.getByRole('button', { name: 'C’est parti' })
+  if (await go.isVisible().catch(() => false)) {
+    await go.click({ timeout: 2000 }).catch(() => undefined)
+    return 'sprint'
+  }
   // Écoute éclair : on reste sur la phrase après la réponse, « Continuer » passe à la suivante.
   const flashCont = page.locator('.flash').getByRole('button', { name: 'Continuer' })
   if (await flashCont.isVisible().catch(() => false)) {
