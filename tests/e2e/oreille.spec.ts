@@ -97,7 +97,13 @@ for (const theme of ['light', 'dark'] as const)
       path: `test-results/oreille-sans-son-${theme}.png`,
     })
     for (let k = 0; k < 4; k++) {
+      if (k === 3) {
+        // Dernière question : une paire d'accent (deux mots écrits, la syllabe forte à trouver).
+        await expect(ear.locator('.ear-choices .choice')).toHaveCount(2)
+        await page.screenshot({ path: `test-results/oreille-paire-${theme}.png` })
+      }
       await ear.locator('[data-correct="true"]').click()
+      if (k === 3) await page.screenshot({ path: `test-results/oreille-paire-reponse-${theme}.png` })
       await ear.getByRole('button', { name: 'Continuer' }).click()
     }
     // Fini : la leçon reprend.

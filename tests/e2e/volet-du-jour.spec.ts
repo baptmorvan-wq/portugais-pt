@@ -96,3 +96,18 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(b).toHaveCount(0)
   })
 }
+
+test('écouter une histoire : le texte s’efface au fil des réussites', async ({ page }) => {
+  await page.goto('/')
+  await learnAll(page, 0)
+  await page.evaluate(() => localStorage.setItem('fala.listenOk', '6'))
+  const b = await reach(page, '.listen')
+  await b.getByRole('button', { name: /Afficher les mots-clés/ }).click()
+  await expect(b.locator('.listen-keys')).toContainText('…')
+  await page.screenshot({ path: 'test-results/volet-ecoute-mots-cles.png' })
+  await page.evaluate(() => localStorage.setItem('fala.listenOk', '15'))
+  await b.locator('[data-correct="true"]').click()
+  await b.getByRole('button', { name: 'Continuer' }).click()
+  // Le niveau d'aide est fixé pour tout le bloc : il change à la leçon suivante.
+  await expect(b.getByRole('button', { name: /Afficher les mots-clés/ })).toBeVisible()
+})

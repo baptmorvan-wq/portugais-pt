@@ -37,15 +37,18 @@ describe('oreille portugaise', () => {
     expect(earQuestions(cat.items, learned(3), EAR_IN_LESSON, mulberry32(1))).toEqual([])
   })
 
-  it('5 questions, 3 choix dont le bon, mots et phrases différents, distracteurs absents de la phrase', () => {
+  it('5 questions, 3 choix dont le bon (2 pour la paire d’accent), mots et phrases différents, distracteurs absents de la phrase', () => {
     for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
       const qs = earQuestions(cat.items, learned(120), EAR_IN_LESSON, mulberry32(seed))
       expect(qs).toHaveLength(EAR_IN_LESSON)
       expect(new Set(qs.map((q) => q.answer)).size).toBe(qs.length)
       expect(new Set(qs.map((q) => q.text)).size).toBe(qs.length)
+      // La dernière est une paire d'accent (deux choix, mot entendu seul).
+      expect(qs[qs.length - 1].pair).toBe(true)
       for (const q of qs) {
-        expect(q.choices).toHaveLength(3)
-        expect(new Set(q.choices).size).toBe(3)
+        const n = q.pair ? 2 : 3
+        expect(q.choices).toHaveLength(n)
+        expect(new Set(q.choices).size).toBe(n)
         expect(q.choices).toContain(q.answer)
         expect(locate(q.text, q.word)).toBeGreaterThanOrEqual(0)
         for (const c of q.choices) if (c !== q.answer) expect(findIn(q.text, c), `${c} dans ${q.text}`).toBeNull()

@@ -11,6 +11,27 @@ import { PtText } from './PtText'
 import type { FlashScore } from './Flash'
 import { useApp } from './context'
 
+/**
+ * Le texte s'efface au fil des réussites (Montero Perez et al. 2014 : texte complet, puis
+ * mots-clés, puis rien). Compteur des sens trouvés sans aide, toutes leçons confondues.
+ */
+const OK_KEY = 'fala.listenOk'
+export const KEYWORDS_FROM = 6
+export const AUDIO_ONLY_FROM = 15
+type Help = 'phrase' | 'mots' | 'aucune'
+function helpLevel(): Help {
+  const n = Number(localStorage.getItem(OK_KEY) ?? '0') || 0
+  return n >= AUDIO_ONLY_FROM ? 'aucune' : n >= KEYWORDS_FROM ? 'mots' : 'phrase'
+}
+/** Mots-clés : les mots d'au moins 4 lettres, les autres remplacés par « … ». */
+export function keywords(pt: string): string {
+  return pt
+    .split(/\s+/)
+    .map((w) => (w.replace(/[^\p{L}]/gu, '').length >= 4 ? w.replace(/[.,;:!?«»"]/g, '') : '…'))
+    .join(' ')
+    .replace(/(… )+…/g, '…')
+}
+
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 
 export function Listen({ qs, title, onDone }: { qs: ListenQ[]; title: string; onDone: (s: FlashScore) => void }) {
@@ -22,6 +43,7 @@ export function Listen({ qs, title, onDone }: { qs: ListenQ[]; title: string; on
   const [score, setScore] = useState<FlashScore>({ ok: 0, total: 0, helped: 0 })
   const [noAudio, setNoAudio] = useState(() => isPaused('audio') || !canSpeak())
   const ended = useRef(false)
+  const [help] = useState<Help>(helpLevel)
   const q = qs[k] as ListenQ | undefined
 
   useEffect(() => {
@@ -34,6 +56,7 @@ export function Listen({ qs, title, onDone }: { qs: ListenQ[]; title: string; on
     setPicked(fr)
     const ok = fr === q.fr
     setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1, helped: (s.helped ?? 0) + (ok && shown && !noAudio ? 1 : 0) }))
+    if (ok && !shown && !noAudio) localStorage.setItem(OK_KEY, String((Number(localStorage.getItem(OK_KEY) ?? '0') || 0) + 1))
     if (settings.sound) {
       if (ok) sfx.correct()
       else sfx.wrong()
@@ -80,12 +103,22 @@ export function Listen({ qs, title, onDone }: { qs: ListenQ[]; title: string; on
               <AudioButton text={q.pt} big />
               <AudioButton text={q.pt} slow />
             </div>
-            {picked || shown ? (
+            {picked ? (
               <PtText text={q.pt} className="vq-text" />
+            ) : shown ? (
+              help === 'mots' ? (
+                <div className="vq-text listen-keys" lang="pt-PT">
+                  {keywords(q.pt)}
+                </div>
+              ) : (
+                <PtText text={q.pt} className="vq-text" />
+              )
             ) : (
-              <button className="btn ghost small" onClick={() => setShown(true)}>
-                Afficher la phrase <span className="muted">(moitié des points)</span>
-              </button>
+              help !== 'aucune' && (
+                <button className="btn ghost small" onClick={() => setShown(true)}>
+                  {help === 'mots' ? 'Afficher les mots-clés' : 'Afficher la phrase'} <span className="muted">(moitié des points)</span>
+                </button>
+              )
             )}
           </>
         )}

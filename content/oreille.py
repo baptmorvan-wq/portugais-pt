@@ -106,3 +106,23 @@ EAR = [
     ('dois anos', 'doïzanouch', 'Z'),
     ('três anos', 'trêzanouch', 'Z'),
 ]
+
+
+# Paires d'accent (étape 2 du plan « Élargir Fala à toute la langue », 17/12) : deux mots qui ne
+# diffèrent que par la syllabe forte ou l'ouverture d'une voyelle. Les apprenants sont souvent
+# « sourds » à l'accent tonique, et c'est l'entraînement sur l'accent qui aide le plus (Tavares
+# 2024). Chaque entrée : (mot A, ce qu'on entend, sens), (mot B, ce qu'on entend, sens). La syllabe
+# forte est en majuscules.
+PAIRS = [
+    (('fábrica', 'FÁ·bri·ca', 'usine'), ('fabrica', 'fa·BRI·ca', 'il fabrique')),
+    (('público', 'POU·bli·cou', 'public'), ('publico', 'pou·BLI·cou', 'je publie')),
+    (('dúvida', 'DOU·vi·da', 'doute'), ('duvida', 'dou·VI·da', 'il doute')),
+    (('número', 'NOU·m’rou', 'numéro'), ('numero', 'nou·MÉ·rou', 'je numérote')),
+    (('sábia', 'SA·bia', 'savante'), ('sabia', 'sa·BI·a', 'je savais')),
+    (('secretária', 's’cr’·TA·ria', 'bureau, secrétaire'), ('secretaria', 's’cr’ta·RI·a', 'secrétariat')),
+    (('país', 'pa·ICH', 'pays'), ('pais', 'PAÏCH', 'parents')),
+    (('está', 'ch·TÁ', 'il est'), ('esta', 'ÈCH·ta', 'cette')),
+    (('avó', 'a·VÓ (o ouvert)', 'grand-mère'), ('avô', 'a·VÔ (o fermé)', 'grand-père')),
+    (('pôde', 'PÔ·d’ (o fermé)', 'il a pu'), ('pode', 'PÓ·d’ (o ouvert)', 'il peut')),
+    (('falámos', 'fa·LÁ·mouch (a ouvert)', 'nous avons parlé'), ('falamos', 'fa·LÂ·mouch (a fermé)', 'nous parlons')),
+]

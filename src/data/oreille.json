@@ -409,5 +409,139 @@
    "heard": "trêzanouch",
    "rule": "Z"
   }
+ ],
+ "pairs": [
+  [
+   {
+    "pt": "fábrica",
+    "heard": "FÁ·bri·ca",
+    "fr": "usine"
+   },
+   {
+    "pt": "fabrica",
+    "heard": "fa·BRI·ca",
+    "fr": "il fabrique"
+   }
+  ],
+  [
+   {
+    "pt": "público",
+    "heard": "POU·bli·cou",
+    "fr": "public"
+   },
+   {
+    "pt": "publico",
+    "heard": "pou·BLI·cou",
+    "fr": "je publie"
+   }
+  ],
+  [
+   {
+    "pt": "dúvida",
+    "heard": "DOU·vi·da",
+    "fr": "doute"
+   },
+   {
+    "pt": "duvida",
+    "heard": "dou·VI·da",
+    "fr": "il doute"
+   }
+  ],
+  [
+   {
+    "pt": "número",
+    "heard": "NOU·m’rou",
+    "fr": "numéro"
+   },
+   {
+    "pt": "numero",
+    "heard": "nou·MÉ·rou",
+    "fr": "je numérote"
+   }
+  ],
+  [
+   {
+    "pt": "sábia",
+    "heard": "SA·bia",
+    "fr": "savante"
+   },
+   {
+    "pt": "sabia",
+    "heard": "sa·BI·a",
+    "fr": "je savais"
+   }
+  ],
+  [
+   {
+    "pt": "secretária",
+    "heard": "s’cr’·TA·ria",
+    "fr": "bureau, secrétaire"
+   },
+   {
+    "pt": "secretaria",
+    "heard": "s’cr’ta·RI·a",
+    "fr": "secrétariat"
+   }
+  ],
+  [
+   {
+    "pt": "país",
+    "heard": "pa·ICH",
+    "fr": "pays"
+   },
+   {
+    "pt": "pais",
+    "heard": "PAÏCH",
+    "fr": "parents"
+   }
+  ],
+  [
+   {
+    "pt": "está",
+    "heard": "ch·TÁ",
+    "fr": "il est"
+   },
+   {
+    "pt": "esta",
+    "heard": "ÈCH·ta",
+    "fr": "cette"
+   }
+  ],
+  [
+   {
+    "pt": "avó",
+    "heard": "a·VÓ (o ouvert)",
+    "fr": "grand-mère"
+   },
+   {
+    "pt": "avô",
+    "heard": "a·VÔ (o fermé)",
+    "fr": "grand-père"
+   }
+  ],
+  [
+   {
+    "pt": "pôde",
+    "heard": "PÔ·d’ (o fermé)",
+    "fr": "il a pu"
+   },
+   {
+    "pt": "pode",
+    "heard": "PÓ·d’ (o ouvert)",
+    "fr": "il peut"
+   }
+  ],
+  [
+   {
+    "pt": "falámos",
+    "heard": "fa·LÁ·mouch (a ouvert)",
+    "fr": "nous avons parlé"
+   },
+   {
+    "pt": "falamos",
+    "heard": "fa·LÂ·mouch (a fermé)",
+    "fr": "nous parlons"
+   }
+  ]
  ]
 }
