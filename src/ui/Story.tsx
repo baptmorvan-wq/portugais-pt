@@ -6,7 +6,9 @@ import { getCards } from '../data/repo'
 import { knownFn, loadStories, markStoryRead, readStories, todayStory } from '../data/stories'
 import { glossOf } from '../core/gloss'
 import { findVerbs, verbGloss } from '../core/verbs'
-import { stop as stopAudio } from '../platform/tts'
+import { canSpeak, stop as stopAudio } from '../platform/tts'
+import { isPaused } from '../platform/pause'
+import { StoryCycle } from './StoryCycle'
 import { haptic, sfx } from '../platform/feedback'
 import { useApp } from './context'
 import { useSpeak } from './Audio'
@@ -55,6 +57,9 @@ export function StoryCard({ onOpen }: { onOpen: (s: Story) => void }) {
   )
 }
 
+/** Stabilité FSRS (jours) sous laquelle un mot appris est encore « en cours d'apprentissage ». */
+const LEARNING_STABILITY = 10
+
 /** Traduction d'un mot de l'histoire (glossaire, sinon verbe conjugué). */
 function tr(w: string): string {
   const g = glossOf(w)
@@ -67,6 +72,10 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
   const { catalog } = useApp()
   const say = useSpeak()
   const [known, setKnown] = useState<((id: string) => boolean) | null>(null)
+  // Mots en cours d'apprentissage (appris, mémoire encore fragile) : soulignés discrètement.
+  const [learning, setLearning] = useState<((id: string) => boolean) | null>(null)
+  // Histoire pas encore lue : on l'écoute d'abord (core/storyCycle.ts), puis le texte se révèle.
+  const [cycle, setCycle] = useState<Story[] | null>(null)
   const [cur, setCur] = useState<number | null>(null)
   const [playing, setPlaying] = useState(false)
   const [slow, setSlow] = useState(false)
@@ -76,8 +85,26 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
   const run = useRef(0)
 
   useEffect(() => {
-    getCards().then((c) => setKnown(() => knownFn(c, catalog)))
+    getCards().then((c) => {
+      setKnown(() => knownFn(c, catalog))
+      setLearning(() => (id: string) => {
+        const r = c.get(id)
+        return !!r?.learnedAt && !r.easy && (r.fsrs.stability ?? 0) < LEARNING_STABILITY
+      })
+    })
   }, [catalog])
+  useEffect(() => {
+    if (isPaused('audio') || !canSpeak()) return
+    let alive = true
+    void Promise.all([loadStories(), readStories()])
+      .then(([all, read]) => {
+        if (alive && !read.has(story.id)) setCycle(all)
+      })
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [story.id])
   useEffect(() => {
     window.scrollTo(0, 0)
     const r = run
@@ -140,7 +167,9 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
         />
       </div>
       <div className="stage" style={{ paddingBottom: 24 }}>
-        {done ? (
+        {cycle && !done ? (
+          <StoryCycle story={story} all={cycle} onDone={() => (setCycle(null), window.scrollTo(0, 0))} />
+        ) : done ? (
           <StoryDone story={story} unknown={cov?.unknown ?? []} others={others} onOpen={onOpen} onBack={onBack} />
         ) : (
           <>
@@ -182,7 +211,9 @@ export function StoryReader({ story, onBack, onOpen }: { story: Story; onBack: (
                       text={s.pt}
                       wordClass={(n) => {
                         const ref = s.w[n]?.[1]
-                        return ref !== undefined && known && wordState(ref, known) === 'unknown' ? 'new-word' : undefined
+                        if (ref === undefined || !known) return undefined
+                        if (wordState(ref, known) === 'unknown') return 'new-word'
+                        return Array.isArray(ref) && learning && ref.some(learning) ? 'learning-word' : undefined
                       }}
                     />{' '}
                   </span>

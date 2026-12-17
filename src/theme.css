@@ -3149,3 +3149,19 @@ code {
 .sprint-clock { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 @keyframes sprint-pop { from { transform: scale(0.9); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
 .no-anim .sprint-word { animation: none; }
+
+/* Histoires : écouter d'abord (core/storyCycle.ts) */
+.story-text .gw.learning-word { border-bottom: 2px solid var(--blue-soft); }
+.story-cycle { display: flex; flex-direction: column; gap: 12px; }
+.story-cycle .ex-title { margin-top: 4px; }
+.cycle-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
+.heard-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.heard-chip { font-size: 18px; }
+.heard-chip.on { background: var(--blue-soft); color: var(--blue-deep); }
+.heard-chip.right { background: var(--mint-soft); color: var(--mint-ink); }
+.heard-chip.wrong, .heard-chip.trap { text-decoration: line-through; opacity: 0.75; }
+.heard-chip.wrong { background: var(--coral-soft); color: var(--coral-deep); }
+.heard-chip.missed { outline: 2px dashed var(--blue); }
+.dictee-fix { font-size: 20px; font-weight: 700; line-height: 1.5; text-align: center; margin: 14px 0 0; }
+.dictee-fix .d-ok { color: var(--mint-ink); }
+.dictee-fix .d-ko { color: var(--coral-deep); text-decoration: underline wavy; }
