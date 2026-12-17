@@ -241,7 +241,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     }
     if (!verdict && usedForm) {
       // Sans Sardi : la forme du verbe est la bonne, mais le reste de la phrase n'a pas pu être vérifié.
-      setOwn({ said, fixed: '', note: 'La forme du verbe est la bonne (sans réseau, Sardi n’a pas vérifié le reste de la phrase).' })
+      setOwn({ said, fixed: '', note: 'La forme du verbe est la bonne.' })
       finish({ grade: capGrade(Rating.Hard), ok: true, ms, given: said, mode: 'micro' })
       return
     }
@@ -580,7 +580,7 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
                 </div>
               )}
               {own.note && <div className="small">{own.note}</div>}
-              {!result && <div className="small">Sans Sardi (pas de réseau ou pas de clé), je ne peux pas juger une réponse différente du modèle. Si elle répond bien à la question, compte-la juste.</div>}
+              {!result && <div className="small">Si ta réponse répond bien à la question, compte-la juste.</div>}
               <div className="small muted" style={{ marginTop: 6 }}>{(result?.ok || !result) && !own.same ? 'Autre réponse possible' : 'Réponse modèle'}</div>
             </div>
           )}

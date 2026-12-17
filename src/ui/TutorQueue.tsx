@@ -219,7 +219,7 @@ export function QueuePanel() {
         )}
         {msg && <div className={`small ${msg.err ? 'notice err' : 'muted'}`} style={{ marginTop: 8 }}>{msg.text}</div>}
         <div className="tutor-msgs">
-          {groups.length === 0 && <div className="small muted">Aucune question gardée. Sans réseau, pose tes questions à Sardi : elles arrivent ici.</div>}
+          {groups.length === 0 && <div className="small muted">Aucune question gardée.</div>}
           {groups.map((g) => {
             const done = g.every((q) => q.status === 'answered')
             return (

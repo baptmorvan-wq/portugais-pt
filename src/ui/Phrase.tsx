@@ -381,7 +381,7 @@ function SelfCheck({ given, src, onJudge }: { given: string; src: PhraseSource; 
         <PtText text={src.pt} style={{ fontWeight: 700 }} />
       </div>
       <div className="small muted" style={{ marginTop: 8 }}>
-        Sardi n’est pas joignable. D’autres phrases peuvent être justes : l’important est le mot révisé.
+        D’autres phrases peuvent être justes.
       </div>
       <div className="row" style={{ gap: 8, marginTop: 14 }}>
         <button className="btn mint grow" onClick={() => onJudge(true)}>

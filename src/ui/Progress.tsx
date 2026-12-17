@@ -4,7 +4,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { getAnalytics } from '../data/repo'
 import type { Analytics, Rate } from '../core/analytics'
-import { LONG_RULE, MASTER_RULE } from '../core/memory'
 import { useApp } from './context'
 import { Drawn } from './Drawn'
 
@@ -102,7 +101,7 @@ export function ProgressScreen({ onBack, onHard }: { onBack: () => void; onHard:
             <Drawn name="chart" size={56} />
           </div>
           <b>Pas encore de chiffres</b>
-          <p className="small muted">Fais une première séance : chaque réponse alimente tes statistiques (mémoire, erreurs, vitesse).</p>
+          <p className="small muted">Fais une première leçon pour voir tes chiffres.</p>
         </div>
       ) : tab === 'resume' ? (
         <Resume a={a} />
@@ -297,11 +296,6 @@ function Memoire({ a }: { a: Analytics }) {
         <p className="small muted" style={{ marginBottom: 0 }}>
           Encore {plural(a.levels.aDecouvrir, 'mot')} à découvrir.
         </p>
-        <details className="pg-details">
-          <summary className="small">Comment un mot change de niveau ?</summary>
-          <p className="small">{LONG_RULE}</p>
-          <p className="small">{MASTER_RULE}</p>
-        </details>
       </div>
 
       <div className="pg-kpis" style={{ marginTop: 14 }}>
@@ -431,7 +425,7 @@ function Speed({ data }: { data: Analytics['speed'] }) {
         </text>
       </svg>
       <p className="small muted" style={{ margin: '4px 0 0' }}>
-        Temps médian d’une bonne réponse, semaine par semaine (8 semaines). Plus il baisse, plus les mots deviennent automatiques.
+        Temps médian d’une bonne réponse, semaine par semaine (8 semaines).
       </p>
     </>
   )
@@ -444,7 +438,7 @@ function Erreurs({ a, onHard }: { a: Analytics; onHard: () => void }) {
   return (
     <>
       <p className="small muted" style={{ marginTop: 14 }}>
-        Taux de bonnes réponses, du plus faible au plus fort. Toutes tes réponses comptent, y compris pendant l’apprentissage.
+        Taux de bonnes réponses, du plus faible au plus fort.
       </p>
       <RateList title="Par type d’exercice" rows={a.byExercise} />
       <RateList title="Par nature de mot" rows={a.byKind} />

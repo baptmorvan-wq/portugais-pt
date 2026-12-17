@@ -274,7 +274,7 @@ export function diagnose(given: string, item: DrillItem, v: VerbEntry, data: Ver
     w = form
   }
   if (w === item.answer) return { ok: true }
-  if (!w) return { ok: false, kind: 'autre', hint: 'Écris la forme, même si tu n’es pas sûr : se tromper puis corriger fait retenir.' }
+  if (!w) return { ok: false, kind: 'autre', hint: 'Écris la forme, même si tu n’es pas sûr.' }
   const tName = shortTense(item.tense)
   // La forme existe ailleurs dans la conjugaison du verbe ?
   const same: [string, number][] = []
