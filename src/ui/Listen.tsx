@@ -84,7 +84,7 @@ export function Listen({ qs, title, onDone }: { qs: ListenQ[]; title: string; on
 
   if (!q) return null
   return (
-    <div className="flash listen">
+    <div className="flash listen" data-help={help}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="ex-label">
           Histoire · <span lang="pt-PT">{title}</span>

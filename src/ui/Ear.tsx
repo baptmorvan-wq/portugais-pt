@@ -71,7 +71,7 @@ export function Ear({ qs, onDone }: { qs: EarQ[]; onDone: (s: FlashScore) => voi
 
   if (!q) return null
   return (
-    <div className="flash ear">
+    <div className="flash ear" data-pair={q.pair ? 'true' : undefined}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="ex-label">Oreille portugaise</div>
         <span className="small muted">
