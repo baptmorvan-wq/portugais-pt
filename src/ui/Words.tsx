@@ -4,9 +4,9 @@ import { isFalseFriend, itemContext, OtherSense } from './Exercises'
 import { SentenceVerbs, verbOf } from './Verbs'
 import { useEffect, useMemo, useState } from 'react'
 import { getCards, getProgress, setEasy } from '../data/repo'
-import { ENTRY_RULE, EXIT_RULE, exitHint, exitProgress, type Difficulty } from '../core/difficult'
+import { exitProgress, type Difficulty } from '../core/difficult'
 import { MASTERY_LABEL, type CardRecord } from '../core/srs'
-import { effectiveDue, LONG_RULE, MASTER_RULE, nextStepHint, type MemoryState } from '../core/memory'
+import { effectiveDue, type MemoryState } from '../core/memory'
 import { stripAccents } from '../core/text'
 import { useApp } from './context'
 import { AudioButton, AudioPair } from './Audio'
@@ -72,7 +72,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
   }, [filter, hardCount])
 
   return (
-    <div className="page">
+    <div className="page" data-tuto="mots">
       <h1>Vocabulaire</h1>
       <input className="search" type="search" placeholder="Chercher en français ou en portugais" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Chercher un mot" />
       <div className="chips" style={{ marginTop: 10 }}>
@@ -84,10 +84,6 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
       </div>
       {filter === 'difficiles' && (
         <div className="card hard-card" style={{ marginTop: 10 }}>
-          <p className="small" style={{ marginTop: 0 }}>
-            {ENTRY_RULE} Il revient alors chaque jour dans tes révisions, surtout en exercices où tu dois le retrouver toi-même, et tu dois le réussir 2 fois par séance.
-          </p>
-          <p className="small" style={{ fontWeight: 700 }}>{EXIT_RULE}</p>
           {hardCount > 0 ? (
             <button className="btn coral block" onClick={onPracticeHard}>
               Les retravailler maintenant
@@ -97,13 +93,6 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
               Aucun mot difficile pour l’instant. Bravo !
             </p>
           )}
-        </div>
-      )}
-      {filter === 'appris' && (
-        <div className="card" style={{ marginTop: 10 }}>
-          <p className="small" style={{ margin: 0 }}>
-            {LONG_RULE} {MASTER_RULE} Avant ça, le mot revient au plus tard 1, 3 puis 7 jours après chaque réussite.
-          </p>
         </div>
       )}
       <select className="search" style={{ marginTop: 10 }} value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Thème">
@@ -147,7 +136,7 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                 <span className={`badge ${m === 'nouveau' ? 'soft' : 'mastery-' + m}`}>{m === 'nouveau' ? it.level : MASTERY_LABEL[m]}</span>
               </button>
               {isOpen && (
-                <div style={{ padding: '4px 4px 14px' }}>
+                <div style={{ padding: '4px 4px 14px' }} data-tuto="mot-ouvert">
                   <div className="row" style={{ gap: 8 }}>
                     <AudioButton text={it.pt} />
                     <AudioButton text={it.pt} slow />
@@ -179,18 +168,6 @@ export function Words({ onLearnTheme, onPracticeHard, initialFilter = 'tous' }: 
                       <>
                         <br />
                         {c.correct} réussite(s), {c.wrong} erreur(s) · prochaine révision le {effectiveDue(c.fsrs.due, mem).toLocaleDateString('fr-FR')}
-                      </>
-                    )}
-                    {c?.learnedAt && mem && !hard && (
-                      <>
-                        <br />
-                        {nextStepHint(mem)}
-                      </>
-                    )}
-                    {hard && d && (
-                      <>
-                        <br />
-                        <b>Mot difficile</b> : {exitHint(d)}
                       </>
                     )}
                   </p>

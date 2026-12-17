@@ -33,6 +33,7 @@ import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
 import { StoryReader } from './ui/Story'
 import type { Story } from './core/stories'
+import { TutorialLayer, onTutorialNav } from './ui/Tutorial'
 
 type Tab = 'home' | 'words' | 'verbs' | 'talk' | 'settings'
 const TAB_LABELS: Record<Tab, string> = { home: 'Accueil', words: 'Mots', verbs: 'Conjugaison', talk: 'Parler', settings: 'Réglages' }
@@ -107,6 +108,20 @@ export default function App() {
     if (error) hideSplash()
     else if (catalog) setTimeout(hideSplash, 1500)
   }, [catalog, error])
+
+  // Réglages › Didacticiels › Revoir : on emmène l'élève sur la section concernée.
+  useEffect(
+    () =>
+      onTutorialNav((t) => {
+        setWordsHard(false)
+        setShowProgress(false)
+        setShowFiches(false)
+        setShowWeekly(false)
+        setTab(t)
+        window.scrollTo(0, 0)
+      }),
+    [],
+  )
 
   useEffect(() => {
     setSoundChoices({ success: settings.successSound, pair: settings.pairSound })
@@ -319,6 +334,7 @@ export default function App() {
         <TutorSheet />
         <FicheViewer />
         <QueuePanel />
+        <TutorialLayer />
       </div>
     </AppContext.Provider>
   )

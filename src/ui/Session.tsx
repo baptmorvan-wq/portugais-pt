@@ -631,27 +631,27 @@ function DoneScreen({
         )}
         {promoted.maitrise.length > 0 && (
           <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
-            <b>Maîtrisé{promoted.maitrise.length > 1 ? 's' : ''} :</b> <span lang="pt-PT">{words(promoted.maitrise)}</span>. Retrouvé{promoted.maitrise.length > 1 ? 's' : ''} sans erreur après plus de 3 semaines.
+            <b>Maîtrisé{promoted.maitrise.length > 1 ? 's' : ''} :</b> <span lang="pt-PT">{words(promoted.maitrise)}</span>.
           </div>
         )}
         {promoted.long.length > 0 && (
           <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
-            <b>Passé{promoted.long.length > 1 ? 's' : ''} en long terme :</b> <span lang="pt-PT">{words(promoted.long)}</span>. Retrouvé{promoted.long.length > 1 ? 's' : ''} du premier coup 3 jours différents, même après une semaine sans {promoted.long.length > 1 ? 'les' : 'le'} voir.
+            <b>Passé{promoted.long.length > 1 ? 's' : ''} en long terme :</b> <span lang="pt-PT">{words(promoted.long)}</span>.
           </div>
         )}
         {hardChange.cleared.length > 0 && (
           <div className="notice ok promo" style={{ textAlign: 'left', marginTop: 16 }} role="status">
-            <b>Tu les connais maintenant :</b> <span lang="pt-PT">{words(hardChange.cleared)}</span>. {hardChange.cleared.length > 1 ? 'Ils sortent' : 'Il sort'} des mots difficiles.
+            <b>Tu les connais maintenant :</b> <span lang="pt-PT">{words(hardChange.cleared)}</span>.
           </div>
         )}
         {hardChange.added.length > 0 && (
           <div className="notice info small" style={{ textAlign: 'left', marginTop: 12 }}>
-            <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>. {hardChange.added.length > 1 ? 'Ils reviendront' : 'Il reviendra'} chaque jour jusqu’à ce que tu {hardChange.added.length > 1 ? 'les' : 'le'} réussisses.
+            <b>Ajouté{hardChange.added.length > 1 ? 's' : ''} aux mots difficiles :</b> <span lang="pt-PT">{words(hardChange.added)}</span>.
           </div>
         )}
         {goalDone && (
           <div className="notice ok promo" style={{ marginTop: 16 }} role="status">
-            <b>Objectif du jour atteint.</b> Les prochaines leçons sont de l’entraînement, sans nouveaux mots.
+            <b>Objectif du jour atteint.</b>
           </div>
         )}
         {(state.practice || state.lesson) && ready && !streakUp && (

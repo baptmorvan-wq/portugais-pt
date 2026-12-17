@@ -19,6 +19,7 @@ import { dismissRestore } from '../data/autoBackup'
 import { lastStartups, swBuild } from '../platform/startup'
 import { savedTheme } from '../platform/theme'
 import { notifPermission, notifPrefs, notifSupported, resyncNotifications, sendSample, type NotifPermission } from '../platform/notify'
+import { TutorialSettings } from './Tutorial'
 import { LESSON_TIMES, WORDS_PER_DAY_CHOICES, type NotifPrefs } from '../core/notifications'
 
 /** Durée des dernières ouvertures (pour vérifier sur le téléphone que l'app s'ouvre vite). */
@@ -129,9 +130,7 @@ function OfflineSetting() {
         )}
         <br />
         <span className="muted">
-          Hors ligne, tout marche : révisions, apprentissage, conversations, audio. Sardi garde tes questions (écrites ou au micro) et y
-          répond quand le réseau revient. Pour les exercices oraux, si la reconnaissance vocale de l’iPhone ne répond pas sans réseau,
-          l’enregistrement prend le relais. Ta progression est toujours enregistrée sur le téléphone.
+          Hors ligne, tout marche. Sardi répond à tes questions quand le réseau revient.
         </span>
       </div>
       {busy && prog && (
@@ -272,7 +271,7 @@ export function SettingsScreen() {
     try {
       const n = await importCustomCSV(await f.text(), catalog)
       await reloadCatalog()
-      setMsg({ text: `${n} mot(s) ajouté(s) à « mes mots ». Ils arriveront dans tes sessions d’apprentissage.` })
+      setMsg({ text: `${n} mot(s) ajouté(s) à « mes mots ».` })
     } catch (e) {
       setMsg({ text: (e as Error).message, err: true })
     }
@@ -296,7 +295,7 @@ export function SettingsScreen() {
         {!vibrationSupported() && (
           <Toggle
             label="Tic haptique iPhone (expérimental)"
-            desc="Léger tic quand tu touches une réponse, le même pour une bonne ou une mauvaise. Astuce non officielle d’iOS 18+, qui peut ne pas marcher sur ton iPhone."
+            desc="Léger tic quand tu touches une réponse."
             value={settings.iosHaptic}
             onChange={(v) => set({ iosHaptic: v })}
           />
@@ -315,7 +314,7 @@ export function SettingsScreen() {
           </div>
         </div>
         <Toggle label="Animations" desc="Confettis, transitions, secousses" value={settings.animations} onChange={(v) => set({ animations: v })} />
-        <Toggle label="Avancer automatiquement" desc="Passe tout seul à la suite après une bonne réponse simple (jamais quand il y a une explication à lire). Désactivé : tu appuies sur Continuer." value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
+        <Toggle label="Avancer automatiquement" desc="Passe tout seul à la suite après une bonne réponse." value={settings.autoAdvance} onChange={(v) => set({ autoAdvance: v })} />
         <Toggle label="Exercices à l’oral" desc="Prononcer des mots (micro)" value={settings.speechExercises} onChange={(v) => set({ speechExercises: v })} />
         <Toggle label="Exercices au clavier" desc="Rares, seulement pour les mots bien connus" value={settings.typingExercises} onChange={(v) => set({ typingExercises: v })} />
         <div className="setting">
@@ -392,6 +391,8 @@ export function SettingsScreen() {
         <TutorKeySetting />
         <ShareQuestionsSetting />
       </div>
+
+      <TutorialSettings />
 
       <h2>Mes données</h2>
       <div className="card stack">

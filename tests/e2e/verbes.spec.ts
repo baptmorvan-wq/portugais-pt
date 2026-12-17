@@ -115,7 +115,7 @@ test('branche Conjugaison : carte, entraînement en phrases, découverte d’une
     await expect(page.getByText('Corrigé tout seul : bravo.')).toBeVisible()
   } else {
     // Forme jamais réussie : le modèle tout de suite, pas d'indice.
-    await expect(page.getByText('Voici la forme. Elle reviendra un peu plus loin.')).toBeVisible()
+    await expect(page.getByText('Voici la forme.', { exact: true })).toBeVisible()
   }
   await page.getByRole('button', { name: 'Continuer' }).click()
   await page.getByRole('button', { name: 'Arrêter' }).click()
@@ -288,7 +288,7 @@ test('entraînement : forme ratée reprise plus loin, 2e essai si déjà sue, «
     await page.getByRole('button', { name: 'Vérifier' }).click()
   } else {
     // Jamais sue : le modèle tout de suite.
-    await expect(page.getByText('Voici la forme. Elle reviendra un peu plus loin.')).toBeVisible()
+    await expect(page.getByText('Voici la forme.', { exact: true })).toBeVisible()
   }
   await page.getByRole('button', { name: 'Continuer' }).click()
   // La forme ratée revient plus loin dans la manche.
