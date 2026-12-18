@@ -10,7 +10,7 @@ import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
 import { RestoreCard } from './AutoBackupUI'
-import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
+import { LESSON_NEW } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
 import { Flame } from './Flame'
@@ -21,7 +21,9 @@ import { ReinstallCard } from './AppUpdate'
 import { APP_VERSION } from '../version'
 import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
+import { ConjDiscoverCard } from './VerbsScreen'
 import type { Story } from '../core/stories'
+import { LevelHomeCard, LevelSheet } from './Level'
 
 interface Props {
   onLesson: () => void
@@ -38,6 +40,8 @@ interface Props {
 
 export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory, onOutside }: Props) {
   const ficheCount = useFicheCount()
+  const [levelOpen, setLevelOpen] = useState(false)
+  const [levelTick, setLevelTick] = useState(0)
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -68,7 +72,8 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const hour = new Date().getHours()
   const lessonsToday = stats.lessonsToday
   const goal = stats.goal
-  const reviews = Math.min(stats.due, LESSON_REVIEWS)
+  // Leçons calibrées en temps (core/lessonTime.ts) : toutes les révisions du jour, réparties sur les leçons.
+  const reviews = stats.due
   const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
@@ -104,6 +109,16 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       <QueueHomeCard />
       {lastChance !== null && <LastChanceBanner left={lastChance} streak={stats.streak} onLesson={saved ? () => onResume(saved) : onLesson} />}
 
+      <LevelHomeCard onOpen={() => setLevelOpen(true)} refresh={levelTick} />
+      {levelOpen && (
+        <LevelSheet
+          onClose={() => {
+            setLevelOpen(false)
+            setLevelTick((t) => t + 1)
+          }}
+        />
+      )}
+
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
           <div>
@@ -137,6 +152,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       </section>
 
       {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
+      {!saved && <ConjDiscoverCard onLesson={onLesson} />}
 
       <div className="stats">
         <div className="stat mint">

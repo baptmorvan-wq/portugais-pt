@@ -6,6 +6,7 @@ import { slipTenses } from '../core/verbSlips'
 import { cleanMnemo, MNEMO_PROMPT, mnemoRequest } from '../core/mnemonic'
 import type { Item } from '../core/types'
 import { STORY_GEN_PROMPT } from '../core/storyGen'
+import { acceptFix, DICTATION_FIX_PROMPT, dictationFixRequest, matchesExpected } from '../core/expectedSpeech'
 import { FICHE_PROMPT, ficheRequest, parseFicheJSON, type Fiche } from '../core/fiche'
 import { parsePhraseSource, parsePhraseVerdict, PHRASE_JUDGE_PROMPT, PHRASE_MAKER_PROMPT, phraseJudgeRequest, phraseMakerRequest, type PhraseSource, type PhraseVerdict } from '../core/phrase'
 
@@ -207,13 +208,41 @@ S'il dit quelques mots en français, transcris-les en français.
 Ne traduis rien, n'ajoute ni commentaire ni guillemets.
 Si l'audio est vide ou inaudible, renvoie exactement : (rien)`
 
-export async function transcribeAudio(key: string, audioBase64: string, recordedType: string, context = '', prompt = TRANSCRIBE_PROMPT): Promise<string> {
-  const hint = context ? `\n\nPour t'aider à reconnaître les mots portugais, voici ce que l'élève a à l'écran :\n${context.slice(0, 1500)}` : ''
+/**
+ * Consigne ajoutée quand l'exercice connaît la réponse attendue : en cas de doute entre deux mots
+ * qui sonnent pareil, la transcription penche vers elle, sans effacer une vraie faute.
+ */
+export function expectedHint(expected: string[], draft = ''): string {
+  const list = expected.filter((e) => e.trim())
+  if (!list.length) return ''
+  return `\n\nRéponse attendue par l'exercice (un exemple : l'élève peut dire autre chose) : ${list.join(' / ')}
+Quand un passage de l'audio est ambigu entre deux mots qui se prononcent presque pareil (« pai » / « país », « sábado passado » / « semana passada », « avó » / « avô »), écris celui qui va avec la réponse attendue et le sens de la phrase. Mais si l'élève a clairement dit un autre mot, une autre terminaison de verbe ou un autre accord, écris ce qu'il a VRAIMENT dit : ses fautes doivent rester visibles.${draft ? `\nPremière transcription en direct (peut contenir des erreurs de reconnaissance) : ${draft}` : ''}`
+}
+
+export async function transcribeAudio(key: string, audioBase64: string, recordedType: string, context = '', prompt = TRANSCRIBE_PROMPT, expected: string[] = [], draft = ''): Promise<string> {
+  const hint = (context ? `\n\nPour t'aider à reconnaître les mots portugais, voici ce que l'élève a à l'écran :\n${context.slice(0, 1500)}` : '') + expectedHint(expected, draft)
   const variants = audioMimeVariants(recordedType).map((mimeType): GenMsg[] => [
     { role: 'user', parts: [{ inlineData: { mimeType, data: audioBase64 } }, { text: 'Transcris cet audio.' }] },
   ])
   const text = (await generate(key, prompt + hint, variants[0], { temperature: 0, maxOutputTokens: 600 }, () => undefined, variants.slice(1))).trim()
   return text === '(rien)' ? '' : text.replace(/^["«]\s*|\s*["»]$/g, '')
+}
+
+// ---------- Dictée : Sardi relit le texte en tenant compte de la réponse attendue ----------
+/**
+ * Relit ce que la dictée du téléphone a écrit et remplace seulement les mots qui sonnent presque
+ * pareil qu'un mot attendu et vont moins bien dans la phrase (core/expectedSpeech.ts).
+ * Null : rien à changer, déjà la réponse attendue, pas de clé ou de réseau, ou trop lent.
+ */
+export async function refineDictation(heard: string, expected: string[], question?: string, ms = 5000): Promise<string | null> {
+  const key = getAiKey()
+  if (!key || isOffline() || !heard.trim() || !expected.some((e) => e.trim())) return null
+  if (matchesExpected(heard, expected)) return null
+  const timeout = new Promise<null>((r) => setTimeout(() => r(null), ms))
+  const ask = generate(key, DICTATION_FIX_PROMPT, [{ role: 'user', parts: [{ text: dictationFixRequest(heard, expected, question) }] }], { temperature: 0, maxOutputTokens: 300 }, () => undefined)
+    .then((raw) => acceptFix(heard, raw))
+    .catch(() => null)
+  return Promise.race([ask, timeout])
 }
 
 // ---------- Réponse orale libre : Sardi juge si elle est valable ----------
@@ -304,13 +333,22 @@ export async function judgePhrase(src: PhraseSource, item: Item, given: string, 
 }
 
 /** Nouvelle phrase à traduire pour un mot (null : on garde l'exemple du mot). Abandonne au bout de `ms`. */
-export async function makePhrase(item: Item, avoid: string[], ms = 7000): Promise<PhraseSource | null> {
+/**
+ * Phrase nouvelle inventée par Sardi avec les seuls mots appris (`known`). `fits` vérifie la
+ * phrase portugaise reçue : une phrase avec un mot jamais appris est refusée. Deux essais en
+ * parallèle, le premier qui passe ; null sinon (ou sans clé, sans réseau, trop long).
+ */
+export async function makePhrase(item: Item, avoid: string[], known: string[], fits: (pt: string) => boolean, ms = 7000): Promise<PhraseSource | null> {
   const key = getAiKey()
   if (!key || isOffline()) return null
+  const one = () =>
+    generate(key, PHRASE_MAKER_PROMPT, [{ role: 'user', parts: [{ text: phraseMakerRequest(item, avoid, known) }] }], { temperature: 0.9, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
+      .then((raw) => {
+        const src = parsePhraseSource(raw, item)
+        return src && fits(src.pt) ? src : Promise.reject(new Error('mot inconnu'))
+      })
   const timeout = new Promise<null>((r) => setTimeout(() => r(null), ms))
-  const ask = generate(key, PHRASE_MAKER_PROMPT, [{ role: 'user', parts: [{ text: phraseMakerRequest(item, avoid) }] }], { temperature: 0.9, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
-    .then((raw) => parsePhraseSource(raw, item))
-    .catch(() => null)
+  const ask = Promise.any([one(), one()]).catch(() => null)
   return Promise.race([ask, timeout])
 }
 

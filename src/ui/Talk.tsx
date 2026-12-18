@@ -7,7 +7,8 @@ import { mulberry32, shuffle } from '../core/rng'
 import { getDialogueResults, recordDialogue } from '../data/repo'
 import { isNativeApp } from '../platform/native'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
-import { judgeSpokenAnswer } from '../platform/ai'
+import { judgeSpokenAnswer, refineDictation } from '../platform/ai'
+import { biasTranscripts } from '../core/expectedSpeech'
 import { haptic, sfx } from '../platform/feedback'
 import { stop as stopAudio } from '../platform/tts'
 import { useApp } from './context'
@@ -159,8 +160,16 @@ export function DialoguePlayer({ dialogue, onBack }: { dialogue: Dialogue; onBac
       )
       return
     }
-    const heard0 = out.transcripts[0] ?? ''
-    setDraft({ text: heard0 ? heard0[0].toUpperCase() + heard0.slice(1) : '', heard: heard0, alts: out.transcripts })
+    // La dictée penche vers les réponses proposées (mots qui sonnent pareil), puis Sardi relit.
+    const expected = t ? t.options.map((o) => o.pt) : []
+    const alts = biasTranscripts(out.transcripts, expected)
+    const heard0 = alts[0] ?? ''
+    const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1) : '')
+    setDraft({ text: cap(heard0), heard: heard0, alts })
+    if (t)
+      void refineDictation(heard0, expected, t.npc.pt).then((fixed) => {
+        if (fixed) setDraft((d) => (d && d.heard === heard0 && d.text === cap(heard0) ? { text: cap(fixed), heard: fixed, alts: [fixed, ...alts] } : d))
+      })
   }
 
   /** Envoi de ma réponse (dictée, corrigée ou non) : juste ou faux tout de suite. */

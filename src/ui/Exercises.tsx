@@ -1,3 +1,4 @@
+import { biasTranscripts } from '../core/expectedSpeech'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MnemoTip } from './Mnemo'
 import type { Exercise } from '../core/exercises'
@@ -783,6 +784,8 @@ export function SpeakExercise({
     // Validé dès que le bon mot est reconnu ; sinon on laisse le temps (pauses comprises) jusqu'à « Envoyer ».
     const out = await listenOnce({ manual: true, timeoutMs: 60000, onText: setLive, accept: (t) => compareSpeech(t, ex.accepted).score >= 1 })
     if (out.kind === 'result') {
+      // On montre l'hypothèse de la dictée la plus proche du mot attendu (pai / país…).
+      out.transcripts = biasTranscripts(out.transcripts, ex.accepted)
       const res = compareSpeech(out.transcripts, ex.accepted)
       // La dictée se trompe souvent sur un mot isolé : un premier raté donne droit à un second essai.
       if (!res.ok && misheard === null) {

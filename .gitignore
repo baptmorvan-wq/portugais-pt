@@ -31,3 +31,4 @@ content/__pycache__
 __pycache__/
 .piper/
 dist-pages
+.cache-niveau/
