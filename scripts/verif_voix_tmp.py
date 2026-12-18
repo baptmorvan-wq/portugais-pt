@@ -39,3 +39,4 @@ for t in [x for x in sel if re.search(r'\ba minha\b', x, re.I)]:
     except Exception as e:  # noqa: BLE001
         edge[t] = str(e)
 json.dump({'items': out, 'edge': edge}, open('verif-voix-resultats.json', 'w'), ensure_ascii=False, indent=1)
+# relance
