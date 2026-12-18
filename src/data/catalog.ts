@@ -13,7 +13,7 @@ export interface Catalog {
   paradigms: Record<string, string[]>
   /** Noms des fichiers audio disponibles (hash). */
   audio: Set<string>
-  /** Phrases qui ont une vraie voix lente (mots séparés) : fichier `<hash>-lent.mp3`. */
+  /** Phrases qui ont une vraie voix lente (mots séparés) : fichier `<hash>-lent2.mp3` (refait le 18/12 : coupes recalées). */
   slow?: Set<string>
   /** Fichiers encore en voix Piper (moins nette). */
   piper?: Set<string>

@@ -256,7 +256,7 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   }
   if (audioFiles.has(h)) {
     const id = playId
-    const file = slowFile ? `${h}-lent` : h
+    const file = slowFile ? `${h}-lent2` : h
     return waitSpeaker().then(() => (playId === id ? playElement(text, file, rate, opts, id) : undefined))
   }
   return speakDevice(text, rate, opts.voiceURI)
