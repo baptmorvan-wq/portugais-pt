@@ -1,4 +1,4 @@
-// Volet du jour « Écoute une histoire » (core/strand.ts) : trois phrases d'une histoire presque
+// Volet du jour « Écoute une histoire » (core/strand.ts) : deux phrases d'une histoire presque
 // entièrement connue, entendues sans texte ; on choisit leur sens, puis on lit la phrase.
 // Sans son (« Je ne peux pas écouter ») : la phrase est écrite, on la lit.
 import { useEffect, useRef, useState } from 'react'

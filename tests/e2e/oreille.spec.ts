@@ -68,7 +68,7 @@ for (const theme of ['light', 'dark'] as const)
     await page.reload()
     await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
     const ear = page.locator('.ear')
-    for (let i = 0; i < 200 && !(await ear.isVisible().catch(() => false)); i++) await playStep(page)
+    for (let i = 0; i < 200 && !(await ear.waitFor({ timeout: 600 }).then(() => true, () => false)); i++) await playStep(page)
     await expect(ear).toBeVisible()
     await expect(ear.getByText('Quel mot entends-tu ?')).toBeVisible()
     // Phrase entendue, pas écrite ; voix normale et lente ; trois mots écrits.
@@ -88,7 +88,7 @@ for (const theme of ['light', 'dark'] as const)
       path: `test-results/oreille-reponse-${theme}.png`,
     })
     await ear.getByRole('button', { name: 'Continuer' }).click()
-    await expect(ear.getByText('2 / 5')).toBeVisible()
+    await expect(ear.getByText('2 / 4')).toBeVisible()
     // Sans son : on lit ce qu'on entend et on retrouve le mot.
     await ear.getByRole('button', { name: 'Je ne peux pas écouter' }).click()
     await expect(ear.getByText('Quel mot se dit comme ça ?')).toBeVisible()
@@ -96,14 +96,14 @@ for (const theme of ['light', 'dark'] as const)
     await page.screenshot({
       path: `test-results/oreille-sans-son-${theme}.png`,
     })
-    for (let k = 0; k < 4; k++) {
-      if (k === 3) {
+    for (let k = 0; k < 3; k++) {
+      if (k === 2) {
         // Dernière question : une paire d'accent (deux mots écrits, la syllabe forte à trouver).
         await expect(ear.locator('.ear-choices .choice')).toHaveCount(2)
         await page.screenshot({ path: `test-results/oreille-paire-${theme}.png` })
       }
       await ear.locator('[data-correct="true"]').click()
-      if (k === 3) await page.screenshot({ path: `test-results/oreille-paire-reponse-${theme}.png` })
+      if (k === 2) await page.screenshot({ path: `test-results/oreille-paire-reponse-${theme}.png` })
       await ear.getByRole('button', { name: 'Continuer' }).click()
     }
     // Fini : la leçon reprend.

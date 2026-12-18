@@ -50,12 +50,12 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   await expect(page.locator('.streak')).toContainText('1')
   await expect(page.locator('.streak.hot')).toHaveCount(0)
   await expect(lesson).toContainText('Leçon du jour')
-  await expect(lesson).toContainText('5 à revoir')
+  await expect(lesson).toContainText('4 à revoir')
   await expect(lesson).not.toContainText('nouveaux mots')
   await lesson.click()
   const seen = await playUntilDone(page)
   expect(seen.filter((k) => k === 'intro').length).toBe(0)
-  await expect(page.getByText(/5 mots revus · 1re leçon du jour/)).toBeVisible()
+  await expect(page.getByText(/4 mots revus · 1re leçon du jour/)).toBeVisible()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await expect(page.locator('.streak-up .su-new')).toHaveText('2')
   await expect(page.locator('.streak-up .su-old')).toHaveText('1')
@@ -69,6 +69,12 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
   await page.clock.setFixedTime(new Date('2026-12-03T09:30:00'))
   await page.reload()
   await expect(lesson).toContainText('Encore une leçon')
+  // 4 révisions par leçon : le 5e mot d'hier passe d'abord, sans nouveau mot.
+  await expect(lesson).toContainText('1 à revoir')
+  await expect(lesson).not.toContainText('nouveaux mots')
+  await lesson.click()
+  await playUntilDone(page)
+  await backHome(page)
   await expect(lesson).toContainText('nouveaux mots')
   await lesson.click()
   const seen2 = await playUntilDone(page)
@@ -143,20 +149,20 @@ test('autant de leçons qu’on veut : les mots déjà appris reviennent sans bo
   await lesson.click()
   await playUntilDone(page)
 
-  // Rien à réviser ce soir : la leçon suivante reprend les 5 mots (dont 3 à chaud) pour s'entraîner,
-  // plus 3 nouveaux (le soir aussi, depuis le 16/12). Première leçon du jour : on passe par l'écran de la série.
+  // Rien à réviser ce soir : la leçon suivante reprend 4 des 5 mots (dont 3 à chaud) pour s'entraîner,
+  // plus 2 nouveaux (depuis le 18/12). Première leçon du jour : on passe par l'écran de la série.
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await page.getByRole('button', { name: 'Encore une leçon' }).click()
   await expect(page.locator(".tram-scene")).toBeVisible()
   await playUntilDone(page)
-  await expect(page.getByText(/5 mots revus · 3 nouveaux mots · 2e leçon du jour/)).toBeVisible()
+  await expect(page.getByText(/4 mots revus · 2 nouveaux mots · 2e leçon du jour/)).toBeVisible()
   await backHome(page)
-  expect(await bigNumber(page)).toBe(8)
+  expect(await bigNumber(page)).toBe(7)
 
-  // Le planning n'a pas bougé : les 8 mots sont à revoir le lendemain (au plus 5 par leçon).
+  // Le planning n'a pas bougé : les 7 mots sont à revoir le lendemain (au plus 4 par leçon).
   await page.clock.setFixedTime(new Date('2026-12-03T09:00:00'))
   await page.reload()
-  await expect(lesson).toContainText('5 à revoir')
+  await expect(lesson).toContainText('4 à revoir')
 })
 
 test('le tableau d’un verbe se lit en entier sous la feuille de résultat', async ({ page }) => {

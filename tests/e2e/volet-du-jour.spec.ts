@@ -44,7 +44,8 @@ async function learnAll(page: Page, turn: number) {
 async function reach(page: Page, sel: string) {
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const block = page.locator(sel)
-  for (let i = 0; i < 300 && !(await block.isVisible().catch(() => false)); i++) await playStep(page)
+  // Laisse l'écran suivant s'afficher avant de jouer : le bloc peut arriver juste après une réponse.
+  for (let i = 0; i < 300 && !(await block.waitFor({ timeout: 600 }).then(() => true, () => false)); i++) await playStep(page)
   await expect(block).toBeVisible()
   return block
 }
@@ -64,15 +65,13 @@ for (const theme of ['light', 'dark'] as const) {
     await page.waitForTimeout(300)
     await page.screenshot({ path: `test-results/volet-ecoute-reponse-${theme}.png` })
     await b.getByRole('button', { name: 'Continuer' }).click()
-    await expect(b.getByText('2 / 3')).toBeVisible()
+    await expect(b.getByText('2 / 2')).toBeVisible()
     await b.getByRole('button', { name: 'Je ne peux pas écouter' }).click()
     await expect(b.getByText('Que veut dire cette phrase ?')).toBeVisible()
     await expect(b.locator('.vq-text')).toBeVisible()
     await page.screenshot({ path: `test-results/volet-ecoute-sans-son-${theme}.png` })
-    for (let k = 0; k < 2; k++) {
-      await b.locator('[data-correct="true"]').click()
-      await b.getByRole('button', { name: 'Continuer' }).click()
-    }
+    await b.locator('[data-correct="true"]').click()
+    await b.getByRole('button', { name: 'Continuer' }).click()
     await expect(b).toHaveCount(0)
   })
 

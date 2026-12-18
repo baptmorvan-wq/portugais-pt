@@ -331,7 +331,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     setState((s) => markExtraDone(s, index))
   }
   // Sprint de mots solides : de la fluidité, pas un test de mémoire. Il ne compte pas dans le taux de
-  // réussite du jour ; 2 pastéis par mot reconnu (on en reconnaît beaucoup en 40 secondes).
+  // réussite du jour ; 2 pastéis par mot reconnu (on en reconnaît beaucoup en 30 secondes).
   const onSprintDone = (index: number, sc: FlashScore) => {
     const pts = sc.ok * 2
     stats.current.xp += pts

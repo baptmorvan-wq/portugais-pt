@@ -14,7 +14,7 @@ import type { SItem, SessionState } from './session'
 import { normalize, stripAccents } from './text'
 
 /** Phrases au plus par leçon (les leçons ont été raccourcies le 16/12 : on ne les rallonge pas). */
-export const PHRASES_PER_SESSION = 3
+export const PHRASES_PER_SESSION = 2
 /** Pas de phrase avant cette étape de la leçon (on commence par des rappels rapides). */
 export const PHRASE_FIRST_STEP = 2
 /** Étapes minimum entre deux phrases (jamais deux d'affilée). */

@@ -14,7 +14,7 @@ export type LessonExtra =
   | { kind: 'verb'; item: DrillItem; isNew: boolean; at: number; done: boolean }
   | { kind: 'flash'; qs: FlashQ[]; at: number; done: boolean }
   | { kind: 'ear'; qs: EarQ[]; at: number; done: boolean }
-  /** Volet du jour (core/strand.ts) : écouter trois phrases d'une histoire et en choisir le sens. */
+  /** Volet du jour (core/strand.ts) : écouter deux phrases d'une histoire et en choisir le sens. */
   | { kind: 'listen'; qs: ListenQ[]; title: string; storyId: string; at: number; done: boolean }
   /** Volet du jour : sprint chronométré sur des mots solides (fluidité). */
   | { kind: 'sprint'; qs: SprintQ[]; at: number; done: boolean }
@@ -139,16 +139,17 @@ export function createPracticeSession(ids: string[], now = Date.now(), hard: Set
   return { ...createReviewSession(ids, [], now, hard), practice: true }
 }
 
-export const LESSON_NEW = 3
+/** Nouveaux mots par leçon : 3 → 2 le 18/12 (leçons plus courtes ; le plafond du jour ne change pas). */
+export const LESSON_NEW = 2
 /**
  * Le soir, autant de nouveaux mots que le jour : il y en avait un de plus (la nuit qui suit l'installe),
  * retiré le 16/12 pour raccourcir les leçons. Remonter cette valeur pour remettre le bonus du soir.
  */
-export const LESSON_NEW_EVENING = 3
+export const LESSON_NEW_EVENING = 2
 export const EVENING_HOUR = 18
-/** Leçons raccourcies le 16/12 (8 → 5 révisions, 7 → 5 anciens mots au minimum). */
-export const LESSON_REVIEWS = 5
-export const LESSON_MIN_OLD = 5
+/** Leçons raccourcies le 16/12 (8 → 5 révisions, 7 → 5 anciens mots au minimum), puis le 18/12 (5 → 4 révisions, 5 → 4 anciens mots). */
+export const LESSON_REVIEWS = 4
+export const LESSON_MIN_OLD = 4
 /** Mots appris dans les dernières heures repris à chaud dans une leçon. */
 export const LESSON_HOT = 3
 

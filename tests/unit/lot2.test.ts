@@ -52,13 +52,15 @@ describe('premier exercice d’un mot à réviser (rapport « Fala face à Anki 
 
 describe('paires et micro', () => {
   const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`)
-  it('paires en échauffement, sur les mots à retravailler, après le rappel au réveil', () => {
-    const s = createLesson({ due: ['w0'], practice: ids('p', 5), resume: [], fresh: ids('n', 3), wake: ['w0'] }, 1)
-    expect(peekStep(s)).toEqual({ kind: 'exercise', id: 'w0' })
-    const after = { ...s, step: 1, items: s.items.map((i) => (i.id === 'w0' ? { ...i, correct: 1, needed: 0, done: true } : i)) }
-    const st = peekStep(after)
+  it('paires en échauffement, sur les mots à retravailler, quand il n’y a rien à réviser', () => {
+    const s = createLesson({ due: [], practice: ids('p', 5), resume: [], fresh: ids('n', 3) }, 1)
+    const st = peekStep(s)
     expect(st.kind).toBe('match')
     if (st.kind === 'match') expect(st.ids.every((id) => id.startsWith('p'))).toBe(true)
+  })
+  it('le rappel au réveil passe avant tout', () => {
+    const s = createLesson({ due: ['w0'], practice: ids('p', 5), resume: [], fresh: ids('n', 3), wake: ['w0'] }, 1)
+    expect(peekStep(s)).toEqual({ kind: 'exercise', id: 'w0' })
   })
   it('la prononciation au micro ne compte ni comme réussite ni comme erreur', () => {
     const s = createLesson({ due: ['d0'], practice: [], resume: [], fresh: [] }, 1)

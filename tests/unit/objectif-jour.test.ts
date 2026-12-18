@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { BACKLOG, DAILY_NEW, DAILY_NEW_LOW, dailyGoal } from '../../src/core/daily'
-import { answer, applyTriage, createLesson, markIntroduced, peekStep, TRIAGE_SIZE } from '../../src/core/session'
+import { answer, applyTriage, createLesson, markIntroduced, LESSON_NEW, peekStep, TRIAGE_SIZE } from '../../src/core/session'
 import { chooseType } from '../../src/core/exercises'
 import { useDatabase } from '../../src/data/db'
 import { dueIds, getProgress, getStats, lessonParts, recordAnswer, recordFinished } from '../../src/data/repo'
@@ -44,7 +44,7 @@ describe('« Je connais déjà »', () => {
     const t = applyTriage(s, ['n0', 'n2'])
     expect(t.triage).toBeUndefined()
     // Les nouveaux mots de la leçon sont pris parmi ceux qu'on ne connaît pas.
-    expect(t.pending).toEqual(['n1', 'n3', 'n4'])
+    expect(t.pending).toEqual(['n1', 'n3', 'n4'].slice(0, LESSON_NEW))
     expect(peekStep(t)).toEqual({ kind: 'exercise', id: 'n0' })
     const si = t.items.find((i) => i.id === 'n0')!
     const item = { id: 'n0', fr: 'x', pt: 'y', kind: 'nom', rank: 1, level: 'A2', themes: [], ex: { pt: 'y', fr: 'x' } } as const
@@ -52,7 +52,7 @@ describe('« Je connais déjà »', () => {
   })
   it('passer le tri garde la leçon telle quelle', () => {
     const t = applyTriage(lesson(), [])
-    expect(t.pending).toEqual(ids('n', 3))
+    expect(t.pending).toEqual(ids('n', LESSON_NEW))
     expect(t.items).toHaveLength(1)
   })
   it('rappel réussi : le mot est validé en une fois ; raté : il redevient un mot nouveau', () => {

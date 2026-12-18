@@ -58,8 +58,9 @@ test('sprint de mots : Sardi explique, puis l’élève touche « C’est parti 
   await learn(page, 5000, 2)
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const block = page.locator('.sprint')
-  for (let i = 0; i < 300 && !(await block.isVisible().catch(() => false)); i++) await playStep(page)
-  await expect(bubble(page)).toContainText('40 secondes', { timeout: 10000 })
+  // Laisse l'écran suivant s'afficher avant de jouer : le bloc peut arriver juste après une réponse.
+  for (let i = 0; i < 300 && !(await block.waitFor({ timeout: 600 }).then(() => true, () => false)); i++) await playStep(page)
+  await expect(bubble(page)).toContainText('30 secondes', { timeout: 10000 })
   await page.waitForTimeout(3500)
   await page.screenshot({ path: 'test-results/didacticiel-sprint.png' })
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
@@ -95,7 +96,8 @@ test('écoute éclair de la leçon : Sardi l’explique (pas dans le jeu chronom
   await learn(page, 5000, 3)
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
   const block = page.locator('.session .flash:not(.listen):not(.ear):not(.sprint)')
-  for (let i = 0; i < 300 && !(await block.isVisible().catch(() => false)); i++) await playStep(page)
+  // Laisse l'écran suivant s'afficher avant de jouer : le bloc peut arriver juste après une réponse.
+  for (let i = 0; i < 300 && !(await block.waitFor({ timeout: 600 }).then(() => true, () => false)); i++) await playStep(page)
   await expect(bubble(page)).toContainText('trouve quand ça se passe', { timeout: 10000 })
   await bubble(page).getByRole('button', { name: 'Compris !' }).click()
   await expect(bubble(page)).toHaveCount(0)

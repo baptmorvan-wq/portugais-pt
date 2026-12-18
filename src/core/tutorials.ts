@@ -189,7 +189,7 @@ export const TUTORIALS: Tutorial[] = [
     hidden: true,
     trigger: '.flash.sprint .sprint-ready',
     steps: [
-      { target: '.flash.sprint .sprint-ready', text: 'Le sprint : 40 secondes pour reconnaître des mots que tu connais bien. Ça ne compte pas dans ta réussite, et chaque bon mot rapporte 2 pastéis.' },
+      { target: '.flash.sprint .sprint-ready', text: 'Le sprint : 30 secondes pour reconnaître des mots que tu connais bien. Ça ne compte pas dans ta réussite, et chaque bon mot rapporte 2 pastéis.' },
       { target: '.flash.sprint .btn.block', tap: true, text: 'Touche « C’est parti » quand tu es prêt.' },
     ],
   },

@@ -65,7 +65,7 @@ export function pairQuestion(rng: Rng, avoid: Set<string> = new Set()): EarQ {
 export const EAR_RULES: Record<string, string> = data.rules
 
 /** Questions d'une Oreille portugaise dans une leçon. */
-export const EAR_IN_LESSON = 5
+export const EAR_IN_LESSON = 4
 
 const LETTER = 'A-Za-zÀ-ÿ'
 function pattern(w: string): RegExp {

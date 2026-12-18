@@ -1,4 +1,4 @@
-// Volet du jour « Sprint » (core/strand.ts) : 40 secondes pour reconnaître le plus de mots
+// Volet du jour « Sprint » (core/strand.ts) : 30 secondes pour reconnaître le plus de mots
 // solides possible. Fluidité (Nation) : rien de nouveau, tout déjà bien su, il faut aller vite.
 // Pas de son : rien à adapter pour « Je ne peux pas écouter ». Ne touche pas au planning FSRS.
 import { useEffect, useRef, useState } from 'react'

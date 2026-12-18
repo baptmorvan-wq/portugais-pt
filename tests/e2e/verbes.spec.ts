@@ -155,7 +155,7 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
   let sawConj = false
   for (let i = 0; i < 400; i++) {
     if (await page.getByRole('heading', { name: /terminée/ }).isVisible().catch(() => false)) break
-    if (!sawVerb && (await page.locator('.vq').isVisible().catch(() => false))) {
+    if (!sawVerb && (await page.locator('.vq').waitFor({ timeout: 600 }).then(() => true, () => false))) {
       sawVerb = true
       // Forme jamais vue : la question est posée tout de suite, sans exemple avant.
       await expect(page.getByText('Nouvelle forme')).toBeVisible()

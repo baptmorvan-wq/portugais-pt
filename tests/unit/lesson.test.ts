@@ -4,7 +4,7 @@ import { createLesson, LESSON_MIN_OLD, LESSON_NEW, LESSON_REVIEWS, progress } fr
 const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`)
 
 describe('leçon du jour', () => {
-  it('révisions (au plus 8) + nouveaux mots signalés', () => {
+  it('révisions (au plus LESSON_REVIEWS) + nouveaux mots signalés', () => {
     const s = createLesson({ due: ids('d', 12), practice: ids('p', 10), resume: [], fresh: ids('n', 5) }, 1)
     expect(s.lesson).toBe(true)
     expect(s.items).toHaveLength(LESSON_REVIEWS)
@@ -20,6 +20,6 @@ describe('leçon du jour', () => {
   it('premier jour : 5 nouveaux mots ; les mots commencés passent en premier', () => {
     expect(createLesson({ due: [], practice: [], resume: [], fresh: ids('n', 5) }, 1).pending).toHaveLength(5)
     const s = createLesson({ due: ['d0'], practice: [], resume: ['r0'], fresh: ids('n', 5) }, 1)
-    expect(s.pending).toEqual(['r0', 'n0', 'n1'])
+    expect(s.pending).toEqual(['r0', ...ids('n', LESSON_NEW - 1)])
   })
 })
