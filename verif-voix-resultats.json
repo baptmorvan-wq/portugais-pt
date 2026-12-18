@@ -1,0 +1,899 @@
+{
+ "items": [
+  {
+   "text": "A Inês ajuda a avó a lavar a loiça.",
+   "ok": true,
+   "old": "A Inês ajuda a vó a levar a loisa.",
+   "new": "Em Inês, ajuda a vó a lavar a louça.",
+   "wer_old": 0.333,
+   "wer_new": 0.333
+  },
+  {
+   "text": "Antigamente vocês perdiam o comboio?",
+   "ok": true,
+   "old": "Antigamente vocês perdiam um comboio?",
+   "new": "Antigamente vocês perdiam comboio?",
+   "wer_old": 0.2,
+   "wer_new": 0.2
+  },
+  {
+   "text": "Ao fim de semana dizemos a verdade.",
+   "ok": true,
+   "old": "Ao fim de semana dizemos a verdade.",
+   "new": "Ao fim de semana dizemos a verdade.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ao fim de semana explicamos a regra.",
+   "ok": true,
+   "old": "Ao fim de semana explicamos a regra.",
+   "new": "Ao fim de semana explicamos a regra.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ao fim de semana vens a pé?",
+   "ok": true,
+   "old": "Ao fim de semana vai ser bem?",
+   "new": "Ao fim de semana, vais a pé?",
+   "wer_old": 0.429,
+   "wer_new": 0.143
+  },
+  {
+   "text": "Dantes apanhavas o metro?",
+   "ok": true,
+   "old": "Dantz, se apanhavas o metro?",
+   "new": "Dantes, apanhavas um metro?",
+   "wer_old": 0.5,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Dantes eles andavam a pé.",
+   "ok": true,
+   "old": "Dentes de eles andavam a pé.",
+   "new": "Dantes eles andavam a pé.",
+   "wer_old": 0.4,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Dantes fechava a porta à chave.",
+   "ok": true,
+   "old": "Dente fechava a porta a chave.",
+   "new": "Dantes fechava portas-chave.",
+   "wer_old": 0.333,
+   "wer_new": 0.5
+  },
+  {
+   "text": "Dantes perguntávamos o caminho.",
+   "ok": true,
+   "old": "Dantes nos perguntávamos o caminho.",
+   "new": "Dantes perguntávamos o caminho.",
+   "wer_old": 0.25,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ela fala com o dono e combinam o preço.",
+   "ok": true,
+   "old": "Ela fala com um dono e combina com um preso.",
+   "new": "Ela fala com o dono e combina o preço.",
+   "wer_old": 0.556,
+   "wer_new": 0.111
+  },
+  {
+   "text": "Ele arranjava a bicicleta.",
+   "ok": true,
+   "old": "Ele arranjava a bicicleta.",
+   "new": "Ele arranjava a bicicleta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ele encontrava a Rita no café.",
+   "ok": true,
+   "old": "Ele encontrava a Rita no café.",
+   "new": "Ele encontrava a Rita no café.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ele está a escrever à avó.",
+   "ok": true,
+   "old": "Ele está a escrever à avó.",
+   "new": "Ele está a escrever à vó.",
+   "wer_old": 0.0,
+   "wer_new": 0.167
+  },
+  {
+   "text": "Ele está a tentar ligar à Ana.",
+   "ok": true,
+   "old": "Ele está a tentar ligar a Ana.",
+   "new": "Ele está a tentar ligar a Ana.",
+   "wer_old": 0.143,
+   "wer_new": 0.143
+  },
+  {
+   "text": "Ele lava a loiça.",
+   "ok": true,
+   "old": "Ele lava a lojça.",
+   "new": "Il lava l'Oysse",
+   "wer_old": 0.25,
+   "wer_new": 0.75
+  },
+  {
+   "text": "Ele percebe a pergunta.",
+   "ok": true,
+   "old": "Ele não percebe a pergunta.",
+   "new": "Ele percebe a pergunta.",
+   "wer_old": 0.25,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ele vai ajudar a vizinha.",
+   "ok": true,
+   "old": "Ele vai ajudar a vizinha.",
+   "new": "Ele vai ajudar a vizinha.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ele vai perceber a pergunta.",
+   "ok": true,
+   "old": "Ele vai aperceber a pergunta.",
+   "new": "Ele vai perceber a pergunta.",
+   "wer_old": 0.2,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu andava a pé.",
+   "ok": true,
+   "old": "Eu andava a pé.",
+   "new": "Eu andava a pé.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu deixei o carro na garagem.",
+   "ok": true,
+   "old": "Eu deixei o carro na garagem.",
+   "new": "Eu deixei o carro na garagem.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu estou a cozinhar para os amigos.",
+   "ok": true,
+   "old": "Eu estou a cozinhar para os amigos.",
+   "new": "Eu estou a cozinhar para os amigos.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu estou a nadar no mar.",
+   "ok": true,
+   "old": "Eu estou a nadar no mar.",
+   "new": "Eu estou a nadar no mar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu fazia o jantar.",
+   "ok": true,
+   "old": "Eu fazia o jantar.",
+   "new": "Eu fazia os jantar.",
+   "wer_old": 0.0,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Eu pago a conta.",
+   "ok": true,
+   "old": "Eu pago o conta.",
+   "new": "Eu pago conta.",
+   "wer_old": 0.25,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Eu puxo a porta.",
+   "ok": true,
+   "old": "Eu puxo a porta.",
+   "new": "Eu puxo a porta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Eu vou fazer o jantar.",
+   "ok": true,
+   "old": "Eu vou fazer o jantar.",
+   "new": "Eu vou fazer o jantar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Havia muita gente e muito barulho.",
+   "ok": true,
+   "old": "havia muita gente e muito barulho.",
+   "new": "Havia muitas gente e muito barulho.",
+   "wer_old": 0.0,
+   "wer_new": 0.167
+  },
+  {
+   "text": "Logo à noite ele vai falar com a vizinha.",
+   "ok": true,
+   "old": "Logo à noite, ele vai falar com a vizinha.",
+   "new": "Logo à noite, ele vai falar com a vizinha.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Logo à noite vais deixar o carro na garagem.",
+   "ok": true,
+   "old": "Logo à noite, tu vais deixar o carro na garagem.",
+   "new": "Logo à noite, vais deixar o carro na garagem.",
+   "wer_old": 0.111,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Logo à noite vamos começar a trabalhar às nove.",
+   "ok": true,
+   "old": "Logo à noite vamos começar a trabalhar às 9h.",
+   "new": "Logo à noite, vamos começar a trabalhar as 9.",
+   "wer_old": 0.111,
+   "wer_new": 0.222
+  },
+  {
+   "text": "Na semana passada achaste o filme ótimo?",
+   "ok": true,
+   "old": "Na semana passada achaste-te o filme ótimo?",
+   "new": "Na segunda semana passadas achaste o filme ótimo?",
+   "wer_old": 0.143,
+   "wer_new": 0.286
+  },
+  {
+   "text": "Na semana passada eles acabaram o trabalho cedo.",
+   "ok": true,
+   "old": "Na semana passada eles acabaram um trabalho cedo.",
+   "new": "na semana passada eles acabaram o trabalho cedo",
+   "wer_old": 0.125,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Na semana passada levaste o guarda-chuva?",
+   "ok": true,
+   "old": "Na semana passada levaste o guarda-chuva?",
+   "new": "Na semana passada levaste o guarda-chuva?",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Na semana passada vocês deixaram o carro na garagem?",
+   "ok": true,
+   "old": "Na semana passada, vocês deixaram um carro na garagem?",
+   "new": "Na semana passada, vocês deixaram o carro na garagem?",
+   "wer_old": 0.111,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Naquela altura conhecíamos toda a gente.",
+   "ok": true,
+   "old": "Naquela altura conhecíamos toda a gente.",
+   "new": "Naquela altura conhecíamos toda a gente.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Naquela altura eles aproveitavam o sol.",
+   "ok": true,
+   "old": "Naquela altura, eles aproveitavam um sol.",
+   "new": "Naquela altura eles aproveitavam o sol.",
+   "wer_old": 0.167,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Naquela altura pedíamos a conta.",
+   "ok": true,
+   "old": "Naquela altura pedíamos a conta.",
+   "new": "Naquela altura pedíamos a conta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento ele está a cantar no duche.",
+   "ok": true,
+   "old": "Neste momento, se ele está a cantar no dos.",
+   "new": "Neste momento, ele está a cantar no dos.",
+   "wer_old": 0.25,
+   "wer_new": 0.125
+  },
+  {
+   "text": "Neste momento eles estão a arranjar a bicicleta.",
+   "ok": true,
+   "old": "Neste momento eles estão a arranjar a bicicleta.",
+   "new": "Neste momento eles estão a arranjar a bicicleta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento estamos a beber um café.",
+   "ok": true,
+   "old": "Neste momento estamos a beber um café.",
+   "new": "Neste momento estamos a beber um café.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento estamos a trabalhar em casa.",
+   "ok": true,
+   "old": "Neste momento estamos a trabalhar em casa.",
+   "new": "Neste momento estamos a trabalhar em casa.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento estou a trazer o vinho.",
+   "ok": true,
+   "old": "Neste momento estou a trazer o vinho.",
+   "new": "Neste momento estou a trazer o vinho.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento estás a estudar português.",
+   "ok": true,
+   "old": "Neste momento, tu estás a estudar a português.",
+   "new": "Neste momento estás a estudar português.",
+   "wer_old": 0.333,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento estás a perguntar o caminho?",
+   "ok": true,
+   "old": "Neste momento, estás a perguntar o caminho?",
+   "new": "Neste momento estás a perguntar o caminho?",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Neste momento vocês estão a dormir bem?",
+   "ok": true,
+   "old": "Neste momento, vocês estão a dormir bem?",
+   "new": "Neste momento, vocês estão a dormir bem?",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "No próximo fim de semana vamos andar a pé.",
+   "ok": true,
+   "old": "No próximo fim de semana, vamos andar a pé.",
+   "new": "No próximo fim de semana, vamos andar a pé.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "No sábado passado abrimos a janela.",
+   "ok": true,
+   "old": "No sábado passado, abrimos a janela.",
+   "new": "No sábado passado, abrimos a janela.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "No sábado passado ele limpou a casa.",
+   "ok": true,
+   "old": "No sábado passado, ele limpou a casa.",
+   "new": "No sábado passado ele limpou a casa.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "No sábado passado percebi a pergunta.",
+   "ok": true,
+   "old": "No sábado passado, percebi a pergunta.",
+   "new": "No sábado passado, percebi a pergunta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Normalmente acabas o trabalho cedo.",
+   "ok": true,
+   "old": "Normalmente acabas o trabalho cedo.",
+   "new": "Normalmente acabas o trabalho cedo.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Normalmente ele arranja a bicicleta.",
+   "ok": true,
+   "old": "normalmente se ele arranja a bicicleta.",
+   "new": "Normalmente ele arranja a bicicleta.",
+   "wer_old": 0.2,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Normalmente eles passam o fim de semana em Sintra.",
+   "ok": true,
+   "old": "Normalmente eles passam o fim de semana em Sintra.",
+   "new": "Normalmente eles passam o fim de semana em Sintra.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Normalmente perdes o comboio.",
+   "ok": true,
+   "old": "Normalmente, te perdes algum boio.",
+   "new": "Normalmente, perdes o gomboio.",
+   "wer_old": 0.75,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Normalmente vocês lavam o carro?",
+   "ok": true,
+   "old": "Normalmente, vocês lavam um carro?",
+   "new": "Normalmente, vocês lavam garros.",
+   "wer_old": 0.2,
+   "wer_new": 0.4
+  },
+  {
+   "text": "Nós apanhamos o autocarro.",
+   "ok": true,
+   "old": "Nós apanhamos o autocarro.",
+   "new": "Nós apanhamos o autocarro.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Nós empurrávamos a porta.",
+   "ok": true,
+   "old": "Nós empurravamos a porta.",
+   "new": "Nós empurravamos a porta.",
+   "wer_old": 0.25,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Nós estamos a empurrar a porta.",
+   "ok": true,
+   "old": "Nós estamos a empurrar a porta.",
+   "new": "Nós estamos em empurrar a porta.",
+   "wer_old": 0.0,
+   "wer_new": 0.167
+  },
+  {
+   "text": "Nós estamos a pôr a mesa.",
+   "ok": true,
+   "old": "Nós estamos a pôr a mesa.",
+   "new": "Nós temos a pura mesa.",
+   "wer_old": 0.0,
+   "wer_new": 0.5
+  },
+  {
+   "text": "Nós ganhámos o jogo.",
+   "ok": true,
+   "old": "Nós ganhamos o jogo.",
+   "new": "Nós ganhamos o jogo.",
+   "wer_old": 0.25,
+   "wer_new": 0.25
+  },
+  {
+   "text": "Nós perguntámos o caminho.",
+   "ok": true,
+   "old": "Nós nos perguntamos o caminho.",
+   "new": "Nós perguntámos o caminho.",
+   "wer_old": 0.5,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Nós vamos dançar a noite toda.",
+   "ok": true,
+   "old": "Nós vamos dançar a noite toda.",
+   "new": "Nós vamos dançar a noite toda.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Nós vemos o jogo.",
+   "ok": true,
+   "old": "Nós vemos o jogo.",
+   "new": "Nós vemos o jogo.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "O turista procura o Castelo de São Jorge.",
+   "ok": true,
+   "old": "o turista está procurando o castelo de São Jorge.",
+   "new": "O turista procura o castelo de São Jorge.",
+   "wer_old": 0.25,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ontem ele falou com a vizinha.",
+   "ok": true,
+   "old": "Ontem ele falou com uma vizinha.",
+   "new": "Ontem ele falou com a vizinha.",
+   "wer_old": 0.167,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ontem lavaste o carro.",
+   "ok": true,
+   "old": "Onde é em lavar-se o carro?",
+   "new": "Ontem lavas-te o carro.",
+   "wer_old": 1.25,
+   "wer_new": 0.5
+  },
+  {
+   "text": "Ontem vocês trouxeram o almoço de casa?",
+   "ok": true,
+   "old": "Ontem vocês nos trouxeram um almoço de casa?",
+   "new": "Ontem vocês trouxeram um almoço de casa?",
+   "wer_old": 0.286,
+   "wer_new": 0.143
+  },
+  {
+   "text": "Ontem à noite ele pôs a mesa.",
+   "ok": true,
+   "old": "Ontem é a noite e ele pôs as mesas.",
+   "new": "Ontem à noite, ele pôs a mesa.",
+   "wer_old": 0.714,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ontem à noite falei com a vizinha.",
+   "ok": true,
+   "old": "Ontem à noite, falei com uma vizinha.",
+   "new": "Ontem à noite, falei com a vizinha.",
+   "wer_old": 0.143,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Ontem à noite vocês andaram a pé?",
+   "ok": true,
+   "old": "Ontem à noite, vocês andaram um a um ao pé?",
+   "new": "Ontem à noite, vocês andaram a pé?",
+   "wer_old": 0.429,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Quando ajudares a vizinha, avisa-me.",
+   "ok": true,
+   "old": "Quando de ajudar a vizinha, avisa-me.",
+   "new": "Quando ajudares a vizinha, avisa-me.",
+   "wer_old": 0.333,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Quando ele levar o guarda-chuva, avisa-me.",
+   "ok": true,
+   "old": "Quando ele o levar para o guarda-chuva, avisa-me.",
+   "new": "Quando ele levar o guarda-chuva, avisa-me.",
+   "wer_old": 0.25,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Quando eles perguntarem o caminho, avisa-me.",
+   "ok": true,
+   "old": "Quando eles nos perguntarem em um caminho, avisa-me.",
+   "new": "Quando eles perguntarem o caminho, avisa-me.",
+   "wer_old": 0.429,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Quando eu puser a mesa, aviso-te.",
+   "ok": true,
+   "old": "Quando eu puser a mesa, aviso-te.",
+   "new": "Quando eu puser a mesa, aviso-te.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Se andarmos a pé, avisamos-te.",
+   "ok": true,
+   "old": "Se endarmos a pé, avisamos-te.",
+   "new": "Se andarmos a pé, avisamos-te.",
+   "wer_old": 0.167,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Se eles ajudarem a vizinha, avisa-me.",
+   "ok": true,
+   "old": "Se eles ajudarem minha vizinha, avisa-me.",
+   "new": "Se eles ajudarem a vizinha, avisa-me.",
+   "wer_old": 0.143,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Se eu fechar a porta à chave, aviso-te.",
+   "ok": true,
+   "old": "Se eu fechar a porta da chave, aviso-te.",
+   "new": "Se eu fechar a porta à chave, aviso-te.",
+   "wer_old": 0.111,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Se puseres a mesa, avisa-me.",
+   "ok": true,
+   "old": "Se puseres a mesa, avisa-me.",
+   "new": "Se puseres a mesa, avisa-me.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, agora mesmo estamos a levar o guarda-chuva.",
+   "ok": true,
+   "old": "Sim, agora para mesmo estamos a levar o guarda-chuva.",
+   "new": "Sim, agora mesmo estamos a levar o guarda-chuva.",
+   "wer_old": 0.111,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, agora mesmo estou a explicar a regra.",
+   "ok": true,
+   "old": "Sim, agora mesmo estou a explicar a regra.",
+   "new": "Sim, agora mesmo estou-vos a explicar a regra.",
+   "wer_old": 0.0,
+   "wer_new": 0.125
+  },
+  {
+   "text": "Sim, amanhã vamos pagar a conta.",
+   "ok": true,
+   "old": "Sim, amanhã vamos pagar a conta.",
+   "new": "Sim, amanhã vamos pagar a conta.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, antigamente cozinhava o almoço.",
+   "ok": true,
+   "old": "Sim, antigamente cozinhava-o ao almoço.",
+   "new": "Sim, antigamente cozinhava o almoço.",
+   "wer_old": 0.2,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, antigamente preocupávamo-nos com o trabalho.",
+   "ok": true,
+   "old": "Sim, antigamente preocupávamos-nos com o trabalho.",
+   "new": "Sim, antigamente preocupávamos-nos com o trabalho.",
+   "wer_old": 0.143,
+   "wer_new": 0.143
+  },
+  {
+   "text": "Sim, dantes arranjava a bicicleta.",
+   "ok": true,
+   "old": "Sim, Dante se desarranjava a bicicleta.",
+   "new": "Sim, Dan desarranjava a bicicleta.",
+   "wer_old": 0.6,
+   "wer_new": 0.4
+  },
+  {
+   "text": "Sim, dantes puxávamos a porta.",
+   "ok": true,
+   "old": "Sim, dantes, despochávamos a porta.",
+   "new": "Sim, dantes puxávamos a porta.",
+   "wer_old": 0.2,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, na semana passada abri a janela.",
+   "ok": true,
+   "old": "Sim, na semana passada abri a janela.",
+   "new": "Sim, na semana passada, abri as janelas.",
+   "wer_old": 0.0,
+   "wer_new": 0.286
+  },
+  {
+   "text": "Sim, na semana passada puxei a porta.",
+   "ok": true,
+   "old": "Sim, na semana passada eu puxei a porta.",
+   "new": "Sim, na semana passada puxei a porta.",
+   "wer_old": 0.143,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, neste momento estamos a aproveitar o sol.",
+   "ok": true,
+   "old": "Sim, neste momento estamos a aproveitar o sol.",
+   "new": "Sim, neste momento estamos a aproveitar o sol.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, neste momento estou a atender o telefone.",
+   "ok": true,
+   "old": "Sim, neste momento estou a atender o telefone.",
+   "new": "Sim, neste momento estou a atender o telefone.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, neste momento estou a trabalhar em casa.",
+   "ok": true,
+   "old": "Sim, neste momento estou a trabalhar em casa.",
+   "new": "Sim, neste momento estou a trabalhar em casa.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, normalmente cozinhamos o almoço.",
+   "ok": true,
+   "old": "Sim, normalmente cozinhamos o almoço.",
+   "new": "Sim, normalmente cozinhamos o almoço.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, normalmente ponho a mesa.",
+   "ok": true,
+   "old": "Sim, normalmente se põe no meu mesa.",
+   "new": "Sim, normalmente, ponho mesa.",
+   "wer_old": 0.8,
+   "wer_new": 0.2
+  },
+  {
+   "text": "Sim, ontem trouxe o vinho.",
+   "ok": true,
+   "old": "Sim, ontem entrou-se o vinho.",
+   "new": "Sim, ontem trouxe o vinho.",
+   "wer_old": 0.4,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, ontem à noite puxámos a porta.",
+   "ok": true,
+   "old": "Sim, ontem à noite puxamos a porta.",
+   "new": "Sim, ontem à noite puxámos a porta.",
+   "wer_old": 0.143,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Sim, todos os dias pagamos a conta.",
+   "ok": true,
+   "old": "Sim, todos os dias nos pagamos a conta.",
+   "new": "Sim, todos os dias, pagamos a conta.",
+   "wer_old": 0.143,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Todos os dias compramos o jornal.",
+   "ok": true,
+   "old": "Todos os dias compremos o jornal.",
+   "new": "Todos os dias compremos o jornal.",
+   "wer_old": 0.167,
+   "wer_new": 0.167
+  },
+  {
+   "text": "Todos os dias eles explicam a regra.",
+   "ok": true,
+   "old": "Todos os dias eles explicam a regra.",
+   "new": "Todos os dias eles explicam a regra.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Todos os dias lavas a loiça?",
+   "ok": true,
+   "old": "Todos os dias lavas a loisa?",
+   "new": "Todos os dias lavas a loja?",
+   "wer_old": 0.167,
+   "wer_new": 0.167
+  },
+  {
+   "text": "Todos os dias trazemos o vinho.",
+   "ok": true,
+   "old": "Todos os dias, trazemos o vinho.",
+   "new": "Todos os dias, trazemos o vinho.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "Vê o mar, o rio e pequenas aldeias.",
+   "ok": true,
+   "old": "Vê o mar, o rio e pequenas aldeias.",
+   "new": "vê o mar, o rio e pequenas aldeias.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "ele está a esperar",
+   "ok": true,
+   "old": "Ele está a esperar.",
+   "new": "Ele está a esperar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "ele está a tentar",
+   "ok": true,
+   "old": "Ele está a tentar.",
+   "new": "Ele está a tentar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "eles estão a dançar",
+   "ok": true,
+   "old": "Eles estão a dançar.",
+   "new": "Eles estão a dançar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "eles estão a ouvir",
+   "ok": true,
+   "old": "Eles estão a ouvir.",
+   "new": "Eles estão a ouvir.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "eu estou a arranjar",
+   "ok": true,
+   "old": "Eu estou a arranjar.",
+   "new": "Eu estou a arranjar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "eu estou a jogar",
+   "ok": true,
+   "old": "Eu estou a jogar.",
+   "new": "Eu estou a jogar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "eu estou a vestir",
+   "ok": true,
+   "old": "Eu estou a vestir.",
+   "new": "Eu estou a vestir.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "nós estamos a ensinar",
+   "ok": true,
+   "old": "Nós estamos a ensinar.",
+   "new": "Nós estamos a ensinar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "nós estamos a pôr",
+   "ok": true,
+   "old": "Nós estamos a por.",
+   "new": "Nós estamos a pôr.",
+   "wer_old": 0.25,
+   "wer_new": 0.0
+  },
+  {
+   "text": "tu estás a conduzir",
+   "ok": true,
+   "old": "Tu estás a conduzir.",
+   "new": "Tu estás a conduzir.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "tu estás a mostrar",
+   "ok": true,
+   "old": "Tu estás a mostrar.",
+   "new": "Tu estás a mostrar.",
+   "wer_old": 0.0,
+   "wer_new": 0.0
+  },
+  {
+   "text": "«Dói-me a garganta e estou muito cansado.»",
+   "ok": true,
+   "old": "Dói-me uma garganta e estou muito cansado.",
+   "new": "Dói-me a garganta e estou muito cansado.",
+   "wer_old": 0.125,
+   "wer_new": 0.0
+  }
+ ],
+ "summary": {
+  "n": 111,
+  "wer_old": 0.14287387387387387,
+  "wer_new": 0.07067567567567568,
+  "perfect_old": 57,
+  "perfect_new": 81
+ }
+}
