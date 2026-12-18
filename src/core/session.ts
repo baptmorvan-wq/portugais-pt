@@ -6,6 +6,7 @@ import type { DrillItem } from './verbDrill'
 import type { FlashQ } from './lessonVerbs'
 import type { EarQ } from './ear'
 import type { ListenQ, SprintQ } from './strand'
+import type { LessonBudget } from './lessonTime'
 
 export type SessionMode = 'review' | 'learn'
 
@@ -152,6 +153,10 @@ export const LESSON_REVIEWS = 4
 export const LESSON_MIN_OLD = 4
 /** Mots appris dans les dernières heures repris à chaud dans une leçon. */
 export const LESSON_HOT = 3
+/** Leçon calibrée en temps : plafond de mots déjà appris, même si tout va très vite. */
+export const LESSON_MAX_OLD = 30
+/** Leçon calibrée en temps : révisions gardées avant un 2e nouveau mot, s'il y en a en attente. */
+export const LESSON_MIN_REVIEWS = 3
 
 export interface LessonParts {
   due: string[]
@@ -174,19 +179,59 @@ export const TRIAGE_SIZE = 8
  * puis les mots appris dans les dernières heures (à chaud), complétés par des mots déjà
  * appris à retravailler, et quelques nouveaux mots (ceux commencés et pas validés en premier).
  */
-export function createLesson(parts: LessonParts, now = Date.now(), hard: Set<string> = new Set(), maxNew = Infinity): SessionState {
+export function createLesson(
+  parts: LessonParts,
+  now = Date.now(),
+  hard: Set<string> = new Set(),
+  maxNew = Infinity,
+  budget?: LessonBudget,
+): SessionState {
   const skip = new Set(parts.resume)
-  const due = parts.due.filter((id) => !skip.has(id)).slice(0, LESSON_REVIEWS)
-  const wakeSet = new Set((parts.wake ?? []).filter((id) => due.includes(id)))
-  const hot = (parts.hot ?? []).filter((id) => !skip.has(id) && !due.includes(id)).slice(0, LESSON_HOT)
-  const extra = parts.practice
-    .filter((id) => !due.includes(id) && !skip.has(id) && !hot.includes(id))
-    .slice(0, Math.max(0, LESSON_MIN_OLD - due.length - hot.length))
+  const dueAll = parts.due.filter((id) => !skip.has(id))
+  const hot = (parts.hot ?? []).filter((id) => !skip.has(id) && !dueAll.slice(0, LESSON_REVIEWS).includes(id)).slice(0, LESSON_HOT)
   // Tout premier jour : rien à revoir, on découvre un peu plus de mots.
+  const firstDay = dueAll.length + hot.length + parts.practice.filter((id) => !skip.has(id)).length === 0
   const evening = new Date(now).getHours() >= EVENING_HOUR
   // Plafond du jour (core/daily.ts) : les mots commencés et pas validés passent toujours.
-  const nNew = Math.min(due.length + extra.length + hot.length === 0 ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW, Math.max(0, maxNew))
+  const nNew = Math.min(firstDay ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW, Math.max(0, maxNew))
   const pending = [...parts.resume, ...parts.fresh.filter((id) => !parts.resume.includes(id))].slice(0, Math.max(nNew, parts.resume.length))
+  let due: string[]
+  let extra: string[]
+  if (budget) {
+    // Leçon calibrée en temps : les blocs hors mots et les nouveaux mots d'abord, puis les révisions
+    // (les mots de la veille en tête), puis des mots déjà appris jusqu'à la durée visée.
+    const { costs } = budget
+    const old = dueAll.length + hot.length + parts.practice.length > 0
+    let left = budget.seconds - budget.fixed - pending.length * costs.newWord - hot.length * costs.review - (old ? costs.phraseExtra : 0)
+    // Peu de temps et des révisions en attente : un nouveau mot de moins (les révisions d'abord).
+    while (pending.length > Math.max(1, parts.resume.length) && dueAll.length >= LESSON_MIN_REVIEWS && left < LESSON_MIN_REVIEWS * costs.review) {
+      pending.pop()
+      left += costs.newWord
+    }
+    const fits = () => left >= costs.review / 2
+    const wakeIds = dueAll.filter((id) => (parts.wake ?? []).includes(id))
+    due = [...wakeIds]
+    left -= wakeIds.length * costs.review
+    for (const id of dueAll) {
+      if (due.length >= LESSON_MAX_OLD || (due.length > 0 && !fits())) break
+      if (due.includes(id) || hot.includes(id)) continue
+      due.push(id)
+      left -= costs.review
+    }
+    extra = []
+    for (const id of parts.practice) {
+      if (due.length + hot.length + extra.length >= LESSON_MAX_OLD || !fits()) break
+      if (due.includes(id) || skip.has(id) || hot.includes(id) || extra.includes(id)) continue
+      extra.push(id)
+      left -= costs.review
+    }
+  } else {
+    due = dueAll.slice(0, LESSON_REVIEWS)
+    extra = parts.practice
+      .filter((id) => !due.includes(id) && !skip.has(id) && !hot.includes(id))
+      .slice(0, Math.max(0, LESSON_MIN_OLD - due.length - hot.length))
+  }
+  const wakeSet = new Set((parts.wake ?? []).filter((id) => due.includes(id)))
   const triage = nNew > 0 ? (parts.triage ?? []).filter((id) => !skip.has(id)).slice(0, TRIAGE_SIZE) : []
   const wake = due.filter((id) => wakeSet.has(id)).map((id) => ({ ...sitem(id, false, hard.has(id)), wake: true }))
   const rest = shuffleOld(

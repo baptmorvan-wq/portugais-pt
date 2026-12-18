@@ -10,7 +10,7 @@ import { useOnline } from './useOnline'
 import { QueueHomeCard } from './TutorQueue'
 import { backupDue, saveFullBackup } from '../data/backupFile'
 import { RestoreCard } from './AutoBackupUI'
-import { LESSON_NEW, LESSON_REVIEWS } from '../core/session'
+import { LESSON_NEW } from '../core/session'
 import { SUCCESS_GOAL, type DailyGoal } from '../core/daily'
 import { Drawn } from './Drawn'
 import { Flame } from './Flame'
@@ -67,7 +67,8 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const hour = new Date().getHours()
   const lessonsToday = stats.lessonsToday
   const goal = stats.goal
-  const reviews = Math.min(stats.due, LESSON_REVIEWS)
+  // Leçons calibrées en temps (core/lessonTime.ts) : toutes les révisions du jour, réparties sur les leçons.
+  const reviews = stats.due
   const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
