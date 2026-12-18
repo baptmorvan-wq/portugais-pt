@@ -7,11 +7,15 @@
 // - 3 au plus par leçon, jamais en tout début, espacées ;
 // - une seule cible par phrase ; toute traduction correcte en pt-PT est acceptée ;
 // - indice + un 2e essai si la cible est fausse, puis correction minimale et une note d'une ligne.
+// - (18/12, remarque de Baptiste) tous les autres mots de la phrase sont des mots déjà appris :
+//   jamais un mot jamais vu à traduire. Sinon la phrase n'est pas proposée.
 
 import type { CardRecord } from './srs'
 import type { Item } from './types'
 import type { SItem, SessionState } from './session'
 import { normalize, stripAccents } from './text'
+import type { Annotator } from './lemmas'
+import { wordState } from './stories'
 
 /** Phrases au plus par leçon (les leçons ont été raccourcies le 16/12 : on ne les rallonge pas). */
 export const PHRASES_PER_SESSION = 2
@@ -43,9 +47,34 @@ export function hasPhrase(item: Item): boolean {
   return fr.split(/\s+/).length >= 3 && pt.split(/\s+/).length >= 3
 }
 
-/** Cette étape de la leçon peut-elle être une phrase à traduire, pour ce mot ? */
-export function phraseSlot(s: SessionState, si: SItem, item: Item, card: CardRecord | undefined, canAnswer: boolean, now = new Date()): boolean {
-  if (s.mode !== 'review' || !canAnswer) return false
+/**
+ * Mots de la phrase portugaise jamais appris (les petits mots de grammaire, les mots transparents et
+ * les noms propres comptent comme compris, comme dans les histoires). Il faudrait les traduire sans
+ * les avoir jamais vus : une telle phrase n'est pas proposée.
+ */
+export function unknownWords(pt: string, an: Annotator, known: (id: string) => boolean): string[] {
+  return an
+    .annotate(pt)
+    .filter(([w, ref]) => wordState(ref, known) === 'unknown' && !CONTRACTIONS.has(w.toLowerCase()))
+    .map(([w]) => w)
+}
+
+/** Contractions de grammaire (em/de + este, isso, aqui…) : de petits mots, comme « dele » ou « aqui ». */
+const CONTRACTIONS = new Set(
+  ['em', 'de'].flatMap((p) =>
+    ['este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'aquele', 'aquela', 'aqueles', 'aquelas', 'isto', 'isso', 'aquilo', 'aqui', 'ali', 'aí'].map((w) =>
+      (p === 'em' ? 'n' : 'd') + w,
+    ),
+  ),
+)
+
+/**
+ * Cette étape de la leçon peut-elle être une phrase à traduire, pour ce mot ?
+ * `sourceOk` : il existe une phrase faite uniquement de mots appris (l'exemple, ou une phrase que
+ * Sardi pourra inventer avec ces mots).
+ */
+export function phraseSlot(s: SessionState, si: SItem, item: Item, card: CardRecord | undefined, canAnswer: boolean, now = new Date(), sourceOk = true): boolean {
+  if (s.mode !== 'review' || !canAnswer || !sourceOk) return false
   if (si.isNew || si.hot || si.wake || si.known || si.correct + si.errors > 0) return false
   const done = s.phrases ?? []
   if (done.length >= PHRASES_PER_SESSION) return false
@@ -131,13 +160,18 @@ export function parsePhraseVerdict(raw: string): PhraseVerdict | null {
 
 // ---------- Nouvelle phrase inventée par Sardi (pour ne pas toujours retraduire l'exemple) ----------
 export const PHRASE_MAKER_PROMPT = `Tu prépares un exercice de traduction pour un élève francophone de niveau A2 qui apprend le portugais du Portugal (pt-PT).
-On te donne un mot portugais (« mot cible ») et des phrases qu'il connaît déjà. Invente UNE phrase française naturelle de la vie quotidienne, de 5 à 11 mots, dont la traduction en portugais du Portugal demande forcément ce mot (pas de synonyme facile).
-Les autres mots doivent être très courants (niveau A1-A2). Tutoiement. Si possible, une situation au Portugal (café, tram, travail, amis).
+On te donne un mot portugais (« mot cible ») et la liste des mots portugais qu'il a déjà appris. Invente UNE phrase française naturelle de la vie quotidienne, de 4 à 10 mots, dont la traduction en portugais du Portugal demande forcément ce mot (pas de synonyme facile).
+RÈGLE ABSOLUE : la traduction portugaise n'utilise QUE le mot cible, des mots de la liste (conjugués ou accordés si besoin) et des petits mots de grammaire (articles, prépositions, pronoms, não, que, e, mas, muito, também, já, aqui…). Aucun autre nom, verbe, adjectif ou adverbe : l'élève ne l'a jamais vu. Une phrase courte et simple vaut mieux qu'un mot inconnu. Tutoiement. Si les mots le permettent, une situation de la vie au Portugal.
 Donne aussi sa traduction en portugais du Portugal (norme pt-PT : « estar a + infinitif », pronoms après le verbe « dá-me », autocarro, pequeno-almoço…).
 Réponds UNIQUEMENT avec ce JSON : {"fr": "phrase française", "pt": "traduction pt-PT"}`
 
-export function phraseMakerRequest(item: Item, avoid: string[]): string {
-  return [`Mot cible : ${item.pt}, sens : ${item.fr}`, `Exemple déjà connu (à ne pas reprendre) : ${item.ex.fr}`, ...avoid.map((a) => `Déjà utilisée : ${a}`)].join('\n')
+export function phraseMakerRequest(item: Item, avoid: string[], known: string[] = []): string {
+  return [
+    `Mot cible : ${item.pt}, sens : ${item.fr}`,
+    `Mots appris (les seuls permis en plus du mot cible et de la grammaire) : ${known.join(', ')}`,
+    `Exemple déjà connu (à ne pas reprendre) : ${item.ex.fr}`,
+    ...avoid.map((a) => `Déjà utilisée : ${a}`),
+  ].join('\n')
 }
 
 export function parsePhraseSource(raw: string, item: Item): PhraseSource | null {
