@@ -12,6 +12,8 @@ export interface EarWord {
   pt: string
   heard: string
   rule: string
+  /** Vrais mots portugais qui sonnent presque pareil (pièges choisis à la main). */
+  decoys: string[]
 }
 
 export interface EarQ {
@@ -81,17 +83,15 @@ export function findIn(text: string, w: string): string | null {
   return m ? m[0] : null
 }
 
-/** Mots de la liste qui sonnent ou s'écrivent un peu pareil, absents de la phrase. */
+/**
+ * Deux pièges qui sonnent presque pareil (choisis à la main dans content/oreille.py), absents de la
+ * phrase entendue : il faut vraiment écouter pour trancher.
+ */
 function distractors(target: EarWord, text: string, rng: Rng): string[] {
-  const others = shuffle(
-    EAR_WORDS.filter((w) => w.pt !== target.pt && !findIn(text, w.pt) && w.pt.includes(' ') === target.pt.includes(' ')),
+  return shuffle(
+    target.decoys.filter((d) => !findIn(text, d)),
     rng,
-  )
-  const score = (w: EarWord) => (w.pt[0] === target.pt[0] ? 2 : 0) + (w.rule === target.rule ? 1 : 0) + (Math.abs(w.pt.length - target.pt.length) <= 2 ? 1 : 0)
-  return others
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, 2)
-    .map((w) => w.pt)
+  ).slice(0, 2)
 }
 
 /**

@@ -33,6 +33,18 @@ describe('oreille portugaise', () => {
     expect(findIn('Vamos a Lisboa.', 'lisboa')).toBe('Lisboa')
   })
 
+  it('pièges proches : mots du piège choisis à la main, jamais le mot lui-même', () => {
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      for (const q of earQuestions(cat.items, learned(120), EAR_IN_LESSON, mulberry32(seed))) {
+        if (q.pair) continue
+        const w = EAR_WORDS.find((x) => x.pt === q.answer)!
+        for (const c of q.choices) if (c !== q.answer) expect(w.decoys, `${c} pour ${q.answer}`).toContain(c)
+      }
+    }
+    // L'exemple de Baptiste : português contre des mots qui sonnent pareil.
+    expect(EAR_WORDS.find((x) => x.pt === 'português')!.decoys).toContain('portuguesa')
+  })
+
   it('débutant (peu de mots appris) : pas d’oreille', () => {
     expect(earQuestions(cat.items, learned(3), EAR_IN_LESSON, mulberry32(1))).toEqual([])
   })
