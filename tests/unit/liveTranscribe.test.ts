@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mergePiece, tidy, toPcm16 } from '../../src/platform/liveTranscribe'
+import { looksSpanish, mergePiece, tidy, toPcm16 } from '../../src/platform/liveTranscribe'
 
 describe('dictée en direct', () => {
   it('recolle des morceaux envoyés à la suite', () => {
@@ -23,5 +23,22 @@ describe('dictée en direct', () => {
     const out = toPcm16(input, 48000)
     expect(out.length).toBe(16000)
     expect(out[100]).toBe(Math.round(0.5 * 0x7fff - 0.5))
+  })
+})
+
+describe('looksSpanish', () => {
+  it('repère une phrase écrite en espagnol', () => {
+    expect(looksSpanish('Yo quiero comer en casa hoy')).toBe(true)
+    expect(looksSpanish('¿Dónde está la estación?')).toBe(true)
+    expect(looksSpanish('Estoy muy cansado')).toBe(true)
+    expect(looksSpanish('Ella está en el trabajo')).toBe(true)
+  })
+  it('laisse passer le portugais du Portugal et le français', () => {
+    expect(looksSpanish('Eu quero comer em casa hoje')).toBe(false)
+    expect(looksSpanish('Estou a trabalhar porque preciso de dinheiro')).toBe(false)
+    expect(looksSpanish('Nunca como carne durante a semana')).toBe(false)
+    expect(looksSpanish('comment on dit fatigué en portugais')).toBe(false)
+    expect(looksSpanish('')).toBe(false)
+    expect(looksSpanish('Tu estás bem? Ela está em casa.')).toBe(false)
   })
 })

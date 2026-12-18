@@ -55,6 +55,24 @@ function b64(bytes: Uint8Array): string {
   return btoa(s)
 }
 
+// Mots qui n'existent qu'en espagnol (jamais en portugais ni en français courant).
+const SPANISH_ONLY = new Set(
+  'y el los del muy pero hoy estoy están tengo tienes tiene quiero quieres puedo puedes bueno buena gracias usted ustedes yo ella ellos hay hace nosotros también aquí allí ahora mucho mucha poco cuando cuál señor señora niño niña hablar trabajo calle siempre'
+    .split(' '),
+)
+
+/**
+ * Vrai si la dictée a visiblement écrit de l'espagnol (ñ, ¿, ¡, ou plusieurs mots
+ * qui n'existent qu'en espagnol) : on retranscrit alors l'enregistrement en portugais.
+ */
+export function looksSpanish(t: string): boolean {
+  if (/[ñ¿¡]/i.test(t)) return true
+  const words = t.toLowerCase().match(/\p{L}+/gu) ?? []
+  if (!words.length) return false
+  const hits = words.filter((w) => SPANISH_ONLY.has(w)).length
+  return hits >= 2 || (hits === 1 && words.length <= 4)
+}
+
 export interface LiveTranscriber {
   /** Fin de la dictée : attend les derniers mots puis renvoie tout le texte (vide si ça n'a pas marché). */
   end: () => Promise<string>
@@ -70,7 +88,13 @@ type Ctx = typeof AudioContext
  * `onText` reçoit tout le texte reconnu jusqu'ici, à chaque nouveau mot.
  * `onFail` est appelé une fois si la connexion ne marche pas.
  */
-export function startLiveTranscription(key: string, stream: MediaStream, onText: (t: string) => void, onFail: () => void = () => undefined): LiveTranscriber {
+export function startLiveTranscription(
+  key: string,
+  stream: MediaStream,
+  onText: (t: string) => void,
+  onFail: () => void = () => undefined,
+  languages: string[] = ['fr-FR', 'pt-PT'],
+): LiveTranscriber {
   let done = false
   let broken = false
   let ready = false
@@ -147,8 +171,9 @@ export function startLiveTranscription(key: string, stream: MediaStream, onText:
           setup: {
             model: `models/${LIVE_MODEL}`,
             generationConfig: { responseModalities: ['TEXT'] },
-            // Pas de langue imposée : Google reconnaît tout seul le français et le portugais mélangés.
-            inputAudioTranscription: { languageCodes: [] },
+            // Langues imposées : sans elles, Google devine la langue et prend souvent
+            // le portugais d'un francophone pour de l'espagnol.
+            inputAudioTranscription: { languageCodes: languages },
           },
         }),
       )

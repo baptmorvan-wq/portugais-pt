@@ -123,6 +123,38 @@ test.describe('dictée', () => {
     await expect(page.locator('.sheet.ok')).toBeVisible()
     await expect(page.locator('.sheet').getByText('Parfait.')).toBeVisible()
   })
+
+  test('dictée en direct : portugais imposé, et une phrase écrite en espagnol est retranscrite en portugais', async ({ page }) => {
+    let langs: unknown = null
+    await page.routeWebSocket(/generativelanguage\.googleapis\.com/, (ws) => {
+      const send = (o: unknown) => ws.send(JSON.stringify(o))
+      ws.onMessage((m) => {
+        const d = JSON.parse(String(m))
+        if (d.setup) {
+          langs = d.setup.inputAudioTranscription?.languageCodes
+          send({ setupComplete: {} })
+          setTimeout(() => send({ serverContent: { inputTranscription: { text: 'Yo quiero mucho café' } } }), 300)
+        }
+      })
+    })
+    let transcribeCalls = 0
+    await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+      const body = JSON.parse(route.request().postData() ?? '{}')
+      const isAudio = !!body.contents?.[0]?.parts?.[0]?.inlineData
+      if (isAudio) transcribeCalls++
+      const out = isAudio ? 'Eu gosto muito de café' : { phrase: 'juste', cible: 'ok', bresil: false, corrige: '', indice: '', note: 'Parfait.', variantes: [] }
+      await route.fulfill({ status: 200, contentType: 'text/event-stream', body: sse(out) })
+    })
+    const ex = await openPhrase(page, true)
+    await ex.getByRole('button', { name: 'Dicter ma phrase' }).click()
+    await expect(ex.getByText('Je t’écoute…')).toBeVisible()
+    await page.waitForTimeout(1200)
+    await ex.getByRole('button', { name: 'Terminé' }).click()
+    const box = ex.getByRole('textbox', { name: 'Ta traduction en portugais' })
+    await expect(box).toHaveValue('Eu gosto muito de café')
+    expect(langs).toEqual(['pt-PT'])
+    expect(transcribeCalls).toBe(1)
+  })
 })
 
 test('« Je ne sais pas » : les mots de la phrase à remettre dans l’ordre, pas la traduction', async ({ page }) => {

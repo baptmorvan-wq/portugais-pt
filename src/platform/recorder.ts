@@ -58,6 +58,8 @@ export interface LiveOptions {
   onText: (t: string) => void
   /** Le direct ne marche pas : le texte arrivera à la fin, comme avant. */
   onFail?: () => void
+  /** Langues parlées (BCP-47). Par défaut français + portugais du Portugal. */
+  languages?: string[]
 }
 
 export async function startDictation(live?: LiveOptions): Promise<Dictation> {
@@ -66,7 +68,7 @@ export async function startDictation(live?: LiveOptions): Promise<Dictation> {
   // L'enregistrement complet continue en parallèle : il sert si le direct échoue, et sans réseau.
   let lt: LiveTranscriber | null = null
   try {
-    if (live?.key) lt = startLiveTranscription(live.key, stream, live.onText, live.onFail)
+    if (live?.key) lt = startLiveTranscription(live.key, stream, live.onText, live.onFail, live.languages)
   } catch {
     lt = null
   }
