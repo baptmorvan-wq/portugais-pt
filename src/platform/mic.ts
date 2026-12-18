@@ -9,7 +9,33 @@
 // on croit qu'il n'y a plus de son) et peut bloquer les sons de l'app. On la remet donc en
 // « lecture » dès que plus personne n'écoute, puis on réveille les sons (voir feedback.ts).
 
+import { registerPlugin } from '@capacitor/core'
+import { isNativeApp } from './native'
+
 const KEEP_MS = 15 * 60 * 1000
+
+// App iPhone : session audio réglée côté iOS (ios/App/App/AppDelegate.swift, FalaAudioPlugin).
+const FalaAudio = registerPlugin<{ playback(): Promise<{ changed: boolean }> }>('FalaAudio')
+function nativeAudioPlugin(): boolean {
+  const cap = (globalThis as { Capacitor?: { isPluginAvailable?: (n: string) => boolean } }).Capacitor
+  return isNativeApp() && !!cap?.isPluginAvailable?.('FalaAudio')
+}
+
+/**
+ * App iPhone : remet la session audio en « lecture » (volume des médias). Pendant le micro, iOS la
+ * passe en mode « appel » (lecture + enregistrement, réduction d'écho) qui a son PROPRE volume, bien
+ * plus fort : une voix lancée avant le retour en lecture part très fort puis retombe (retour de
+ * Baptiste, 18/12). Résout « true » si la session était encore en mode appel.
+ */
+async function forcePlayback(): Promise<boolean> {
+  if (capturing || !nativeAudioPlugin()) return false
+  try {
+    const r = await Promise.race([FalaAudio.playback(), new Promise<null>((res) => setTimeout(() => res(null), 600))])
+    return !!r?.changed
+  } catch {
+    return false
+  }
+}
 
 let stream: MediaStream | null = null
 let pending: Promise<MediaStream> | null = null
@@ -74,6 +100,7 @@ export function endCapture() {
   setTimeout(() => {
     if (capturing) return
     setAudioSession('playback')
+    void forcePlayback()
     notifyRestored()
   }, 700)
 }
@@ -86,6 +113,8 @@ function alive(s: MediaStream | null): boolean {
 /** Coupe vraiment le micro (le voyant orange s'éteint). */
 export function closeMic() {
   clearTimeout(idle)
+  // Le micro était encore ouvert : iOS va quitter le mode « appel », on attendra avant une voix.
+  if (stream) lastEnd = Date.now()
   stream?.getTracks().forEach((t) => t.stop())
   stream = null
   if (users) {
@@ -135,9 +164,32 @@ export function releaseMic() {
   users--
   endCapture()
   if (users || !stream) return
+  // App iPhone : l'autorisation du micro est donnée une fois pour toutes (rien à redemander). On le
+  // ferme donc tout de suite : un micro ouvert, même en sourdine, garde le son en mode « appel ».
+  if (isNativeApp()) return closeMic()
   stream.getAudioTracks().forEach((t) => (t.enabled = false))
   clearTimeout(idle)
   idle = setTimeout(closeMic, KEEP_MS)
+}
+
+/**
+ * À attendre avant de lancer une voix : ferme le micro s'il ne sert plus, puis laisse à l'iPhone le
+ * temps de quitter le mode « appel » (sinon la voix part très fort, puis le volume retombe).
+ */
+export async function readyToPlay(): Promise<void> {
+  closeIdleMic()
+  const since = Date.now() - lastEnd
+  if (!lastEnd || since > 4000) return
+  if (nativeAudioPlugin()) {
+    // iOS dit lui-même si la session était encore en mode appel : on laisse le son se poser.
+    const changed = await forcePlayback()
+    if (changed) await new Promise((r) => setTimeout(r, 250))
+    else if (since < 450) await new Promise((r) => setTimeout(r, 450 - since))
+    return
+  }
+  // Sans réglage natif (navigateur, ou app iPhone pas encore réinstallée) : on attend un peu plus.
+  const wait = (isNativeApp() ? 900 : 450) - since
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait))
 }
 
 if (typeof document !== 'undefined') {

@@ -90,6 +90,7 @@ export function Ear({ qs, onDone }: { qs: EarQ[]; onDone: (s: FlashScore) => voi
               </span>
             )}
           </div>
+          {q.fr && !q.pair && <div className="ear-fr">{q.fr}</div>}
           <div className="ear-rule-row">
             <b lang="pt-PT">{q.answer}</b>
             <span className="ear-arrow" aria-hidden>
