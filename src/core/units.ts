@@ -217,3 +217,39 @@ export function gridGroups(data: VerbData): GridGroup[] {
   }
   return groups
 }
+
+/** Unités dont la règle a déjà été montrée (Découvrir, dans l'onglet ou en fin de leçon). */
+export const UNITS_SEEN_KEY = 'fala.unitsSeen'
+
+export function seenUnits(): Set<string> {
+  try {
+    const v = JSON.parse(localStorage.getItem(UNITS_SEEN_KEY) ?? '[]')
+    return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [])
+  } catch {
+    return new Set()
+  }
+}
+
+export function markUnitSeen(id: string): void {
+  const s = seenUnits()
+  if (s.has(id)) return
+  s.add(id)
+  localStorage.setItem(UNITS_SEEN_KEY, JSON.stringify([...s]))
+}
+
+/**
+ * Règle à faire découvrir en fin de leçon (18/12) : on apprend les verbes sans passer par l'onglet.
+ * D'abord une unité déjà ouverte par les leçons (une forme y a été posée) sans que sa règle ait été
+ * montrée, sauf si elle est déjà maîtrisée ; sinon la suivante, quand la précédente est assez acquise.
+ */
+export function discoverTarget(data: VerbData, cards: Map<string, CardRecord>, seen: Set<string>, now = new Date()): VerbUnit | null {
+  const open = openUnits(data, cards)
+  for (const u of units(data)) {
+    if (u.later || seen.has(u.id) || !open.has(u.id)) continue
+    const { seen: n, acquired } = unitProgress(u, data, cards)
+    if (n >= 3 && acquired / n >= MASTERED) continue
+    return u
+  }
+  const next = nextUnit(data, cards, now)
+  return next?.ready && !seen.has(next.unit.id) ? next.unit : null
+}
