@@ -1,0 +1,52 @@
+name: Mesure volume voix (temporaire)
+on:
+  push:
+    branches: [claude/project-thread-ybwuav]
+    paths: [.github/workflows/mesure-volume.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mesurer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/publier.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          gh run download "$RUN" -R "${{ github.repository }}" -n github-pages -D pages
+          mkdir -p site && tar -xf pages/artifact.tar -C site
+          cd site/audio
+          python3 - <<'PY'
+          import json, os, random, subprocess, re, statistics
+          piper = set(json.load(open('piper.json'))) if os.path.exists('piper.json') else set()
+          files = [f for f in os.listdir('.') if f.endswith('.mp3')]
+          normal = [f for f in files if not f.endswith('-lent.mp3')]
+          lent = [f for f in files if f.endswith('-lent.mp3')]
+          random.seed(1)
+          groups = {
+            'edge': random.sample([f for f in normal if f[:-4] not in piper], 150),
+            'piper': random.sample([f for f in normal if f[:-4] in piper], min(60, len(piper))),
+            'lent': random.sample(lent, min(100, len(lent))),
+          }
+          def meas(f):
+            out = subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
+            s = out[out.rfind('Summary:'):]
+            I = float(re.search(r'I:\s+(-?[\d.]+) LUFS', s).group(1))
+            P = float(re.search(r'Peak:\s+(-?[\d.inf]+) dBFS', s).group(1))
+            return I, P
+          for g, fs in groups.items():
+            vals = []
+            for f in fs:
+              try: vals.append((meas(f), f))
+              except Exception as e: pass
+            Is = sorted(v[0][0] for v in vals if v[0][0] > -70)
+            Ps = sorted(v[0][1] for v in vals)
+            print(f'== {g}: n={len(Is)} LUFS min={Is[0]} p10={Is[len(Is)//10]} med={statistics.median(Is)} p90={Is[len(Is)*9//10]} max={Is[-1]} | crête med={statistics.median(Ps)} max={Ps[-1]}')
+            vals.sort()
+            print('  plus forts:', [(v[1], v[0]) for v in vals[-3:]])
+            print('  plus faibles:', [(v[1], v[0]) for v in vals[:3]])
+          print('total', len(normal), 'normales', len(lent), 'lentes', len(piper), 'piper')
+          PY
