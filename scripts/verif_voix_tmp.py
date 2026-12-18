@@ -24,7 +24,9 @@ def main():
                 urllib.request.urlretrieve(B + h + suf + '.mp3', p)
             except Exception as e:  # noqa: BLE001
                 out.append({'text': t, 'file': h + suf, 'err': str(e)}); continue
-            segs, _ = model.transcribe(p, language='pt', word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+            import subprocess, numpy as np
+            raw = subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-f','f32le','-ac','1','-ar','16000','-'],capture_output=True,check=True).stdout
+            segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language='pt', word_timestamps=True, beam_size=5, condition_on_previous_text=False)
             words = [(w.word, round(w.start, 2), round(w.end, 2), round(w.probability, 2)) for s in segs for w in s.words]
             out.append({'text': t, 'file': h + suf, 'heard': ''.join(w[0] for w in words).strip(), 'words': words})
             print(t, '=>', out[-1]['heard'], flush=True)
