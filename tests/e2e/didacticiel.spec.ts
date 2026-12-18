@@ -29,6 +29,8 @@ test('première ouverture : visite guidée où l’élève touche lui-même les 
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
   await expect(bubble(page)).toContainText('Ta série de jours')
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
+  await expect(bubble(page)).toContainText('ton niveau de portugais')
+  await bubble(page).getByRole('button', { name: 'Suivant' }).click()
 
   // Étape « à toi » : seul le bouton entouré réagit.
   await expect(bubble(page)).toContainText('Touche-moi')

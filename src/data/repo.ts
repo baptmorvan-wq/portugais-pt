@@ -23,6 +23,8 @@ import type { NotifPrefs } from '../core/notifications'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
+import { levelReport, type LevelData, type LevelReport, type TestResult } from '../core/level'
+import { verbData } from '../core/verbs'
 import { bilanMonday, bilanOffered, computeWeekly, weekKey, type Weekly } from '../core/weekly'
 import { consolidation, newWordsAfterConsolidation, type Consolidation } from '../core/consolidate'
 import { isTransparent, isTransparentId } from '../core/transparent'
@@ -785,4 +787,43 @@ export async function markWeeklySeen(now = new Date()): Promise<void> {
 export async function exerciseSeconds(): Promise<Record<string, number>> {
   const logs = await db.logs.orderBy('at').reverse().limit(400).toArray()
   return measureSeconds(logs)
+}
+
+// ---------- Repère « Mon niveau » (core/level.ts) ----------
+
+let levelData: Promise<LevelData> | null = null
+function loadLevelData(): Promise<LevelData> {
+  if (!levelData) {
+    levelData = fetch(import.meta.env.BASE_URL + 'data/niveau.json').then((r) => {
+      if (!r.ok) throw new Error(String(r.status))
+      return r.json() as Promise<LevelData>
+    })
+    levelData.catch(() => (levelData = null))
+  }
+  return levelData
+}
+
+export { loadLevelData }
+
+export async function getLevelTest(): Promise<TestResult | null> {
+  return ((await db.meta.get('niveau:test'))?.value as TestResult | undefined) ?? null
+}
+
+export async function saveLevelTest(t: TestResult): Promise<void> {
+  await db.meta.put({ key: 'niveau:test', value: t })
+}
+
+export async function getLevelReport(catalog: Catalog): Promise<LevelReport> {
+  const [data, progress, test] = await Promise.all([loadLevelData(), getProgress(), getLevelTest()])
+  return levelReport({
+    data,
+    cards: progress.cards,
+    memory: progress.memory,
+    valid: (id) => {
+      const it = catalog.byId.get(id)
+      return !!it && it.kind !== 'forme'
+    },
+    verbs: verbData() ?? null,
+    test,
+  })
 }

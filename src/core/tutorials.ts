@@ -29,6 +29,8 @@ export interface Tutorial {
   with?: string[]
   /** Pas de ligne à lui dans Réglages (revu avec un autre). */
   hidden?: boolean
+  /** Didacticiels déjà couverts par celui-ci (marqués vus avec lui : pas de doublon à la 1re ouverture). */
+  covers?: string[]
   steps: TutoStep[]
 }
 
@@ -38,15 +40,31 @@ export const TUTORIALS: Tutorial[] = [
     title: 'Découvrir Fala',
     trigger: '.hero .cta',
     tab: 'home',
+    covers: ['niveau'],
     steps: [
       { text: 'Olá ! Moi, c’est Sardi. Je te fais visiter Fala : tu touches, je t’explique.' },
       { target: '.hero', text: 'Ton tableau du jour : tes mots appris et ton objectif. L’anneau se remplit à chaque leçon.' },
       { target: '.home-top .streak', text: 'Ta série de jours. Une leçon par jour garde la flamme allumée.' },
+      { target: '.lvl-home', text: 'Ici, ton niveau de portugais, de A1 à B1+. Touche-le pour le détail et le test éclair.' },
       { target: '.sardi-fab', tap: true, text: 'Et moi, je suis toujours là. Touche-moi pour me poser une question.' },
       { target: '.tutor-sheet', text: 'Ici, tu me demandes ce que tu veux, à l’écrit ou à voix haute : un mot, une règle, un exemple.' },
       { target: '.tutor-sheet > .row > button[aria-label="Fermer"]', tap: true, text: 'Touche la croix pour revenir.' },
       { target: '.tabbar nav', text: 'En bas, les autres sections : mots, conjugaison, conversations, réglages. Je te les montrerai la première fois.' },
       { target: '.hero .cta', tap: true, text: 'À toi ! Lance ta leçon du jour.' },
+    ],
+  },
+  {
+    id: 'niveau',
+    title: 'Mon niveau',
+    trigger: '.lvl-home:not(.placeholder)',
+    tab: 'home',
+    steps: [
+      { target: '.lvl-home', text: 'Voici ton niveau de portugais, de A1 à B1+. Le petit tram avance avec tes progrès.' },
+      { target: '.lvl-home', tap: true, text: 'Touche-le pour voir le détail.' },
+      { target: '.lvl-hero', wait: 1500, text: 'Ton niveau estimé, et combien de mots tu comprends dans une conversation.' },
+      { target: '.lvl-gauge', text: 'Il vient des mots que tu as retenus et des temps que tu sais conjuguer.' },
+      { target: '.lvl-test-cta', text: 'Le test éclair compte aussi les mots appris ailleurs. Quatre minutes, à refaire toutes les six semaines.' },
+      { target: '.lvl-sheet > .row > button[aria-label="Fermer"]', tap: true, text: 'Touche la croix pour revenir.' },
     ],
   },
   {
@@ -261,6 +279,7 @@ function saveSeen(s: Set<string>) {
 export function markTutorialSeen(id: string) {
   const s = seenTutorials()
   s.add(id)
+  for (const c of TUTORIALS.find((t) => t.id === id)?.covers ?? []) s.add(c)
   saveSeen(s)
 }
 
