@@ -22,6 +22,7 @@ import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
 import { ConjDiscoverCard } from './VerbsScreen'
 import type { Story } from '../core/stories'
+import { LevelHomeCard, LevelSheet } from './Level'
 
 interface Props {
   onLesson: () => void
@@ -38,6 +39,8 @@ interface Props {
 
 export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory, onOutside }: Props) {
   const ficheCount = useFicheCount()
+  const [levelOpen, setLevelOpen] = useState(false)
+  const [levelTick, setLevelTick] = useState(0)
   const { catalog } = useApp()
   const [stats, setStats] = useState<Stats | null>(null)
   const [saved, setSaved] = useState<SessionState | null>(null)
@@ -101,6 +104,16 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       {stats.learned === 0 && <RestoreCard />}
       <QueueHomeCard />
       {lastChance !== null && <LastChanceBanner left={lastChance} streak={stats.streak} onLesson={saved ? () => onResume(saved) : onLesson} />}
+
+      <LevelHomeCard onOpen={() => setLevelOpen(true)} refresh={levelTick} />
+      {levelOpen && (
+        <LevelSheet
+          onClose={() => {
+            setLevelOpen(false)
+            setLevelTick((t) => t + 1)
+          }}
+        />
+      )}
 
       <section className="hero" style={{ marginTop: 16 }} aria-label="Ton vocabulaire">
         <div className="hero-grid">
