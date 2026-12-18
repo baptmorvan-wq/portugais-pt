@@ -259,7 +259,7 @@ function speakNow(text: string, opts: SpeakOptions, id: number): Promise<void> {
     if (opts.slow && text.trim().split(/\s+/).length > 1) return speakDeviceWords(text, opts.voiceURI, id)
     return speakDevice(text, rate, opts.voiceURI)
   }
-  if (audioFiles.has(h)) return playElement(text, slowFile ? `${h}-lent` : h, rate, opts, id)
+  if (audioFiles.has(h)) return playElement(text, slowFile ? `${h}-lent2` : h, rate, opts, id)
   return speakDevice(text, rate, opts.voiceURI)
 }
 

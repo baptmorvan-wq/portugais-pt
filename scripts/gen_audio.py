@@ -39,30 +39,65 @@ def multi(text: str) -> bool:
 
 
 def slow_path(h: str) -> str:
+    # « -lent2 » : voix lente refaite le 18/12 (coupes recalées). Les anciens « -lent » coupaient
+    # chaque mot ~0,1 s trop tôt : la fin d'un mot repartait avec le suivant (« a… a minha »).
+    return os.path.join(OUT, h + '-lent2.mp3')
+
+
+def old_slow_path(h: str) -> str:
     return os.path.join(OUT, h + '-lent.mp3')
 
 
-def make_slow(mp3: str, bounds: list, out: str) -> bool:
-    """Fabrique la version lente à partir de l'audio normal et des limites de mots (en secondes)."""
+def decode(mp3: str):
     import subprocess
     from array import array
-    words = [(o, d) for o, d, t in bounds if any(c.isalpha() for c in t)]
-    if len(words) < 2:
-        return False
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     pcm = array('h')
     pcm.frombytes(raw[: len(raw) // 2 * 2])
+    return pcm
+
+
+FRAME = SR // 200  # 5 ms
+
+
+def energies(pcm) -> list:
+    """Énergie moyenne par tranche de 5 ms."""
+    out = []
+    for i in range(0, len(pcm) - FRAME + 1, FRAME):
+        seg = pcm[i : i + FRAME]
+        out.append(sum(v * v for v in seg) / FRAME)
+    return out
+
+
+def onset(en: list) -> float:
+    """Début de la parole (en secondes) : première tranche nettement audible."""
+    peak = max(en) if en else 0
+    for k, v in enumerate(en):
+        if v > (0.05**2) * peak:
+            return k * FRAME / SR
+    return 0.0
+
+
+def snap(en: list, t: float, lo: float, hi: float) -> int:
+    """Point le plus calme autour de t (±50 ms, sans sortir de [lo, hi]) : la coupure tombe entre deux sons."""
+    a = max(int((t - 0.04) * 200), int(lo * 200) + 1)
+    b = min(int((t + 0.04) * 200), int(hi * 200) - 1, len(en) - 1)
+    if b <= a:
+        k = int(t * 200)
+    else:
+        # Fenêtre de 15 ms lissée, et un léger avantage au point visé.
+        def cost(k):
+            w = en[max(0, k - 1) : k + 2]
+            return sum(w) / len(w) * (1 + 2 * abs(k / 200 - t))
+        k = min(range(a, b + 1), key=cost)
+    return int(k / 200 * SR)
+
+
+def build_slow(pcm, cuts: list, out: str):
+    """Mots séparés par un court silence, puis un peu ralentis (sans changer la hauteur)."""
+    import subprocess
+    from array import array
     n = len(pcm)
-    # Coupe au milieu de l'écart entre la fin d'un mot et le début du suivant.
-    cuts = []
-    for (o1, d1), (o2, _) in zip(words, words[1:]):
-        end = o1 + d1
-        c = (end + o2) / 2 if o2 > end else o2
-        i = int(c * SR)
-        if 0 < i < n and (not cuts or i > cuts[-1]):
-            cuts.append(i)
-    if not cuts:
-        return False
     fade = int(0.006 * SR)
     gap = array('h', [0]) * int(SLOW_GAP_S * SR)
     outpcm = array('h')
@@ -86,6 +121,89 @@ def make_slow(mp3: str, bounds: list, out: str) -> bool:
         check=True,
     )
     os.replace(out + '.tmp.mp3', out)
+
+
+def place_cuts(pcm, targets: list) -> list:
+    """Recale les coupures (en secondes, déjà décalées) sur le point le plus calme voisin."""
+    # Un tout petit mot (« o », « a » : moins de 0,1 s) reste collé au mot suivant (« o carro »,
+    # « a pé ») : isolé, il serait rogné par les fondus et deviendrait méconnaissable.
+    kept = []
+    for t in targets:
+        if kept and t - kept[-1] < 0.1:
+            continue
+        kept.append(t)
+    en = energies(pcm)
+    n = len(pcm)
+    cuts = []
+    for t in kept:
+        lo = max(0.05, cuts[-1] / SR + 0.08 if cuts else 0)
+        i = snap(en, t, lo, n / SR - 0.05)
+        if 0 < i < n and (not cuts or i > cuts[-1]):
+            cuts.append(i)
+    return cuts
+
+
+def make_slow(mp3: str, bounds: list, out: str) -> bool:
+    """Fabrique la version lente à partir de l'audio normal et des limites de mots (en secondes)."""
+    words = [(o, d) for o, d, t in bounds if any(c.isalpha() for c in t)]
+    if len(words) < 2:
+        return False
+    pcm = decode(mp3)
+    # Les temps du service sont en avance sur le fichier décodé (~0,1 s : silence d'amorce du MP3).
+    # On mesure ce décalage sur le début de la parole, puis on coupe au point calme le plus proche.
+    shift = min(0.16, max(0.03, onset(energies(pcm)) - words[0][0]))
+    targets = []
+    for (o1, d1), (o2, _) in zip(words, words[1:]):
+        end = o1 + d1
+        targets.append(((end + o2) / 2 if o2 > end else o2) + shift)
+    cuts = place_cuts(pcm, targets)
+    if not cuts:
+        return False
+    build_slow(pcm, cuts, out)
+    return True
+
+
+def repair_slow(h: str) -> bool:
+    """Refait une ancienne voix lente (« -lent ») sans redemander au service : les anciennes coupures
+    se retrouvent dans les silences insérés, on les décale et on les recale."""
+    old, mp3 = old_slow_path(h), os.path.join(OUT, h + '.mp3')
+    if not (os.path.exists(old) and os.path.exists(mp3)):
+        return False
+    pcm = decode(mp3)
+    slow = decode(old)
+    en = energies(slow)
+    # Silences insérés : 0,25 s ralentis (≈ 0,29 s), un peu rognés par les fondus et le MP3.
+    need = int(SLOW_GAP_S / SLOW_TEMPO * 200 * 0.65)
+    runs, k = [], 0
+    while k < len(en):
+        if en[k] < 4:
+            s = k
+            while k < len(en) and en[k] < 4:
+                k += 1
+            if k - s >= need:
+                runs.append((s, k))
+        else:
+            k += 1
+    # Ni le silence du début, ni celui de la fin : seulement ceux entre deux mots.
+    runs = [(a, b) for a, b in runs if a > 0 and b < len(en)]
+    if not runs:
+        return False
+    first_word = onset(energies(pcm))
+    # Décalage des temps du service (son premier mot commence toujours à 0,1 s).
+    shift = min(0.16, max(0.03, first_word - 0.1))
+    targets = []
+    for j, (s, e) in enumerate(runs):
+        # Milieu du silence dans la version lente → ancienne coupure dans l'audio normal.
+        mid = (s + e) / 2 / 200 * SLOW_TEMPO - j * SLOW_GAP_S - SLOW_GAP_S / 2
+        extra = (e - s) / 200 * SLOW_TEMPO - SLOW_GAP_S
+        # Silence nettement plus long que celui inséré : une vraie pause, on coupe en son milieu.
+        targets.append(mid if extra > 0.04 else mid + shift)
+    targets = [t for t in targets if t > first_word]
+    cuts = place_cuts(pcm, targets)
+    if not cuts:
+        return False
+    build_slow(pcm, cuts, slow_path(h))
+    os.remove(old)
     return True
 
 
@@ -125,8 +243,8 @@ async def synth(text: str, voice: str, path: str) -> bool:
 def write_indexes(texts):
     wanted = {fnv1a(t) for t in texts}
     files = set(os.listdir(OUT))
-    index = sorted(f[:-4] for f in files if f.endswith('.mp3') and not f.endswith('-lent.mp3') and f[:-4] in wanted)
-    slow = sorted(f[:-9] for f in files if f.endswith('-lent.mp3') and f[:-9] in wanted)
+    index = sorted(f[:-4] for f in files if f.endswith('.mp3') and '-lent' not in f and f[:-4] in wanted)
+    slow = sorted(f[:-10] for f in files if f.endswith('-lent2.mp3') and f[:-10] in wanted)
     json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'))
     json.dump(slow, open(os.path.join(OUT, 'slow.json'), 'w'))
     return index, slow
@@ -145,6 +263,19 @@ async def main():
     first.sort(key=lambda t: (len(t.split()) > 3, t))
     # Ensuite les phrases en voix neuronale à qui il manque la version lente (mots séparés).
     fs = set(first)
+    # Les anciennes voix lentes (coupées trop tôt) se refont sur place, sans le service.
+    repaired = 0
+    for t in texts:
+        if time.monotonic() - START > BUDGET_S * 0.6:
+            break
+        h = fnv1a(t)
+        if t not in fs and os.path.exists(old_slow_path(h)) and not os.path.exists(slow_path(h)):
+            try:
+                if repair_slow(h):
+                    repaired += 1
+            except Exception as e:  # noqa: BLE001
+                print(f'  voix lente non refaite {t!r}: {e}', file=sys.stderr)
+    print(f'{repaired} voix lentes recalées')
     then = [t for t in texts if t not in fs and multi(t) and not os.path.exists(slow_path(fnv1a(t)))]
     then.sort(key=lambda t: (len(t.split()), t))
     todo = first + then
@@ -183,7 +314,7 @@ async def main():
     print(f'{len(index)} fichiers audio disponibles ({len(still_piper)} encore en voix Piper), {len(slow)} voix lentes, {done} générés, {failures} échecs')
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-            f.write(f'generated={done}\n')
+            f.write(f'generated={done + repaired}\n')
 
 
 def piper_fill():
