@@ -45,7 +45,26 @@ export interface PhraseFeedback {
 type Phase = 'loading' | 'write' | 'judging' | 'self' | 'tiles'
 type Voice = 'idle' | 'rec' | 'stt'
 
-export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
+/**
+ * `fits` : la phrase portugaise n'a que des mots appris. `known` : ces mots, donnés à Sardi pour
+ * inventer une phrase. `onUnavailable` : aucune phrase possible sans mot jamais vu, un autre
+ * exercice prend la place.
+ */
+export function PhraseExercise({
+  ex,
+  locked,
+  onResult,
+  fits,
+  known,
+  onUnavailable,
+}: {
+  ex: Exercise
+  locked: boolean
+  onResult: (r: Result) => void
+  fits: (pt: string) => boolean
+  known: () => string[]
+  onUnavailable: () => void
+}) {
   const item = ex.item
   const [src, setSrc] = useState<PhraseSource | null>(null)
   const [phase, setPhase] = useState<Phase>('loading')
@@ -64,30 +83,37 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
   const firstVerdict = useRef<PhraseVerdict | null>(null)
 
   // La phrase : l'exemple du mot la première fois, puis une phrase nouvelle inventée par Sardi
-  // (on ne retraduit pas toujours la même), sinon de nouveau l'exemple.
+  // (on ne retraduit pas toujours la même), sinon de nouveau l'exemple. Jamais une phrase avec un
+  // mot pas encore appris : si l'exemple en a un, Sardi en invente une avec les mots appris.
   useEffect(() => {
     let alive = true
     const seen = seenPhrases(item.id)
     const base: PhraseSource = { fr: item.ex.fr, pt: item.ex.pt }
+    const baseOk = fits(base.pt)
     setValue('')
     setAttempt(1)
     setHint('')
     setErr(null)
     firstVerdict.current = null
-    if (!seen.length || !getAiKey() || isOffline()) {
-      setSrc(base)
-      setPhase('write')
+    if ((!seen.length && baseOk) || !getAiKey() || isOffline()) {
+      if (baseOk) {
+        setSrc(base)
+        setPhase('write')
+      } else onUnavailable()
       return
     }
     setPhase('loading')
-    makePhrase(item, seen.filter((s) => s !== item.ex.fr)).then((fresh) => {
+    makePhrase(item, seen.filter((s) => s !== item.ex.fr), known(), fits).then((fresh) => {
       if (!alive) return
-      setSrc(fresh ?? base)
+      const pick = fresh ?? (baseOk ? base : null)
+      if (!pick) return onUnavailable()
+      setSrc(pick)
       setPhase('write')
     })
     return () => {
       alive = false
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item])
 
   useEffect(() => {

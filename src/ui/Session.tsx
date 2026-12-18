@@ -49,7 +49,9 @@ import { Flame } from './Flame'
 import { Nata } from './Nata'
 import { StreakCelebration } from './StreakCelebration'
 import { hintLevel, hintPoints } from '../core/hint'
-import { hasPhrase, phraseSlot } from '../core/phrase'
+import { hasPhrase, phraseSlot, unknownWords } from '../core/phrase'
+import { loadLemmas, makeAnnotator, type Annotator } from '../core/lemmas'
+import { getAiKey, isOffline } from '../platform/ai'
 import { PhraseExercise } from './Phrase'
 
 interface Props {
@@ -85,8 +87,13 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   // Niveau de mémoire au début, pour annoncer les mots passés en long terme.
   const levelBefore = useRef<Map<string, Mastery> | null>(null)
 
+  // Pour ne jamais demander de traduire une phrase avec un mot jamais appris (core/phrase.ts).
+  const annotator = useRef<Annotator | null>(null)
   useEffect(() => {
     getCards().then(setCards)
+    loadLemmas(import.meta.env.BASE_URL)
+      .then((ix) => (annotator.current = makeAnnotator(ix, catalog.byId)))
+      .catch(() => undefined)
     getProgress().then((p) => {
       hardBefore.current = new Set([...p.diff].filter(([, x]) => x.hard).map(([id]) => id))
       setHardSet(hardBefore.current)
@@ -131,6 +138,21 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     [settings, state.step, pauses],
   )
 
+  /** La phrase portugaise n'a que des mots appris (ou « trop faciles »), en plus du mot travaillé. */
+  const phraseFits = (pt: string, id: string) => {
+    if (testForcedPhrase()) return true
+    const an = annotator.current
+    if (!an) return false
+    return unknownWords(pt, an, (w) => w === id || !!cards.get(w)?.learnedAt || !!cards.get(w)?.easy).length === 0
+  }
+  /** Mots appris donnés à Sardi pour inventer une phrase (les formes conjuguées viennent de leur verbe). */
+  const learnedWords = () =>
+    catalog.items
+      .filter((it) => it.kind !== 'forme' && (cards.get(it.id)?.learnedAt || cards.get(it.id)?.easy))
+      .map((it) => it.pt)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 300)
+
   const exercise: Exercise | null = useMemo(() => {
     if (step.kind !== 'exercise') return null
     const item = catalog.byId.get(step.id)
@@ -138,8 +160,10 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     if (!item || !si) return null
     const rng = mulberry32(state.createdAt + state.step * 101)
     const stability = cards.get(item.id)?.fsrs.stability ?? 0
-    // Traduire une phrase : remplace le premier exercice d'un mot déjà bien appris (core/phrase.ts).
-    const phrase = !forced && phraseSlot(state, si, item, cards.get(item.id), caps.typing || (caps.voice && caps.speech))
+    // Traduire une phrase : remplace le premier exercice d'un mot déjà bien appris (core/phrase.ts),
+    // si la phrase d'exemple n'a que des mots appris, ou si Sardi peut en inventer une avec eux.
+    const sourceOk = !!annotator.current && (phraseFits(item.ex.pt, item.id) || (!!getAiKey() && !isOffline()))
+    const phrase = !forced && phraseSlot(state, si, item, cards.get(item.id), caps.typing || (caps.voice && caps.speech), new Date(), sourceOk)
     const type = forced ?? testForcedType(item) ?? (phrase ? 'phrase' : chooseType(item, si, stability, caps, rng))
     const learned = new Set([...cards.values()].filter((c) => c.learnedAt).map((c) => c.id))
     return buildExercise(type, item, catalog.items, rng, catalog.paradigms, learned, distractorLevel(si.isNew, stability))
@@ -428,7 +452,17 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
             )
           })()}
         {exercise && !result && <WordBadge si={state.items.find((i) => i.id === exercise.item.id)} />}
-        {exercise && renderExercise(exercise, !!result, onResult, () => {
+        {exercise && renderExercise(exercise, !!result, onResult, {
+          fits: (pt) => phraseFits(pt, exercise.item.id),
+          known: learnedWords,
+          // Aucune phrase sans mot jamais vu : le mot passe par son exercice habituel.
+          onUnavailable: () => {
+            const si = state.items.find((i) => i.id === exercise.item.id)
+            if (!si) return
+            const stability = cards.get(exercise.item.id)?.fsrs.stability ?? 0
+            setForced(chooseType(exercise.item, si, stability, caps, mulberry32(state.createdAt + state.step * 101)))
+          },
+        }, () => {
           pause('mic')
           setForced(settings.typingExercises ? 'type' : 'fr2pt')
         }, () => {
@@ -466,14 +500,16 @@ function isPractice(s: SessionState, id: string): boolean {
   return !!s.practice || !!s.items.find((i) => i.id === id)?.practice
 }
 
-function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, onNoVoice: () => void, onNoAudio: () => void, showWord: boolean) {
+type PhraseHelpers = { fits: (pt: string) => boolean; known: () => string[]; onUnavailable: () => void }
+
+function renderExercise(ex: Exercise, locked: boolean, onResult: (r: Result) => void, phrase: PhraseHelpers, onNoVoice: () => void, onNoAudio: () => void, showWord: boolean) {
   switch (ex.type) {
     case 'order':
       return <OrderExercise ex={ex} locked={locked} onResult={onResult} />
     case 'type':
       return <TypeExercise ex={ex} locked={locked} onResult={onResult} />
     case 'phrase':
-      return <PhraseExercise ex={ex} locked={locked} onResult={onResult} />
+      return <PhraseExercise ex={ex} locked={locked} onResult={onResult} {...phrase} />
     case 'say':
     case 'image':
       return <SayExercise ex={ex} locked={locked} onResult={onResult} onNoVoice={onNoVoice} />
@@ -718,6 +754,12 @@ function testForcedType(item: Item): ExerciseType | undefined {
   if (t === 'trap' && !trapOf(item.id)) return undefined
   if (t === 'phrase' && !hasPhrase(item)) return undefined
   return t
+}
+
+/** Tests de bout en bout : phrase forcée, sans vérifier que ses mots sont appris. */
+function testForcedPhrase(): boolean {
+  const w = window as unknown as { __FALA_TEST__?: boolean; __FALA_FORCE_EX__?: ExerciseType }
+  return !!w.__FALA_TEST__ && w.__FALA_FORCE_EX__ === 'phrase'
 }
 
 /** Nouveau mot, révision à chaud (vu il y a quelques heures) ou premier rappel après la nuit. */

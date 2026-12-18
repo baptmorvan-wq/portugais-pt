@@ -333,13 +333,22 @@ export async function judgePhrase(src: PhraseSource, item: Item, given: string, 
 }
 
 /** Nouvelle phrase à traduire pour un mot (null : on garde l'exemple du mot). Abandonne au bout de `ms`. */
-export async function makePhrase(item: Item, avoid: string[], ms = 7000): Promise<PhraseSource | null> {
+/**
+ * Phrase nouvelle inventée par Sardi avec les seuls mots appris (`known`). `fits` vérifie la
+ * phrase portugaise reçue : une phrase avec un mot jamais appris est refusée. Deux essais en
+ * parallèle, le premier qui passe ; null sinon (ou sans clé, sans réseau, trop long).
+ */
+export async function makePhrase(item: Item, avoid: string[], known: string[], fits: (pt: string) => boolean, ms = 7000): Promise<PhraseSource | null> {
   const key = getAiKey()
   if (!key || isOffline()) return null
+  const one = () =>
+    generate(key, PHRASE_MAKER_PROMPT, [{ role: 'user', parts: [{ text: phraseMakerRequest(item, avoid, known) }] }], { temperature: 0.9, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
+      .then((raw) => {
+        const src = parsePhraseSource(raw, item)
+        return src && fits(src.pt) ? src : Promise.reject(new Error('mot inconnu'))
+      })
   const timeout = new Promise<null>((r) => setTimeout(() => r(null), ms))
-  const ask = generate(key, PHRASE_MAKER_PROMPT, [{ role: 'user', parts: [{ text: phraseMakerRequest(item, avoid) }] }], { temperature: 0.9, maxOutputTokens: 300, responseMimeType: 'application/json' }, () => undefined)
-    .then((raw) => parsePhraseSource(raw, item))
-    .catch(() => null)
+  const ask = Promise.any([one(), one()]).catch(() => null)
   return Promise.race([ask, timeout])
 }
 
