@@ -16,6 +16,7 @@ import {
 } from '../core/phrase'
 import { getAiKey, isNetworkError, isOffline, judgePhrase, makePhrase, PHRASE_TRANSCRIBE_PROMPT, transcribeAudio } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
+import { looksSpanish } from '../platform/liveTranscribe'
 import { cancelListening, listenOnce, stopListening, sttSupported } from '../platform/stt'
 import { isPaused, pause } from '../platform/pause'
 import { isNativeApp } from '../platform/native'
@@ -167,7 +168,7 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       return
     }
     try {
-      dict.current = await startDictation({ key, onText: setLive })
+      dict.current = await startDictation({ key, onText: setLive, languages: ['pt-PT'] })
       setVoice('rec')
     } catch (e) {
       const name = (e as { name?: string })?.name
@@ -192,7 +193,8 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     setVoice('stt')
     try {
       const { base64, type, seconds, live: heard } = await d.finish()
-      let text = heard
+      // Le direct a écrit de l'espagnol : on fait retranscrire l'enregistrement en portugais.
+      let text = heard && !looksSpanish(heard) ? heard : ''
       if (!text && seconds >= 0.6) text = await transcribeAudio(key, base64, type, `Phrase à traduire : ${src?.fr ?? ''}`, PHRASE_TRANSCRIBE_PROMPT)
       if (text) setValue((v) => (v.trim() ? `${v.trim()} ${text}` : text))
       else setErr('Je n’ai rien entendu. Réessaie, ou écris ta phrase.')

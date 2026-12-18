@@ -103,6 +103,8 @@ test('dictée en direct : le texte s’écrit pendant qu’on parle, et la phras
   await expect(live).toContainText('à Lisbonne ?')
   await page.screenshot({ path: 'test-results/dictee-direct-2.png' })
   expect((setup as { model?: string } | null)?.model).toBe('models/gemini-3.5-transcribe-live')
+  // Langues imposées (sinon Google prend souvent le portugais pour de l'espagnol).
+  expect((setup as { inputAudioTranscription?: { languageCodes?: string[] } } | null)?.inputAudioTranscription?.languageCodes).toEqual(['fr-FR', 'pt-PT'])
   expect(audioChunks).toBeGreaterThan(3)
 
   await page.getByRole('button', { name: 'Terminé' }).click()

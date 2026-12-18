@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'rea
 import { isNativeApp } from '../platform/native'
 import { askFiche, askTutor, closeTutor, getAiKey, getTutorState, isNetworkError, lastWorkingModel, openTutor, setAiKey, subscribeTutor, transcribeAudio, type ChatMsg } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
+import { looksSpanish } from '../platform/liveTranscribe'
 import { enqueueQuestion } from '../platform/tutorQueue'
 import { IconMic } from './icons'
 import { useOnline } from './useOnline'
@@ -183,7 +184,8 @@ export function TutorSheet() {
         return
       }
       // Le texte est déjà arrivé en direct : il va dans la case tout de suite.
-      if (heard) {
+      // (sauf s'il a visiblement été écrit en espagnol : on retranscrit alors l'enregistrement)
+      if (heard && !(online && key && looksSpanish(heard))) {
         setInput((cur) => (cur.trim() ? `${cur.trim()} ${heard}` : heard))
         return
       }
