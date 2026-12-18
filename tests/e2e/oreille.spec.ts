@@ -82,6 +82,7 @@ for (const theme of ['light', 'dark'] as const)
     await ear.locator('.ear-choices .choice:not([data-correct])').first().click()
     await expect(ear.locator('.ear-reveal .ear-mark')).toBeVisible()
     await expect(ear.locator('.ear-reveal .ear-heard')).toHaveText(/^« .+ »$/)
+    await expect(ear.locator('.ear-reveal .ear-fr')).not.toBeEmpty()
     await expect(ear.locator('.ear-rule')).not.toBeEmpty()
     await page.waitForTimeout(400)
     await page.screenshot({

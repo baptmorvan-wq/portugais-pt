@@ -19,6 +19,8 @@ export interface EarWord {
 export interface EarQ {
   /** Phrase entendue (phrase d'exemple d'un mot appris). */
   text: string
+  /** Traduction française de la phrase, montrée sous la phrase après la réponse. */
+  fr?: string
   /** Mot (ou groupe) à reconnaître, tel qu'écrit dans la phrase. */
   word: string
   /** Bonne réponse parmi `choices`. */
@@ -99,7 +101,9 @@ function distractors(target: EarWord, text: string, rng: Rng): string[] {
  * fois et des règles variées. Liste vide s'il n'y a pas assez de matière (débutant).
  */
 export function earQuestions(items: Item[], cards: Map<string, CardRecord>, n: number, rng: Rng): EarQ[] {
-  const sentences = [...new Set(items.filter((it) => cards.get(it.id)?.learnedAt).map((it) => it.ex.pt))].filter((t) => t.split(/\s+/).length <= 10)
+  const learned = items.filter((it) => cards.get(it.id)?.learnedAt)
+  const frOf = new Map(learned.map((it) => [it.ex.pt, it.ex.fr]))
+  const sentences = [...new Set(learned.map((it) => it.ex.pt))].filter((t) => t.split(/\s+/).length <= 10)
   const pool: { w: EarWord; text: string }[] = []
   for (const w of EAR_WORDS) {
     const found = sentences.filter((t) => findIn(t, w.pt))
@@ -124,6 +128,7 @@ export function earQuestions(items: Item[], cards: Map<string, CardRecord>, n: n
       usedText.add(text)
       out.push({
         text,
+        fr: frOf.get(text),
         word: findIn(text, w.pt)!,
         answer: w.pt,
         heard: w.heard,
