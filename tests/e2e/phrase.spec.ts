@@ -124,3 +124,34 @@ test.describe('dictée', () => {
     await expect(page.locator('.sheet').getByText('Parfait.')).toBeVisible()
   })
 })
+
+test('« Je ne sais pas » : les mots de la phrase à remettre dans l’ordre, pas la traduction', async ({ page }) => {
+  const ex = await openPhrase(page, false)
+  const ref = (await ex.getAttribute('data-ref'))!
+  await ex.getByRole('button', { name: 'Je ne sais pas' }).click()
+  // Pas de correction tout de suite : des mots à placer.
+  await expect(page.locator('.sheet')).toHaveCount(0)
+  const tiles = page.locator('.phrase-tiles')
+  await expect(tiles.getByText('Remets les mots dans l’ordre')).toBeVisible()
+  const answer = (await tiles.locator('.answer-line').getAttribute('data-answer'))!
+  expect(answer.toLowerCase()).toBe(ref.replace(/[.,!?;:«»"…¿¡]/g, '').toLowerCase())
+  await page.screenshot({ path: 'test-results/phrase-je-ne-sais-pas-mots.png' })
+  // Touche les mots dans le bon ordre.
+  const bank = tiles.locator('.tiles .drag-tile')
+  for (const w of answer.split(' ')) {
+    const n = await bank.count()
+    for (let i = 0; i < n; i++) {
+      const t = bank.nth(i)
+      if ((await t.getAttribute('class'))!.includes('used')) continue
+      if ((await t.textContent()) === w) {
+        await t.click()
+        break
+      }
+    }
+  }
+  await tiles.getByRole('button', { name: 'Vérifier' }).click()
+  const sheet = page.locator('.sheet.ok')
+  await expect(sheet.getByRole('heading', { name: 'Phrase remise dans l’ordre' })).toBeVisible()
+  await expect(sheet.getByText('La phrase', { exact: true })).toBeVisible()
+  await page.screenshot({ path: 'test-results/phrase-je-ne-sais-pas-juste.png' })
+})
