@@ -206,6 +206,17 @@ strong {
 }
 
 /* ---------- Accueil ---------- */
+.app-version {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted, currentColor);
+  opacity: 0.75;
+  line-height: 1;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
 .home-top {
   display: flex;
   align-items: center;

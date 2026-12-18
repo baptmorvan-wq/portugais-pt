@@ -33,10 +33,14 @@ function precacheList(): Plugin {
   }
 }
 
+// Numéro de version affiché sur l'accueil (« V1.0.0 ») : celui de package.json.
+const version = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version
+
 // BASE_PATH est fourni par la publication GitHub Pages (/portugais-pt/).
 export default defineConfig({
   base: process.env.BASE_PATH ?? './',
   plugins: [react(), precacheList()],
+  define: { __APP_VERSION__: JSON.stringify(version) },
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.ts'],

@@ -18,6 +18,7 @@ import { useFicheCount } from './Fiches'
 import { hideSplash } from '../platform/splash'
 import { markHomeReady } from '../platform/startup'
 import { ReinstallCard } from './AppUpdate'
+import { APP_VERSION } from '../version'
 import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
 import type { Story } from '../core/stories'
@@ -73,6 +74,9 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
 
   return (
     <div className="page">
+      <div className="app-version" aria-label={`Version ${APP_VERSION}`}>
+        V{APP_VERSION}
+      </div>
       <div className="home-top">
         <div className="brand">
           <div className="brand-mark" aria-hidden>
