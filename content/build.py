@@ -165,18 +165,21 @@ dump('packs.json', {'packs': ['vocabulaire.json', 'conjugaisons.json'], 'dialogu
 # Oreille portugaise : ce qu'on entend vraiment (voyelles avalées, « ch »…). Données embarquées
 # dans l'app (src/data/oreille.json) ; chaque mot doit apparaître dans une phrase d'exemple.
 import re as _re
-from oreille import EAR, RULES, PAIRS
+from oreille import EAR, RULES, PAIRS, DECOYS
 _sents = [it['ex']['pt'] for it in items + forms]
 for w, heard, rule in EAR:
     assert rule in RULES, (w, rule)
     pat = _re.compile(r'(?<![\wÀ-ÿ-])' + _re.escape(w) + r'(?![\wÀ-ÿ-])', _re.I)
     assert any(pat.search(x) for x in _sents), f'Oreille : « {w} » ne figure dans aucune phrase d’exemple'
 assert len({w for w, _, _ in EAR}) == len(EAR), 'Oreille : mot en double'
+assert set(DECOYS) == {w for w, _, _ in EAR}, set(DECOYS) ^ {w for w, _, _ in EAR}
+for w, ds in DECOYS.items():
+    assert len(ds) >= 3 and len(set(ds)) == len(ds) and w not in ds, ('Oreille : pièges', w, ds)
 with open(os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'oreille.json'), 'w', encoding='utf-8') as f:
     json.dump(
         {
             'rules': RULES,
-            'words': [{'pt': w, 'heard': h, 'rule': r} for w, h, r in EAR],
+            'words': [{'pt': w, 'heard': h, 'rule': r, 'decoys': DECOYS[w]} for w, h, r in EAR],
             'pairs': [[{'pt': w, 'heard': h, 'fr': fr} for w, h, fr in pair] for pair in PAIRS],
         },
         f,

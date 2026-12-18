@@ -12,402 +12,802 @@
   {
    "pt": "semana",
    "heard": "s'mana",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "semanas",
+    "semente",
+    "sem nada"
+   ]
   },
   {
    "pt": "telemóvel",
    "heard": "tl'móvèl",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "telemóveis",
+    "imóvel",
+    "automóvel"
+   ]
   },
   {
    "pt": "depois",
    "heard": "d'poïch",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "depôs",
+    "pois",
+    "dois"
+   ]
   },
   {
    "pt": "pequeno",
    "heard": "p'kénou",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "pequena",
+    "pequenos",
+    "pequenino"
+   ]
   },
   {
    "pt": "desculpa",
    "heard": "d'chkoulpa",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "desculpas",
+    "disputa",
+    "descalça"
+   ]
   },
   {
    "pt": "desculpe",
    "heard": "d'chkoulp'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "desculpes",
+    "desfile",
+    "descubra"
+   ]
   },
   {
    "pt": "hoje",
    "heard": "ôj'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "foge",
+    "loja",
+    "ouve"
+   ]
   },
   {
    "pt": "noite",
    "heard": "noït'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "noites",
+    "nove",
+    "norte"
+   ]
   },
   {
    "pt": "tarde",
    "heard": "tard'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "tardes",
+    "parte",
+    "tarte"
+   ]
   },
   {
    "pt": "sete",
    "heard": "sèt'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "sede",
+    "seis",
+    "sexta"
+   ]
   },
   {
    "pt": "doente",
    "heard": "douènt'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "doentes",
+    "dente",
+    "doença"
+   ]
   },
   {
    "pt": "preciso",
    "heard": "pr'sizou",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "precisa",
+    "precisei",
+    "preço"
+   ]
   },
   {
    "pt": "precisas",
    "heard": "pr'sizach",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "precisa",
+    "precisam",
+    "precisavas"
+   ]
   },
   {
    "pt": "percebi",
    "heard": "p'rs'bi",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "recebi",
+    "percebe",
+    "percebeu"
+   ]
   },
   {
    "pt": "bilhete",
    "heard": "bilhét'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "bilhetes",
+    "bilhar",
+    "filete"
+   ]
   },
   {
    "pt": "depende",
    "heard": "d'pènd'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "defende",
+    "dependem",
+    "dependa"
+   ]
   },
   {
    "pt": "devagar",
    "heard": "d'vagar",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "divagar",
+    "vagar",
+    "de vez"
+   ]
   },
   {
    "pt": "chegar",
    "heard": "ch'gar",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "cegar",
+    "chega",
+    "chegou"
+   ]
   },
   {
    "pt": "melhor",
    "heard": "m'lhór",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "molhar",
+    "melhores",
+    "maior"
+   ]
   },
   {
    "pt": "vinte",
    "heard": "vint'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "vinde",
+    "vinho",
+    "trinta"
+   ]
   },
   {
    "pt": "filme",
    "heard": "film'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "firme",
+    "filmes",
+    "filha"
+   ]
   },
   {
    "pt": "exame",
    "heard": "izam'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "enxame",
+    "exames",
+    "exemplo"
+   ]
   },
   {
    "pt": "telefone",
    "heard": "tl'fón'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "telefonema",
+    "telefonei",
+    "telefones"
+   ]
   },
   {
    "pt": "cidade",
    "heard": "sidad'",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "idade",
+    "saudade",
+    "cidades"
+   ]
   },
   {
    "pt": "reunião",
    "heard": "riounyãou",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "união",
+    "reuniões",
+    "reunir"
+   ]
   },
   {
    "pt": "repetir",
    "heard": "r'p'tir",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "competir",
+    "repetiu",
+    "repito"
+   ]
   },
   {
    "pt": "obrigado",
    "heard": "obrigadou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "obrigada",
+    "abrigado",
+    "ocupado"
+   ]
   },
   {
    "pt": "português",
    "heard": "pourtouguéch",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "portuguesa",
+    "portugueses",
+    "Portugal"
+   ]
   },
   {
    "pt": "Portugal",
    "heard": "pourtougal",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "português",
+    "portal",
+    "postal"
+   ]
   },
   {
    "pt": "comer",
    "heard": "coumér",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "correr",
+    "colher",
+    "comeu"
+   ]
   },
   {
    "pt": "dormir",
    "heard": "dourmir",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "dormi",
+    "dormiu",
+    "dormes"
+   ]
   },
   {
    "pt": "bocado",
    "heard": "boucadou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "bocados",
+    "pecado",
+    "acabado"
+   ]
   },
   {
    "pt": "domingo",
    "heard": "doumingou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "domingos",
+    "comigo",
+    "mendigo"
+   ]
   },
   {
    "pt": "cedo",
    "heard": "sédou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "cego",
+    "sede",
+    "seco"
+   ]
   },
   {
    "pt": "contigo",
    "heard": "contigou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "comigo",
+    "consigo",
+    "contido"
+   ]
   },
   {
    "pt": "almoço",
    "heard": "almôssou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "almoçar",
+    "almoçou",
+    "alvoroço"
+   ]
   },
   {
    "pt": "comboio",
    "heard": "combóiou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "comboios",
+    "comprou",
+    "combino"
+   ]
   },
   {
    "pt": "jogo",
    "heard": "jôgou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "logo",
+    "jogou",
+    "fogo"
+   ]
   },
   {
    "pt": "novo",
    "heard": "nôvou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "nove",
+    "nova",
+    "ovo"
+   ]
   },
   {
    "pt": "trabalho",
    "heard": "trabalhou",
-   "rule": "O"
+   "rule": "O",
+   "decoys": [
+    "trabalhou",
+    "trabalhos",
+    "baralho"
+   ]
   },
   {
    "pt": "futebol",
    "heard": "fout'ból",
-   "rule": "E"
+   "rule": "E",
+   "decoys": [
+    "futuro",
+    "farol",
+    "futebolista"
+   ]
   },
   {
    "pt": "mais",
    "heard": "maïch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "mas",
+    "mês",
+    "mãe"
+   ]
   },
   {
    "pt": "três",
    "heard": "trêch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "trás",
+    "dez",
+    "trens"
+   ]
   },
   {
    "pt": "dez",
    "heard": "dèch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "deus",
+    "três",
+    "diz"
+   ]
   },
   {
    "pt": "vez",
    "heard": "vèch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "fez",
+    "voz",
+    "vem"
+   ]
   },
   {
    "pt": "estás",
    "heard": "chtach",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "está",
+    "estar",
+    "estes"
+   ]
   },
   {
    "pt": "está",
    "heard": "chtá",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "estás",
+    "estar",
+    "esta"
+   ]
   },
   {
    "pt": "estou",
    "heard": "chtô",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "estão",
+    "está",
+    "sou"
+   ]
   },
   {
    "pt": "isto",
    "heard": "ichtou",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "isso",
+    "visto",
+    "existo"
+   ]
   },
   {
    "pt": "estação",
    "heard": "chtassãou",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "estações",
+    "estava",
+    "situação"
+   ]
   },
   {
    "pt": "férias",
    "heard": "fériach",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "feiras",
+    "séries",
+    "férteis"
+   ]
   },
   {
    "pt": "horas",
    "heard": "órach",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "hora",
+    "agora",
+    "obras"
+   ]
   },
   {
    "pt": "anos",
    "heard": "anouch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "ano",
+    "anões",
+    "nós"
+   ]
   },
   {
    "pt": "euros",
    "heard": "éourouch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "euro",
+    "ouros",
+    "duros"
+   ]
   },
   {
    "pt": "chaves",
    "heard": "chav'ch",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "chave",
+    "chávena",
+    "graves"
+   ]
   },
   {
    "pt": "festa",
    "heard": "fèchta",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "testa",
+    "festas",
+    "fresta"
+   ]
   },
   {
    "pt": "gosto",
    "heard": "góchtou",
-   "rule": "S"
+   "rule": "S",
+   "decoys": [
+    "gostou",
+    "posto",
+    "gostas"
+   ]
   },
   {
    "pt": "mesmo",
    "heard": "méjmou",
-   "rule": "SJ"
+   "rule": "SJ",
+   "decoys": [
+    "mesma",
+    "mesmos",
+    "mexo"
+   ]
   },
   {
    "pt": "Lisboa",
    "heard": "lijbôa",
-   "rule": "SJ"
+   "rule": "SJ",
+   "decoys": [
+    "lisboeta",
+    "lisa",
+    "Leiria"
+   ]
   },
   {
    "pt": "peixe",
    "heard": "païch'",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "deixe",
+    "peixes",
+    "feixe"
+   ]
   },
   {
    "pt": "queijo",
    "heard": "kaïjou",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "queixo",
+    "beijo",
+    "queijos"
+   ]
   },
   {
    "pt": "cadeira",
    "heard": "kadaïra",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "caldeira",
+    "carteira",
+    "cadeiras"
+   ]
   },
   {
    "pt": "primeira",
    "heard": "primaïra",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "primeiro",
+    "primavera",
+    "primeiras"
+   ]
   },
   {
    "pt": "deixei",
    "heard": "daïchaï",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "deixou",
+    "deitei",
+    "deixe"
+   ]
   },
   {
    "pt": "fiquei",
    "heard": "fikaï",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "ficou",
+    "fique",
+    "fiquem"
+   ]
   },
   {
    "pt": "comprei",
    "heard": "compraï",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "comprou",
+    "compre",
+    "comprar"
+   ]
   },
   {
    "pt": "dinheiro",
    "heard": "dinhaïrou",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "primeiro",
+    "dinheirinho",
+    "inteiro"
+   ]
   },
   {
    "pt": "sei",
    "heard": "saï",
-   "rule": "EI"
+   "rule": "EI",
+   "decoys": [
+    "seis",
+    "sai",
+    "sem"
+   ]
   },
   {
    "pt": "bem",
    "heard": "baïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "vem",
+    "bom",
+    "bens"
+   ]
   },
   {
    "pt": "tem",
    "heard": "taïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "tens",
+    "tão",
+    "bem"
+   ]
   },
   {
    "pt": "também",
    "heard": "tambaïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "tão bem",
+    "tambor",
+    "tem bem"
+   ]
   },
   {
    "pt": "sem",
    "heard": "saïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "sim",
+    "sei",
+    "são"
+   ]
   },
   {
    "pt": "alguém",
    "heard": "algaïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "algum",
+    "alguma",
+    "ninguém"
+   ]
   },
   {
    "pt": "vem",
    "heard": "vaïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "vens",
+    "bem",
+    "vim"
+   ]
   },
   {
    "pt": "mensagem",
    "heard": "mènsajaïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "mensagens",
+    "massagem",
+    "passagem"
+   ]
   },
   {
    "pt": "ninguém",
    "heard": "ningaïn",
-   "rule": "EM"
+   "rule": "EM",
+   "decoys": [
+    "alguém",
+    "nenhum",
+    "nunca"
+   ]
   },
   {
    "pt": "as aulas",
    "heard": "azaoulach",
-   "rule": "Z"
+   "rule": "Z",
+   "decoys": [
+    "as salas",
+    "as asas",
+    "as alas"
+   ]
   },
   {
    "pt": "às oito",
    "heard": "azoïtou",
-   "rule": "Z"
+   "rule": "Z",
+   "decoys": [
+    "às onze",
+    "os oito",
+    "às sete"
+   ]
   },
   {
    "pt": "dois anos",
    "heard": "doïzanouch",
-   "rule": "Z"
+   "rule": "Z",
+   "decoys": [
+    "doze anos",
+    "dois anões",
+    "dois ovos"
+   ]
   },
   {
    "pt": "três anos",
    "heard": "trêzanouch",
-   "rule": "Z"
+   "rule": "Z",
+   "decoys": [
+    "treze anos",
+    "três anões",
+    "três ovos"
+   ]
   }
  ],
  "pairs": [
