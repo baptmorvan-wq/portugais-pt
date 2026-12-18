@@ -61,3 +61,4 @@ except Exception:
     RES['error'] = traceback.format_exc()
     print(RES['error'])
 json.dump(RES, open('verif-voix-resultats.json', 'w'), ensure_ascii=False, indent=1)
+# v2

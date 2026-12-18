@@ -80,8 +80,8 @@ def onset(en: list) -> float:
 
 def snap(en: list, t: float, lo: float, hi: float) -> int:
     """Point le plus calme autour de t (±50 ms, sans sortir de [lo, hi]) : la coupure tombe entre deux sons."""
-    a = max(int((t - 0.05) * 200), int(lo * 200) + 1)
-    b = min(int((t + 0.05) * 200), int(hi * 200) - 1, len(en) - 1)
+    a = max(int((t - 0.04) * 200), int(lo * 200) + 1)
+    b = min(int((t + 0.04) * 200), int(hi * 200) - 1, len(en) - 1)
     if b <= a:
         k = int(t * 200)
     else:
@@ -125,15 +125,19 @@ def build_slow(pcm, cuts: list, out: str):
 
 def place_cuts(pcm, targets: list) -> list:
     """Recale les coupures (en secondes, déjà décalées) sur le point le plus calme voisin."""
+    # Un tout petit mot (« o », « a » : moins de 0,1 s) reste collé au mot suivant (« o carro »,
+    # « a pé ») : isolé, il serait rogné par les fondus et deviendrait méconnaissable.
+    kept = []
+    for t in targets:
+        if kept and t - kept[-1] < 0.1:
+            continue
+        kept.append(t)
     en = energies(pcm)
     n = len(pcm)
     cuts = []
-    bounds = [0.0] + targets + [n / SR]
-    for j, t in enumerate(targets):
-        # Jamais plus près que 40 ms des coupures voisines.
-        lo = max(bounds[j] + 0.04, cuts[-1] / SR + 0.04 if cuts else 0)
-        hi = bounds[j + 2] - 0.04
-        i = snap(en, t, lo, hi)
+    for t in kept:
+        lo = max(0.05, cuts[-1] / SR + 0.08 if cuts else 0)
+        i = snap(en, t, lo, n / SR - 0.05)
         if 0 < i < n and (not cuts or i > cuts[-1]):
             cuts.append(i)
     return cuts
