@@ -295,7 +295,18 @@ interface Drag {
  * deux mots déjà placés, ou réordonner la phrase sans tout recommencer.
  * Les mots « volent » d'une place à l'autre (technique FLIP).
  */
-export function OrderExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
+export function OrderExercise({
+  ex,
+  locked,
+  onResult,
+  head,
+}: {
+  ex: Exercise
+  locked: boolean
+  onResult: (r: Result) => void
+  /** En-tête à la place de « Traduis : … » (repli de « Traduis en portugais »). */
+  head?: React.ReactNode
+}) {
   const tiles = ex.tiles!
   const [placed, setPlaced] = useState<number[]>([])
   const [checked, setChecked] = useState<boolean | null>(null)
@@ -528,8 +539,12 @@ export function OrderExercise({ ex, locked, onResult }: { ex: Exercise; locked: 
 
   return (
     <>
-      <div className="ex-label">{TYPE_LABEL.order}</div>
-      <div className="ex-title">Traduis : « {ex.item.ex.fr} »</div>
+      {head ?? (
+        <>
+          <div className="ex-label">{TYPE_LABEL.order}</div>
+          <div className="ex-title">Traduis : « {ex.item.ex.fr} »</div>
+        </>
+      )}
       <div
         ref={lineRef}
         className={`answer-line${checked === false ? ' shake' : ''}${drag?.over ? ' drop-over' : ''}${drag ? ' dragging' : ''}`}
@@ -1053,7 +1068,9 @@ export function FeedbackSheet({
           {ok
             ? result.quality === 'near'
               ? 'Presque !'
-              : result.hints
+              : result.phrase?.tiles
+                ? 'Phrase remise dans l’ordre'
+                : result.hints
                 ? result.hints > 1
                   ? 'Trouvé avec des indices'
                   : 'Trouvé avec un indice'

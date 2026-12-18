@@ -64,6 +64,20 @@ export function canOrder(item: Item): boolean {
   return n >= 3 && n <= 8
 }
 
+/** Mots d'une phrase à remettre dans l'ordre, mélangés (aussi utilisé après « Je ne sais pas » à « Traduis en portugais »). */
+export function orderTiles(pt: string, rng: Rng = Math.random): { answer: string; tiles: string[] } {
+  // Ni majuscule ni ponctuation : elles indiqueraient le début et la fin de la phrase.
+  const words = tokenize(pt)
+    .map((w, i) => {
+      const c = w.replace(/[.,!?;:«»"…¿¡]/g, '')
+      return i === 0 ? c.charAt(0).toLowerCase() + c.slice(1) : c
+    })
+    .filter(Boolean)
+  let tiles = shuffle(words, rng)
+  for (let k = 0; k < 5 && words.length > 1 && tiles.join(' ') === words.join(' '); k++) tiles = shuffle(words, rng)
+  return { answer: words.join(' '), tiles }
+}
+
 /** Choisit le type d'exercice selon l'avancement dans la session et la maîtrise du mot. */
 export function chooseType(item: Item, si: SItem, stability: number, caps: Capabilities, rng: Rng): ExerciseType {
   // « Je connais déjà » : le prouver en le retrouvant de mémoire, sans indice.
@@ -293,16 +307,8 @@ export function buildExercise(
       return { ...base, sentence, answer: gap, choices, accepted: [gap] }
     }
     case 'order': {
-      // Ni majuscule ni ponctuation : elles indiqueraient le début et la fin de la phrase.
-      const words = tokenize(item.ex.pt)
-        .map((w, i) => {
-          const c = w.replace(/[.,!?;:«»"…¿¡]/g, '')
-          return i === 0 ? c.charAt(0).toLowerCase() + c.slice(1) : c
-        })
-        .filter(Boolean)
-      let tiles = shuffle(words, rng)
-      for (let k = 0; k < 5 && tiles.join(' ') === words.join(' '); k++) tiles = shuffle(words, rng)
-      return { ...base, answer: words.join(' '), tiles, accepted: [words.join(' ')] }
+      const { answer, tiles } = orderTiles(item.ex.pt, rng)
+      return { ...base, answer, tiles, accepted: [answer] }
     }
     case 'type':
       return { ...base, answer: item.pt, others: pool.filter((p) => p.id !== item.id).flatMap(acceptedAnswers), near: item.near ?? [], hint: hintPlan(item, pool) }

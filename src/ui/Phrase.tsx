@@ -2,8 +2,8 @@
 // (règles et sources : core/phrase.ts). On l'écrit, ou on la dicte puis on relit et corrige le
 // texte avant d'envoyer ; Sardi juge (toute traduction correcte en pt-PT est acceptée), donne un
 // indice et un 2e essai si le mot révisé est faux, puis une correction minimale et une ligne.
-import { Fragment, useEffect, useRef, useState } from 'react'
-import type { Exercise } from '../core/exercises'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { orderTiles, type Exercise } from '../core/exercises'
 import {
   markPhraseSeen,
   PHRASE_GOOD_MS,
@@ -24,7 +24,7 @@ import { AudioButton } from './Audio'
 import { PtText } from './PtText'
 import { IconMic } from './icons'
 import { Drawn } from './Drawn'
-import type { Result } from './Exercises'
+import { OrderExercise, type Result } from './Exercises'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 const ACCENTS = ['ã', 'õ', 'á', 'à', 'â', 'é', 'ê', 'í', 'ó', 'ô', 'ú', 'ç']
@@ -36,9 +36,11 @@ export interface PhraseFeedback {
   verdict?: PhraseVerdict
   /** Indice reçu avant le 2e essai. */
   hint?: string
+  /** « Je ne sais pas » : la phrase a été remise dans l'ordre avec des mots à glisser. */
+  tiles?: boolean
 }
 
-type Phase = 'loading' | 'write' | 'judging' | 'self'
+type Phase = 'loading' | 'write' | 'judging' | 'self' | 'tiles'
 type Voice = 'idle' | 'rec' | 'stt'
 
 export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked: boolean; onResult: (r: Result) => void }) {
@@ -146,9 +148,46 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     finish({ correct: false }, v)
   }
 
+  // « Je ne sais pas » : pas la traduction d'office, mais ses mots mélangés à remettre dans l'ordre.
+  // Moins efficace qu'un vrai rappel, mieux que lire la réponse. Réussi = trouvé avec aide (le mot
+  // revient comme raté pour la mémoire, 2 pastéis) ; raté = « Il reviendra bientôt ».
   const giveUp = () => {
     stopAudio()
-    finish({ correct: false, gaveUp: true }, undefined, value.trim())
+    cancelDictation()
+    if (!tilesEx) return finish({ correct: false, gaveUp: true }, undefined, value.trim())
+    setErr(null)
+    setPhase('tiles')
+  }
+  const tilesEx = useMemo<Exercise | null>(() => {
+    if (!src) return null
+    const { answer, tiles } = orderTiles(src.pt)
+    return tiles.length > 1 ? { ...ex, type: 'order', answer, tiles, accepted: [answer] } : null
+  }, [src, ex])
+
+  if (phase === 'tiles' && src && tilesEx) {
+    return (
+      <div className="phrase-ex phrase-tiles">
+        <OrderExercise
+          ex={tilesEx}
+          locked={locked}
+          head={
+            <>
+              <div className="ex-label">Traduire une phrase</div>
+              <div className="ex-title">Remets les mots dans l’ordre</div>
+              <div className="phrase-fr">{src.fr}</div>
+            </>
+          }
+          onResult={(r) =>
+            onResult({
+              correct: r.correct,
+              given: r.given,
+              ...(r.correct ? { hints: 2 } : { gaveUp: true }),
+              phrase: { src, given: r.given ?? '', tiles: true },
+            })
+          }
+        />
+      </div>
+    )
   }
 
   // ---------- Dictée : on parle, le texte arrive dans la case, on le relit et on le corrige ----------
@@ -400,9 +439,11 @@ export function PhraseCorrection({ fb, ok }: { fb: PhraseFeedback; ok: boolean }
   const v = fb.verdict
   const fixed = v?.fixed && v.fixed.trim() !== fb.given.trim() ? v.fixed : ''
   const parts = fixed && fb.given ? wordDiff(fb.given, fixed) : null
+  // Phrase remise dans l'ordre : juste, on ne la montre qu'une fois ; fausse, l'ordre donné puis le bon.
+  const showGiven = !!fb.given && !(fb.tiles && ok)
   return (
     <div className="phrase-fb">
-      {fb.given && (
+      {showGiven && (
         <div>
           <div className="small muted">{parts ? 'Ta phrase, corrigée' : 'Ta phrase'}</div>
           <div className="phrase-given" lang="pt-PT" data-testid="phrase-corrigee">
@@ -425,7 +466,7 @@ export function PhraseCorrection({ fb, ok }: { fb: PhraseFeedback; ok: boolean }
       )}
       {v?.brazil && <div className="small phrase-br">Forme du Brésil : au Portugal, on le dit comme dans la correction.</div>}
       <div className="small muted" style={{ marginTop: 6 }}>
-        {fb.given ? 'Une autre traduction' : 'Une traduction possible'}
+        {fb.tiles ? (ok ? 'La phrase' : 'Le bon ordre') : fb.given ? 'Une autre traduction' : 'Une traduction possible'}
       </div>
       <div className="row" style={{ gap: 8, alignItems: 'center' }}>
         <AudioButton text={fb.src.pt} />
