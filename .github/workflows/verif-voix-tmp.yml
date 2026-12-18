@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q faster-whisper edge-tts
+      - run: sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper edge-tts
       - run: python scripts/verif_voix_tmp.py
         continue-on-error: true
       - run: |
