@@ -136,6 +136,11 @@ function loadSample(file: string): Promise<void> {
   return loading.get(file)!
 }
 
+/** Précharge les sons des didacticiels (au lancement d'un didacticiel). */
+export function preloadTutoSounds() {
+  ;['tuto-swim', 'tuto-blub', 'tuto-pop', 'tuto-done'].forEach((f) => void loadSample(f))
+}
+
 /** Précharge tous les sons proposés (écran Réglages), pour des aperçus sans délai. */
 export function preloadAllSounds() {
   SUCCESS_SOUNDS.forEach((s) => void loadSample('success-' + s.id))
@@ -321,6 +326,22 @@ export const sfx = {
   },
   complete() {
     sample('complete', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.14)), 0.85)
+  },
+  /** Didacticiels de Sardi (sons aquatiques calculés par scripts/gen_tuto_sfx.py). Sardi nage jusqu'à sa place. */
+  tutoSwim() {
+    sample('tuto-swim', () => undefined, 0.8)
+  },
+  /** Sardi se met à parler : deux ou trois bulles. */
+  tutoBlub() {
+    sample('tuto-blub', () => undefined, 0.75)
+  },
+  /** L'élève a touché le bon bouton : une bulle éclate. */
+  tutoPop() {
+    sample('tuto-pop', () => undefined, 0.8)
+  },
+  /** Fin du didacticiel : gerbe de bulles qui montent. */
+  tutoDone() {
+    sample('tuto-done', () => undefined, 0.8)
   },
   /** À appeler à chaque toucher tant que l'audio n'est pas actif : débloque iOS et précharge. */
   unlock() {

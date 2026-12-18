@@ -1,7 +1,8 @@
 // Didacticiels interactifs : Sardi parle dans une bulle, l'écran s'assombrit autour de l'élément
 // montré, et pour les étapes « à toi » l'élève touche lui-même le bouton entouré (le seul qui réagit).
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { TUTORIALS, markTutorialSeen, resetTutorial, seenTutorials, tutorialsEnabled, type Tutorial, type TutoTab } from '../core/tutorials'
+import { preloadTutoSounds, sfx } from '../platform/feedback'
 import { Sardi } from './Sardi'
 import { useApp } from './context'
 
@@ -54,6 +55,15 @@ export function TutorialLayer() {
   const target = useRef<HTMLElement | null>(null)
   const step = run ? run.t.steps[run.i] : null
   const stepKey = run ? `${run.t.id}:${run.i}` : ''
+  // Sons et bulles : Sardi nage jusqu'à sa place (début, ou bulle qui change de côté), fait des bulles en parlant.
+  const sound = useRef(settings.sound)
+  sound.current = settings.sound
+  const sardiAt = useRef<HTMLSpanElement | null>(null)
+  const [burst, setBurst] = useState<{ x: number; y: number; k: number } | null>(null)
+  const lastSide = useRef<string | null>(null)
+  const announced = useRef<{ key: string; swim: boolean }>({ key: '', swim: false })
+  const ended = useRef(false)
+  const sardiRect = useRef<DOMRect | null>(null)
 
   /** Avance d'une étape, seulement si on est encore à l'étape `i` (évite les doubles sauts). */
   const advanceFrom = useCallback((i: number) => {
@@ -61,6 +71,7 @@ export function TutorialLayer() {
       if (!r || r.i !== i) return r
       if (i + 1 >= r.t.steps.length) {
         markTutorialSeen(r.t.id)
+        ended.current = true
         return null
       }
       return { ...r, i: i + 1 }
@@ -141,20 +152,55 @@ export function TutorialLayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepKey])
 
+  useEffect(() => {
+    if (!burst) return
+    const id = setTimeout(() => setBurst(null), 2200)
+    return () => clearTimeout(id)
+  }, [burst])
+
+  // Didacticiel terminé (pas passé) : gerbe de bulles qui partent de Sardi.
+  useEffect(() => {
+    if (run) {
+      preloadTutoSounds()
+      return
+    }
+    lastSide.current = null
+    if (!ended.current) return
+    ended.current = false
+    if (sound.current) sfx.tutoDone()
+    const r = sardiRect.current
+    if (r && settings.animations) setBurst({ x: r.left + r.width * 0.25, y: r.top + r.height * 0.5, k: Date.now() })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run])
+
   // Étape « à toi » : le toucher de l'élève sur le bouton entouré fait avancer.
   useEffect(() => {
     if (!run || !step?.tap) return
     const i = run.i
     const on = (e: Event) => {
       const el = target.current
-      if (el && e.target instanceof Node && el.contains(e.target)) setTimeout(() => advanceFrom(i), 350)
+      if (el && e.target instanceof Node && el.contains(e.target)) {
+        if (sound.current) sfx.tutoPop()
+        setTimeout(() => advanceFrom(i), 350)
+      }
     }
     window.addEventListener('click', on, true)
     return () => window.removeEventListener('click', on, true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepKey])
 
-  // Sardi parle : le texte s'écrit petit à petit (d'un coup sans animations).
+  // Ce qui est à l'écran maintenant : la bulle (ou rien, en attendant l'élément à montrer).
+  const ready = !!run && !!step && !(step.target && !box)
+  const vh = typeof innerHeight === 'number' ? innerHeight : 800
+  const side = !box ? 'mid' : box.y + box.h / 2 > vh / 2 ? (box.y > 200 ? 'above' : 'top') : box.y + box.h < vh - 220 ? 'below' : 'bottom'
+  // Décidé une seule fois par étape : Sardi nage jusqu'à sa place (1re étape, ou la bulle change de côté).
+  if (ready && announced.current.key !== stepKey) {
+    announced.current = { key: stepKey, swim: lastSide.current !== side }
+    lastSide.current = side
+  }
+  const swim = ready && announced.current.key === stepKey && announced.current.swim
+
+  // Sardi parle : le texte s'écrit petit à petit (d'un coup sans animations), une fois arrivée à sa place.
   useEffect(() => {
     if (!step) return
     const len = step.text.length
@@ -163,10 +209,16 @@ export function TutorialLayer() {
       return
     }
     setShown(0)
-    const id = setInterval(() => setShown((n) => (n >= len ? n : n + 1)), 24)
-    return () => clearInterval(id)
+    let id = 0
+    const start = setTimeout(() => {
+      id = window.setInterval(() => setShown((n) => (n >= len ? n : n + 1)), 24)
+    }, swim ? 650 : 0)
+    return () => {
+      clearTimeout(start)
+      clearInterval(id)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stepKey, settings.animations])
+  }, [stepKey, ready, settings.animations])
 
   useEffect(() => {
     if (!run) return
@@ -177,20 +229,42 @@ export function TutorialLayer() {
     return () => window.removeEventListener('keydown', k)
   }, [run, skip])
 
-  if (!run || !step) return null
+
+  // Son de chaque étape, au moment où la bulle apparaît.
+  useEffect(() => {
+    if (!ready || !sound.current) return
+    if (announced.current.swim) sfx.tutoSwim()
+    else sfx.tutoBlub()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, stepKey])
+
+  // Position de Sardi une fois arrivée (pour la gerbe de bulles de la fin).
+  useEffect(() => {
+    if (!ready) return
+    const id = setTimeout(() => {
+      sardiRect.current = sardiAt.current?.getBoundingClientRect() ?? null
+    }, 1000)
+    return () => clearTimeout(id)
+  }, [ready, stepKey])
+
+  const sea = useMemo(() => seaBubbles(run?.t.id ?? ''), [run?.t.id])
+  const burstEl = burst && <BubbleBurst key={burst.k} x={burst.x} y={burst.y} />
+
+  if (!run || !step) return burstEl || null
   // En attente de l'élément (changement d'écran) : rien ne se touche, rien ne s'affiche.
-  if (step.target && !box) return <div className="tuto-layer" aria-hidden><div className="tuto-block" style={{ inset: 0 }} /></div>
+  if (!ready) return <div className="tuto-layer" aria-hidden><div className="tuto-block" style={{ inset: 0 }} /></div>
 
   const vw = innerWidth
-  const vh = innerHeight
   const last = run.i === run.t.steps.length - 1
   const talking = shown < step.text.length
 
   // Bulle : de l'autre côté de l'élément montré, là où il y a de la place.
-  let pos: CSSProperties
-  if (!box) pos = { top: '50%', transform: 'translateY(-50%)' }
-  else if (box.y + box.h / 2 > vh / 2) pos = box.y > 200 ? { bottom: vh - box.y + 12 } : { top: 'calc(10px + env(safe-area-inset-top))' }
-  else pos = box.y + box.h < vh - 220 ? { top: box.y + box.h + 12 } : { bottom: 'calc(10px + env(safe-area-inset-bottom))' }
+  const pos: CSSProperties =
+    side === 'mid' ? { top: '50%', transform: 'translateY(-50%)' }
+    : side === 'above' ? { bottom: vh - box!.y + 12 }
+    : side === 'top' ? { top: 'calc(10px + env(safe-area-inset-top))' }
+    : side === 'below' ? { top: box!.y + box!.h + 12 }
+    : { bottom: 'calc(10px + env(safe-area-inset-bottom))' }
 
   const blockers: CSSProperties[] =
     box && step.tap
@@ -202,6 +276,10 @@ export function TutorialLayer() {
         ]
       : [{ inset: 0 }]
 
+  // Sardi arrive de la droite (elle nage tête à gauche) en laissant une traînée de bulles.
+  const swimFrom = Math.min(vw, 600) + 40
+  const trail = swim ? [0.16, 0.3, 0.44, 0.58, 0.72, 0.86].map((f) => ({ x: 30 + f * (swimFrom - 30), d: Math.pow(1 - f, 1.7) * 0.62 })) : []
+
   return (
     <div className="tuto-layer" data-tuto-run={run.t.id}>
       {blockers.map((s, k) => (
@@ -212,9 +290,24 @@ export function TutorialLayer() {
       ) : (
         <div className="tuto-dim" aria-hidden />
       )}
-      <div key={stepKey} className="tuto-bubble" style={pos} role="dialog" aria-label="Sardi te guide" aria-live="polite">
-        <span className={`tuto-sardi${talking ? ' talking' : ''}`}>
-          <Sardi size={68} talk={talking} />
+      <div className="tuto-sea" aria-hidden>
+        {sea.map((b, k) => (
+          <i key={k} style={{ left: `${b.x}%`, width: b.s, height: b.s, animationDuration: `${b.dur}s, ${b.sway}s`, animationDelay: `${b.delay}s, ${b.delay}s` }} />
+        ))}
+      </div>
+      <div key={stepKey} className={`tuto-bubble${swim ? ' swim' : ''}`} style={{ ...pos, ['--swim-from' as string]: `${swimFrom}px` }} role="dialog" aria-label="Sardi te guide" aria-live="polite">
+        {trail.map((b, k) => (
+          <i key={k} className="tuto-trail" style={{ left: b.x, animationDelay: `${b.d}s` }} aria-hidden />
+        ))}
+        <span className="tuto-swimmer" ref={sardiAt}>
+          <span className={`tuto-sardi${talking ? ' talking' : ''}`}>
+            <Sardi size={68} talk={talking} />
+          </span>
+          <span className="tuto-mouth" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </span>
         </span>
         <div className="tuto-card" onClick={() => setShown(step.text.length)}>
           <p>
@@ -235,13 +328,48 @@ export function TutorialLayer() {
             {step.tap ? (
               <span className="tuto-do">À toi !</span>
             ) : (
-              <button type="button" className="btn small" onClick={() => advanceFrom(run.i)}>
+              <button type="button" className="btn small" data-nosfx onClick={() => advanceFrom(run.i)}>
                 {last ? 'Compris !' : 'Suivant'}
               </button>
             )}
           </div>
         </div>
       </div>
+      {burstEl}
+    </div>
+  )
+}
+
+type SeaBubble = { x: number; s: number; dur: number; sway: number; delay: number }
+/** Bulles qui montent doucement sur l'écran assombri pendant tout le didacticiel (toujours les mêmes pour un didacticiel). */
+function seaBubbles(seed: string): SeaBubble[] {
+  let h = 2166136261
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  const rnd = () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)
+    return ((h >>>= 0) % 10000) / 10000
+  }
+  return Array.from({ length: 11 }, (_, k) => {
+    const s = 6 + Math.round(rnd() * rnd() * 22)
+    return { x: (k + 0.2 + rnd() * 0.6) * (100 / 11), s, dur: 7 + (28 - s) * 0.25 + rnd() * 3, sway: 2.4 + rnd() * 1.8, delay: -rnd() * 9 }
+  })
+}
+
+/** Fin du didacticiel : une gerbe de bulles part de Sardi et monte. */
+function BubbleBurst({ x, y }: { x: number; y: number }) {
+  const bubbles = useMemo(
+    () =>
+      Array.from({ length: 22 }, (_, k) => {
+        const a = (k / 22) * Math.PI * 2
+        return { dx: 40 + Math.cos(a) * (40 + Math.random() * 70), dy: -140 - Math.random() * 240, s: 8 + Math.random() * 20, d: Math.random() * 0.3, dur: 1.2 + Math.random() * 0.6 }
+      }),
+    [],
+  )
+  return (
+    <div className="tuto-burst" style={{ left: x, top: y }} aria-hidden>
+      {bubbles.map((b, k) => (
+        <i key={k} style={{ width: b.s, height: b.s, ['--dx' as string]: `${b.dx}px`, ['--dy' as string]: `${b.dy}px`, animationDelay: `${b.d}s`, animationDuration: `${b.dur}s` }} />
+      ))}
     </div>
   )
 }
