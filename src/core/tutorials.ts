@@ -50,6 +50,7 @@ export const TUTORIALS: Tutorial[] = [
       { target: '.tutor-sheet', text: 'Ici, tu me demandes ce que tu veux, à l’écrit ou à voix haute : un mot, une règle, un exemple.' },
       { target: '.tutor-sheet > .row > button[aria-label="Fermer"]', tap: true, text: 'Touche la croix pour revenir.' },
       { target: '.tabbar nav', text: 'En bas, les autres sections : mots, conjugaison, conversations, réglages. Je te les montrerai la première fois.' },
+      { target: '.hero .cta', text: 'Mots, verbes, écoute : tout se travaille dans tes leçons. Les autres sections, c’est pour aller plus loin.' },
       { target: '.hero .cta', tap: true, text: 'À toi ! Lance ta leçon du jour.' },
     ],
   },
@@ -126,12 +127,22 @@ export const TUTORIALS: Tutorial[] = [
     trigger: '.conj-map',
     tab: 'verbs',
     steps: [
-      { text: 'Bienvenue dans la conjugaison ! On apprend les terminaisons, un temps après l’autre.' },
+      { text: 'Bienvenue dans la conjugaison ! Tes leçons travaillent déjà les verbes. Ici, tu vas plus loin, à ton rythme.' },
       { target: '[data-tuto="conj-mode"]', text: 'Choisis comment répondre : à voix haute ou à l’écrit.' },
       { target: '.conj-map', text: 'Ta carte : chaque case se colore quand une forme est acquise, puis solide.' },
       { target: '.verbs-go', wait: 300, text: 'Ici, tu t’entraînes sur les verbes que tu connais.' },
       { target: '.flash-go', text: 'L’écoute éclair : une minute pour reconnaître les temps à l’oreille.' },
-      { target: '.unit-next .btn', wait: 300, tap: true, text: 'À toi ! Touche « Découvrir » pour ouvrir ton prochain temps.' },
+      { target: '.unit-next .btn', wait: 300, tap: true, text: 'À toi ! Touche « Découvrir » pour ouvrir ton prochain temps sans attendre ta leçon.' },
+    ],
+  },
+  {
+    id: 'verbes-lecon',
+    title: 'Les verbes dans tes leçons',
+    trigger: '.conj-home',
+    tab: 'home',
+    steps: [
+      { target: '.conj-home', text: 'Les verbes, tu les apprends dans tes leçons, pas besoin d’aller ailleurs. Quand une nouvelle règle est prête, je te l’explique à la fin de ta leçon.' },
+      { target: '.tabbar nav', text: 'L’onglet Conjugaison, c’est pour aller plus loin : ta carte des verbes et de l’entraînement en plus.' },
     ],
   },
   {

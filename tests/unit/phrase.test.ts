@@ -9,8 +9,11 @@ import {
   phraseReady,
   phraseSlot,
   sameAsReference,
+  unknownWords,
   wordDiff,
 } from '../../src/core/phrase'
+import { readFileSync } from 'node:fs'
+import { makeAnnotator } from '../../src/core/lemmas'
 import type { CardRecord } from '../../src/core/srs'
 import { realCatalog } from './helpers'
 
@@ -140,5 +143,32 @@ describe('correction minimale', () => {
   it('identique au modèle aux accents et à la ponctuation près', () => {
     expect(sameAsReference('apetece-me um cafe', 'Apetece-me um café.')).toBe(true)
     expect(sameAsReference('quero um café', 'Apetece-me um café.')).toBe(false)
+  })
+})
+
+describe('jamais un mot jamais vu à traduire (remarque de Baptiste, 18/12)', () => {
+  const ix = JSON.parse(readFileSync('public/data/lemmes.json', 'utf-8'))
+  const cat = realCatalog()
+  const an = makeAnnotator(ix, cat.byId)
+  const pr = cat.byId.get('v.por')!
+  it('l’exemple de « pôr » demande casaco et cadeira : refusé tant qu’ils ne sont pas appris', () => {
+    const only = (id: string) => id === pr.id
+    expect(unknownWords(pr.ex.pt, an, only).map((w) => w.toLowerCase())).toEqual(expect.arrayContaining(['casaco', 'cadeira']))
+  })
+  it('un mot absent du catalogue ne sera jamais appris : la phrase reste refusée', () => {
+    expect(unknownWords(pr.ex.pt, an, () => true).map((w) => w.toLowerCase())).toContain('casaco')
+  })
+  it('acceptée quand tous ses mots sont appris (petits mots de grammaire et contractions compris)', () => {
+    const q = cat.byId.get('v.querer')!
+    expect(unknownWords(q.ex.pt, an, () => true)).toEqual([])
+    expect(unknownWords('Não quero isso daqui.', an, () => true)).toEqual([])
+    expect(unknownWords('Não quero isso daqui.', an, () => false).map((w) => w.toLowerCase())).toEqual(['quero'])
+  })
+  it('pas de place pour une phrase sans source faite de mots appris', () => {
+    const s = createLesson({ due: ['v.por'], practice: [], fresh: [], resume: [] }, now.getTime())
+    const si = { ...s.items[0], isNew: false, hot: false, wake: false, known: false, correct: 0, errors: 0 }
+    const st = { ...s, step: 10 }
+    expect(phraseSlot(st, si, pr, card(), true, now, true)).toBe(true)
+    expect(phraseSlot(st, si, pr, card(), true, now, false)).toBe(false)
   })
 })

@@ -2818,7 +2818,7 @@ code {
 }
 .wk-bubble p { margin: 0 0 4px; font-weight: 600; line-height: 1.35; }
 .wk-bubble .btn { margin-top: 8px; }
-.wk-home {
+.wk-home, .conj-home {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2835,10 +2835,10 @@ code {
   animation: pg-pop 0.5s var(--spring) both;
   transition: transform 110ms var(--ease);
 }
-.wk-home:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--blue) 35%, var(--line)); }
-.wk-home > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
-.wk-home b { font-size: 17px; }
-.wk-home small { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.wk-home:active, .conj-home:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--blue) 35%, var(--line)); }
+.wk-home > span:nth-child(2), .conj-home > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.wk-home b, .conj-home b { font-size: 17px; }
+.wk-home small, .conj-home small { font-size: 13px; color: var(--ink-2); font-weight: 600; }
 .wk-go { font-size: 26px; font-weight: 700; color: var(--blue); }
 .no-anim .wk-body > *, .no-anim .wk-chip, .no-anim .wk-day.on span, .no-anim .wk-home { animation: none; }
 /* ---------- Histoire du jour (Sardi) ---------- */
@@ -3332,3 +3332,8 @@ code {
 .lvl-home .lvl-big { font-size: 34px; }
 .lvl-home .lvl-rail { margin-top: 8px; }
 .lvl-home .lvl-labels { margin-top: 4px; }
+/* ---------- Règle de conjugaison découverte en fin de leçon (18/12) ---------- */
+.conj-home { background: var(--sun-soft, var(--blue-soft)); border-color: color-mix(in srgb, var(--sun) 45%, var(--line)); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun) 45%, var(--line)); }
+.conj-home .wk-go { font-size: 26px; font-weight: 700; color: var(--ink-2); }
+.unit-lesson-kicker { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 800; color: var(--ink-2); }
+.no-anim .conj-home { animation: none; }

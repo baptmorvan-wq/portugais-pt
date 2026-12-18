@@ -34,6 +34,10 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
+function isDictationFix(body: string | null) {
+  return !!body && body.includes('Tu relis une dictée vocale')
+}
+
 async function learn(page: Page, ids: string[]) {
   await page.evaluate(async (ids) => {
     const db: IDBDatabase = await new Promise((res, rej) => {
@@ -87,6 +91,8 @@ async function openQuestion(page: Page) {
 test('réponse libre jugée valable par Sardi, micro sans coupure', async ({ page }) => {
   const asked: string[] = []
   await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    // Relecture de la dictée (mots attendus) : pas un jugement, la dictée est gardée telle quelle.
+    if (isDictationFix(route.request().postData())) return route.fulfill({ status: 200, contentType: 'text/event-stream', body: '' })
     asked.push(route.request().postData() ?? '')
     const verdict = JSON.stringify({ ok: true, corrige: 'Não, estive no trabalho.', remarque: 'Bonne réponse, bien conjuguée.' })
     await route.fulfill({
@@ -140,6 +146,8 @@ test('sans clé Sardi : la réponse différente se juge soi-même', async ({ pag
 test('« Não » au lieu de « Sim » avec la bonne forme : c’est MA phrase qui s’affiche et que Sardi juge', async ({ page }) => {
   const asked: string[] = []
   await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    // Relecture de la dictée (mots attendus) : pas un jugement, la dictée est gardée telle quelle.
+    if (isDictationFix(route.request().postData())) return route.fulfill({ status: 200, contentType: 'text/event-stream', body: '' })
     asked.push(route.request().postData() ?? '')
     const verdict = JSON.stringify({ ok: true, corrige: '', remarque: 'Bonne réponse négative.' })
     await route.fulfill({
@@ -225,6 +233,8 @@ test('une minute au plus : la réponse s’affiche, mais jamais pendant qu’on 
 test('la transcription se corrige au clavier avant « Envoyer », puis juste ou faux tout de suite', async ({ page }) => {
   const asked: string[] = []
   await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    // Relecture de la dictée (mots attendus) : pas un jugement, la dictée est gardée telle quelle.
+    if (isDictationFix(route.request().postData())) return route.fulfill({ status: 200, contentType: 'text/event-stream', body: '' })
     asked.push(route.request().postData() ?? '')
     const verdict = JSON.stringify({ ok: false, corrige: '', remarque: 'Ce n’est pas le bon temps.' })
     await route.fulfill({
@@ -288,4 +298,35 @@ test('« FR » à garder appuyé : la même phrase en français, mêmes couleurs
   await page.screenshot({ path: 'test-results/fr-reponse.png' })
   await page.mouse.up()
   await expect(answer).toContainText(/^Sim, /)
+})
+
+test('dictée qui connaît la réponse attendue : Sardi remet le mot qui sonne pareil, la case se met à jour', async ({ page }) => {
+  const judged: string[] = []
+  let model = ''
+  await page.route(/generativelanguage\.googleapis\.com/, async (route) => {
+    const body = route.request().postData() ?? ''
+    if (!isDictationFix(body)) judged.push(body)
+    const text = isDictationFix(body) ? model : JSON.stringify({ ok: true, corrige: '', remarque: 'Bien.' })
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] })}\n\n`,
+    })
+  })
+  await openQuestion(page)
+  model = (await page.locator('.vq').getAttribute('data-model'))!.replace(/[.?!]$/, '')
+  // La dictée a mal compris le dernier mot (comme « semana » pour « sábado »).
+  const words = model.split(' ')
+  const misheard = [...words.slice(0, -1), 'semana'].join(' ')
+  await page.getByRole('button', { name: 'Répondre au micro' }).click()
+  await page.waitForFunction(() => !!(window as unknown as { __rec?: unknown }).__rec)
+  await page.evaluate((t) => (window as unknown as { __rec: { say: (t: string) => void } }).__rec.say(t), misheard.toLowerCase())
+  await page.getByRole('button', { name: 'Terminé' }).click()
+  const box = page.locator('.vq-draft')
+  await expect(box).toHaveValue(model[0].toUpperCase() + model.slice(1))
+  await page.screenshot({ path: 'test-results/dictee-attendue.png' })
+  await page.getByRole('button', { name: 'Envoyer' }).click()
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeVisible()
+  await expect(page.locator('.notice.err')).toHaveCount(0)
+  expect(judged.length).toBe(0)
 })
