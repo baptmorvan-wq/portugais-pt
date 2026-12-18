@@ -1,13 +1,14 @@
 import { applyTheme } from './platform/theme'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadCatalog, type Catalog } from './data/catalog'
-import { getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
+import { exerciseSeconds, getCards, getDifficulties, hardIds, getCustomItems, getSettings, saveSettings, nextNewIds, unfinishedIds, lessonParts, saveSession, DEFAULT_SETTINGS, type Settings } from './data/repo'
 import { requestPersistence } from './data/db'
 import { createLearnSession, createLesson, createReviewSession, withExtras, type SessionState } from './core/session'
 import { flashQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
 import { EAR_IN_LESSON, earQuestions } from './core/ear'
 import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
+import { EXTRA_SECONDS, lessonCosts, lessonTarget } from './core/lessonTime'
 import { listenBlock, pickStrand, sprintQuestions, type ListenBlock, type SprintQ, type Strand } from './core/strand'
 import { knownFn, loadStories, todayStory } from './data/stories'
 import { verbOf } from './ui/Verbs'
@@ -29,7 +30,7 @@ import { Words } from './ui/Words'
 import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
 import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
-import { VerbsScreen } from './ui/VerbsScreen'
+import { VerbsScreen, lessonConjDue } from './ui/VerbsScreen'
 import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
@@ -178,15 +179,11 @@ export default function App() {
   /** Leçon : révisions du jour + mots à retravailler + quelques nouveaux mots. */
   const startLesson = async () => {
     const { parts, hard, maxNew } = await lessonParts(catalog)
-    // Plafond du jour, et consolidation des mots récents d'abord (core/consolidate.ts) :
-    // sans nouveaux mots permis, la leçon est de la révision et de l'entraînement.
-    let s = createLesson(parts, Date.now(), hard, maxNew)
-    if (!s.items.length && !s.pending.length) return
-    // Verbes : jusqu'à 2 questions entendues, et une écoute éclair une leçon sur deux.
+    const now = Date.now()
     const cards = await getCards()
     const data = verbData()
     const known = knownVerbs(catalog.items, cards, data, verbOf)
-    const rng = mulberry32(s.createdAt & 0xffffffff)
+    const rng = mulberry32(now & 0xffffffff)
     // Volet du jour (core/strand.ts) : un bloc court par leçon, à tour de rôle — écouter une
     // histoire, l'oreille portugaise, un sprint de mots solides, l'écoute éclair des verbes.
     const ear = earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
@@ -203,9 +200,24 @@ export default function App() {
     const ready: Record<Strand, boolean> = { ecoute: !!listen, oreille: ear.length > 0, sprint: !!sprint, eclair: known.length >= 2 }
     const turn = Number(localStorage.getItem(STRAND_TURN) ?? '0') || 0
     const strand = pickStrand(turn, (x) => ready[x])
-    localStorage.setItem(STRAND_TURN, String(turn + 1))
     const flash = strand === 'eclair' ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
-    s = withExtras(s, lessonVerbItems(data, known, cards, rng), flash, strand === 'oreille' ? ear : null, {
+    const verbs = lessonVerbItems(data, known, cards, rng)
+    // Leçon calibrée en temps (core/lessonTime.ts) : ≈ 5 min en moyenne, de 3 min 30 à 6 min 30.
+    // Les blocs hors mots comptent dans ce temps ; les mots remplissent le reste.
+    const fixed =
+      verbs.length * EXTRA_SECONDS.verb +
+      (flash?.length ?? 0) * EXTRA_SECONDS.flashPerQ +
+      (strand === 'oreille' ? ear.length * EXTRA_SECONDS.earPerQ : 0) +
+      (strand === 'ecoute' && listen ? listen.qs.length * EXTRA_SECONDS.listenPerQ : 0) +
+      (strand === 'sprint' && sprint ? EXTRA_SECONDS.sprint : 0) +
+      (lessonConjDue() ? EXTRA_SECONDS.conjRound : 0)
+    const costs = lessonCosts(await exerciseSeconds().catch(() => undefined))
+    // Plafond du jour, et consolidation des mots récents d'abord (core/consolidate.ts) :
+    // sans nouveaux mots permis, la leçon est de la révision et de l'entraînement.
+    let s = createLesson(parts, now, hard, maxNew, { seconds: lessonTarget(rng), costs, fixed })
+    if (!s.items.length && !s.pending.length) return
+    localStorage.setItem(STRAND_TURN, String(turn + 1))
+    s = withExtras(s, verbs, flash, strand === 'oreille' ? ear : null, {
       ...(strand === 'ecoute' && listen ? { listen } : {}),
       ...(strand === 'sprint' && sprint ? { sprint: sprint as SprintQ[] } : {}),
     })

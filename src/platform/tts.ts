@@ -1,7 +1,7 @@
 // Audio : fichiers MP3 pré-générés (voix neuronale pt-PT) en priorité,
 // sinon synthèse vocale de l'appareil avec une voix pt-PT si elle existe.
 import { hashText } from '../core/text'
-import { closeIdleMic, lastCaptureEnd } from './mic'
+import { readyToPlay } from './mic'
 import { sharedAudioContext, whenRunning } from './feedback'
 
 let audioFiles = new Set<string>()
@@ -243,29 +243,24 @@ export interface SpeakOptions {
 /** Lit un texte en portugais européen. Résout quand la lecture est finie. */
 export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   stop()
-  closeIdleMic()
+  const id = playId
+  // Juste après le micro, on attend que l'iPhone ait quitté le mode « appel » (volume à part, bien
+  // plus fort) : sinon la voix part très fort puis retombe.
+  return readyToPlay().then(() => (playId === id ? speakNow(text, opts, id) : undefined))
+}
+
+function speakNow(text: string, opts: SpeakOptions, id: number): Promise<void> {
   const h = hashText(text)
   // Voix lente d'une phrase : le fichier où les mots sont séparés, joué tel quel.
   const slowFile = opts.slow && slowFiles.has(h)
   const rate = opts.slow && !slowFile ? (opts.slowRate ?? 0.7) : 1
   // Voix Piper peu nette : la voix de l'iPhone à la place, si elle existe (mots séparés en lent).
   if (audioFiles.has(h) && piperFiles.has(h) && !slowFile && ptVoices().length) {
-    const id = playId
     if (opts.slow && text.trim().split(/\s+/).length > 1) return speakDeviceWords(text, opts.voiceURI, id)
     return speakDevice(text, rate, opts.voiceURI)
   }
-  if (audioFiles.has(h)) {
-    const id = playId
-    const file = slowFile ? `${h}-lent2` : h
-    return waitSpeaker().then(() => (playId === id ? playElement(text, file, rate, opts, id) : undefined))
-  }
+  if (audioFiles.has(h)) return playElement(text, slowFile ? `${h}-lent2` : h, rate, opts, id)
   return speakDevice(text, rate, opts.voiceURI)
-}
-
-/** Juste après le micro, l'iPhone rend le haut-parleur en quelques centaines de millisecondes. */
-function waitSpeaker(): Promise<void> {
-  const wait = 450 - (Date.now() - lastCaptureEnd())
-  return wait > 0 ? new Promise((r) => setTimeout(r, wait)) : Promise.resolve()
 }
 
 /**

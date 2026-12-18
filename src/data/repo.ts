@@ -15,6 +15,7 @@ import {
   type CardRecord,
   type Grade,
 } from '../core/srs'
+import { measureSeconds } from '../core/lessonTime'
 import { LESSON_HOT, TRIAGE_SIZE, type SessionState, type SItem } from '../core/session'
 import { BACKLOG, dailyGoal, type DailyGoal } from '../core/daily'
 import { analyse, fragileMaxGap, isFragile, type Difficulty } from '../core/difficult'
@@ -22,6 +23,8 @@ import type { NotifPrefs } from '../core/notifications'
 import { LESSON_SIZE, pickPractice, type PracticeCandidate } from '../core/practice'
 import type { Rng } from '../core/rng'
 import { computeAnalytics, type Analytics } from '../core/analytics'
+import { levelReport, type LevelData, type LevelReport, type TestResult } from '../core/level'
+import { verbData } from '../core/verbs'
 import { bilanMonday, bilanOffered, computeWeekly, weekKey, type Weekly } from '../core/weekly'
 import { consolidation, newWordsAfterConsolidation, type Consolidation } from '../core/consolidate'
 import { isTransparent, isTransparentId } from '../core/transparent'
@@ -165,7 +168,7 @@ export async function recordLesson(now = new Date()): Promise<void> {
 }
 
 /** Mots d'une leçon d'entraînement libre : déjà appris, pas à réviser aujourd'hui. */
-export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now = new Date(), rng: Rng = Math.random): string[] {
+export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now = new Date(), rng: Rng = Math.random, fillTo = n): string[] {
   const hard = new Set(hardIds(p.diff, p.cards, catalog))
   const due = new Set(dueIds(p.cards, catalog, now, hard, p.memory))
   const daysAgo = (d: Date) => {
@@ -186,7 +189,7 @@ export function practiceIds(p: Progress, catalog: Catalog, n = LESSON_SIZE, now 
       daysSinceSeen: c.lastSeen ? daysAgo(new Date(c.lastSeen)) : undefined,
       memory: p.memory.get(c.id),
     }))
-  return pickPractice(candidates, n, rng)
+  return pickPractice(candidates, n, rng, fillTo)
 }
 
 /** Marque (ou démarque) un mot comme « trop facile » : il ne revient plus dans les séances. */
@@ -410,7 +413,8 @@ export async function lessonParts(catalog: Catalog, now = new Date()) {
   // Mots récents ratés aujourd'hui : repris à chaud en premier, avant les mots appris dans les dernières heures.
   const shaky = cons.shaky.filter((id) => !due.includes(id))
   const hot = [...shaky, ...hotIds(p.cards, catalog, now).filter((id) => !shaky.includes(id))].slice(0, LESSON_HOT)
-  const practice = practiceIds(p, catalog, LESSON_SIZE, now).filter((id) => !hot.includes(id))
+  // Assez de mots déjà appris pour remplir une leçon calibrée en temps (core/lessonTime.ts).
+  const practice = practiceIds(p, catalog, LESSON_SIZE * 3, now, Math.random, LESSON_SIZE).filter((id) => !hot.includes(id))
   const resume = unfinishedIds(p.cards, catalog)
   const settings = await getSettings()
   const days = await dayCounts(now)
@@ -777,4 +781,49 @@ export async function weeklyWaiting(now = new Date()): Promise<boolean> {
 
 export async function markWeeklySeen(now = new Date()): Promise<void> {
   await db.meta.put({ key: WEEKLY_SEEN, value: weekKey(bilanMonday(now)) })
+}
+
+/** Durée de chaque type d'exercice, mesurée sur les 400 dernières réponses (core/lessonTime.ts). */
+export async function exerciseSeconds(): Promise<Record<string, number>> {
+  const logs = await db.logs.orderBy('at').reverse().limit(400).toArray()
+  return measureSeconds(logs)
+}
+
+// ---------- Repère « Mon niveau » (core/level.ts) ----------
+
+let levelData: Promise<LevelData> | null = null
+function loadLevelData(): Promise<LevelData> {
+  if (!levelData) {
+    levelData = fetch(import.meta.env.BASE_URL + 'data/niveau.json').then((r) => {
+      if (!r.ok) throw new Error(String(r.status))
+      return r.json() as Promise<LevelData>
+    })
+    levelData.catch(() => (levelData = null))
+  }
+  return levelData
+}
+
+export { loadLevelData }
+
+export async function getLevelTest(): Promise<TestResult | null> {
+  return ((await db.meta.get('niveau:test'))?.value as TestResult | undefined) ?? null
+}
+
+export async function saveLevelTest(t: TestResult): Promise<void> {
+  await db.meta.put({ key: 'niveau:test', value: t })
+}
+
+export async function getLevelReport(catalog: Catalog): Promise<LevelReport> {
+  const [data, progress, test] = await Promise.all([loadLevelData(), getProgress(), getLevelTest()])
+  return levelReport({
+    data,
+    cards: progress.cards,
+    memory: progress.memory,
+    valid: (id) => {
+      const it = catalog.byId.get(id)
+      return !!it && it.kind !== 'forme'
+    },
+    verbs: verbData() ?? null,
+    test,
+  })
 }

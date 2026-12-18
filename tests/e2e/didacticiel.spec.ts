@@ -29,6 +29,8 @@ test('première ouverture : visite guidée où l’élève touche lui-même les 
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
   await expect(bubble(page)).toContainText('Ta série de jours')
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
+  await expect(bubble(page)).toContainText('ton niveau de portugais')
+  await bubble(page).getByRole('button', { name: 'Suivant' }).click()
 
   // Étape « à toi » : seul le bouton entouré réagit.
   await expect(bubble(page)).toContainText('Touche-moi')
@@ -46,6 +48,8 @@ test('première ouverture : visite guidée où l’élève touche lui-même les 
   await page.locator('.tutor-sheet').getByRole('button', { name: 'Fermer' }).click()
   await expect(page.locator('.tutor-sheet')).toHaveCount(0)
   await expect(bubble(page)).toContainText('les autres sections')
+  await bubble(page).getByRole('button', { name: 'Suivant' }).click()
+  await expect(bubble(page)).toContainText('tout se travaille dans tes leçons')
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
   await expect(bubble(page)).toContainText('Lance ta leçon du jour')
   await shot(page, '5-lance-la-lecon')

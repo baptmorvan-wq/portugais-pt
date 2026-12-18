@@ -50,8 +50,9 @@ function score(c: PracticeCandidate): number {
  * Choisit les mots d'une leçon : les plus fragiles d'abord, avec un peu de hasard
  * pour que deux leçons de suite ne se ressemblent pas, et sans reprendre les mots
  * déjà vus aujourd'hui tant qu'il en reste d'autres.
+ * `fillTo` : jusqu'où compléter avec des mots qui attendent un long écart (par défaut `n`).
  */
-export function pickPractice(candidates: PracticeCandidate[], n: number, rng: Rng): string[] {
+export function pickPractice(candidates: PracticeCandidate[], n: number, rng: Rng, fillTo = n): string[] {
   const ranked = (list: PracticeCandidate[]) =>
     list
       .map((c) => ({ id: c.id, s: score(c) + rng() * 4 }))
@@ -60,6 +61,7 @@ export function pickPractice(candidates: PracticeCandidate[], n: number, rng: Rn
   const free = candidates.filter((c) => !waitsForGap(c.memory))
   const protectedOnes = candidates.filter((c) => waitsForGap(c.memory))
   const out = ranked(free).slice(0, n)
-  if (out.length < n) out.push(...ranked(protectedOnes).slice(0, n - out.length))
+  // Mots qui attendent un long écart : seulement pour compléter une petite leçon (`fillTo`), jamais pour en allonger une.
+  if (out.length < fillTo) out.push(...ranked(protectedOnes).slice(0, fillTo - out.length))
   return out
 }
