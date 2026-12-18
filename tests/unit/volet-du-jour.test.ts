@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { listenBlock, pickStrand, ROTATION, sprintQuestions, SPRINT_MIN_WORDS, type Strand } from '../../src/core/strand'
+import { listenBlock, LISTEN_IN_LESSON, pickStrand, ROTATION, sprintQuestions, SPRINT_MIN_WORDS, type Strand } from '../../src/core/strand'
 import { coverage, type Story } from '../../src/core/stories'
 import { mulberry32 } from '../../src/core/rng'
 import { newCardRecord, type CardRecord } from '../../src/core/srs'
@@ -28,12 +28,12 @@ describe('volet du jour : écouter une histoire', () => {
   it('rien si aucune histoire n’atteint 95 % de mots connus', () => {
     expect(listenBlock(stories, () => false, mulberry32(1))).toBeNull()
   })
-  it('trois phrases d’une histoire à ≥ 95 %, le bon sens parmi trois', () => {
+  it('LISTEN_IN_LESSON phrases d’une histoire à ≥ 95 %, le bon sens parmi trois', () => {
     const b = listenBlock(stories, () => true, mulberry32(7))!
     expect(b).not.toBeNull()
     const st = stories.find((s) => s.id === b.storyId)!
     expect(coverage(st, () => true).ratio).toBeGreaterThanOrEqual(0.95)
-    expect(b.qs).toHaveLength(3)
+    expect(b.qs).toHaveLength(LISTEN_IN_LESSON)
     for (const q of b.qs) {
       expect(st.sentences.some((s) => s.pt === q.pt && s.fr === q.fr)).toBe(true)
       expect(q.choices).toContain(q.fr)

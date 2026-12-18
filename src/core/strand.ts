@@ -31,7 +31,7 @@ export function pickStrand(turn: number, available: (s: Strand) => boolean): Str
 
 /** Part de mots connus pour écouter une histoire sans texte (plus haut que pour la lire). */
 export const LISTEN_MIN_COVERAGE = 0.95
-export const LISTEN_IN_LESSON = 3
+export const LISTEN_IN_LESSON = 2
 
 export interface ListenQ {
   /** Phrase entendue. */
@@ -84,7 +84,7 @@ export function listenBlock(stories: Story[], known: (id: string) => boolean, rn
 /** Stabilité FSRS (jours) à partir de laquelle un mot est assez solide pour la fluidité. */
 export const SPRINT_STABILITY = 10
 export const SPRINT_MIN_WORDS = 8
-export const SPRINT_SECONDS = 40
+export const SPRINT_SECONDS = 30
 export const SPRINT_QUESTIONS = 20
 
 export interface SprintQ {
