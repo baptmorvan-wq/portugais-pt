@@ -85,6 +85,31 @@ final class AudioSessionKeeper {
     }
 }
 
+/// Retour en « lecture » demandé par la page après le micro (src/platform/mic.ts).
+/// Pendant une écoute, la session passe en « lecture + enregistrement » avec réduction d'écho : iOS
+/// la traite comme un appel, avec son propre volume (souvent bien plus fort que celui des médias).
+/// Si elle y reste un instant après le micro, la voix suivante part très fort puis retombe.
+@objc(FalaAudioPlugin)
+public class FalaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "FalaAudioPlugin"
+    public let jsName = "FalaAudio"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "playback", returnType: CAPPluginReturnPromise),
+    ]
+
+    @objc func playback(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let session = AVAudioSession.sharedInstance()
+            let changed = session.category != .playback || session.mode != .default
+            if changed {
+                try? session.setCategory(.playback, mode: .default, options: [])
+            }
+            try? session.setActive(true)
+            call.resolve(["changed": changed])
+        }
+    }
+}
+
 // MARK: - Vibrations sur mesure (Core Haptics)
 
 /// Un coup : instant (s), intensité et « sécheresse » (0 = sourd et rond, 1 = sec et net).
