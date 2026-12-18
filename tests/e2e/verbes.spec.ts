@@ -150,7 +150,10 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir', 'v.comer'])
   await page.reload()
+  // Sardi annonce la règle qui sera expliquée en fin de leçon (18/12).
+  await expect(page.locator('.conj-home')).toContainText('présent')
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
+  let sawRule = false
   let sawVerb = false
   let sawConj = false
   for (let i = 0; i < 400; i++) {
@@ -171,9 +174,15 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
     }
     if (!sawConj && (await page.locator('.ex-label', { hasText: 'Manche de conjugaison' }).isVisible().catch(() => false)))
       await page.screenshot({ path: 'test-results/manche-conjugaison-lecon.png' })
+    if (!sawRule && (await page.locator('.unit-lesson-kicker').isVisible().catch(() => false))) {
+      sawRule = true
+      await page.screenshot({ path: 'test-results/regle-fin-de-lecon.png' })
+    }
     if ((await playStep(page)) === 'conj') sawConj = true
   }
   expect(sawVerb).toBe(true)
+  // Première règle jamais vue : elle passe avant la manche, puis on construit les formes.
+  expect(sawRule).toBe(true)
   // Première leçon du jour : une manche de conjugaison avant l'écran de fin.
   expect(sawConj).toBe(true)
   await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
@@ -190,6 +199,11 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
     return all.filter((c) => /^v[bps]:/.test(c.id)).length
   })
   expect(n).toBeGreaterThanOrEqual(1)
+  // La règle est vue et la manche du jour est faite : plus d'annonce sur l'accueil.
+  expect(await page.evaluate(() => localStorage.getItem('fala.unitsSeen'))).toContain('p-reg')
+  await page.reload()
+  await expect(page.locator('.hero .cta')).toBeVisible()
+  await expect(page.locator('.conj-home')).toHaveCount(0)
 })
 
 test('écoute éclair : une minute, avant / maintenant / bientôt, et version sans son', async ({ page }) => {

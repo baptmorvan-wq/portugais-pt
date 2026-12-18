@@ -20,6 +20,7 @@ import { markHomeReady } from '../platform/startup'
 import { ReinstallCard } from './AppUpdate'
 import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
+import { ConjDiscoverCard } from './VerbsScreen'
 import type { Story } from '../core/stories'
 
 interface Props {
@@ -134,6 +135,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
       </section>
 
       {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
+      {!saved && <ConjDiscoverCard onLesson={onLesson} />}
 
       <div className="stats">
         <div className="stat mint">

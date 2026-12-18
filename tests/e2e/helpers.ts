@@ -27,6 +27,20 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     return 'conj'
   }
 
+  // Règle à découvrir en fin de leçon (18/12) : écouter, trouver ce qui change, lire la règle, construire.
+  const unitIntro = page.locator('.page.unit-intro')
+  if (await unitIntro.isVisible().catch(() => false)) {
+    for (const name of ['Continuer', 'À toi de construire']) {
+      const b = unitIntro.getByRole('button', { name, exact: true })
+      if (await b.isVisible().catch(() => false)) {
+        await b.click({ timeout: 2000 }).catch(() => undefined)
+        return 'conj'
+      }
+    }
+    await unitIntro.locator('[data-correct="true"]').first().click({ timeout: 2000 }).catch(() => undefined)
+    return 'conj'
+  }
+
   // Tri « Je connais déjà » : par défaut, on ne connaît aucun des prochains mots.
   const triage = page.getByRole('button', { name: 'Je ne les connais pas, on continue' })
   if (await triage.isVisible().catch(() => false)) {

@@ -29,10 +29,11 @@ import { flashQuestions, knownVerbs } from '../core/lessonVerbs'
 import { isPaused, pause } from '../platform/pause'
 import { ConjForm, Form, MiniRow, PersonLegend, VerbTable, verbOf } from './Verbs'
 import { Drawn } from './Drawn'
+import { Sardi } from './Sardi'
 import { useHideSardiFab } from './Tutor'
 import { makeFiche, useFicheCount } from './Fiches'
 import { FICHE_TENSES, listFiche, unitFiche, verbFiche } from '../core/fiche'
-import { readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
+import { discoverTarget, markUnitSeen, seenUnits, readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 /** Une manche : une minute environ (on finit la question en cours), au plus DRILL_SIZE formes. */
@@ -866,14 +867,16 @@ function maybeTwist(item: DrillItem, tenses: string[]): DrillItem | null {
 // ---------- Découvrir une unité ----------
 
 const BUILD_MAX = 6
+/** En fin de leçon, la découverte reste courte. */
+const LESSON_BUILD_MAX = 4
 const PS_TENSE = 'Passé (pretérito perfeito)'
 
 /** Les formes à construire soi-même : celles de l'unité, plus « tu / nós » tirés de « eles » au passé. */
-function buildItems(unit: VerbUnit, known: string[], cards: Map<string, CardRecord>, rng: () => number): DrillItem[] {
+function buildItems(unit: VerbUnit, known: string[], cards: Map<string, CardRecord>, rng: () => number, max = BUILD_MAX): DrillItem[] {
   const data = verbData()
-  if (data.structures?.[unit.tense]) return pickDrill(data, known.length ? known : Object.keys(data.verbs), [unit.tense], cards, 5, rng)
+  if (data.structures?.[unit.tense]) return pickDrill(data, known.length ? known : Object.keys(data.verbs), [unit.tense], cards, Math.min(5, max), rng)
   const pron = data.sayPronouns ?? []
-  return unit.build.slice(0, BUILD_MAX).flatMap(([inf, person]) => {
+  return unit.build.slice(0, max).flatMap(([inf, person]) => {
     const v = data.verbs[inf]
     const answer = v?.tenses[unit.tense]?.[person]
     if (!answer) return []
@@ -911,18 +914,22 @@ function PairSide({ side, tense }: { side: [string, number] | string; tense: str
  * Découverte d'une unité (1 à 3 min) : écouter des paires en contraste, trouver ce qui change,
  * lire la règle en une ligne, puis construire soi-même les formes (règle trouvée > règle donnée).
  */
-function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known: string[]; cards: Map<string, CardRecord>; mode: Mode; onExit: () => void }) {
+function UnitIntro({ unit, known, cards, mode, onExit, lesson = false }: { unit: VerbUnit; known: string[]; cards: Map<string, CardRecord>; mode: Mode; onExit: () => void; lesson?: boolean }) {
   const data = verbData()
   const [step, setStep] = useState<'listen' | 'ask' | 'rule' | 'build'>('listen')
+  // La règle est vue : elle ne sera plus proposée en fin de leçon.
+  useEffect(() => {
+    if (step === 'rule') markUnitSeen(unit.id)
+  }, [step, unit.id])
   const [picked, setPicked] = useState<string | null>(null)
   const options = useMemo(() => (unit.ask ? shuffle([...unit.ask], mulberry32(Date.now() & 0xffffffff)) : []), [unit.id])
-  const items = useMemo(() => buildItems(unit, known, cards, mulberry32(Date.now() & 0xffffffff)), [unit.id])
+  const items = useMemo(() => buildItems(unit, known, cards, mulberry32(Date.now() & 0xffffffff), lesson ? LESSON_BUILD_MAX : BUILD_MAX), [unit.id])
   const sample = (unit.verbs.length ? unit.verbs : ['falar', 'comer', 'abrir']).filter((inf) => data.verbs[inf]?.tenses[unit.tense]).slice(0, 3)
   const pron = data.sayPronouns ?? []
 
   if (step === 'build')
     return items.length ? (
-      <VerbDrill items={items} mode={mode} tenses={[unit.tense]} onExit={onExit} onAgain={onExit} allow={(id) => cardAllowed(id, data, new Set([...openUnits(data, cards), unit.id]))} />
+      <VerbDrill items={items} mode={mode} tenses={[unit.tense]} onExit={onExit} onAgain={onExit} onFinish={lesson ? onExit : undefined} allow={(id) => cardAllowed(id, data, new Set([...openUnits(data, cards), unit.id]))} />
     ) : (
       <div className="page">
         <div className="notice info">Apprends d’abord quelques verbes pour t’entraîner ici.</div>
@@ -947,6 +954,12 @@ function UnitIntro({ unit, known, cards, mode, onExit }: { unit: VerbUnit; known
     return (
       <div className="page unit-intro">
         {head}
+        {lesson && (
+          <div className="unit-lesson-kicker">
+            <Sardi size={44} bubbles={false} />
+            <span>Une nouvelle règle à découvrir</span>
+          </div>
+        )}
         <h1>Écoute</h1>
         <div className="unit-pairs">
           {unit.pairs.map((pair, k) => (
@@ -1230,14 +1243,15 @@ export function lessonConjDue(now = new Date()): boolean {
 }
 
 /**
- * Fin de la première leçon du jour : une manche d'une minute de Conjugaison, comme « S’entraîner »
+ * Fin de la première leçon du jour : une règle à découvrir s'il y en a une (discoverTarget),
+ * sinon une manche d'une minute de Conjugaison, comme « S’entraîner »
  * (formes ratées d'abord, unités ouvertes mélangées), sans passer par l'onglet. Rien à travailler
  * (aucun verbe appris) : on passe tout de suite à la suite.
  */
 export function LessonConjRound({ onDone }: { onDone: () => void }) {
   const data = verbData()
   const { catalog } = useApp()
-  const [round, setRound] = useState<{ items: DrillItem[]; cards: Map<string, CardRecord> } | null>(null)
+  const [round, setRound] = useState<{ items: DrillItem[]; cards: Map<string, CardRecord>; discover?: VerbUnit; known: string[] } | null>(null)
   const [mode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
   const finish = () => {
     localStorage.setItem(LESSON_CONJ_KEY, dayKey(new Date()))
@@ -1249,14 +1263,21 @@ export function LessonConjRound({ onDone }: { onDone: () => void }) {
       const opened = openUnits(data, c)
       const known = knownVerbs(catalog.items, c, data, verbOf)
       const pool = [...new Set([...known, ...unitVerbs(data, opened)])]
+      // Une règle à découvrir (nouveau temps ou famille) passe avant la manche : 30 s, puis on construit.
+      const discover = known.length ? discoverTarget(data, c, seenUnits()) : null
+      if (discover) {
+        setRound({ items: [], cards: c, discover, known })
+        return
+      }
       const items = pool.length ? withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened)), rng) : []
       if (!items.length) finish()
-      else setRound({ items, cards: c })
+      else setRound({ items, cards: c, known })
     }, finish)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useHideSardiFab(true)
   if (!round) return null
+  if (round.discover) return <UnitIntro lesson unit={round.discover} known={round.known} cards={round.cards} mode={mode} onExit={finish} />
   return (
     <VerbDrill
       timed
@@ -1268,5 +1289,38 @@ export function LessonConjRound({ onDone }: { onDone: () => void }) {
       onAgain={finish}
       onFinish={finish}
     />
+  )
+}
+
+/**
+ * Accueil : Sardi annonce la règle qui sera découverte à la fin de la prochaine leçon (18/12).
+ * Toucher la carte lance la leçon. Rien si la manche du jour est faite ou s'il n'y a rien à découvrir.
+ */
+export function ConjDiscoverCard({ onLesson }: { onLesson: () => void }) {
+  const data = verbData()
+  const { catalog } = useApp()
+  const [unit, setUnit] = useState<VerbUnit | null>(null)
+  useEffect(() => {
+    if (!lessonConjDue()) return
+    void getCards().then((c) => {
+      if (!knownVerbs(catalog.items, c, data, verbOf).length) return
+      setUnit(discoverTarget(data, c, seenUnits()))
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [catalog])
+  if (!unit) return null
+  return (
+    <button className="conj-home" onClick={onLesson} aria-label={`Règle à découvrir dans ta leçon : ${shortTense(unit.tense)}, ${unit.ex}`}>
+      <Sardi size={56} bubbles={false} />
+      <span>
+        <b>Nouvelle règle de conjugaison</b>
+        <small>
+          {shortTense(unit.tense)} · <span lang="pt-PT">{unit.ex}</span>
+        </small>
+      </span>
+      <span className="wk-go" aria-hidden>
+        ›
+      </span>
+    </button>
   )
 }
