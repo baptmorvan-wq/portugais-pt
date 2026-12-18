@@ -17,7 +17,8 @@ import { mulberry32 } from '../core/rng'
 import { compareSpeech } from '../core/text'
 import { cancelListening, listenOnce, sttSupported, stopListening } from '../platform/stt'
 import { canSpeak, stop as stopAudio } from '../platform/tts'
-import { askTutor, getAiKey, isOffline, judgeSpokenAnswer } from '../platform/ai'
+import { askTutor, getAiKey, isOffline, judgeSpokenAnswer, refineDictation } from '../platform/ai'
+import { biasTranscripts } from '../core/expectedSpeech'
 import { isPaused, pause } from '../platform/pause'
 import { AudioButton, useSpeak } from './Audio'
 import { IconMic } from './icons'
@@ -197,8 +198,14 @@ export function VerbQuestion({ item, isNew = false, onDone }: { item: DrillItem;
     if (dropped.current) return
     if (out.kind === 'result') {
       // On relit ce que la dictée a compris (corrigeable au clavier), puis « Envoyer ».
-      const heard = out.transcripts[0] ?? ''
-      setDraft({ text: capitalize(heard), heard, alts: out.transcripts, ms })
+      // La dictée penche vers la réponse modèle (mots qui sonnent pareil), puis Sardi relit.
+      const expected = [ph.a!]
+      const alts = biasTranscripts(out.transcripts, expected)
+      const heard = alts[0] ?? ''
+      setDraft({ text: capitalize(heard), heard, alts, ms })
+      void refineDictation(heard, expected, ph.q).then((fixed) => {
+        if (fixed) setDraft((d) => (d && d.heard === heard && d.text === capitalize(heard) ? { ...d, text: capitalize(fixed), heard: fixed, alts: [fixed, ...alts] } : d))
+      })
       return
     }
     // La dictée n'a pas marché : on se juge soi-même (le micro reste disponible pour réessayer).

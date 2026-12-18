@@ -17,6 +17,7 @@ import {
 import { getAiKey, isNetworkError, isOffline, judgePhrase, makePhrase, PHRASE_TRANSCRIBE_PROMPT, transcribeAudio } from '../platform/ai'
 import { recorderSupported, startDictation, type Dictation } from '../platform/recorder'
 import { looksSpanish } from '../platform/liveTranscribe'
+import { biasTranscripts, matchesExpected } from '../core/expectedSpeech'
 import { cancelListening, listenOnce, stopListening, sttSupported } from '../platform/stt'
 import { isPaused, pause } from '../platform/pause'
 import { isNativeApp } from '../platform/native'
@@ -49,6 +50,8 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
   const [src, setSrc] = useState<PhraseSource | null>(null)
   const [phase, setPhase] = useState<Phase>('loading')
   const [value, setValue] = useState('')
+  const valueRef = useRef(value)
+  valueRef.current = value
   const [attempt, setAttempt] = useState(1)
   const [hint, setHint] = useState('')
   const [accents, setAccents] = useState(false)
@@ -201,7 +204,9 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
       const out = await listenOnce({ manual: true, onText: setLive })
       setVoice('idle')
       setLive('')
-      if (out.kind === 'result' && out.transcripts[0]) setValue((v) => (v.trim() ? `${v.trim()} ${out.transcripts[0]}` : out.transcripts[0]))
+      // Parmi les hypothèses de la dictée, celle qui colle le mieux à la phrase attendue.
+      const said = out.kind === 'result' ? (biasTranscripts(out.transcripts, src ? [src.pt] : [])[0] ?? '') : ''
+      if (said) addDictated(said)
       else if (out.kind === 'denied') setErr('Micro refusé. Écris ta phrase, ou autorise le micro dans les réglages.')
       else if (out.kind !== 'nothing') setErr('Je n’ai rien entendu. Réessaie, ou écris ta phrase.')
       return
@@ -221,6 +226,15 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     }
   }
 
+  /** Ajoute le texte dicté à la case ; renvoie le contenu de la case obtenu. */
+  function addDictated(text: string): string {
+    const v = valueRef.current
+    const next = v.trim() ? `${v.trim()} ${text}` : text
+    valueRef.current = next
+    setValue(next)
+    return next
+  }
+
   async function stopDictation() {
     if (!gemMic) {
       stopListening()
@@ -233,10 +247,25 @@ export function PhraseExercise({ ex, locked, onResult }: { ex: Exercise; locked:
     try {
       const { base64, type, seconds, live: heard } = await d.finish()
       // Le direct a écrit de l'espagnol : on fait retranscrire l'enregistrement en portugais.
-      let text = heard && !looksSpanish(heard) ? heard : ''
-      if (!text && seconds >= 0.6) text = await transcribeAudio(key, base64, type, `Phrase à traduire : ${src?.fr ?? ''}`, PHRASE_TRANSCRIBE_PROMPT)
-      if (text) setValue((v) => (v.trim() ? `${v.trim()} ${text}` : text))
-      else setErr('Je n’ai rien entendu. Réessaie, ou écris ta phrase.')
+      const expected = src ? [src.pt] : []
+      const context = `Phrase à traduire : ${src?.fr ?? ''}`
+      let text = heard && !looksSpanish(heard) ? biasTranscripts([heard], expected)[0] : ''
+      if (!text && seconds >= 0.6) text = await transcribeAudio(key, base64, type, context, PHRASE_TRANSCRIBE_PROMPT, expected)
+      if (!text) {
+        setErr('Je n’ai rien entendu. Réessaie, ou écris ta phrase.')
+        return
+      }
+      const shown = addDictated(text)
+      // Le direct ne connaît pas la phrase attendue : s'il a écrit autre chose, on refait écouter
+      // l'enregistrement en lui donnant la réponse attendue (pai / país, sábado / semana…).
+      // Le texte de la case est remplacé seulement si l'élève n'y a pas encore touché.
+      if (heard && text === biasTranscripts([heard], expected)[0] && !matchesExpected(text, expected) && seconds >= 0.6) {
+        void transcribeAudio(key, base64, type, context, PHRASE_TRANSCRIBE_PROMPT, expected, heard)
+          .then((better) => {
+            if (better && !looksSpanish(better) && better !== text) setValue((v) => (v === shown ? shown.slice(0, shown.length - text.length) + better : v))
+          })
+          .catch(() => undefined)
+      }
     } catch (e) {
       setErr(isNetworkError(e) ? 'Pas de réseau : écris ta phrase.' : 'La dictée n’a pas marché. Écris ta phrase.')
     } finally {
