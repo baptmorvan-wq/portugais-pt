@@ -38,6 +38,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 final class AudioSessionKeeper {
     static let shared = AudioSessionKeeper()
     private var fixing = false
+    /// La page écoute le micro (signalé par src/platform/mic.ts). Hors écoute, la session doit rester
+    /// en « lecture » : WebKit la repasse parfois en mode « appel » en pleine voix, longtemps après le
+    /// micro (son de téléphone, volume à part : retours de Baptiste, 18/12).
+    private(set) var pageCapturing = false
 
     func start() {
         let session = AVAudioSession.sharedInstance()
@@ -53,16 +57,54 @@ final class AudioSessionKeeper {
             name: UIApplication.didBecomeActiveNotification, object: nil)
     }
 
-    @objc private func becameActive() {
+    /// Appelé par la page au début et à la fin de chaque écoute.
+    func setPageCapturing(_ on: Bool) {
+        pageCapturing = on
+        guard !on else { return }
+        // WebKit met un moment à lâcher le micro : lecture remise tout de suite, puis vérifiée.
+        toPlayback()
+        guardPlayback(after: 0.4)
+        guardPlayback(after: 1.2)
+    }
+
+    /// Remet la session en « lecture » si rien n'écoute. Vrai si elle était encore en mode appel.
+    @discardableResult
+    func toPlayback() -> Bool {
+        guard !pageCapturing else { return false }
         let session = AVAudioSession.sharedInstance()
-        if session.category != .playAndRecord {
+        let changed = session.category != .playback || session.mode != .default
+        if changed {
             try? session.setCategory(.playback, mode: .default, options: [])
         }
         try? session.setActive(true)
+        return changed
+    }
+
+    private func guardPlayback(after delay: Double) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self, !self.pageCapturing else { return }
+            if AVAudioSession.sharedInstance().category == .playAndRecord { self.toPlayback() }
+        }
+    }
+
+    @objc private func becameActive() {
+        if pageCapturing {
+            try? AVAudioSession.sharedInstance().setActive(true)
+        } else {
+            toPlayback()
+        }
     }
 
     @objc private func routeChanged(_ note: Notification) {
-        DispatchQueue.main.async { self.preferSpeaker() }
+        DispatchQueue.main.async {
+            if self.pageCapturing {
+                self.preferSpeaker()
+            } else if AVAudioSession.sharedInstance().category == .playAndRecord {
+                // Mode appel alors que rien n'écoute : on laisse un instant à une écoute qui
+                // démarrerait juste (elle le signale aussitôt), puis on rend la lecture normale.
+                self.guardPlayback(after: 0.3)
+            }
+        }
     }
 
     private func preferSpeaker() {
@@ -85,27 +127,28 @@ final class AudioSessionKeeper {
     }
 }
 
-/// Retour en « lecture » demandé par la page après le micro (src/platform/mic.ts).
-/// Pendant une écoute, la session passe en « lecture + enregistrement » avec réduction d'écho : iOS
-/// la traite comme un appel, avec son propre volume (souvent bien plus fort que celui des médias).
-/// Si elle y reste un instant après le micro, la voix suivante part très fort puis retombe.
+/// Réglages de la session audio demandés par la page (src/platform/mic.ts) : début et fin d'écoute,
+/// retour en « lecture » avant une voix. Pendant une écoute, iOS traite l'audio comme un appel.
 @objc(FalaAudioPlugin)
 public class FalaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "FalaAudioPlugin"
     public let jsName = "FalaAudio"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "playback", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "capturing", returnType: CAPPluginReturnPromise),
     ]
 
     @objc func playback(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            let session = AVAudioSession.sharedInstance()
-            let changed = session.category != .playback || session.mode != .default
-            if changed {
-                try? session.setCategory(.playback, mode: .default, options: [])
-            }
-            try? session.setActive(true)
-            call.resolve(["changed": changed])
+            call.resolve(["changed": AudioSessionKeeper.shared.toPlayback()])
+        }
+    }
+
+    @objc func capturing(_ call: CAPPluginCall) {
+        let on = call.getBool("on") ?? false
+        DispatchQueue.main.async {
+            AudioSessionKeeper.shared.setPageCapturing(on)
+            call.resolve()
         }
     }
 }
