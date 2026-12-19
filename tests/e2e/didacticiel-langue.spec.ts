@@ -25,6 +25,7 @@ async function learn(page: Page, n: number, turn = 0) {
   await page.evaluate(
     async ([n, turn]) => {
       localStorage.setItem('fala.strandTurn', String(turn))
+      localStorage.setItem('fala.goalTurn', '1') // leçon Mots : le volet du jour y est
       const vocab: { items: { id: string }[] } = await (await fetch('data/vocabulaire.json')).json()
       const db: IDBDatabase = await new Promise((res, rej) => {
         const r = indexedDB.open('portugais-pt')

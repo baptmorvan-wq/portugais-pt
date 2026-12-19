@@ -72,6 +72,13 @@ test('branche Conjugaison : carte, entraînement en phrases, découverte d’une
   await expect(page.getByText('faça', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: '← Verbes' }).click()
 
+  // Rien d'appris : pas d'entraînement sur des formes jamais vues (19/12).
+  await expect(page.getByText('Tes verbes s’apprennent dans les leçons Verbe')).toBeVisible()
+  // Le présent régulier en -er appris (comme après une leçon Verbe).
+  await learn(page, [0, 1, 2, 3, 4].map((p) => `vp:-er:0:${p}`))
+  await page.reload()
+  await page.getByRole('button', { name: 'Conjugaison' }).click()
+
   // Oral : un repère de temps, dire, révéler, s'auto-noter.
   await page.getByRole('button', { name: /^S’entraîner/ }).click()
   const doneText = page.getByText('phrases réussies')
@@ -146,47 +153,41 @@ test('branche Conjugaison : carte, entraînement en phrases, découverte d’une
   await expect(page.locator('.unit-next')).toContainText('Comme tenho')
 })
 
-test('leçon du jour : une question de verbe entendue, réponse au micro ou sans micro', async ({ page }) => {
+test('leçon Verbe : Sardi annonce l’objectif, le verbe est appris avant toute question', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fala.goals.test', '1'))
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.ir', 'v.comer'])
   await page.reload()
-  // Sardi annonce la règle qui sera expliquée en fin de leçon (18/12).
-  await expect(page.locator('.conj-home')).toContainText('présent')
+  // L'objectif de la prochaine leçon est annoncé sur l'accueil.
+  await expect(page.locator('.lesson-goal')).toContainText(/Objectif : \S+ au présent/)
   await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
-  let sawRule = false
+  await expect(page.locator('.goal-intro')).toContainText('Dans cette leçon, on apprend')
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: 'test-results/objectif-lecon.png' })
+  await page.locator('.goal-go').click()
+  await expect(page.locator('.goal-chip')).toContainText('au présent')
+  const saw = new Set<string>()
   let sawVerb = false
-  let sawConj = false
   for (let i = 0; i < 400; i++) {
     if (await page.getByRole('heading', { name: /terminée/ }).isVisible().catch(() => false)) break
-    if (!sawVerb && (await page.locator('.vq').waitFor({ timeout: 600 }).then(() => true, () => false))) {
+    // Jamais de forme découverte en plein exercice.
+    expect(await page.getByText(/Forme nouvelle|Nouvelle forme/).count()).toBe(0)
+    // Sans voix dans le navigateur de test, « qui parle ? » montre la forme écrite.
+    for (const [k, h] of [['tableau', 'Lis et écoute'], ['oreille', /qui parle \?/i], ['reconstruire', 'Choisis la bonne forme'], ['réciter', 'De mémoire']] as const)
+      if (await page.getByRole('heading', { name: h }).isVisible().catch(() => false)) saw.add(k)
+    if (await page.locator('.vq').isVisible().catch(() => false)) {
       sawVerb = true
-      // Forme jamais vue : la question est posée tout de suite, sans exemple avant.
-      await expect(page.getByText('Nouvelle forme')).toBeVisible()
-      await expect(page.getByRole('button', { name: 'Je ne comprends pas la question' })).toBeVisible()
-      // Pas de micro : la même question, on choisit la forme dans la réponse écrite.
-      await page.getByRole('button', { name: 'Je ne peux pas parler' }).click()
-      await expect(page.getByText('Complète la réponse')).toBeVisible()
-      await expect(page.locator('.pause-chip', { hasText: 'Sans micro' })).toBeVisible()
-      await page.locator('.vq [data-correct="true"]').first().click()
-      await expect(page.getByText('Exact !')).toBeVisible()
+      await page.getByRole('button', { name: '(test) juste' }).click()
       await page.getByRole('button', { name: 'Continuer' }).click()
       continue
     }
-    if (!sawConj && (await page.locator('.ex-label', { hasText: 'Manche de conjugaison' }).isVisible().catch(() => false)))
-      await page.screenshot({ path: 'test-results/manche-conjugaison-lecon.png' })
-    if (!sawRule && (await page.locator('.unit-lesson-kicker').isVisible().catch(() => false))) {
-      sawRule = true
-      await page.screenshot({ path: 'test-results/regle-fin-de-lecon.png' })
-    }
-    if ((await playStep(page)) === 'conj') sawConj = true
+    await playStep(page)
   }
+  expect([...saw]).toEqual(['tableau', 'oreille', 'reconstruire', 'réciter'])
+  // Puis des questions « Réponds » sur ce verbe, juste appris.
   expect(sawVerb).toBe(true)
-  // Première règle jamais vue : elle passe avant la manche, puis on construit les formes.
-  expect(sawRule).toBe(true)
-  // Première leçon du jour : une manche de conjugaison avant l'écran de fin.
-  expect(sawConj).toBe(true)
   await expect(page.getByRole('heading', { name: /terminée/ })).toBeVisible()
-  // La forme est enregistrée dans les cartes de verbes : l'onglet Verbes la compte.
+  // Les 5 formes sont enregistrées dans les cartes de verbes.
   const n = await page.evaluate(async () => {
     const db: IDBDatabase = await new Promise((res) => {
       const r = indexedDB.open('portugais-pt')
@@ -198,12 +199,7 @@ test('leçon du jour : une question de verbe entendue, réponse au micro ou sans
     })
     return all.filter((c) => /^v[bps]:/.test(c.id)).length
   })
-  expect(n).toBeGreaterThanOrEqual(1)
-  // La règle est vue et la manche du jour est faite : plus d'annonce sur l'accueil.
-  expect(await page.evaluate(() => localStorage.getItem('fala.unitsSeen'))).toContain('p-reg')
-  await page.reload()
-  await expect(page.locator('.hero .cta')).toBeVisible()
-  await expect(page.locator('.conj-home')).toHaveCount(0)
+  expect(n).toBeGreaterThanOrEqual(5)
 })
 
 test('écoute éclair : une minute, avant / maintenant / bientôt, et version sans son', async ({ page }) => {

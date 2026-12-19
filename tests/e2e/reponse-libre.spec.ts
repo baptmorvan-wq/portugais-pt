@@ -65,6 +65,10 @@ async function learn(page: Page, ids: string[]) {
 async function openQuestion(page: Page) {
   await page.goto('/')
   await learn(page, ['v.fazer', 'v.por', 'v.querer', 'v.comer', 'v.estar', 'v.ir', 'v.ter', 'v.ser'])
+  // Formes déjà apprises (leçons Verbe) : on ne s'entraîne que sur celles-là (19/12).
+  const verbs = ['fazer', 'pôr', 'querer', 'comer', 'estar', 'ir', 'ter', 'ser']
+  const cells = [0, 1, 2].flatMap((t) => [0, 1, 2, 3, 4].flatMap((p) => [...verbs.map((v) => `vb:${v}:${t}:${p}`), ...['-ar', '-er', '-ir'].map((g) => `vp:${g}:${t}:${p}`)]))
+  await learn(page, cells)
   await page.reload()
   await page.getByRole('button', { name: 'Conjugaison' }).click()
   await page.getByRole('button', { name: /^S’entraîner/ }).click()

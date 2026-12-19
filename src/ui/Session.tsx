@@ -27,7 +27,7 @@ import type { CardRecord, Mastery } from '../core/srs'
 import { dayKey, getCards, getDifficulties, getProgress, getStats, newWordsLeft, nextNewIds, recordAnswer, recordFinished, recordIntro, recordLesson, recordPracticed, saveSession, streakWeek, undoAnswer, type AnswerUndo } from '../data/repo'
 import { isPaused, onPauseChange, pause, resume } from '../platform/pause'
 import { VerbQuestion, type VerbAnswer } from './VerbQuestion'
-import { LessonConjRound, lessonConjDue } from './VerbsScreen'
+import { GoalChip, GoalIntro, goalIntroOn, VerbLearn, VerbRecite } from './VerbLearn'
 import { recordVerbAnswer } from './slips'
 import { Flash, flashPoints, type FlashScore } from './Flash'
 import { Listen } from './Listen'
@@ -70,7 +70,6 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
   const [forced, setForced] = useState<ExerciseType | null>(null)
   const [error, setError] = useState<string | null>(null)
   /** Première leçon du jour : une manche de conjugaison d'une minute avant l'écran de fin. */
-  const [conjRound, setConjRound] = useState(() => lessonConjDue())
   const startedAt = useRef(Date.now())
   const stats = useRef({ correct: 0, wrong: 0, learned: 0, reviewed: 0, practiced: 0, xp: 0, bestCombo: 0 })
   // Habillage : points d'expérience et séries de bonnes réponses (affichage seulement).
@@ -368,7 +367,13 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
     return qs[flashAt.current.k++] ?? null
   }
 
-  if (step.kind === 'done' && state.lesson && conjRound) return <LessonConjRound onDone={() => setConjRound(false)} />
+  // Leçon à objectif (19/12) : Sardi annonce l'objectif avant le premier exercice.
+  if (state.goal && !state.goalShown && step.kind !== 'done' && goalIntroOn())
+    return (
+      <div className={`session${settings.animations ? '' : ' no-anim'}`}>
+        <GoalIntro goal={state.goal} onStart={() => setState((s) => ({ ...s, goalShown: true }))} />
+      </div>
+    )
   if (step.kind === 'done') {
     return <DoneScreen state={state} hardBefore={hardBefore.current} levelBefore={levelBefore.current} stats={stats.current} minutes={(Date.now() - startedAt.current) / 60000} onExit={exit} onStartLearn={onStartLearn} onStartLesson={onStartLesson} />
   }
@@ -408,6 +413,7 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
       </div>
       {/* Les rails sont la barre de progression : le tram roule jusqu'à la gare. */}
       <TramTrack pct={pct} hops={hops} hot={combo >= 3} />
+      {state.goal && <GoalChip goal={state.goal} />}
       {error && <div className="notice err">{error}</div>}
       <PauseBanner key={pauses} />
       <div className={`stage${settings.animations ? ' enter' : ''}`} key={stageKey} style={{ paddingBottom: result ? 220 : 0 }}>
@@ -447,6 +453,10 @@ export function SessionScreen({ initial, onExit, onStartLearn, onStartLesson }: 
               <Listen qs={e.qs} title={e.title} onDone={(sc) => onFlashDone(step.index, sc)} />
             ) : e.kind === 'sprint' ? (
               <Sprint qs={e.qs} onDone={(sc) => onSprintDone(step.index, sc)} />
+            ) : e.kind === 'learn' ? (
+              <VerbLearn pair={e.pair} rule={e.rule} onDone={(sc) => onFlashDone(step.index, sc)} />
+            ) : e.kind === 'recite' ? (
+              <VerbRecite pairs={e.pairs} onDone={(sc) => onFlashDone(step.index, sc)} />
             ) : (
               <Flash next={nextFlash(step.index, e.qs)} onDone={(sc) => onFlashDone(step.index, sc)} />
             )

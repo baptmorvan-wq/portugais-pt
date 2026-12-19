@@ -27,6 +27,22 @@ export async function playStep(page: Page, opts: { wrong?: boolean } = {}): Prom
     return 'conj'
   }
 
+  // Leçon à objectif (19/12) : Sardi annonce l'objectif, on commence.
+  const goalGo = page.locator('.goal-intro .goal-go')
+  if (await goalGo.isVisible().catch(() => false)) {
+    await goalGo.click({ timeout: 2000 }).catch(() => undefined)
+    return 'goal'
+  }
+  // Leçon Verbe : la règle, le tableau (Continuer), puis des choix et la récitation (gérés plus bas).
+  const learn = page.locator('.verb-learn')
+  if (await learn.isVisible().catch(() => false)) {
+    const cont = learn.getByRole('button', { name: 'Continuer', exact: true })
+    if (await cont.isVisible().catch(() => false)) {
+      await cont.click({ timeout: 2000 }).catch(() => undefined)
+      return 'learn'
+    }
+  }
+
   // Règle à découvrir en fin de leçon (18/12) : écouter, trouver ce qui change, lire la règle, construire.
   const unitIntro = page.locator('.page.unit-intro')
   if (await unitIntro.isVisible().catch(() => false)) {
