@@ -43,8 +43,10 @@ export const EXTRA_SECONDS = {
   earPerQ: 9,
   listenPerQ: 22,
   sprint: SPRINT_SECONDS + 10,
-  /** Manche de conjugaison d'une minute, en fin de première leçon du jour. */
-  conjRound: 70,
+  /** Leçon Verbe : apprendre un verbe à un temps (tableau, oreille, reconstruire, réciter). */
+  learn: 100,
+  /** Réciter de mémoire un verbe appris un autre jour (5 formes). */
+  recite: 35,
 }
 
 function median(xs: number[]): number {

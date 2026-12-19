@@ -21,7 +21,9 @@ import { ReinstallCard } from './AppUpdate'
 import { APP_VERSION } from '../version'
 import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
-import { ConjDiscoverCard } from './VerbsScreen'
+import { previewGoal } from './lessonGoal'
+import { goalText } from './VerbLearn'
+import type { LessonGoal } from '../core/verbGoal'
 import type { Story } from '../core/stories'
 import { LevelHomeCard, LevelSheet } from './Level'
 
@@ -47,6 +49,10 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const [saved, setSaved] = useState<SessionState | null>(null)
   const online = useOnline()
   const [backupHidden, setBackupHidden] = useState(false)
+  const [lessonGoal, setLessonGoal] = useState<LessonGoal | null>(null)
+  useEffect(() => {
+    previewGoal(catalog).then(setLessonGoal, () => setLessonGoal(null))
+  }, [catalog])
 
   useEffect(() => {
     getStats(catalog).then((s) => {
@@ -74,7 +80,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const goal = stats.goal
   // Leçons calibrées en temps (core/lessonTime.ts) : toutes les révisions du jour, réparties sur les leçons.
   const reviews = stats.due
-  const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : LESSON_NEW)
+  const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : lessonGoal?.kind === 'words' ? lessonGoal.n : lessonGoal?.kind === 'verb' ? 0 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -142,17 +148,28 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
         ) : (
           <button className="btn block cta lesson-cta" onClick={onLesson} disabled={stats.learned === 0 && stats.remaining === 0}>
             <span>{lessonsToday === 0 && !goal.done ? 'Leçon du jour' : 'Encore une leçon'}</span>
-            <small>
-              {[reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}` : '']
-                .filter(Boolean)
-                .join(' · ')}
+            {/* L'objectif de la leçon, annoncé à l'avance (19/12). */}
+            <small className="lesson-goal">
+              {lessonGoal
+                ? [
+                    lessonGoal.kind === 'verb'
+                      ? `Objectif : ${goalText(lessonGoal).title}`
+                      : lessonGoal.kind === 'words' && fresh > 0
+                        ? `Objectif : ${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}`
+                        : `Objectif : ${reviews > 0 ? 'révisions' : 'entraînement'}`,
+                    reviews > 0 ? `${reviews} à revoir` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : [reviews > 0 ? `${reviews} à revoir` : stats.learned > 0 ? 'entraînement' : '', fresh > 0 ? `${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}` : '']
+                    .filter(Boolean)
+                    .join(' · ')}
             </small>
           </button>
         )}
       </section>
 
       {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
-      {!saved && <ConjDiscoverCard onLesson={onLesson} />}
 
       <div className="stats">
         <div className="stat mint">

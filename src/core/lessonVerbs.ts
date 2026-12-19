@@ -45,7 +45,7 @@ export function knownVerbs(items: Item[], cards: Map<string, CardRecord>, data: 
 }
 
 /** Une question entendue sur ce verbe, à cette case (il faut une question : eu ou nós). */
-function questionItem(v: VerbEntry, tense: string, person: number, data: VerbData, rng: Rng): DrillItem | null {
+export function questionItem(v: VerbEntry, tense: string, person: number, data: VerbData, rng: Rng): DrillItem | null {
   const qs = phrasesFor(v, tense, person).filter((ph) => ph.q && ph.a)
   if (!qs.length) return null
   const phrase = qs[Math.floor(rng() * qs.length)]
@@ -64,7 +64,15 @@ export interface LessonVerb {
  * Les questions de verbes d'une leçon : d'abord les formes à revoir (planning FSRS des cartes de verbes,
  * partagé avec la section Verbes), puis une forme clé nouvelle d'un verbe appris au hasard.
  */
-export function lessonVerbItems(data: VerbData, known: string[], cards: Map<string, CardRecord>, rng: Rng, now = new Date()): LessonVerb[] {
+export function lessonVerbItems(
+  data: VerbData,
+  known: string[],
+  cards: Map<string, CardRecord>,
+  rng: Rng,
+  now = new Date(),
+  /** Leçons à objectif (19/12) : seulement ces cartes (verbes appris et récités), jamais de forme nouvelle. */
+  allowed?: Set<string>,
+): LessonVerb[] {
   const verbs = shuffle(known.filter((inf) => data.verbs[inf]?.phrases), rng)
   if (!verbs.length) return []
   // Toutes les cases possibles, regroupées par carte (une carte « motif » vaut pour tout un groupe de verbes).
@@ -73,7 +81,7 @@ export function lessonVerbItems(data: VerbData, known: string[], cards: Map<stri
     const v = data.verbs[inf]
     for (const [t, p] of KEY_CELLS) {
       const it = questionItem(v, t, p, data, rng)
-      if (!it) continue
+      if (!it || (allowed && !allowed.has(it.cardId))) continue
       const l = byCard.get(it.cardId) ?? []
       l.push(it)
       byCard.set(it.cardId, l)
@@ -101,8 +109,9 @@ export function lessonVerbItems(data: VerbData, known: string[], cards: Map<stri
   }
   // 2. Une forme nouvelle : un verbe appris au hasard, sa première forme clé pas encore vue.
   function hasNew() {
-    return [...byCard.keys()].some((id) => !cards.has(id))
+    return !allowed && [...byCard.keys()].some((id) => !cards.has(id))
   }
+  if (allowed) return out
   for (const inf of [...verbs.filter((x) => !usedVerbs.has(x)), ...verbs.filter((x) => usedVerbs.has(x))]) {
     if (out.length >= LESSON_VERBS || out.some((o) => o.isNew)) break
     const v = data.verbs[inf]
@@ -223,4 +232,17 @@ export function formChoices(item: DrillItem, v: VerbEntry, rng: Rng): string[] {
 export function questionFr(cue: string, gloss: string): string {
   const asked = cue.replace(/\bje…$/, 'tu…').replace(/\bj’…$/, 'tu…').replace(/\bnous…$/, 'vous…')
   return `${asked} (${gloss}) ?`
+}
+
+/** Questions « Réponds » sur le verbe de la leçon, une personne différente chacune (formes juste apprises). */
+export function goalQuestions(data: VerbData, inf: string, tense: string, n: number, rng: Rng): DrillItem[] {
+  const v = data.verbs[inf]
+  if (!v) return []
+  const out: DrillItem[] = []
+  for (const p of shuffle([0, 1, 2, 3, 4], rng)) {
+    if (out.length >= n) break
+    const it = questionItem(v, tense, p, data, rng)
+    if (it) out.push({ ...it, seen: true })
+  }
+  return out
 }

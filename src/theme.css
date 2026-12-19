@@ -2829,7 +2829,7 @@ code {
 }
 .wk-bubble p { margin: 0 0 4px; font-weight: 600; line-height: 1.35; }
 .wk-bubble .btn { margin-top: 8px; }
-.wk-home, .conj-home {
+.wk-home {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2846,10 +2846,10 @@ code {
   animation: pg-pop 0.5s var(--spring) both;
   transition: transform 110ms var(--ease);
 }
-.wk-home:active, .conj-home:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--blue) 35%, var(--line)); }
-.wk-home > span:nth-child(2), .conj-home > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
-.wk-home b, .conj-home b { font-size: 17px; }
-.wk-home small, .conj-home small { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.wk-home:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--blue) 35%, var(--line)); }
+.wk-home > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.wk-home b { font-size: 17px; }
+.wk-home small { font-size: 13px; color: var(--ink-2); font-weight: 600; }
 .wk-go { font-size: 26px; font-weight: 700; color: var(--blue); }
 .no-anim .wk-body > *, .no-anim .wk-chip, .no-anim .wk-day.on span, .no-anim .wk-home { animation: none; }
 /* ---------- Histoire du jour (Sardi) ---------- */
@@ -3343,8 +3343,35 @@ code {
 .lvl-home .lvl-big { font-size: 34px; }
 .lvl-home .lvl-rail { margin-top: 8px; }
 .lvl-home .lvl-labels { margin-top: 4px; }
-/* ---------- Règle de conjugaison découverte en fin de leçon (18/12) ---------- */
-.conj-home { background: var(--sun-soft, var(--blue-soft)); border-color: color-mix(in srgb, var(--sun) 45%, var(--line)); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun) 45%, var(--line)); }
-.conj-home .wk-go { font-size: 26px; font-weight: 700; color: var(--ink-2); }
-.unit-lesson-kicker { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 800; color: var(--ink-2); }
-.no-anim .conj-home { animation: none; }
+/* ---------- Leçons à objectif (19/12) : Sardi annonce l'objectif, apprendre un verbe ---------- */
+.goal-intro { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; cursor: pointer; }
+.goal-sardi { animation: goal-swim 0.9s var(--spring) both; }
+.goal-sardi svg { filter: drop-shadow(0 8px 0 color-mix(in srgb, var(--blue) 18%, transparent)); }
+@keyframes goal-swim { from { transform: translateX(110vw) rotate(-8deg); } 70% { transform: translateX(-12px) rotate(3deg); } to { transform: none; } }
+.goal-bubble { position: relative; max-width: 340px; width: 100%; padding: 18px 20px; border-radius: 26px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--blue) 30%, var(--line)); box-shadow: 0 5px 0 color-mix(in srgb, var(--blue) 30%, var(--line)); opacity: 0; transform: scale(0.85) translateY(8px); transition: opacity 260ms var(--ease), transform 420ms var(--spring); }
+.goal-bubble::before { content: ''; position: absolute; top: -11px; left: 50%; width: 20px; height: 20px; background: inherit; border-left: inherit; border-top: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 4px 0 0 0; }
+.goal-bubble.on { opacity: 1; transform: none; }
+.goal-kicker { font-size: 14px; font-weight: 800; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.goal-title { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 6px 0 4px; color: var(--ink); }
+.goal-sub { font-size: 15px; font-weight: 700; color: var(--blue); }
+.goal-go { max-width: 340px; }
+.goal-chip { display: flex; justify-content: center; gap: 6px; align-items: baseline; margin: -2px auto 6px; font-size: 13px; color: var(--ink-2); }
+.goal-chip-k { font-weight: 800; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
+.goal-chip b { color: var(--ink); }
+.lesson-goal { font-weight: 800; }
+.learn-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.learn-table { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; }
+.learn-row { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 8px; font-size: 19px; }
+.learn-row .btn, .learn-row button { min-height: 40px; padding: 6px 12px; }
+.learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.learn-grid .choice { min-height: 52px; justify-content: center; text-align: center; padding: 8px; }
+.learn-grid .choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.verb-learn h1 { margin: 10px 0 8px; }
+.learn-actions { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.learn-actions .btn.block { flex: 1; margin: 0; }
+.learn-row .pers { color: var(--ink-2); font-size: 16px; }
+.learn-fr { font-size: 12px; }
+.learn-prompt { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px 0 12px; }
+.learn-form { font-size: 30px; font-weight: 800; }
+.no-anim .goal-sardi { animation: none; }
+.no-anim .goal-bubble { transition: none; }

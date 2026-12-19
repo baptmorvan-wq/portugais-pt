@@ -7,6 +7,7 @@ import type { FlashQ } from './lessonVerbs'
 import type { EarQ } from './ear'
 import type { ListenQ, SprintQ } from './strand'
 import type { LessonBudget } from './lessonTime'
+import type { LessonGoal, VerbPair } from './verbGoal'
 
 export type SessionMode = 'review' | 'learn'
 
@@ -19,6 +20,10 @@ export type LessonExtra =
   | { kind: 'listen'; qs: ListenQ[]; title: string; storyId: string; at: number; done: boolean }
   /** Volet du jour : sprint chronométré sur des mots solides (fluidité). */
   | { kind: 'sprint'; qs: SprintQ[]; at: number; done: boolean }
+  /** Leçon Verbe (19/12) : apprendre un verbe à un temps (règle si nouvelle, tableau, oreille, reconstruire, réciter). */
+  | { kind: 'learn'; pair: VerbPair; rule?: string; at: number; done: boolean }
+  /** Verbes appris un autre jour : les réciter de mémoire avant de les pratiquer dans des phrases. */
+  | { kind: 'recite'; pairs: VerbPair[]; at: number; done: boolean }
 
 export interface SItem {
   id: string
@@ -79,6 +84,10 @@ export interface SessionState {
   triage?: string[]
   /** Étapes où une phrase à traduire a été faite (voir core/phrase.ts). */
   phrases?: number[]
+  /** Objectif de la leçon, annoncé par Sardi au début (19/12). */
+  goal?: LessonGoal
+  /** L'écran d'objectif a été vu (une leçon reprise ne le remontre pas). */
+  goalShown?: boolean
 }
 
 export type Step =
@@ -185,6 +194,8 @@ export function createLesson(
   hard: Set<string> = new Set(),
   maxNew = Infinity,
   budget?: LessonBudget,
+  /** Nouveaux mots visés par cette leçon (leçons à objectif : 4 en leçon Mots, 0 en leçon Verbe). */
+  perLesson?: number,
 ): SessionState {
   const skip = new Set(parts.resume)
   const dueAll = parts.due.filter((id) => !skip.has(id))
@@ -193,7 +204,7 @@ export function createLesson(
   const firstDay = dueAll.length + hot.length + parts.practice.filter((id) => !skip.has(id)).length === 0
   const evening = new Date(now).getHours() >= EVENING_HOUR
   // Plafond du jour (core/daily.ts) : les mots commencés et pas validés passent toujours.
-  const nNew = Math.min(firstDay ? 5 : evening ? LESSON_NEW_EVENING : LESSON_NEW, Math.max(0, maxNew))
+  const nNew = Math.min(firstDay ? 5 : (perLesson ?? (evening ? LESSON_NEW_EVENING : LESSON_NEW)), Math.max(0, maxNew))
   const pending = [...parts.resume, ...parts.fresh.filter((id) => !parts.resume.includes(id))].slice(0, Math.max(nNew, parts.resume.length))
   let due: string[]
   let extra: string[]
@@ -331,6 +342,10 @@ export function peekStep(s: SessionState): Step {
   const fresh = open.find((i) => i.isNew && i.correct + i.errors === 0)
   if (fresh && fresh.cooldown <= 0) return fresh.remind ? { kind: 'reminder', id: fresh.id } : { kind: 'exercise', id: fresh.id }
 
+  // Leçon Verbe : réciter les verbes de la veille, puis apprendre celui du jour, avant tout le reste.
+  const verbFirst = (s.extras ?? []).findIndex((e) => !e.done && (e.kind === 'learn' || e.kind === 'recite') && s.step >= e.at)
+  if (verbFirst >= 0) return { kind: 'extra', index: verbFirst }
+
   // Rappel au réveil : les mots appris la veille passent avant tout le reste.
   const wake = open.find((i) => i.wake && i.correct + i.errors === 0)
   if (wake) return { kind: 'exercise', id: wake.id }
@@ -415,9 +430,16 @@ export function withExtras(
   verbs: { item: DrillItem; isNew: boolean }[],
   flash: FlashQ[] | null,
   ear: EarQ[] | null = null,
-  block: { listen?: { qs: ListenQ[]; title: string; storyId: string }; sprint?: SprintQ[] } = {},
+  block: {
+    listen?: { qs: ListenQ[]; title: string; storyId: string }
+    sprint?: SprintQ[]
+    learn?: { pair: VerbPair; rule?: string }
+    recite?: VerbPair[]
+  } = {},
 ): SessionState {
   const extras: LessonExtra[] = []
+  if (block.recite?.length) extras.push({ kind: 'recite', pairs: block.recite, at: 0, done: false })
+  if (block.learn) extras.push({ kind: 'learn', ...block.learn, at: 0, done: false })
   const span = Math.max(6, s.items.length + s.pending.length * 3)
   verbs.forEach((v, k) => extras.push({ kind: 'verb', item: v.item, isNew: v.isNew, at: 2 + Math.round(((k + 0.5) * span) / (verbs.length + 1)), done: false }))
   if (flash?.length) extras.push({ kind: 'flash', qs: flash, at: Math.round(span * 0.6) + 1, done: false })
@@ -425,7 +447,12 @@ export function withExtras(
   if (block.listen?.qs.length) extras.push({ kind: 'listen', ...block.listen, at: Math.round(span * 0.6) + 1, done: false })
   if (block.sprint?.length) extras.push({ kind: 'sprint', qs: block.sprint, at: Math.round(span * 0.6) + 1, done: false })
   extras.sort((a, b) => a.at - b.at)
-  for (let k = 1; k < extras.length; k++) if (extras[k].at - extras[k - 1].at < 3) extras[k] = { ...extras[k], at: extras[k - 1].at + 3 }
+  // Questions sur le verbe appris : après l'apprentissage, espacées par d'autres exercices.
+  const head = extras.filter((e) => e.kind === 'learn' || e.kind === 'recite').length
+  for (let k = head; k < extras.length; k++) {
+    const prev = k > 0 ? extras[k - 1].at : -3
+    if (extras[k].at - prev < 3) extras[k] = { ...extras[k], at: prev + 3 }
+  }
   return extras.length ? { ...s, extras } : s
 }
 

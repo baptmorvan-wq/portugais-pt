@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { setVerbs, type VerbData } from '../../src/core/verbs'
+import { allPairs, nextVerbPair, pairCells, pairForms, pairState, pickGoal, practiceCells, recitePairs } from '../../src/core/verbGoal'
+import { lessonVerbItems, goalQuestions } from '../../src/core/lessonVerbs'
+import { createLesson, withExtras, peekStep } from '../../src/core/session'
+import { newCardRecord, type CardRecord } from '../../src/core/srs'
+import { mulberry32 } from '../../src/core/rng'
+
+// 19/12 : chaque leçon a un objectif ; un verbe est appris avant d'être pratiqué.
+const data: VerbData = JSON.parse(readFileSync('public/data/verbes.json', 'utf-8'))
+setVerbs(data)
+const P = 'Présent'
+const PS = 'Passé (pretérito perfeito)'
+const FP = 'Futur proche (ir + infinitif)'
+const yesterday = new Date(Date.now() - 864e5)
+const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const card = (id: string, introducedAt: Date, okDays: string[]): CardRecord => ({ ...newCardRecord(id, introducedAt), correct: okDays.length, lastCorrect: true, okDays })
+const map = (rs: CardRecord[]) => new Map(rs.map((r) => [r.id, r]))
+
+describe('leçons à objectif', () => {
+  it('ordre : présent de tous les verbes connus, puis passé, futur proche, imparfait', () => {
+    const pairs = allPairs(data, ['fazer', 'falar'])
+    expect(pairs.slice(0, 2).map((p) => p.tense)).toEqual([P, P])
+    expect(pairs[2].tense).toBe(PS)
+    expect(pairs.some((p) => p.tense === FP)).toBe(true)
+    expect(pairForms(data, data.verbs.fazer, FP)?.[0]).toBe('vou fazer')
+  })
+  it('apprendre fazer au présent : appris le jour même, prêt après la récitation du lendemain', () => {
+    const pair = { inf: 'fazer', tense: P }
+    expect(nextVerbPair(data, ['fazer'], new Map())).toEqual(pair)
+    const learnedToday = map(pairCells(data, pair).map((id) => card(id, new Date(), [day(new Date())])))
+    expect(pairState(data, pair, learnedToday)).toBe('appris')
+    expect(recitePairs(data, ['fazer'], learnedToday)).toEqual([]) // pas avant une nuit
+    expect(nextVerbPair(data, ['fazer'], learnedToday)).toEqual({ inf: 'fazer', tense: PS })
+    const learnedYesterday = map(pairCells(data, pair).map((id) => card(id, yesterday, [day(yesterday)])))
+    expect(recitePairs(data, ['fazer'], learnedYesterday)).toEqual([pair])
+    const recited = map(pairCells(data, pair).map((id) => card(id, yesterday, [day(yesterday), day(new Date())])))
+    expect(pairState(data, pair, recited)).toBe('pret')
+    expect(recitePairs(data, ['fazer'], recited)).toEqual([])
+  })
+  it('aucune question sur une forme pas apprise : seulement des formes récitées et à revoir', () => {
+    const rng = mulberry32(3)
+    expect(lessonVerbItems(data, ['fazer', 'ir'], new Map(), rng, new Date(), new Set())).toEqual([])
+    const ps = { inf: 'fazer', tense: PS }
+    const old = new Date(Date.now() - 10 * 864e5)
+    const due = pairCells(data, ps).map((id) => ({ ...card(id, old, [day(old), day(yesterday)]), learnedAt: old, fsrs: { ...newCardRecord(id, old).fsrs, due: old } }))
+    const cards = map(due)
+    const allowed = practiceCells(data, ['fazer'], cards)
+    const qs = lessonVerbItems(data, ['fazer'], cards, rng, new Date(), allowed)
+    expect(qs.length).toBe(1)
+    expect(allowed.has(qs[0].item.cardId)).toBe(true)
+  })
+  it('rotation : verbe, mots (ou révision au plafond), verbe… ; mots si aucun verbe à apprendre', () => {
+    const v = { inf: 'fazer', tense: P }
+    expect(pickGoal(0, v, 5)).toEqual({ kind: 'verb', ...v })
+    expect(pickGoal(1, v, 5)).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(0, null, 5)).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(1, v, 0)).toEqual({ kind: 'review' })
+    expect(pickGoal(2, v, 0)).toEqual({ kind: 'verb', ...v })
+    expect(pickGoal(1, null, 0)).toEqual({ kind: 'review' })
+  })
+  it('leçon Verbe : la récitation puis l’apprentissage passent en premier, les questions après', () => {
+    const parts = { due: ['a', 'b', 'c'], practice: [], fresh: ['n1', 'n2'], resume: [] }
+    let s = createLesson(parts, Date.now(), new Set(), 5, undefined, 0)
+    expect(s.pending).toEqual([])
+    const qs = goalQuestions(data, 'fazer', PS, 3, mulberry32(1))
+    expect(qs.length).toBeGreaterThan(0)
+    s = withExtras(s, qs.map((item) => ({ item, isNew: false })), null, null, { learn: { pair: { inf: 'fazer', tense: PS } }, recite: [{ inf: 'falar', tense: P }] })
+    expect(s.extras!.map((e) => e.kind).slice(0, 2)).toEqual(['recite', 'learn'])
+    expect(peekStep(s)).toEqual({ kind: 'extra', index: 0 })
+    const verbAt = s.extras!.filter((e) => e.kind === 'verb').map((e) => e.at)
+    expect(Math.min(...verbAt)).toBeGreaterThanOrEqual(3)
+  })
+})

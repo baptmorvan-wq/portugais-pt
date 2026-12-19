@@ -1,6 +1,6 @@
 // Section « Verbes » : relier les formes (terminaisons, ponts, familles) et les travailler à l'oral.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { dayKey, getCards, recordVerbCard, verbSpeed } from '../data/repo'
+import { getCards, recordVerbCard, verbSpeed } from '../data/repo'
 import { Rating, type CardRecord, type Grade } from '../core/srs'
 import { isIrregularCell, verbData, shortTense, type VerbEntry, type VerbPhrase } from '../core/verbs'
 import {
@@ -14,6 +14,7 @@ import {
   withReplies,
   cardIdFor,
   isFast,
+  isVerbCardId,
   retestOf,
   RETEST_GAP,
   type DrillItem,
@@ -33,14 +34,14 @@ import { Sardi } from './Sardi'
 import { useHideSardiFab } from './Tutor'
 import { makeFiche, useFicheCount } from './Fiches'
 import { FICHE_TENSES, listFiche, unitFiche, verbFiche } from '../core/fiche'
-import { discoverTarget, markUnitSeen, seenUnits, readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
+import { markUnitSeen, readyTraps, groupFast, unitOfCard, allUnits, cardAllowed, cellCardIds, groupState, gridGroups, nextUnit, openUnits, unitCardIds, unitVerbs, type CellState, type VerbUnit } from '../core/units'
 
 const TEST = typeof window !== 'undefined' && !!(window as unknown as { __FALA_TEST__?: boolean }).__FALA_TEST__
 /** Une manche : une minute environ (on finit la question en cours), au plus DRILL_SIZE formes. */
 const DRILL_SIZE = 8
 const ROUND_MS = 60_000
 const ROUND_MIN = 4
-const MODE_KEY = 'fala.verbMode'
+export const MODE_KEY = 'fala.verbMode'
 
 export type Mode = 'oral' | 'ecrit'
 
@@ -81,7 +82,9 @@ export function VerbsScreen({ onFiches }: { onFiches?: () => void } = {}) {
     const rng = mulberry32(Date.now() & 0xffffffff)
     const opened = openUnits(data, c)
     const pool = infs ?? [...new Set([...known, ...unitVerbs(data, opened)])]
-    const items = withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened)), rng)
+    // Plus de forme jamais vue en plein entraînement (19/12) : on n'y pratique que ce qui a été appris
+    // (leçon Verbe ou « Découvrir »).
+    const items = withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened) && c.has(id)), rng)
     if (items.length) setDrill(items)
   }
 
@@ -144,6 +147,8 @@ export function VerbsScreen({ onFiches }: { onFiches?: () => void } = {}) {
   const opened = openUnits(data, cards)
   const next = nextUnit(data, cards)
   const canTrain = known.size > 0 || unitVerbs(data, opened).length > 0
+  // On ne s'entraîne que sur des formes déjà apprises (leçon Verbe ou « Découvrir »).
+  const learnedAny = [...cards.keys()].some((id) => isVerbCardId(id) && cardAllowed(id, data, opened))
   /** Fiche d'une liste de verbes à un temps : ceux qu'on connaît (et ceux des règles ouvertes), sinon les irréguliers de la carte. */
   const listFor = (t: string) => {
     let infs = [...new Set([...known, ...unitVerbs(data, opened)])]
@@ -180,7 +185,11 @@ export function VerbsScreen({ onFiches }: { onFiches?: () => void } = {}) {
         </div>
       )}
 
-      {canTrain ? (
+      {canTrain && !learnedAny ? (
+        <div className="notice info" style={{ marginTop: 12 }}>
+          Tes verbes s’apprennent dans les leçons Verbe, ou avec « Découvrir ». Tu pourras ensuite t’entraîner ici.
+        </div>
+      ) : canTrain ? (
         <button className="btn block verbs-go" style={{ marginTop: 12 }} onClick={() => start(null)}>
           S’entraîner{due ? ` · ${due} à revoir` : ''}
         </button>
@@ -1229,98 +1238,5 @@ function FlashGame({ known, onExit }: { known: string[]; onExit: () => void }) {
         <Flash key={round} next={queue} seconds={FLASH_SECONDS} onDone={done} />
       )}
     </div>
-  )
-}
-
-// ---------- Manche de conjugaison de la leçon du jour ----------
-
-/** Jour de la dernière manche faite en fin de leçon : une seule par jour. */
-export const LESSON_CONJ_KEY = 'fala.lessonConjDay'
-
-/** La manche de conjugaison est-elle encore à faire aujourd'hui ? */
-export function lessonConjDue(now = new Date()): boolean {
-  return localStorage.getItem(LESSON_CONJ_KEY) !== dayKey(now)
-}
-
-/**
- * Fin de la première leçon du jour : une règle à découvrir s'il y en a une (discoverTarget),
- * sinon une manche d'une minute de Conjugaison, comme « S’entraîner »
- * (formes ratées d'abord, unités ouvertes mélangées), sans passer par l'onglet. Rien à travailler
- * (aucun verbe appris) : on passe tout de suite à la suite.
- */
-export function LessonConjRound({ onDone }: { onDone: () => void }) {
-  const data = verbData()
-  const { catalog } = useApp()
-  const [round, setRound] = useState<{ items: DrillItem[]; cards: Map<string, CardRecord>; discover?: VerbUnit; known: string[] } | null>(null)
-  const [mode] = useState<Mode>(() => (localStorage.getItem(MODE_KEY) === 'ecrit' ? 'ecrit' : 'oral'))
-  const finish = () => {
-    localStorage.setItem(LESSON_CONJ_KEY, dayKey(new Date()))
-    onDone()
-  }
-  useEffect(() => {
-    void getCards().then((c) => {
-      const rng = mulberry32(Date.now() & 0xffffffff)
-      const opened = openUnits(data, c)
-      const known = knownVerbs(catalog.items, c, data, verbOf)
-      const pool = [...new Set([...known, ...unitVerbs(data, opened)])]
-      // Une règle à découvrir (nouveau temps ou famille) passe avant la manche : 30 s, puis on construit.
-      const discover = known.length ? discoverTarget(data, c, seenUnits()) : null
-      if (discover) {
-        setRound({ items: [], cards: c, discover, known })
-        return
-      }
-      const items = pool.length ? withReplies(pickDrill(data, pool, openTenses(data, c), c, DRILL_SIZE, rng, new Date(), (id) => cardAllowed(id, data, opened)), rng) : []
-      if (!items.length) finish()
-      else setRound({ items, cards: c, known })
-    }, finish)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  useHideSardiFab(true)
-  if (!round) return null
-  if (round.discover) return <UnitIntro lesson unit={round.discover} known={round.known} cards={round.cards} mode={mode} onExit={finish} />
-  return (
-    <VerbDrill
-      timed
-      items={round.items}
-      mode={mode}
-      tenses={openTenses(data, round.cards)}
-      allow={(id) => cardAllowed(id, data, openUnits(data, round.cards))}
-      onExit={finish}
-      onAgain={finish}
-      onFinish={finish}
-    />
-  )
-}
-
-/**
- * Accueil : Sardi annonce la règle qui sera découverte à la fin de la prochaine leçon (18/12).
- * Toucher la carte lance la leçon. Rien si la manche du jour est faite ou s'il n'y a rien à découvrir.
- */
-export function ConjDiscoverCard({ onLesson }: { onLesson: () => void }) {
-  const data = verbData()
-  const { catalog } = useApp()
-  const [unit, setUnit] = useState<VerbUnit | null>(null)
-  useEffect(() => {
-    if (!lessonConjDue()) return
-    void getCards().then((c) => {
-      if (!knownVerbs(catalog.items, c, data, verbOf).length) return
-      setUnit(discoverTarget(data, c, seenUnits()))
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalog])
-  if (!unit) return null
-  return (
-    <button className="conj-home" onClick={onLesson} aria-label={`Règle à découvrir dans ta leçon : ${shortTense(unit.tense)}, ${unit.ex}`}>
-      <Sardi size={56} bubbles={false} />
-      <span>
-        <b>Nouvelle règle de conjugaison</b>
-        <small>
-          {shortTense(unit.tense)} · <span lang="pt-PT">{unit.ex}</span>
-        </small>
-      </span>
-      <span className="wk-go" aria-hidden>
-        ›
-      </span>
-    </button>
   )
 }

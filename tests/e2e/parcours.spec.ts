@@ -67,6 +67,8 @@ test('parcours complet : leçon du jour, recharger, leçon du lendemain avec ré
 
   // Mots d'hier revus : les nouveaux mots reviennent dans la leçon suivante.
   await page.clock.setFixedTime(new Date('2026-12-03T09:30:00'))
+  // Une leçon Mots (les leçons Verbe alternent avec elles depuis le 19/12).
+  await page.evaluate(() => localStorage.setItem('fala.goalTurn', '1'))
   await page.reload()
   await expect(lesson).toContainText('Encore une leçon')
   await expect(lesson).toContainText('nouveaux mots')

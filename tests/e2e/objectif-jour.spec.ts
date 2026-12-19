@@ -50,6 +50,8 @@ test('plafond atteint : la journée est finie, les leçons suivantes sont de l�
   }
   await expect(page.locator('.ring.full')).toBeVisible()
   await expect(page.getByLabel('Objectif du jour', { exact: true })).toContainText('10/10')
-  await expect(page.getByRole('button', { name: /^Encore une leçon/ })).toContainText('entraînement')
+  // Plus de nouveaux mots : de l'entraînement, ou (une leçon sur deux) un verbe à apprendre (19/12).
+  await expect(page.getByRole('button', { name: /^Encore une leçon/ })).toContainText(/entraînement|révisions|Objectif : \S+ (au|à l)/)
+  await expect(page.getByRole('button', { name: /^Encore une leçon/ })).not.toContainText('nouveau')
   await page.screenshot({ path: 'test-results/objectif-fini.png' })
 })
