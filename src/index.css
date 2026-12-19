@@ -108,6 +108,12 @@ select {
   padding: 16px 16px calc(96px + var(--safe-bottom));
 }
 
+/* Écran plein affiché hors de .app (manche de conjugaison, découverte de règle en fin de leçon) :
+   .app ne lui donne pas la marge de la barre d'état, il la prend lui-même. */
+.page:not(.app .page) {
+  padding-top: calc(16px + var(--safe-top));
+}
+
 .page h1 {
   font-size: 30px;
   line-height: 1.1;
