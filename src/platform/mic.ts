@@ -15,7 +15,7 @@ import { isNativeApp } from './native'
 const KEEP_MS = 15 * 60 * 1000
 
 // App iPhone : session audio réglée côté iOS (ios/App/App/AppDelegate.swift, FalaAudioPlugin).
-const FalaAudio = registerPlugin<{ playback(): Promise<{ changed: boolean }> }>('FalaAudio')
+const FalaAudio = registerPlugin<{ playback(): Promise<{ changed: boolean }>; capturing(o: { on: boolean }): Promise<void> }>('FalaAudio')
 function nativeAudioPlugin(): boolean {
   const cap = (globalThis as { Capacitor?: { isPluginAvailable?: (n: string) => boolean } }).Capacitor
   return isNativeApp() && !!cap?.isPluginAvailable?.('FalaAudio')
@@ -69,7 +69,15 @@ export function onPlaybackRestored(cb: () => void): () => void {
 /** Début d'une écoute : session audio en lecture + enregistrement. */
 export function beginCapture() {
   capturing++
+  // App iPhone : le côté natif doit savoir qu'on écoute (sinon il remet la lecture et coupe le micro).
+  if (capturing === 1) tellNative(true)
   setAudioSession('play-and-record')
+}
+
+/** App iPhone : début / fin d'écoute. Hors écoute, iOS garde la session en « lecture » quoi que fasse WebKit. */
+function tellNative(on: boolean) {
+  if (!nativeAudioPlugin()) return
+  void FalaAudio.capturing({ on }).catch(() => undefined)
 }
 
 /** Fin d'une écoute : dès que plus rien n'écoute, on rend le son normal (haut-parleur). */
@@ -93,6 +101,7 @@ export function endCapture() {
   capturing = Math.max(0, capturing - 1)
   if (capturing) return
   lastEnd = Date.now()
+  tellNative(false)
   setAudioSession('playback')
   notifyRestored()
   // iOS met un moment à rendre le haut-parleur : un réveil tout de suite peut tomber trop tôt
@@ -179,14 +188,15 @@ export function releaseMic() {
 export async function readyToPlay(): Promise<void> {
   closeIdleMic()
   const since = Date.now() - lastEnd
-  if (!lastEnd || since > 4000) return
   if (nativeAudioPlugin()) {
+    // Avant CHAQUE voix (WebKit peut repasser en mode appel bien après le micro) : retour en lecture.
     // iOS dit lui-même si la session était encore en mode appel : on laisse le son se poser.
     const changed = await forcePlayback()
     if (changed) await new Promise((r) => setTimeout(r, 250))
     else if (since < 450) await new Promise((r) => setTimeout(r, 450 - since))
     return
   }
+  if (!lastEnd || since > 4000) return
   // Sans réglage natif (navigateur, ou app iPhone pas encore réinstallée) : on attend un peu plus.
   const wait = (isNativeApp() ? 900 : 450) - since
   if (wait > 0) await new Promise((r) => setTimeout(r, wait))
