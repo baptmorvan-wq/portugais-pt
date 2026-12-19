@@ -37,6 +37,7 @@ export function goalText(goal: LessonGoal, data: VerbData = verbData()): { title
     return { title: pairLabel(goal), sub: `${v?.fr ? `${v.fr.toLowerCase()} · ` : ''}${sample}` }
   }
   if (goal.kind === 'words') return { title: `${goal.n} nouveau${goal.n > 1 ? 'x' : ''} mot${goal.n > 1 ? 's' : ''}`, sub: 'et tes révisions du jour' }
+  if (goal.kind === 'listen') return { title: 'Écoute', sub: 'une histoire et l’oreille portugaise' }
   return { title: 'Révisions', sub: 'tes mots et tes verbes à revoir' }
 }
 

@@ -15,7 +15,8 @@ export interface VerbPair {
   tense: string
 }
 
-export type LessonGoal = ({ kind: 'verb' } & VerbPair) | { kind: 'words'; n: number } | { kind: 'review' }
+export type LessonGoal = ({ kind: 'verb' } & VerbPair) | { kind: 'words'; n: number } | { kind: 'review' } | { kind: 'listen' }
+export type GoalKind = LessonGoal['kind']
 
 /** Nouveaux mots d'une leçon « Mots » (les leçons Verbe n'en ont pas). */
 export const GOAL_NEW_WORDS = 4
@@ -104,16 +105,61 @@ export function practiceCells(data: VerbData, known: string[], cards: Map<string
   return out
 }
 
+/** Au-delà de ce nombre de mots à revoir, la leçon devient une leçon Révision (rattraper avant d'apprendre). */
+export const REVIEW_HEAVY = 20
+
+export interface GoalOptions {
+  /** Prochain couple verbe × temps à apprendre (null : rien de neuf). */
+  verb: VerbPair | null
+  /** Nouveaux mots encore permis aujourd'hui (plafond du jour). */
+  newWords: number
+  /** Mots à revoir aujourd'hui. */
+  due: number
+  /** Leçon Écoute possible : du contenu à écouter et pas encore faite aujourd'hui. */
+  listen: boolean
+}
+
+/** Objectifs possibles maintenant, dans l'ordre où « Changer » les propose. */
+export function goalChoices(o: GoalOptions): LessonGoal[] {
+  const out: LessonGoal[] = []
+  if (o.verb) out.push({ kind: 'verb', ...o.verb })
+  if (o.newWords > 0) out.push({ kind: 'words', n: Math.min(GOAL_NEW_WORDS, o.newWords) })
+  out.push({ kind: 'review' })
+  if (o.listen) out.push({ kind: 'listen' })
+  return out
+}
+
 /**
- * Objectif de la prochaine leçon, à tour de rôle (le tour avance à chaque leçon) : un verbe, puis des
- * mots (ou de la révision quand le plafond de nouveaux mots du jour est atteint), puis un verbe…
- * Sans verbe à apprendre : des mots, sinon de la révision.
+ * Objectif de la prochaine leçon, à tour de rôle (le tour avance à chaque leçon) : verbe, mots,
+ * verbe, écoute (une fois par jour)… Beaucoup de révisions en retard : leçon Révision d'abord.
+ * Plafond de mots atteint : écoute si elle reste, sinon révision. `pick` : objectif choisi avec
+ * « Changer », gardé s'il est encore possible.
  */
-export function pickGoal(turn: number, verb: VerbPair | null, newWords: number): LessonGoal {
-  if (turn % 2 === 0 && verb) return { kind: 'verb', ...verb }
-  if (newWords > 0) return { kind: 'words', n: Math.min(GOAL_NEW_WORDS, newWords) }
+export function pickGoal(turn: number, o: GoalOptions, pick?: GoalKind | null): LessonGoal {
+  const choices = goalChoices(o)
+  const chosen = pick ? choices.find((g) => g.kind === pick) : undefined
+  if (chosen) return chosen
+  if (o.due >= REVIEW_HEAVY) return { kind: 'review' }
+  if (turn % 2 === 0 && o.verb) return { kind: 'verb', ...o.verb }
+  if (turn % 4 === 3 && o.listen) return { kind: 'listen' }
+  if (o.newWords > 0) return { kind: 'words', n: Math.min(GOAL_NEW_WORDS, o.newWords) }
+  if (o.listen) return { kind: 'listen' }
   return { kind: 'review' }
 }
+
+/** Objectif choisi avec « Changer » pour la prochaine leçon (effacé quand elle commence). */
+export const GOAL_PICK_KEY = 'fala.goalPick'
+export function goalPick(): GoalKind | null {
+  const v = localStorage.getItem(GOAL_PICK_KEY)
+  return v === 'verb' || v === 'words' || v === 'review' || v === 'listen' ? v : null
+}
+export function setGoalPick(k: GoalKind | null): void {
+  if (k) localStorage.setItem(GOAL_PICK_KEY, k)
+  else localStorage.removeItem(GOAL_PICK_KEY)
+}
+
+/** Jour (clé locale) de la dernière leçon Écoute : une par jour. */
+export const LISTEN_DAY_KEY = 'fala.listenDay'
 
 export const GOAL_TURN_KEY = 'fala.goalTurn'
 

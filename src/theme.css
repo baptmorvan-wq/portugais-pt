@@ -3375,3 +3375,12 @@ code {
 .learn-form { font-size: 30px; font-weight: 800; }
 .no-anim .goal-sardi { animation: none; }
 .no-anim .goal-bubble { transition: none; }
+/* « Changer d'objectif » (19/12) */
+.goal-change { display: block; margin: 10px auto 0; padding: 6px 14px; border: none; background: none; color: inherit; opacity: 0.92; font: inherit; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.goal-options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.goal-option { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 14px 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface); box-shadow: 0 4px 0 var(--line); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform 120ms var(--ease); }
+.goal-option:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.goal-option.on { border-color: var(--blue); box-shadow: 0 4px 0 color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.goal-option-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+.goal-option b { font-size: 18px; }
+.goal-option small { color: var(--blue); font-weight: 700; }

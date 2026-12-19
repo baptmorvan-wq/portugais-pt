@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { setVerbs, type VerbData } from '../../src/core/verbs'
-import { allPairs, nextVerbPair, pairCells, pairForms, pairState, pickGoal, practiceCells, recitePairs } from '../../src/core/verbGoal'
+import { REVIEW_HEAVY, allPairs, goalChoices, nextVerbPair, pairCells, pairForms, pairState, pickGoal, practiceCells, recitePairs, type GoalOptions } from '../../src/core/verbGoal'
 import { lessonVerbItems, goalQuestions } from '../../src/core/lessonVerbs'
 import { createLesson, withExtras, peekStep } from '../../src/core/session'
 import { newCardRecord, type CardRecord } from '../../src/core/srs'
@@ -53,12 +53,38 @@ describe('leçons à objectif', () => {
   })
   it('rotation : verbe, mots (ou révision au plafond), verbe… ; mots si aucun verbe à apprendre', () => {
     const v = { inf: 'fazer', tense: P }
-    expect(pickGoal(0, v, 5)).toEqual({ kind: 'verb', ...v })
-    expect(pickGoal(1, v, 5)).toEqual({ kind: 'words', n: 4 })
-    expect(pickGoal(0, null, 5)).toEqual({ kind: 'words', n: 4 })
-    expect(pickGoal(1, v, 0)).toEqual({ kind: 'review' })
-    expect(pickGoal(2, v, 0)).toEqual({ kind: 'verb', ...v })
-    expect(pickGoal(1, null, 0)).toEqual({ kind: 'review' })
+    const o = (verb: typeof v | null, newWords: number, extra: Partial<GoalOptions> = {}): GoalOptions => ({ verb, newWords, due: 3, listen: false, ...extra })
+    expect(pickGoal(0, o(v, 5))).toEqual({ kind: 'verb', ...v })
+    expect(pickGoal(1, o(v, 5))).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(0, o(null, 5))).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(1, o(v, 0))).toEqual({ kind: 'review' })
+    expect(pickGoal(2, o(v, 0))).toEqual({ kind: 'verb', ...v })
+    expect(pickGoal(1, o(null, 0))).toEqual({ kind: 'review' })
+  })
+  it('écoute une fois par jour (4e tour), révision si beaucoup de retard, « Changer » respecté', () => {
+    const v = { inf: 'fazer', tense: P }
+    const base: GoalOptions = { verb: v, newWords: 5, due: 3, listen: true }
+    expect(pickGoal(3, base)).toEqual({ kind: 'listen' })
+    expect(pickGoal(1, base)).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(3, { ...base, listen: false })).toEqual({ kind: 'words', n: 4 })
+    expect(pickGoal(1, { ...base, newWords: 0 })).toEqual({ kind: 'listen' })
+    expect(pickGoal(0, { ...base, due: REVIEW_HEAVY })).toEqual({ kind: 'review' })
+    expect(pickGoal(0, base, 'listen')).toEqual({ kind: 'listen' })
+    expect(pickGoal(0, base, 'review')).toEqual({ kind: 'review' })
+    // Un choix plus possible (plus de verbe à apprendre) : la rotation reprend.
+    expect(pickGoal(1, { ...base, verb: null }, 'verb')).toEqual({ kind: 'words', n: 4 })
+    expect(goalChoices(base).map((g) => g.kind)).toEqual(['verb', 'words', 'review', 'listen'])
+    expect(goalChoices({ ...base, verb: null, newWords: 0, listen: false }).map((g) => g.kind)).toEqual(['review'])
+  })
+  it('leçon Écoute : l’oreille avant l’histoire', () => {
+    const parts = { due: ['a', 'b', 'c', 'd'], practice: [], fresh: [], resume: [] }
+    const s0 = createLesson(parts, Date.now(), new Set(), 0, undefined, 0)
+    const ear = [{} as never]
+    const listen = { qs: [{ pt: 'x', fr: 'y', choices: ['y'] }], title: 't', storyId: 's' }
+    const s = withExtras(s0, [], null, ear, { listen })
+    const kinds = (s.extras ?? []).map((e) => e.kind)
+    expect(kinds).toEqual(['ear', 'listen'])
+    expect(s.extras![1].at - s.extras![0].at).toBeGreaterThanOrEqual(3)
   })
   it('leçon Verbe : la récitation puis l’apprentissage passent en premier, les questions après', () => {
     const parts = { due: ['a', 'b', 'c'], practice: [], fresh: ['n1', 'n2'], resume: [] }

@@ -177,8 +177,9 @@ test('leçon Verbe : Sardi annonce l’objectif, le verbe est appris avant toute
       if (await page.getByRole('heading', { name: h }).isVisible().catch(() => false)) saw.add(k)
     if (await page.locator('.vq').isVisible().catch(() => false)) {
       sawVerb = true
-      await page.getByRole('button', { name: '(test) juste' }).click()
-      await page.getByRole('button', { name: 'Continuer' }).click()
+      // La question peut disparaître juste à ce moment (fin de leçon) : on ne bloque pas dessus.
+      if (await page.getByRole('button', { name: '(test) juste' }).click({ timeout: 3000 }).then(() => true, () => false))
+        await page.getByRole('button', { name: 'Continuer' }).click({ timeout: 3000 }).catch(() => undefined)
       continue
     }
     await playStep(page)
@@ -200,6 +201,29 @@ test('leçon Verbe : Sardi annonce l’objectif, le verbe est appris avant toute
     return all.filter((c) => /^v[bps]:/.test(c.id)).length
   })
   expect(n).toBeGreaterThanOrEqual(5)
+})
+
+test('« Changer d’objectif » : on choisit une leçon Révision à la place du verbe', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fala.goals.test', '1'))
+  await page.goto('/')
+  await learn(page, ['v.fazer', 'v.ir', 'v.comer'])
+  await page.reload()
+  await expect(page.locator('.lesson-goal')).toContainText(/Objectif : \S+ au présent/)
+  await page.getByRole('button', { name: 'Changer d’objectif' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Objectif de la leçon' })
+  await expect(sheet.locator('.goal-option-k')).toContainText(['Verbe', 'Mots', 'Révision'])
+  await expect(sheet.locator('.goal-option.on')).toContainText('Verbe')
+  await page.screenshot({ path: 'test-results/objectif-changer.png' })
+  await sheet.getByRole('button', { name: /Révision/ }).click()
+  await expect(sheet).toHaveCount(0)
+  await expect(page.locator('.lesson-goal')).toContainText(/Objectif : (révisions|entraînement)/)
+  await page.getByRole('button', { name: /^(Leçon du jour|Encore une leçon)/ }).click()
+  await expect(page.locator('.goal-intro .goal-title')).toHaveText('Révisions')
+  await page.locator('.goal-go').click()
+  await expect(page.locator('.goal-chip')).toContainText('Révisions')
+  await expect(page.getByRole('heading', { name: 'Lis et écoute' })).toHaveCount(0)
+  // Le choix ne vaut que pour cette leçon.
+  expect(await page.evaluate(() => localStorage.getItem('fala.goalPick'))).toBeNull()
 })
 
 test('écoute éclair : une minute, avant / maintenant / bientôt, et version sans son', async ({ page }) => {

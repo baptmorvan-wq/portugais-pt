@@ -15,7 +15,9 @@ async function learnAll(page: Page, turn: number) {
   await page.getByRole('button', { name: 'Conjugaison' }).waitFor()
   await page.evaluate(async (turn) => {
     localStorage.setItem('fala.strandTurn', String(turn))
-    localStorage.setItem('fala.goalTurn', '1') // leçon Mots : le volet du jour y est
+    localStorage.setItem('fala.goalTurn', '1') // leçon Mots ou Révision : le volet du jour y est
+    // Leçon Écoute déjà faite aujourd'hui : on teste le volet d'une leçon ordinaire.
+    localStorage.setItem('fala.listenDay', new Date().toLocaleDateString('sv-SE'))
     const vocab: { items: { id: string }[] } = await (await fetch('data/vocabulaire.json')).json()
     const db: IDBDatabase = await new Promise((res, rej) => {
       const r = indexedDB.open('portugais-pt')
