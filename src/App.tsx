@@ -5,12 +5,10 @@ import { exerciseSeconds, getCards, getDifficulties, hardIds, getCustomItems, ge
 import { requestPersistence } from './data/db'
 import { createLearnSession, createLesson, createReviewSession, withExtras, type SessionState } from './core/session'
 import { flashQuestions, goalQuestions, knownVerbs, lessonVerbItems } from './core/lessonVerbs'
-import { EAR_IN_LESSON, earQuestions } from './core/ear'
 import { verbData } from './core/verbs'
 import { mulberry32 } from './core/rng'
 import { EXTRA_SECONDS, lessonCosts, lessonTarget } from './core/lessonTime'
-import { listenBlock, pickStrand, sprintQuestions, type ListenBlock, type SprintQ, type Strand } from './core/strand'
-import { knownFn, loadStories, todayStory } from './data/stories'
+import { pickStrand, sprintQuestions, type SprintQ, type Strand } from './core/strand'
 import { verbOf } from './ui/Verbs'
 import type { Dialogue } from './core/types'
 import { setAudioFiles, setPiperFiles, setSlowFiles } from './platform/tts'
@@ -31,8 +29,8 @@ import { DialoguePlayer, TalkList } from './ui/Talk'
 import { SettingsScreen } from './ui/Settings'
 import { IconBook, IconChat, IconGear, IconHome, IconLink } from './ui/icons'
 import { VerbsScreen } from './ui/VerbsScreen'
-import { ruleFor } from './ui/lessonGoal'
-import { advanceGoalTurn, goalTurn, nextVerbPair, pickGoal, practiceCells, recitePairs } from './core/verbGoal'
+import { goalOptions, listenContent, markListenDone, ruleFor } from './ui/lessonGoal'
+import { advanceGoalTurn, goalPick, goalTurn, pickGoal, practiceCells, recitePairs, setGoalPick } from './core/verbGoal'
 import { ProgressScreen } from './ui/Progress'
 import { FicheViewer, MyFiches } from './ui/Fiches'
 import { WeeklyScreen } from './ui/Weekly'
@@ -188,21 +186,15 @@ export default function App() {
     const data = verbData()
     const known = knownVerbs(catalog.items, cards, data, verbOf)
     const rng = mulberry32(now & 0xffffffff)
-    // Volet du jour (core/strand.ts) : un bloc court par leçon, à tour de rôle — écouter une
-    // histoire, l'oreille portugaise, un sprint de mots solides, l'écoute éclair des verbes.
-    const ear = earQuestions(catalog.items, cards, EAR_IN_LESSON, rng)
+    // Objectif de la leçon (19/12) : verbe, mots, révision ou écoute, à tour de rôle (ou choisi avec « Changer »).
+    const opts = await goalOptions(catalog, rng)
+    const goal = pickGoal(goalTurn(), { ...opts, newWords: maxNew }, goalPick())
+    setGoalPick(null)
+    // Volet du jour (core/strand.ts) : un bloc court par leçon Mots ou Révision, à tour de rôle — écouter
+    // une histoire, l'oreille portugaise, un sprint de mots solides, l'écoute éclair des verbes.
+    // La leçon Écoute prend l'histoire ET l'oreille ; la leçon Verbe, rien (la place va au verbe).
+    const { listen, ear } = await listenContent(catalog, cards, rng)
     const sprint = sprintQuestions(catalog.items, cards, rng)
-    let listen: ListenBlock | null = null
-    try {
-      const stories = await loadStories()
-      const isKnown = knownFn(cards, catalog)
-      const today = await todayStory(stories, isKnown).catch(() => null)
-      listen = listenBlock(stories, isKnown, rng, today?.id)
-    } catch {
-      // Hors ligne sans histoires en cache : le volet passe son tour.
-    }
-    // Objectif de la leçon (19/12) : un verbe à un temps, ou de nouveaux mots, à tour de rôle.
-    const goal = pickGoal(goalTurn(), nextVerbPair(data, known, cards), maxNew)
     const learn = goal.kind === 'verb' ? { pair: { inf: goal.inf, tense: goal.tense }, rule: ruleFor(data, goal) } : undefined
     const recite = recitePairs(data, known, cards)
     // Les questions « Réponds » : sur le verbe du jour (juste appris), sinon une forme déjà récitée à revoir.
@@ -210,10 +202,11 @@ export default function App() {
       goal.kind === 'verb'
         ? goalQuestions(data, goal.inf, goal.tense, GOAL_QUESTIONS, rng).map((item) => ({ item, isNew: false }))
         : lessonVerbItems(data, known, cards, rng, new Date(), practiceCells(data, known, cards))
-    // Le volet du jour seulement dans les leçons sans verbe à apprendre (la place va au verbe).
     const ready: Record<Strand, boolean> = { ecoute: !!listen, oreille: ear.length > 0, sprint: !!sprint, eclair: known.length >= 2 }
     const turn = Number(localStorage.getItem(STRAND_TURN) ?? '0') || 0
-    const strand = goal.kind === 'verb' ? null : pickStrand(turn, (x) => ready[x])
+    const strand: Strand | null = goal.kind === 'words' || goal.kind === 'review' ? pickStrand(turn, (x) => ready[x]) : null
+    const withListen = goal.kind === 'listen' || strand === 'ecoute'
+    const withEar = goal.kind === 'listen' || strand === 'oreille'
     const flash = strand === 'eclair' ? flashQuestions(data, known, FLASH_IN_LESSON, rng) : null
     // Leçon calibrée en temps (core/lessonTime.ts) : ≈ 5 min en moyenne, de 3 min 30 à 6 min 30.
     // Les blocs hors mots comptent dans ce temps ; les mots remplissent le reste.
@@ -222,18 +215,19 @@ export default function App() {
       recite.length * EXTRA_SECONDS.recite +
       verbs.length * EXTRA_SECONDS.verb +
       (flash?.length ?? 0) * EXTRA_SECONDS.flashPerQ +
-      (strand === 'oreille' ? ear.length * EXTRA_SECONDS.earPerQ : 0) +
-      (strand === 'ecoute' && listen ? listen.qs.length * EXTRA_SECONDS.listenPerQ : 0) +
+      (withEar ? ear.length * EXTRA_SECONDS.earPerQ : 0) +
+      (withListen && listen ? listen.qs.length * EXTRA_SECONDS.listenPerQ : 0) +
       (strand === 'sprint' && sprint ? EXTRA_SECONDS.sprint : 0)
     const costs = lessonCosts(await exerciseSeconds().catch(() => undefined))
     // Plafond du jour, et consolidation des mots récents d'abord (core/consolidate.ts) :
     // sans nouveaux mots permis, la leçon est de la révision et de l'entraînement.
     let s = createLesson(parts, now, hard, maxNew, { seconds: lessonTarget(rng), costs, fixed }, goal.kind === 'words' ? goal.n : 0)
-    if (!s.items.length && !s.pending.length && !learn && !recite.length) return
+    if (!s.items.length && !s.pending.length && !learn && !recite.length && !(goal.kind === 'listen' && (listen || ear.length))) return
     if (strand) localStorage.setItem(STRAND_TURN, String(turn + 1))
+    if (goal.kind === 'listen') markListenDone()
     advanceGoalTurn()
-    s = withExtras(s, verbs, flash, strand === 'oreille' ? ear : null, {
-      ...(strand === 'ecoute' && listen ? { listen } : {}),
+    s = withExtras(s, verbs, flash, withEar && ear.length ? ear : null, {
+      ...(withListen && listen ? { listen } : {}),
       ...(strand === 'sprint' && sprint ? { sprint: sprint as SprintQ[] } : {}),
       ...(learn ? { learn } : {}),
       ...(recite.length ? { recite } : {}),

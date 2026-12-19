@@ -51,6 +51,8 @@ test('première ouverture : visite guidée où l’élève touche lui-même les 
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
   await expect(bubble(page)).toContainText('tout se travaille dans tes leçons')
   await bubble(page).getByRole('button', { name: 'Suivant' }).click()
+  await expect(bubble(page)).toContainText('Changer d’objectif')
+  await bubble(page).getByRole('button', { name: 'Suivant' }).click()
   await expect(bubble(page)).toContainText('Lance ta leçon du jour')
   await shot(page, '5-lance-la-lecon')
   await page.locator('.hero .cta').click()

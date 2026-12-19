@@ -23,7 +23,7 @@ import { WeeklyHomeCard } from './Weekly'
 import { StoryCard } from './Story'
 import { previewGoal } from './lessonGoal'
 import { goalText } from './VerbLearn'
-import type { LessonGoal } from '../core/verbGoal'
+import { setGoalPick, type LessonGoal } from '../core/verbGoal'
 import type { Story } from '../core/stories'
 import { LevelHomeCard, LevelSheet } from './Level'
 
@@ -40,6 +40,8 @@ interface Props {
   onOutside?: () => void
 }
 
+const GOAL_KIND_LABEL: Record<LessonGoal['kind'], string> = { verb: 'Verbe', words: 'Mots', review: 'Révision', listen: 'Écoute' }
+
 export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgress, onFiches, onWeekly, onStory, onOutside }: Props) {
   const ficheCount = useFicheCount()
   const [levelOpen, setLevelOpen] = useState(false)
@@ -50,9 +52,22 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const online = useOnline()
   const [backupHidden, setBackupHidden] = useState(false)
   const [lessonGoal, setLessonGoal] = useState<LessonGoal | null>(null)
+  const [goalChoices, setGoalChoices] = useState<LessonGoal[]>([])
+  const [changing, setChanging] = useState(false)
   useEffect(() => {
-    previewGoal(catalog).then(setLessonGoal, () => setLessonGoal(null))
+    previewGoal(catalog).then(
+      (p) => {
+        setLessonGoal(p.goal)
+        setGoalChoices(p.choices)
+      },
+      () => setLessonGoal(null),
+    )
   }, [catalog])
+  const chooseGoal = (g: LessonGoal) => {
+    setGoalPick(g.kind)
+    setLessonGoal(g)
+    setChanging(false)
+  }
 
   useEffect(() => {
     getStats(catalog).then((s) => {
@@ -80,7 +95,7 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
   const goal = stats.goal
   // Leçons calibrées en temps (core/lessonTime.ts) : toutes les révisions du jour, réparties sur les leçons.
   const reviews = stats.due
-  const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : lessonGoal?.kind === 'words' ? lessonGoal.n : lessonGoal?.kind === 'verb' ? 0 : LESSON_NEW)
+  const fresh = Math.min(goal.newLeft, stats.learned === 0 ? 5 : lessonGoal?.kind === 'words' ? lessonGoal.n : lessonGoal ? 0 : LESSON_NEW)
   const hello = hour < 12 ? 'Bom dia' : hour < 20 ? 'Boa tarde' : 'Boa noite'
 
   return (
@@ -154,9 +169,11 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
                 ? [
                     lessonGoal.kind === 'verb'
                       ? `Objectif : ${goalText(lessonGoal).title}`
-                      : lessonGoal.kind === 'words' && fresh > 0
-                        ? `Objectif : ${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}`
-                        : `Objectif : ${reviews > 0 ? 'révisions' : 'entraînement'}`,
+                      : lessonGoal.kind === 'listen'
+                        ? 'Objectif : écoute'
+                        : lessonGoal.kind === 'words' && fresh > 0
+                          ? `Objectif : ${fresh} nouveau${fresh > 1 ? 'x' : ''} mot${fresh > 1 ? 's' : ''}`
+                          : `Objectif : ${reviews > 0 ? 'révisions' : 'entraînement'}`,
                     reviews > 0 ? `${reviews} à revoir` : '',
                   ]
                     .filter(Boolean)
@@ -167,7 +184,39 @@ export function Home({ onLesson, onResume, onTalk, onHard, onShowHard, onProgres
             </small>
           </button>
         )}
+        {/* Choisir un autre objectif pour la prochaine leçon (19/12). */}
+        {!saved && lessonGoal && goalChoices.length > 1 && (
+          <button className="goal-change" onClick={() => setChanging(true)}>
+            Changer d’objectif
+          </button>
+        )}
       </section>
+
+      {changing && lessonGoal && (
+        <div className="fiche-backdrop goal-backdrop" onClick={() => setChanging(false)}>
+          <div className="fiche-sheet goal-sheet" role="dialog" aria-label="Objectif de la leçon" onClick={(e) => e.stopPropagation()}>
+            <div className="row spread">
+              <h2 style={{ margin: 0 }}>Objectif de la leçon</h2>
+              <button className="icon-btn" onClick={() => setChanging(false)} aria-label="Fermer">
+                <Drawn name="close" />
+              </button>
+            </div>
+            <div className="goal-options">
+              {goalChoices.map((g) => {
+                const t = goalText(g)
+                const on = g.kind === lessonGoal.kind
+                return (
+                  <button key={g.kind} className={`goal-option${on ? ' on' : ''}`} aria-pressed={on} onClick={() => chooseGoal(g)}>
+                    <span className="goal-option-k">{GOAL_KIND_LABEL[g.kind]}</span>
+                    <b>{t.title}</b>
+                    <small>{t.sub}</small>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {onWeekly && <WeeklyHomeCard onOpen={onWeekly} />}
 

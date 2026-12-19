@@ -443,7 +443,8 @@ export function withExtras(
   const span = Math.max(6, s.items.length + s.pending.length * 3)
   verbs.forEach((v, k) => extras.push({ kind: 'verb', item: v.item, isNew: v.isNew, at: 2 + Math.round(((k + 0.5) * span) / (verbs.length + 1)), done: false }))
   if (flash?.length) extras.push({ kind: 'flash', qs: flash, at: Math.round(span * 0.6) + 1, done: false })
-  if (ear?.length) extras.push({ kind: 'ear', qs: ear, at: Math.round(span * 0.6) + 1, done: false })
+  // Leçon Écoute (histoire + oreille) : l'oreille d'abord, l'histoire ensuite.
+  if (ear?.length) extras.push({ kind: 'ear', qs: ear, at: Math.round(span * (block.listen?.qs.length ? 0.25 : 0.6)) + 1, done: false })
   if (block.listen?.qs.length) extras.push({ kind: 'listen', ...block.listen, at: Math.round(span * 0.6) + 1, done: false })
   if (block.sprint?.length) extras.push({ kind: 'sprint', qs: block.sprint, at: Math.round(span * 0.6) + 1, done: false })
   extras.sort((a, b) => a.at - b.at)

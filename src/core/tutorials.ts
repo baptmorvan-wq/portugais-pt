@@ -51,6 +51,7 @@ export const TUTORIALS: Tutorial[] = [
       { target: '.tutor-sheet > .row > button[aria-label="Fermer"]', tap: true, text: 'Touche la croix pour revenir.' },
       { target: '.tabbar nav', text: 'En bas, les autres sections : mots, conjugaison, conversations, réglages. Je te les montrerai la première fois.' },
       { target: '.hero .cta', text: 'Mots, verbes, écoute : tout se travaille dans tes leçons. Ici, tu vois l’objectif de la prochaine. Les autres sections, c’est pour aller plus loin.' },
+      { target: '.goal-change', wait: 800, text: 'Envie d’autre chose ? Touche « Changer d’objectif » : un verbe, des mots, une révision ou une écoute.' },
       { target: '.hero .cta', tap: true, text: 'À toi ! Lance ta leçon du jour.' },
     ],
   },
@@ -141,7 +142,7 @@ export const TUTORIALS: Tutorial[] = [
     trigger: '.goal-intro',
     where: 'au début de ta prochaine leçon',
     steps: [
-      { target: '.goal-bubble', text: 'Chaque leçon a un objectif : un verbe à un temps, ou de nouveaux mots. Je te l’annonce ici.' },
+      { target: '.goal-bubble', text: 'Chaque leçon a un objectif : un verbe à un temps, de nouveaux mots, une révision ou une écoute. Je te l’annonce ici.' },
       { text: 'Un verbe, on l’apprend d’abord (tableau, écoute, petits exercices), puis tu le récites le lendemain. Ensuite seulement, il arrive dans des phrases.' },
       { target: '.goal-go', tap: true, text: 'À toi ! On commence.' },
     ],
