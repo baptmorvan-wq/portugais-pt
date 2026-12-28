@@ -52,13 +52,14 @@ jobs:
           key: audio-voix-${{ github.run_id }}
           restore-keys: audio-
 
-      - name: Générer les voix (lentement, pour ne pas être bloqué)
+      - name: Générer les voix
         id: gen
         continue-on-error: true
         timeout-minutes: 100
         env:
           AUDIO_BUDGET_S: '5400'
-          AUDIO_PARALLEL: '1'
+          # Le service laisse souvent une demande sans réponse pendant 11 s : une seule à la fois, on attend surtout.
+          AUDIO_PARALLEL: '8'
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null || true
           pip install -q "edge-tts>=7.2.7"
